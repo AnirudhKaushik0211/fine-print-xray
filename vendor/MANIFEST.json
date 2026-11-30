@@ -1,0 +1,108 @@
+{
+  "generatedBy": "scripts/fetch-assets.cjs",
+  "totalBytes": 47757917,
+  "model": {
+    "id": "Xenova/all-MiniLM-L6-v2",
+    "revision": "751bff37182d3f1213fa05d7196b954e230abad9"
+  },
+  "files": {
+    "models/Xenova/all-MiniLM-L6-v2/LICENSE.txt": {
+      "size": 11531,
+      "sha256": "418e5d8fef33c42a4a443764c8fec4d5ad401e4456c94e55728c002279db2e28",
+      "name": "all-MiniLM-L6-v2 (ONNX, Xenova/all-MiniLM-L6-v2)",
+      "licence": "Apache-2.0",
+      "version": null
+    },
+    "models/Xenova/all-MiniLM-L6-v2/config.json": {
+      "size": 650,
+      "sha256": "7135149f7cffa1a573466c6e4d8423ed73b62fd2332c575bf738a0d033f70df7",
+      "name": "all-MiniLM-L6-v2 (ONNX, Xenova/all-MiniLM-L6-v2)",
+      "licence": "Apache-2.0",
+      "version": null
+    },
+    "models/Xenova/all-MiniLM-L6-v2/onnx/model_quantized.onnx": {
+      "size": 22972370,
+      "sha256": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1",
+      "name": "all-MiniLM-L6-v2 (ONNX, Xenova/all-MiniLM-L6-v2)",
+      "licence": "Apache-2.0",
+      "version": null
+    },
+    "models/Xenova/all-MiniLM-L6-v2/special_tokens_map.json": {
+      "size": 125,
+      "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+      "name": "all-MiniLM-L6-v2 (ONNX, Xenova/all-MiniLM-L6-v2)",
+      "licence": "Apache-2.0",
+      "version": null
+    },
+    "models/Xenova/all-MiniLM-L6-v2/tokenizer.json": {
+      "size": 711661,
+      "sha256": "da0e79933b9ed51798a3ae27893d3c5fa4a201126cef75586296df9b4d2c62a0",
+      "name": "all-MiniLM-L6-v2 (ONNX, Xenova/all-MiniLM-L6-v2)",
+      "licence": "Apache-2.0",
+      "version": null
+    },
+    "models/Xenova/all-MiniLM-L6-v2/tokenizer_config.json": {
+      "size": 366,
+      "sha256": "9261e7d79b44c8195c1cada2b453e55b00aeb81e907a6664974b4d7776172ab3",
+      "name": "all-MiniLM-L6-v2 (ONNX, Xenova/all-MiniLM-L6-v2)",
+      "licence": "Apache-2.0",
+      "version": null
+    },
+    "ort/LICENSE": {
+      "size": 230,
+      "sha256": "e4d9d060664154a4c9a57e6f09581a6137e1f7cd1fc11b7f15ede7c98bb158e2",
+      "name": "onnxruntime-web",
+      "licence": "MIT",
+      "version": "1.22.0-dev.20250409-89f8206ba4"
+    },
+    "ort/ort-wasm-simd-threaded.jsep.mjs": {
+      "size": 44484,
+      "sha256": "08fb86ec433c78bfb032c5d84a68b8e8e5a8d81268fa39e24314179a5767a5b9",
+      "name": "onnxruntime-web",
+      "licence": "MIT",
+      "version": "1.22.0-dev.20250409-89f8206ba4"
+    },
+    "ort/ort-wasm-simd-threaded.jsep.wasm": {
+      "size": 21596019,
+      "sha256": "c46655e8a94afc45338d4cb2b840475f88e5012d524509916e505079c00bfa39",
+      "name": "onnxruntime-web",
+      "licence": "MIT",
+      "version": "1.22.0-dev.20250409-89f8206ba4"
+    },
+    "pdfjs/LICENSE": {
+      "size": 10174,
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "name": "pdf.js",
+      "licence": "Apache-2.0",
+      "version": "3.11.174"
+    },
+    "pdfjs/pdf.min.js": {
+      "size": 377116,
+      "sha256": "978fd1b2d134a98e98966186a97777bebf87d8e770dadab1ece3687e21a5aa6c",
+      "name": "pdf.js",
+      "licence": "Apache-2.0",
+      "version": "3.11.174"
+    },
+    "pdfjs/pdf.worker.min.js": {
+      "size": 1133660,
+      "sha256": "38cde5311957b86bc3669f93e7d2566de333a90055ed6635bef60d9bf00e96f2",
+      "name": "pdf.js",
+      "licence": "Apache-2.0",
+      "version": "3.11.174"
+    },
+    "transformers/LICENSE": {
+      "size": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "name": "Transformers.js",
+      "licence": "Apache-2.0",
+      "version": "3.8.1"
+    },
+    "transformers/transformers.min.js": {
+      "size": 888173,
+      "sha256": "aa5002b70e789798da263f5f99c62bd3e8fcd0c119258a493c40c180648365fa",
+      "name": "Transformers.js",
+      "licence": "Apache-2.0",
+      "version": "3.8.1"
+    }
+  }
+}

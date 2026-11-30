@@ -16,5 +16,9 @@
     "eval:dev": "node eval/run.cjs --split dev",
     "eval:heldout": "node eval/run.cjs --split heldout",
     "tune": "node eval/tune.cjs"
+  },
+  "devDependencies": {
+    "@huggingface/transformers": "3.8.1",
+    "pdfjs-dist": "3.11.174"
   }
 }

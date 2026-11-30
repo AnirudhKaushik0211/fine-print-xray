@@ -1,1 +1,2 @@
 js/pii/vendor/* -text
+vendor/** -text

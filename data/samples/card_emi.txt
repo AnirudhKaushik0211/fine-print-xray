@@ -1,0 +1,15 @@
+CREDIT CARD EMI CONVERSION TERMS
+
+Cardholder: Mr. Vikram Shah, card ending 4242, mobile 9811122233, email vikram.shah@example.com.
+
+1. The purchase amount of Rs 60,000 is converted into 12 equated monthly instalments (EMI) of Rs 5,300 each.
+
+2. The interest rate is 1% per month on a flat basis. The EMI is charged on the card statement every month.
+
+3. A processing fee of Rs 999 plus GST at 18% is charged at the time of conversion.
+
+4. If the EMI is foreclosed before the end of the tenure, a foreclosure fee of 3% of the outstanding principal applies.
+
+5. Late payment of any EMI attracts a late fee and interest at 3.5% per month on the overdue amount.
+
+6. The EMI conversion cannot be cancelled once processed.

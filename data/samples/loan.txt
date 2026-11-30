@@ -1,0 +1,18 @@
+PERSONAL LOAN AGREEMENT
+
+Borrower: Ms. Anita Deshmukh, Date of Birth: 14/03/1990, mobile 9988776655, email anita.d@example.com, PAN CDEPF4321G.
+Address: Flat 7B, Sunrise Towers, FC Road, Pune 411004.
+
+1. The Lender sanctions a loan amount of Rs 5,00,000 to the Borrower, repayable in 24 equal monthly instalments of Rs 25,000 each.
+
+2. A processing fee of 2% of the loan amount plus GST at 18% is deducted from the amount before disbursal.
+
+3. Interest is charged at 9% per annum on a flat rate basis.
+
+4. Prepayment or foreclosure of the loan attracts a charge of 4% of the outstanding principal.
+
+5. Penal interest of 2% per month applies on overdue instalments.
+
+6. Instalments will be collected through an auto-debit mandate from the Borrower account number 123456789012 at IFSC HDFC0001234.
+
+7. The Lender may report defaults to credit bureaus.

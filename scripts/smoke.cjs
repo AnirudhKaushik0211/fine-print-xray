@@ -1,0 +1,169 @@
+'use strict';
+// Headless Edge smoke test over CDP (design 17). Serves the project on 127.0.0.1 through serve.cjs. Not part of npm test.
+// Usage: node scripts/smoke.cjs [--skip-model-wait]
+// Kills only the Edge process tree it started. After a run, restart Explorer as the brief says (not done by this script).
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const { start } = require('./serve.cjs');
+const { openEdge } = require('./browser.cjs');
+const ROOT = path.resolve(__dirname, '..');
+const results = [];
+function check(name, ok, detail) {
+  results.push({ name, ok: !!ok, detail });
+  console.log((ok ? 'PASS ' : 'FAIL ') + name + (detail && !ok ? ' :: ' + detail : ''));
+}
+const PLANTED = ['Ramesh Iyer', 'Kavita Rao', '9876543210', 'ramesh.iyer@example.com', 'BNZPM2501F', '2345 6789 0124', 'Lotus Residency'];
+function leaks(s) { return PLANTED.filter((p) => String(s).indexOf(p) >= 0); }
+// Preload for every frame: records print calls (print is stubbed so headless never opens a dialog) and CSP violations.
+const PRELOAD = `(function(){ var top = window.top; top.__fpxPrints = top.__fpxPrints || []; top.__fpxViolations = top.__fpxViolations || [];
+  window.print = function(){ top.__fpxPrints.push(location.href); };
+  document.addEventListener('securitypolicyviolation', function(e){ top.__fpxViolations.push(e.violatedDirective + ' ' + e.blockedURI); }); })();`;
+function sampleText() {
+  let t = fs.readFileSync(path.join(ROOT, 'data', 'samples', 'rental.txt'), 'utf8');
+  // Put a name inside a finding clause so quotes carry placeholders into the export.
+  t = t.replace('1. The Licensee shall pay', '1. Ms. Kavita Rao, the Licensee, shall pay');
+  return t;
+}
+async function until(b, expr, ms, label) {
+  const r = await b.waitFor(async () => { try { return await b.evaluate(expr); } catch (e) { return false; } }, ms || 20000, 150);
+  if (!r) throw new Error('timeout waiting for ' + (label || expr));
+  return r;
+}
+const q = (id, prop) => 'document.getElementById(' + JSON.stringify(id) + ').' + prop;
+async function pasteText(b, text) {
+  await b.evaluate('(() => { const ta = document.getElementById("paste-box"); ta.value = ' + JSON.stringify(text) + '; ta.dispatchEvent(new Event("paste")); return true; })()');
+}
+async function mainRun(srv) {
+  const dl = fs.mkdtempSync(path.join(os.tmpdir(), 'fpx-dl-'));
+  const b = await openEdge({ downloadDir: dl });
+  try {
+    await b.addPreload(PRELOAD);
+    await b.goto(srv.url + 'index.html');
+    await until(b, 'document.body.getAttribute("data-ready") === "true"', 20000, 'page ready');
+    check('page loads without console errors', b.errors.length === 0, b.errors.join(' | '));
+
+    // ---- G: redacted view is the default right after paste ----
+    const text = sampleText();
+    await pasteText(b, text);
+    await until(b, 'document.getElementById("doc-view") && !document.getElementById("doc-view").hidden', 3000, 'doc view after paste');
+    const view = await b.evaluate('document.getElementById("doc-view").getAttribute("data-view")');
+    check('redacted view is the default right after paste', view === 'redacted', view);
+    const details = Number(await b.evaluate('document.getElementById("redaction-banner").getAttribute("data-details")'));
+    check('banner shows detail counts', details >= 5, String(details));
+    const early = await b.evaluate('JSON.stringify({ body: document.body.innerText, controls: Array.from(document.querySelectorAll("input,textarea,select")).map(e => e.value).join("|") })');
+    const eo = JSON.parse(early);
+    check('no planted original in body text right after paste', leaks(eo.body).length === 0, leaks(eo.body).join(','));
+    check('no planted original in any form control', leaks(eo.controls).length === 0, leaks(eo.controls).join(','));
+
+    // ---- analysis ----
+    await until(b, '/^analysed_/.test(document.body.getAttribute("data-state"))', 30000, 'rules analysis');
+    check('rules results shown (aha, missing list, costs)', await b.evaluate('document.getElementById("aha").querySelectorAll("li.risk").length > 0 && document.getElementById("cost-results").children.length > 0 && !!document.getElementById("missing-list")'));
+    check('aha has headline cost and links', await b.evaluate('!!document.querySelector("#aha .headline") && document.querySelectorAll("#aha button[data-target]").length >= 2'));
+    check('disclaimer text is fixed and visible', await b.evaluate('document.getElementById("disclaimer").offsetParent !== null && document.getElementById("disclaimer").textContent.indexOf("Not legal advice. Fine Print X-ray is a portfolio project") === 0'));
+    check('extension mounts exist and are empty by default', await b.evaluate('["costs-deadlines","balance","vague-wording","questions","law-notes","compare"].every(n => { const e = document.querySelector("[data-ext=\\"" + n + "\\"]"); return e && e.childNodes.length === 0; })'));
+    const link = await b.evaluate('(() => { const bt = document.querySelector("#aha button[data-target^=finding]"); if (!bt) return "none"; bt.click(); return document.activeElement ? document.activeElement.id : "?"; })()');
+    check('aha link focuses the highlighted span', /^finding-/.test(link) || link === 'none', link);
+
+    if (!process.argv.includes('--skip-model-wait')) {
+      await until(b, 'document.getElementById("model-status").getAttribute("data-status") === "ready"', 150000, 'model ready');
+      await until(b, 'document.getElementById("results").getAttribute("data-stage") === "2"', 30000, 'stage 2');
+      check('model ready and stage 2 results shown', await b.evaluate('document.body.getAttribute("data-state") === "analysed_model"'));
+    }
+
+    // ---- show original toggle ----
+    await b.evaluate('(() => { const c = document.getElementById("show-original"); c.checked = true; c.dispatchEvent(new Event("change")); })()');
+    const orig = await b.evaluate('JSON.stringify({ v: document.getElementById("doc-view").getAttribute("data-view"), t: document.getElementById("doc-view").innerText })');
+    const o = JSON.parse(orig);
+    check('show original reveals originals in the doc view only', o.v === 'original' && o.t.indexOf('Ramesh Iyer') >= 0);
+    await b.evaluate('(() => { const c = document.getElementById("show-original"); c.checked = false; c.dispatchEvent(new Event("change")); })()');
+    const back = await b.evaluate('JSON.stringify({ v: document.getElementById("doc-view").getAttribute("data-view"), t: document.body.innerText })');
+    const bk = JSON.parse(back);
+    check('toggling back restores the redacted view with no originals', bk.v === 'redacted' && leaks(bk.t).length === 0, leaks(bk.t).join(','));
+
+    // ---- export ----
+    await b.evaluate('document.getElementById("tab-export").click()');
+    for (const fmt of ['markdown', 'html', 'summary']) {
+      await b.evaluate('(() => { const s = document.getElementById("export-format"); s.value = ' + JSON.stringify(fmt) + '; s.dispatchEvent(new Event("change")); })()');
+      const ex = JSON.parse(await b.evaluate('JSON.stringify({ pre: document.getElementById("export-preview").textContent, ok: document.getElementById("leak-status").getAttribute("data-ok"), status: document.getElementById("leak-status").textContent, dl: !document.getElementById("export-download").disabled })'));
+      check('export ' + fmt + ': no originals in the string', leaks(ex.pre).length === 0, leaks(ex.pre).join(','));
+      check('export ' + fmt + ': leak check passes and Download is enabled', ex.ok === 'true' && ex.dl, ex.status.slice(0, 200));
+      if (fmt !== 'summary') check('export ' + fmt + ': contains placeholders', /\[NAME_\d+\]/.test(ex.pre));
+      if (fmt === 'summary') check('short summary is at most 1200 characters', ex.pre.length <= 1200, String(ex.pre.length));
+    }
+    const domLeaks = await b.evaluate('document.body.innerText');
+    check('export DOM has no planted originals', leaks(domLeaks).length === 0, leaks(domLeaks).join(','));
+
+    // HTML: style, print, render
+    await b.evaluate('(() => { const s = document.getElementById("export-format"); s.value = "html"; s.dispatchEvent(new Event("change")); })()');
+    const htmlText = await b.evaluate('document.getElementById("export-preview").textContent');
+    check('HTML report has one style element and no style attributes', (htmlText.match(/<style>/g) || []).length === 1 && !/\sstyle=/.test(htmlText));
+    await b.evaluate('document.getElementById("export-render").click()');
+    await until(b, '(() => { const f = document.getElementById("render-frame"); return f && !f.hidden && f.contentDocument && f.contentDocument.querySelector("h1"); })()', 8000, 'render frame');
+    const style = JSON.parse(await b.evaluate('(() => { const f = document.getElementById("render-frame"); const h = f.contentDocument.querySelector("h1"); const cs = f.contentWindow.getComputedStyle(h); return JSON.stringify({ size: cs.fontSize, family: cs.fontFamily }); })()'));
+    check('S-STYLE: preview h1 is styled by REPORT_CSS', style.size === '26px' && /Arial/.test(style.family), JSON.stringify(style));
+    await b.evaluate('document.getElementById("export-print").click()');
+    await until(b, '(window.__fpxPrints || []).length >= 1', 8000, 'print call');
+    const pr = JSON.parse(await b.evaluate('JSON.stringify({ n: window.__fpxPrints.length, v: window.__fpxViolations, sb: Array.from(document.querySelectorAll("iframe")).map(f => f.getAttribute("sandbox")) })'));
+    check('S-PRINT: print called once, no CSP violation, exact sandbox tokens', pr.n === 1 && pr.v.length === 0 && pr.sb.every((s) => s === 'allow-same-origin allow-modals'), JSON.stringify(pr));
+
+    // Download markdown and compare with the preview
+    await b.evaluate('(() => { const s = document.getElementById("export-format"); s.value = "markdown"; s.dispatchEvent(new Event("change")); })()');
+    const mdPreview = await b.evaluate('document.getElementById("export-preview").textContent');
+    await b.evaluate('document.getElementById("export-download").click()');
+    const file = path.join(dl, 'fine-print-xray-report.md');
+    const got = await b.waitFor(async () => (fs.existsSync(file) && fs.statSync(file).size > 0 ? fs.readFileSync(file, 'utf8') : null), 8000, 200);
+    check('downloaded file has the fixed name and equals the preview', got === mdPreview, got ? 'content differs' : 'no file');
+    check('downloaded file has placeholders and no originals', !!got && leaks(got).length === 0 && /\[NAME_\d+\]/.test(got));
+
+    // ---- G17: storage, caches, network ----
+    const store = JSON.parse(await b.evaluate('(async () => JSON.stringify({ ls: localStorage.length, ss: sessionStorage.length, ck: document.cookie, caches: typeof caches !== "undefined" ? (await caches.keys()).length : 0, idb: indexedDB.databases ? (await indexedDB.databases()).length : 0 }))()'));
+    check('G17: no document text in storage, cookies, caches or IndexedDB', store.ls === 0 && store.ss === 0 && store.ck === '' && store.caches === 0 && store.idb === 0, JSON.stringify(store));
+    const bad = b.requests.filter((u) => !u.startsWith(srv.url));
+    check('G17: only 127.0.0.1 requests (page and worker)', bad.length === 0, bad.slice(0, 5).join(' '));
+    if (!process.argv.includes('--skip-model-wait')) check('worker requests were observed (model files fetched)', b.requests.some((u) => /vendor\/models\/.*model_quantized\.onnx/.test(u)));
+    check('no console errors during the run', b.errors.length === 0, b.errors.slice(0, 3).join(' | '));
+
+    // ---- format equivalence ----
+    const eq = {};
+    for (const ext of ['txt', 'docx', 'pdf']) {
+      await b.evaluate('document.getElementById("start-over").click()');
+      await until(b, '!document.getElementById("input-area").hidden', 3000, 'input visible');
+      await b.setFiles('#file-input', [path.join(ROOT, 'test', 'fixtures', 'rental-fixture.' + ext)]);
+      try {
+        await until(b, '/^analysed_/.test(document.body.getAttribute("data-state")) && document.getElementById("results").getAttribute("data-doctype")', 30000, 'analysis of ' + ext);
+        eq[ext] = JSON.parse(await b.evaluate('JSON.stringify({ d: document.getElementById("redaction-banner").getAttribute("data-details"), t: document.getElementById("results").getAttribute("data-doctype"), v: document.getElementById("doc-view").getAttribute("data-view") })'));
+      } catch (e) { eq[ext] = { error: e.message, err: await b.evaluate('document.getElementById("input-error").textContent') }; }
+    }
+    check('txt, docx and pdf give equal redaction counts and type', eq.txt && eq.docx && eq.pdf && eq.txt.d && eq.txt.d === eq.docx.d && eq.txt.d === eq.pdf.d && eq.txt.t === eq.docx.t && eq.txt.t === eq.pdf.t && eq.txt.v === 'redacted', JSON.stringify(eq));
+  } finally { await b.close(); fs.rmSync(dl, { recursive: true, force: true }); }
+}
+// Model files blocked at the network layer: the page must fall back to rules-only and still produce findings.
+async function blockedRun(srv) {
+  const b = await openEdge({ blockedUrls: ['*/vendor/models/*'] });
+  try {
+    await b.goto(srv.url + 'index.html');
+    await until(b, 'document.body.getAttribute("data-ready") === "true"', 20000, 'page ready (blocked run)');
+    await pasteText(b, sampleText());
+    await until(b, 'document.getElementById("model-status").getAttribute("data-status") === "unavailable"', 60000, 'model unavailable');
+    await until(b, 'document.body.getAttribute("data-state") === "analysed_rules_only"', 20000, 'rules only state');
+    const r = JSON.parse(await b.evaluate('JSON.stringify({ banner: !document.getElementById("rules-only-banner").hidden, text: document.getElementById("rules-only-banner").textContent, findings: document.querySelectorAll("#findings-list article.item").length, missing: document.querySelectorAll("#missing-list li.missing-item").length, view: document.getElementById("doc-view").getAttribute("data-view"), chip: document.getElementById("model-status").textContent })'));
+    check('model blocked: rules-only banner shows with a reason', r.banner && /Rules only/.test(r.text) && /unavailable \(/.test(r.chip), JSON.stringify(r));
+    check('model blocked: findings still produced', r.findings > 0, String(r.findings));
+    check('model blocked: missing clauses still listed', r.missing > 0, String(r.missing));
+    check('model blocked: redacted view stays the default', r.view === 'redacted');
+    const bad = b.requests.filter((u) => !u.startsWith(srv.url));
+    check('model blocked: only 127.0.0.1 requests', bad.length === 0, bad.slice(0, 3).join(' '));
+  } finally { await b.close(); }
+}
+(async () => {
+  const srv = await start({ port: 4421 });
+  let failed = false;
+  try {
+    await mainRun(srv);
+    await blockedRun(srv);
+  } catch (e) { console.error('smoke aborted: ' + e.message); failed = true; } finally { await srv.close(); }
+  const bad = results.filter((r) => !r.ok);
+  console.log('\n' + (results.length - bad.length) + ' passed, ' + bad.length + ' failed');
+  process.exit(failed || bad.length ? 1 : 0);
+})();

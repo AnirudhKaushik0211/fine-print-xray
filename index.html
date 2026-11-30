@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'sha256-5B+AbarPKvo1co1cVEWAcmLD1WgHv5DleWOXBkDU9NE='; img-src 'self' data:; connect-src 'self'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'self'">
+<meta name="referrer" content="no-referrer">
+<title>Fine Print X-ray</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="top">
+  <h1>Fine Print X-ray</h1>
+  <p class="tagline">Paste or upload a contract. Personal details are hidden first, then the fine print is checked for you. Everything runs in this browser tab.</p>
+  <p id="disclaimer" class="disclaimer">Not legal advice. Fine Print X-ray is a portfolio project that highlights clauses and does simple arithmetic. It can miss or misread wording. Read the whole document and consult a qualified professional before you sign.</p>
+</header>
+
+<main class="panes">
+  <section id="left-pane" class="pane" aria-label="Document">
+    <div id="input-area">
+      <h2>1. Your document</h2>
+      <label for="paste-box">Paste the text</label>
+      <textarea id="paste-box" rows="7" placeholder="Paste the contract text here. It is redacted as soon as you paste." spellcheck="false"></textarea>
+      <div class="row">
+        <button id="redact-btn" type="button">Redact and analyse</button>
+        <label class="file-label" for="file-input">or choose a file (.txt, .pdf, .docx)</label>
+        <input id="file-input" type="file" accept=".txt,.pdf,.docx">
+      </div>
+      <div id="drop-zone" class="drop" tabindex="0">Drop a .txt, .pdf or .docx file here</div>
+      <div class="row">
+        <label for="sample-select">Or try a sample (fake details)</label>
+        <select id="sample-select"><option value="">Choose a sample</option></select>
+      </div>
+      <p id="input-error" class="error" role="alert" hidden></p>
+    </div>
+
+    <div id="loaded-bar" class="loaded" hidden>
+      <span id="loaded-text">Document loaded</span>
+      <button id="start-over" type="button">Start over</button>
+    </div>
+
+    <div id="redaction-area" hidden>
+      <div id="redaction-banner" class="banner" role="status" aria-live="polite"></div>
+      <div class="row">
+        <label class="inline"><input id="show-original" type="checkbox"> Show original (this screen only)</label>
+        <button id="undo-redaction" type="button" disabled>Undo</button>
+      </div>
+      <details id="redaction-tools">
+        <summary>Fix redaction</summary>
+        <div class="row">
+          <label for="manual-type">Select text below, then hide it as</label>
+          <select id="manual-type">
+            <option value="NAME">Name</option>
+            <option value="ADDRESS">Address</option>
+            <option value="DOB">Date of birth</option>
+            <option value="ID_NUMBER">ID number</option>
+            <option value="PHONE">Phone</option>
+            <option value="EMAIL">Email</option>
+          </select>
+          <button id="manual-redact" type="button">Hide selection</button>
+        </div>
+        <p id="manual-msg" class="error" role="alert" hidden></p>
+        <ul id="redaction-list" class="plain"></ul>
+      </details>
+    </div>
+
+    <section id="doc-view" data-view="redacted" aria-label="Document view" tabindex="0" hidden></section>
+  </section>
+
+  <section id="right-pane" class="pane" aria-label="Results">
+    <h2>2. What the fine print says</h2>
+    <div class="row">
+      <span id="model-status" class="chip" data-status="idle">Model: not loaded</span>
+      <button id="model-retry" type="button" hidden>Try loading the model again</button>
+    </div>
+    <p id="rules-only-banner" class="warn" role="status" hidden></p>
+    <p id="analysis-note" class="muted" role="status" hidden></p>
+    <div id="type-picker" class="warn" hidden>
+      <label for="type-select">Document type not identified. Pick one:</label>
+      <select id="type-select"></select>
+    </div>
+    <p id="suggestion" class="muted" hidden></p>
+
+    <section id="aha" aria-label="Summary" hidden></section>
+
+    <section id="results" hidden>
+      <div id="tablist" role="tablist" aria-label="Results sections">
+        <button id="tab-checklist" role="tab" aria-selected="true" aria-controls="panel-checklist" type="button">Checklist</button>
+        <button id="tab-costs" role="tab" aria-selected="false" aria-controls="panel-costs" tabindex="-1" type="button">Costs</button>
+        <button id="tab-balance" role="tab" aria-selected="false" aria-controls="panel-balance" tabindex="-1" type="button" data-ext-tab="balance" hidden>Balance</button>
+        <button id="tab-vague" role="tab" aria-selected="false" aria-controls="panel-vague" tabindex="-1" type="button" data-ext-tab="vague-wording" hidden>Vague wording</button>
+        <button id="tab-questions" role="tab" aria-selected="false" aria-controls="panel-questions" tabindex="-1" type="button" data-ext-tab="questions" hidden>Questions</button>
+        <button id="tab-law" role="tab" aria-selected="false" aria-controls="panel-law" tabindex="-1" type="button" data-ext-tab="law-notes" hidden>Law notes</button>
+        <button id="tab-compare" role="tab" aria-selected="false" aria-controls="panel-compare" tabindex="-1" type="button" data-ext-tab="compare" hidden>Changes</button>
+        <button id="tab-export" role="tab" aria-selected="false" aria-controls="panel-export" tabindex="-1" type="button">Export</button>
+      </div>
+
+      <div id="panel-checklist" role="tabpanel" aria-labelledby="tab-checklist">
+        <h3>Found in the document</h3>
+        <div id="findings-list"></div>
+        <h3>Not found</h3>
+        <ul id="missing-list" class="plain"></ul>
+      </div>
+      <div id="panel-costs" role="tabpanel" aria-labelledby="tab-costs" hidden>
+        <div class="row">
+          <label for="scenario-month">Month of leaving or closing</label>
+          <input id="scenario-month" type="number" min="1" max="120" step="1" value="6">
+          <label for="scenario-claim" id="claim-label">Sample claim (Rs)</label>
+          <input id="scenario-claim" type="number" min="1" max="1000000000" step="1" value="100000">
+        </div>
+        <p id="scenario-msg" class="error" role="alert" hidden></p>
+        <div id="cost-results"></div>
+        <section data-ext="costs-deadlines" aria-label="Costs and deadlines"></section>
+      </div>
+      <div id="panel-balance" role="tabpanel" aria-labelledby="tab-balance" hidden><section data-ext="balance" aria-label="Balance"></section></div>
+      <div id="panel-vague" role="tabpanel" aria-labelledby="tab-vague" hidden><section data-ext="vague-wording" aria-label="Vague wording"></section></div>
+      <div id="panel-questions" role="tabpanel" aria-labelledby="tab-questions" hidden><section data-ext="questions" aria-label="Questions to ask"></section></div>
+      <div id="panel-law" role="tabpanel" aria-labelledby="tab-law" hidden><section data-ext="law-notes" aria-label="Law notes"></section></div>
+      <div id="panel-compare" role="tabpanel" aria-labelledby="tab-compare" hidden><section data-ext="compare" aria-label="Changes between versions"></section></div>
+      <div id="panel-export" role="tabpanel" aria-labelledby="tab-export" hidden>
+        <p class="muted">The export is built only from the redacted text. It is checked for leftover personal details before you can download, copy or print it.</p>
+        <div class="row">
+          <label for="export-format">Format</label>
+          <select id="export-format">
+            <option value="markdown">Markdown</option>
+            <option value="html">HTML</option>
+            <option value="summary">Short summary</option>
+          </select>
+        </div>
+        <div id="leak-status" role="status"></div>
+        <ul id="leak-hits" class="plain"></ul>
+        <pre id="export-preview" tabindex="0"></pre>
+        <div class="row">
+          <button id="export-download" type="button" disabled>Download</button>
+          <button id="export-copy" type="button" disabled>Copy</button>
+          <button id="export-print" type="button" disabled>Print or save as PDF</button>
+          <button id="export-render" type="button" disabled>Preview rendering</button>
+        </div>
+        <p id="export-msg" class="muted" role="status"></p>
+        <iframe id="render-frame" title="Report preview" sandbox="allow-same-origin allow-modals" hidden></iframe>
+      </div>
+    </section>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>No account, no upload. Original text stays in this tab's memory and is gone when you close or restart it.</p>
+</footer>
+
+<script src="vendor/pdfjs/pdf.min.js"></script>
+<script src="js/core/errors.js"></script>
+<script src="js/core/text.js"></script>
+<script src="js/core/dates.js"></script>
+<script src="js/analysis/numbers.js"></script>
+<script src="js/pii/vendor/validators.js"></script>
+<script src="js/pii/vendor/lexicon.js"></script>
+<script src="js/pii/vendor/detector.js"></script>
+<script src="js/pii/vendor/redactor.js"></script>
+<script src="js/pii/vendor/guard.js"></script>
+<script src="js/pii/extra.js"></script>
+<script src="js/pii/protect.js"></script>
+<script src="js/pii/redaction.js"></script>
+<script src="js/ingest/txt.js"></script>
+<script src="js/ingest/zip.js"></script>
+<script src="js/ingest/docx.js"></script>
+<script src="js/ingest/pdf.js"></script>
+<script src="js/ingest/ingest.js"></script>
+<script src="js/analysis/netguard.js"></script>
+<script src="js/analysis/embed.js"></script>
+<script src="js/analysis/segment.js"></script>
+<script src="js/analysis/grounding.js"></script>
+<script src="js/analysis/rules.js"></script>
+<script src="js/analysis/checklist.js"></script>
+<script src="js/analysis/doctype.js"></script>
+<script src="js/analysis/match.js"></script>
+<script src="js/analysis/missing.js"></script>
+<script src="js/analysis/cost.js"></script>
+<script src="js/analysis/summary.js"></script>
+<script src="js/analysis/pipeline.js"></script>
+<script src="js/export/report.js"></script>
+<script src="js/export/leakcheck.js"></script>
+<script src="js/ui/tabs.js"></script>
+<script src="js/ui/view-doc.js"></script>
+<script src="js/ui/view-results.js"></script>
+<script src="js/ui/view-export.js"></script>
+<script src="js/ui/app.js"></script>
+</body>
+</html>

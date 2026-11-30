@@ -1,2 +1,3 @@
 js/pii/vendor/* -text
 vendor/** -text
+test/fixtures/* -text

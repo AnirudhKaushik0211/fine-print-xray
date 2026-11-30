@@ -1,0 +1,23 @@
+FREELANCE SERVICES AGREEMENT
+
+This Services Agreement is made between Cedar Retail Private Limited (the Client) and the Service Provider named below.
+
+Service Provider: Mr. Imran Qureshi
+Address: 21, Residency Road, Hyderabad 500001
+Phone: 9877766655
+Email: imran.q@example.com
+PAN: QRSPU3456V
+
+1. Scope. The Service Provider shall deliver the website redesign as described in the statement of work. Any additional work requires a written change request.
+
+2. Fees. The total fee is Rs 2,40,000, payable 30% on signing and the balance within 90 days of invoice.
+
+3. Late payment. The Client shall pay interest on late payments only if agreed in writing.
+
+4. Intellectual property. All deliverables and any related know-how developed by the Service Provider, including pre-existing tools used in the work, become the sole property of the Client on creation, even before payment.
+
+5. Termination. The Client may terminate this agreement at any time without notice and without paying for work in progress. The Service Provider must give 60 days notice.
+
+6. Liability. The Service Provider shall indemnify the Client against all losses without any limit.
+
+7. Disputes. Disputes shall be settled by arbitration in Hyderabad with the arbitrator appointed by the Client.

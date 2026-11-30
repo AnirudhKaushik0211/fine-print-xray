@@ -1,0 +1,17 @@
+MUTUAL NON-DISCLOSURE AGREEMENT
+
+This Non-Disclosure Agreement is made between Orchid Labs Private Limited and Mr. Arjun Nair, email arjun.nair@example.com, phone 9900011122.
+
+1. Confidential Information means all non-public information disclosed by either party in any form.
+
+2. The receiving party shall use Confidential Information only for the purpose of evaluating the proposed business relationship and shall not disclose it to any third party.
+
+3. These obligations continue for a period of 5 years from the date of disclosure.
+
+4. The receiving party may disclose Confidential Information if required by law, after giving prompt notice to the disclosing party.
+
+5. Upon request, the receiving party shall return or destroy all Confidential Information.
+
+6. This Agreement is governed by the laws of India and the courts at Mumbai shall have exclusive jurisdiction.
+
+7. The disclosing party may seek injunctive relief without proving actual damages.

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Fine Print X-ray: headless runner</title>
+</head>
+<body>
+<p>Headless runner page for scripts. It exposes window.fpxEval and shows nothing else.</p>
+<script src="js/core/errors.js"></script>
+<script src="js/core/text.js"></script>
+<script src="js/analysis/netguard.js"></script>
+<script src="js/analysis/embed.js"></script>
+<script src="js/ui/eval-page.js"></script>
+</body>
+</html>

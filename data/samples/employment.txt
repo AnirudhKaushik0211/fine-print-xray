@@ -1,0 +1,23 @@
+EMPLOYMENT AGREEMENT
+
+This Employment Agreement is made between Brightwave Technologies Private Limited and the Employee named below.
+
+Employee: Mr. Suresh Menon
+Address: 14, Park Street, Kolkata 700016
+Phone: 9123456780
+Email: suresh.menon@example.com
+PAN: AJKPN7788C
+
+1. Designation and place of work. The Employee is appointed as Senior Analyst and may be transferred to any office of the Company.
+
+2. Compensation. The annual cost to company (CTC) is Rs 12,00,000, payable in monthly instalments as per the Company payroll.
+
+3. Notice period. Either party may terminate this agreement by giving 90 days notice. The Employee may be released earlier only on payment of salary in lieu of notice for the unserved period.
+
+4. Joining bonus. A joining bonus of Rs 1,00,000 is payable on joining. If the Employee resigns within 12 months of joining, the full joining bonus shall be recovered from the Employee.
+
+5. Non-compete. For 24 months after leaving, the Employee shall not work for any competitor of the Company in India.
+
+6. Confidentiality. The Employee shall keep all confidential information of the Company secret during and after employment.
+
+7. Inventions. All work product and inventions created by the Employee, whether or not during working hours, belong to the Company.

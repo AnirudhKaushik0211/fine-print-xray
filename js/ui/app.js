@@ -1,0 +1,433 @@
+/* Fine Print X-ray: page controller (design 13). The only place that catches FpxError and shows messages.
+ * Memory only: original text, redaction set, redacted doc and results live in this closure and are dropped by Start over and pagehide.
+ * State machine: idle -> ingesting -> redacting -> redacted_view -> analysed_rules -> analysed_model | analysed_rules_only. */
+(function (root) {
+  'use strict';
+  var FPX = root.FPX;
+  var TYPES = ['rental', 'employment', 'loan', 'card_emi', 'insurance', 'nda', 'tos', 'vendor'];
+  var REASON_TEXT = {
+    NO_WASM: 'this browser has no WebAssembly',
+    FILE_PROTOCOL: 'the page was opened from a file, so the model cannot load; serve it over http',
+    IMPORT_FAILED: 'the model runtime could not be loaded',
+    FETCH_FAILED: 'the model files could not be loaded',
+    LOAD_TIMEOUT: 'loading the model took too long',
+    INFERENCE_ERROR: 'the model failed while running'
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  var data = { checklists: {}, doctypes: null, params: null, disabled: {} };
+  var state = null;
+  var cachedSel = null;
+  var rawEmbedder = null;
+  var embedder = null;
+
+  function freshState() {
+    return { phase: 'idle', original: null, set: null, doc: null, result: null, stage1: null, runId: 0, user: {}, showOriginal: false,
+      typeOverride: null, undo: [], markFor: {} };
+  }
+  function warn(code) { if (typeof console !== 'undefined' && console.warn) console.warn('[fpx]', code); }
+  function setPhase(p) { state.phase = p; document.body.setAttribute('data-state', p); }
+  function show(node, on) { node.hidden = !on; }
+  function text(id, t) { $(id).textContent = t; }
+  function fetchJson(path) { return fetch(path).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); }
+  function fetchText(path) { return fetch(path).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); }); }
+
+  // ---------- data ----------
+  function loadData() {
+    var jobs = [fetchJson('data/doctypes.json'), fetchJson('data/model-params.json'), fetchText('data/common-words.txt')];
+    TYPES.forEach(function (t) { jobs.push(fetchJson('data/checklists/' + t + '.json').then(function (j) { return { t: t, j: j }; }, function () { return { t: t, j: null }; })); });
+    return Promise.all(jobs).then(function (r) {
+      data.doctypes = r[0];
+      data.params = r[1];
+      FPX.extra.setStopWords(r[2].split(/\r?\n/));
+      r.slice(3).forEach(function (x) {
+        if (!x.j) { data.disabled[x.t] = 'file missing'; return; }
+        try { data.checklists[x.t] = FPX.checklist.validate(x.j, {}); } catch (e) { data.disabled[x.t] = e.message; warn('CHECKLIST_INVALID ' + x.t); }
+      });
+      TYPES.forEach(function (t) {
+        if (!data.doctypes[t]) return;
+        var o = document.createElement('option');
+        o.value = t;
+        o.textContent = data.doctypes[t].label + (data.disabled[t] ? ' (unavailable)' : '');
+        o.disabled = !!data.disabled[t];
+        $('sample-select').appendChild(o.cloneNode(true));
+        $('type-select').appendChild(o);
+      });
+    });
+  }
+
+  // ---------- model ----------
+  function ensureEmbedder() {
+    if (rawEmbedder) return;
+    rawEmbedder = FPX.embed.createWorkerEmbedder({ workerUrl: 'js/analysis/embed-worker.js', protocol: location.protocol, onChange: onModelChange });
+    embedder = FPX.embed.cachedEmbedder(rawEmbedder);
+  }
+  function chipText() {
+    if (!rawEmbedder || rawEmbedder.status === 'idle') return 'Model: not loaded';
+    if (rawEmbedder.status === 'loading') return 'Model: downloading ' + Math.round((rawEmbedder.progress || 0) * 100) + '% (rules results already shown)';
+    if (rawEmbedder.status === 'ready') return 'Model: ready';
+    return 'Model: unavailable (' + (rawEmbedder.reason || 'unknown') + ')';
+  }
+  function updateModelUi() {
+    var st = rawEmbedder ? rawEmbedder.status : 'idle';
+    var chip = $('model-status');
+    chip.textContent = chipText();
+    chip.setAttribute('data-status', st);
+    chip.setAttribute('data-reason', rawEmbedder && rawEmbedder.reason ? rawEmbedder.reason : '');
+    var banner = $('rules-only-banner');
+    var unavailable = st === 'unavailable' && state && state.doc;
+    show(banner, !!unavailable);
+    if (unavailable) banner.textContent = 'Rules only: the model is unavailable (' + (REASON_TEXT[rawEmbedder.reason] || rawEmbedder.reason) + '). Findings come from keyword rules, so unusual wording can be missed.';
+    show($('model-retry'), st === 'unavailable' && location.protocol !== 'file:');
+  }
+  function onModelChange() {
+    updateModelUi();
+    if (!state || !state.doc || !rawEmbedder) return;
+    if (rawEmbedder.status === 'ready' && state.stage1 && state.result && state.result.stage === 1 && !state.result.needsTypePick) {
+      var myRun = state.runId;
+      FPX.pipeline.runStage2(state.stage1).then(function (out) {
+        if (!state || myRun !== state.runId) return;
+        state.result = out;
+        renderResults();
+        updatePhase();
+      }, function () { warn('INFERENCE_ERROR'); });
+    } else if (rawEmbedder.status === 'unavailable') updatePhase();
+  }
+  function updatePhase() {
+    if (!state || !state.result) return;
+    var modelDone = state.result.model && state.result.model.used;
+    if (modelDone) setPhase('analysed_model');
+    else if (rawEmbedder && rawEmbedder.status === 'unavailable') setPhase('analysed_rules_only');
+    else setPhase('analysed_rules');
+  }
+
+  // ---------- input ----------
+  function showInputError(e) {
+    var p = $('input-error');
+    p.textContent = e && e.message ? e.message : 'That input could not be used.';
+    show(p, true);
+  }
+  function clearInputError() { show($('input-error'), false); }
+  function begin(ing) {
+    clearInputError();
+    setPhase('redacting');
+    var set = FPX.redaction.buildRedactionSet(ing.text);
+    if (set.redactionFailed) {
+      showInputError(new FPX.errors.FpxError('REDACTION_FAILED'));
+      setPhase('idle');
+      return;
+    }
+    var keepUser = state.user;
+    state = freshState();
+    state.user = keepUser;
+    state.original = ing.text;
+    state.set = set;
+    state.doc = FPX.redaction.applyRedactions(set);
+    $('paste-box').value = '';
+    show($('input-area'), false);
+    show($('loaded-bar'), true);
+    show($('redaction-area'), true);
+    show($('doc-view'), true);
+    text('loaded-text', 'Document loaded (' + ing.text.length.toLocaleString('en-US') + ' characters)');
+    renderRedaction();
+    renderDoc();
+    setPhase('redacted_view');
+    var note = $('analysis-note');
+    note.textContent = ing.warnings && ing.warnings.length ? ing.warnings.join(' ') : 'Analysing...';
+    show(note, true);
+    ensureEmbedder();
+    rawEmbedder.init();
+    updateModelUi();
+    setTimeout(analyse, 0);
+  }
+  function loadText(str) {
+    var prev = state.phase;
+    setPhase('ingesting');
+    var ing;
+    try { ing = FPX.ingest.ingestText(str); } catch (e) { setPhase(prev); handleError(e); return; }
+    begin(ing);
+  }
+  function handleError(e) {
+    if (e && e.name === 'FpxError') showInputError(e);
+    else { warn('UNEXPECTED'); showInputError({ message: 'Something went wrong while reading that input.' }); }
+  }
+  function loadFile(file) {
+    if (!file) return;
+    var prev = state.phase;
+    setPhase('ingesting');
+    FPX.ingest.ingestFile(file, { pdfjsLib: root.pdfjsLib }).then(begin, function (e) { setPhase(prev); handleError(e); });
+  }
+  function loadSample(id) {
+    if (!id) return;
+    fetchText('data/samples/' + id + '.txt').then(loadText, function () { showInputError({ message: 'The sample could not be loaded.' }); });
+  }
+  function startOver() {
+    var keepUser = state ? state.user : {};
+    if (state) state.runId++;
+    state = freshState();
+    state.user = keepUser;
+    if (embedder) embedder.clear();
+    cachedSel = null;
+    $('paste-box').value = '';
+    $('show-original').checked = false;
+    show($('input-area'), true);
+    show($('loaded-bar'), false);
+    show($('redaction-area'), false);
+    show($('doc-view'), false);
+    FPX.viewDoc.clear($('doc-view'));
+    $('doc-view').setAttribute('data-view', 'redacted');
+    ['aha', 'results', 'type-picker', 'suggestion', 'analysis-note'].forEach(function (id) { show($(id), false); });
+    FPX.viewResults.clear($('aha'));
+    FPX.viewResults.clear($('findings-list'));
+    FPX.viewResults.clear($('missing-list'));
+    FPX.viewResults.clear($('cost-results'));
+    FPX.viewResults.clear($('redaction-list'));
+    exportView.reset();
+    $('sample-select').value = '';
+    setPhase('idle');
+    updateModelUi();
+  }
+
+  // ---------- redaction ----------
+  function quoteOf(span) {
+    if (state.showOriginal) {
+      var r = FPX.redaction.toOriginal(state.doc, span.start, span.end);
+      return state.original.slice(r[0], r[1]);
+    }
+    return state.result && state.result.analysis ? FPX.grounding.quoteOf(state.result.analysis, span) : state.doc.text.slice(span.start, span.end);
+  }
+  function renderRedaction() {
+    var d = state.doc;
+    var banner = $('redaction-banner');
+    var tc = d.typeCounts || {};
+    var parts = Object.keys(tc).sort().map(function (k) { return k + ' ' + tc[k].details; });
+    banner.setAttribute('data-details', String(d.counts.details));
+    banner.setAttribute('data-occurrences', String(d.counts.occurrences));
+    banner.textContent = d.counts.details
+      ? 'Personal details hidden before analysis: ' + d.counts.details + ' (' + d.counts.occurrences + ' places). ' + parts.join(', ') + '. This is what the analysis sees.'
+      : 'No personal details were found to hide. Check the text yourself; use Fix redaction to hide anything.';
+    $('undo-redaction').disabled = state.undo.length === 0;
+    var list = $('redaction-list');
+    FPX.viewResults.clear(list);
+    var groups = {};
+    var order = [];
+    state.set.spans.forEach(function (s) {
+      var g = groups[s.key];
+      if (!g) { g = groups[s.key] = { type: s.type, active: s.active, ph: s.placeholder, n: 0, id: s.id }; order.push(s.key); }
+      g.n++;
+    });
+    order.forEach(function (k) {
+      var g = groups[k];
+      var li = document.createElement('li');
+      li.textContent = (g.active ? g.ph : g.type + ' (kept visible by you)') + ' x' + g.n + ' ';
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = g.active ? 'Keep visible' : 'Hide again';
+      b.addEventListener('click', function () { changeSet(function () { if (g.active) FPX.redaction.restore(state.set, g.id, { all: true }); else FPX.redaction.undoRestore(state.set, g.id, { all: true }); }); });
+      li.appendChild(b);
+      list.appendChild(li);
+    });
+  }
+  function snapshot() { return JSON.stringify(state.set.spans); }
+  function changeSet(fn) {
+    var before = snapshot();
+    try { fn(); } catch (e) { var m = $('manual-msg'); m.textContent = e && e.message ? e.message : 'That change was not possible.'; show(m, true); return false; }
+    show($('manual-msg'), false);
+    state.undo.push(before);
+    state.doc = FPX.redaction.applyRedactions(state.set);
+    state.result = null;
+    state.stage1 = null;
+    renderRedaction();
+    renderDoc();
+    analyse();
+    return true;
+  }
+  function undo() {
+    if (!state.undo.length) return;
+    state.set.spans = JSON.parse(state.undo.pop());
+    FPX.redaction.recompute(state.set);
+    state.doc = FPX.redaction.applyRedactions(state.set);
+    state.result = null;
+    state.stage1 = null;
+    renderRedaction();
+    renderDoc();
+    analyse();
+  }
+  function manualRedact() {
+    var m = $('manual-msg');
+    if (state.showOriginal) { m.textContent = 'Turn off Show original first, then select the text in the redacted view.'; show(m, true); return; }
+    var sel = FPX.viewDoc.selectionOffsets($('doc-view')) || cachedSel;
+    if (!sel) { m.textContent = 'Select some text in the document first.'; show(m, true); return; }
+    changeSet(function () {
+      var t = FPX.redaction.selectionToT(state.doc, sel.start, sel.end);
+      FPX.redaction.addManual(state.set, t[0], t[1], $('manual-type').value);
+    });
+  }
+  function redactThis(rStart, rEnd, type) {
+    var ty = FPX.redaction.ALL_TYPES.indexOf(type) >= 0 ? type : 'NAME';
+    changeSet(function () {
+      var t = FPX.redaction.selectionToT(state.doc, rStart, rEnd);
+      FPX.redaction.addManual(state.set, t[0], t[1], ty);
+    });
+  }
+  function getOriginals() {
+    var originals = [];
+    var kept = [];
+    state.set.spans.forEach(function (s) {
+      var v = state.original.slice(s.start, s.end);
+      if (s.active) originals.push({ value: v, type: s.type, placeholder: s.placeholder });
+      else kept.push(v);
+    });
+    return { originals: originals, keptValues: kept };
+  }
+
+  // ---------- render ----------
+  function renderDoc() {
+    var res = state.result;
+    var out = FPX.viewDoc.render($('doc-view'), { doc: state.doc, findings: res && !state.showOriginal ? res.findings : [], checklist: res ? res.checklist : null,
+      showOriginal: state.showOriginal, original: state.original });
+    state.markFor = out.markFor;
+  }
+  function ctxFor() {
+    return { redactedDoc: state.doc, result: state.result, docType: state.result && state.result.docType, showOriginal: state.showOriginal, quoteOf: quoteOf,
+      hasModel: !!(state.result && state.result.model && state.result.model.used) };
+  }
+  function renderResults() {
+    var res = state.result;
+    if (!res) return;
+    show($('analysis-note'), false);
+    renderDoc();
+    FPX.viewResults.renderAha($('aha'), res);
+    show($('results'), true);
+    $('results').setAttribute('data-stage', String(res.stage));
+    $('results').setAttribute('data-evidence', res.evidence);
+    $('results').setAttribute('data-doctype', res.docType ? res.docType.type : '');
+    FPX.viewResults.renderFindings($('findings-list'), res, { quoteOf: quoteOf });
+    FPX.viewResults.renderMissing($('missing-list'), res, { quoteOf: quoteOf });
+    FPX.viewResults.renderCosts($('cost-results'), res);
+    var insurance = res.docType && res.docType.type === 'insurance';
+    show($('claim-label'), !!insurance);
+    show($('scenario-claim'), !!insurance);
+    var pick = res.needsTypePick || (res.docType && res.docType.confidence === 'low');
+    show($('type-picker'), !!pick);
+    if (pick && res.docType && res.docType.type && res.docType.type !== 'unsure') $('type-select').value = res.docType.type;
+    var sg = $('suggestion');
+    FPX.viewResults.clear(sg);
+    if (res.suggestion) {
+      sg.appendChild(document.createTextNode('The model suggests this may be: ' + res.suggestion.label + '. '));
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = 'Use that type';
+      b.addEventListener('click', function () { state.typeOverride = res.suggestion.type; analyse(); });
+      sg.appendChild(b);
+      show(sg, true);
+    } else show(sg, false);
+    FPX.tabs.renderExtensions(ctxFor());
+    exportView.refresh();
+    updateModelUi();
+  }
+  function analyse() {
+    if (!state || !state.doc) return;
+    var my = ++state.runId;
+    var note = $('analysis-note');
+    if (!state.result) { note.textContent = note.textContent || 'Analysing...'; show(note, true); }
+    var opts = { redactedDoc: state.doc.text, checklists: data.checklists, doctypes: data.doctypes, params: data.params, user: state.user, embedder: embedder,
+      runId: my, docTypeOverride: state.typeOverride || undefined,
+      onStage: function (r) {
+        if (!state || my !== state.runId) return;
+        state.result = r;
+        if (r.stage === 1) state.stage1 = r;
+        renderResults();
+        updatePhase();
+      } };
+    FPX.pipeline.run(opts).then(function (final) {
+      if (!state || my !== state.runId) return;
+      state.result = final;
+      if (final.stage === 1) state.stage1 = final;
+      renderResults();
+      updatePhase();
+    }, function () { warn('ANALYSIS_FAILED'); text('analysis-note', 'The analysis failed. The redacted text is still shown above.'); show($('analysis-note'), true); });
+  }
+
+  // ---------- links ----------
+  function flash(node) {
+    node.classList.add('flash');
+    setTimeout(function () { node.classList.remove('flash'); }, 1500);
+  }
+  function followLink(target) {
+    if (target === 'costs') { FPX.tabs.selectById('tab-costs'); var c = $('cost-results'); c.scrollIntoView({ block: 'start' }); return; }
+    var m = /^(finding|missing):(.+)$/.exec(target);
+    if (!m) return;
+    if (m[1] === 'finding') {
+      if (state.showOriginal) { state.showOriginal = false; $('show-original').checked = false; renderDoc(); renderResults(); }
+      var id = state.markFor[m[2]] || m[2];
+      var node = document.getElementById('finding-' + id);
+      if (node) { node.scrollIntoView({ block: 'center' }); node.focus({ preventScroll: true }); flash(node); }
+    } else {
+      FPX.tabs.selectById('tab-checklist');
+      var n2 = document.getElementById('missing-' + m[2]);
+      if (n2) { n2.scrollIntoView({ block: 'center' }); n2.focus({ preventScroll: true }); flash(n2); }
+    }
+  }
+
+  // ---------- export ----------
+  var exportView = null;
+  function initExport() {
+    exportView = FPX.viewExport.create({ format: $('export-format'), preview: $('export-preview'), status: $('leak-status'), hits: $('leak-hits'),
+      download: $('export-download'), copy: $('export-copy'), print: $('export-print'), render: $('export-render'), msg: $('export-msg'), frame: $('render-frame') },
+    { getDoc: function () { return state && state.doc; }, getResult: function () { return state && state.result && !state.result.needsTypePick ? state.result : null; },
+      getOriginals: getOriginals, redactThis: redactThis });
+  }
+
+  // ---------- wiring ----------
+  function init() {
+    FPX.netguard.guardNetwork(root);
+    state = freshState();
+    setPhase('idle');
+    if (root.pdfjsLib && root.pdfjsLib.GlobalWorkerOptions) root.pdfjsLib.GlobalWorkerOptions.workerSrc = 'vendor/pdfjs/pdf.worker.min.js';
+    FPX.tabs.init($('tablist'));
+    initExport();
+    $('paste-box').addEventListener('paste', function () { setTimeout(function () { var v = $('paste-box').value; if (v.trim()) loadText(v); }, 0); });
+    $('redact-btn').addEventListener('click', function () { var v = $('paste-box').value; if (!v.trim()) { showInputError(new FPX.errors.FpxError('EMPTY')); return; } loadText(v); });
+    $('file-input').addEventListener('change', function (e) { var f = e.target.files && e.target.files[0]; e.target.value = ''; loadFile(f); });
+    var dz = $('drop-zone');
+    dz.addEventListener('dragover', function (e) { e.preventDefault(); });
+    dz.addEventListener('drop', function (e) { e.preventDefault(); var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; loadFile(f); });
+    dz.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('file-input').click(); } });
+    dz.addEventListener('click', function () { $('file-input').click(); });
+    $('sample-select').addEventListener('change', function (e) { loadSample(e.target.value); });
+    $('start-over').addEventListener('click', startOver);
+    $('undo-redaction').addEventListener('click', undo);
+    $('manual-redact').addEventListener('click', manualRedact);
+    $('show-original').addEventListener('change', function (e) {
+      if (!state || !state.doc) return;
+      state.showOriginal = e.target.checked;
+      renderDoc();
+      if (state.result) { FPX.viewResults.renderFindings($('findings-list'), state.result, { quoteOf: quoteOf }); FPX.viewResults.renderMissing($('missing-list'), state.result, { quoteOf: quoteOf }); FPX.tabs.renderExtensions(ctxFor()); }
+    });
+    $('type-select').addEventListener('change', function (e) { if (e.target.value) { state.typeOverride = e.target.value; analyse(); } });
+    $('model-retry').addEventListener('click', function () { if (rawEmbedder) rawEmbedder.retry(); });
+    document.addEventListener('selectionchange', function () { var s = state && state.doc ? FPX.viewDoc.selectionOffsets($('doc-view')) : null; if (s) cachedSel = s; });
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button[data-target]') : null;
+      if (b) followLink(b.getAttribute('data-target'));
+    });
+    function scenario() {
+      var month = Number($('scenario-month').value);
+      var inp = { month: month };
+      if (!$('scenario-claim').hidden) inp.claim = Number($('scenario-claim').value);
+      var v = FPX.cost.validateUser(inp, state.user);
+      var msg = $('scenario-msg');
+      var errs = Object.keys(v.errors).map(function (k) { return v.errors[k]; });
+      msg.textContent = errs.join(' ');
+      show(msg, errs.length > 0);
+      state.user = v.values;
+      if (!errs.length) analyse();
+    }
+    $('scenario-month').addEventListener('change', scenario);
+    $('scenario-claim').addEventListener('change', scenario);
+    root.addEventListener('pagehide', function () { if (state) { state.original = null; state.set = null; state.doc = null; state.result = null; state.stage1 = null; } });
+    loadData().then(function () { document.body.setAttribute('data-ready', 'true'); }, function () { showInputError({ message: 'The checklists could not be loaded. Serve this folder over http.' }); });
+    updateModelUi();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})(typeof self !== 'undefined' ? self : this);

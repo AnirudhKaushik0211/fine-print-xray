@@ -1,0 +1,418 @@
+{
+  "schemaVersion": 1,
+  "docType": "nda",
+  "label": "Non-disclosure agreement",
+  "items": [
+    {
+      "id": "term_and_start",
+      "title": "Start date and term",
+      "severity": "low",
+      "mustState": false,
+      "missingRank": 90,
+      "rules": [
+        {
+          "id": "term_and_start.r1",
+          "pattern": "\\b(shall\\s+)?commenc\\w*\\b[^.]{0,60}\\b(on|from)\\b|\\bwith\\s+effect\\s+from\\b|\\beffective\\s+date\\b",
+          "flags": "i",
+          "confidence": 0.85
+        },
+        {
+          "id": "term_and_start.r2",
+          "pattern": "\\bfor\\s+a\\s+(term|period)\\s+of\\b|\\bvalid\\s+for\\b|\\bterm\\s+of\\s+(\\d+|one|two|three|five)\\b",
+          "flags": "i",
+          "confidence": 0.8
+        }
+      ],
+      "exemplars": [
+        "This agreement starts on the date written above and continues for the stated term.",
+        "The arrangement takes effect from the commencement date and runs for a fixed period.",
+        "The contract is valid for a period of twelve months from the date it is signed.",
+        "The term begins on the effective date and ends on the date given in the schedule."
+      ],
+      "numbers": [
+        {
+          "key": "start_date",
+          "kind": "date",
+          "pick": "first",
+          "required": false,
+          "near": "commenc|with effect|effective date|starts?\\b"
+        },
+        {
+          "key": "term_months",
+          "kind": "duration",
+          "pick": "first",
+          "required": false,
+          "unit": "months",
+          "near": "term|period|valid"
+        }
+      ],
+      "text": {
+        "found": "The document gives a start date and term{term_months? of {term_months}}.",
+        "missing": "The document does not state a start date or term.",
+        "whyMatters": "The start date and term decide when your rights and duties begin and end."
+      }
+    },
+    {
+      "id": "confidentiality_term",
+      "title": "Confidentiality term",
+      "severity": "high",
+      "mustState": true,
+      "missingRank": 10,
+      "rules": [
+        {
+          "id": "confidentiality_term.r1",
+          "pattern": "\\bconfidential\\w*\\b[^.]{0,100}\\b(for\\s+a\\s+period|period\\s+of|years?|survive|perpetu\\w*|indefinite\\w*)\\b",
+          "flags": "i",
+          "confidence": 0.9
+        },
+        {
+          "id": "confidentiality_term.r2",
+          "pattern": "\\b(obligations?|duties)\\b[^.]{0,60}\\b(survive|continue)\\b",
+          "flags": "i",
+          "confidence": 0.85
+        }
+      ],
+      "exemplars": [
+        "The duty to keep information secret continues for a stated number of years after the agreement ends.",
+        "Confidentiality obligations survive termination for the period given in this clause.",
+        "The recipient must protect the information for as long as it remains confidential.",
+        "These secrecy duties last for the stated period from the date of disclosure."
+      ],
+      "numbers": [
+        {
+          "key": "confidentiality_months",
+          "kind": "duration",
+          "pick": "first",
+          "required": false,
+          "unit": "months",
+          "near": "confidential|surviv|continue|period"
+        }
+      ],
+      "flags": [
+        {
+          "id": "confidentiality_term.perp",
+          "text": "A secrecy duty with no end date can bind you indefinitely.",
+          "pattern": "\\b(perpetu\\w*|indefinite\\w*|without\\s+limit\\s+of\\s+time)\\b"
+        }
+      ],
+      "text": {
+        "found": "Confidentiality lasts{confidentiality_months? for {confidentiality_months}}.",
+        "missing": "The document does not say how long confidentiality lasts. Ask for an end date.",
+        "whyMatters": "The length decides how long you are restricted."
+      },
+      "question": "Can you state the confidentiality term in writing?"
+    },
+    {
+      "id": "auto_renewal",
+      "title": "Auto-renewal",
+      "severity": "high",
+      "mustState": true,
+      "missingRank": 20,
+      "rules": [
+        {
+          "id": "auto_renewal.r1",
+          "pattern": "\\bauto(matic(ally)?)?[- ]?renew\\w*\\b",
+          "flags": "i",
+          "confidence": 0.95,
+          "set": {
+            "autoRenew": true
+          }
+        },
+        {
+          "id": "auto_renewal.r2",
+          "pattern": "\\b(renew\\w*|extend\\w*)\\b[^.]{0,60}\\b(unless|until)\\b[^.]{0,60}\\bnotice\\b",
+          "flags": "i",
+          "confidence": 0.9,
+          "set": {
+            "autoRenew": true
+          }
+        },
+        {
+          "id": "auto_renewal.r3",
+          "pattern": "\\bsuccessive\\b[^.]{0,40}\\b(terms?|periods?)\\b",
+          "flags": "i",
+          "confidence": 0.8,
+          "set": {
+            "autoRenew": true
+          }
+        }
+      ],
+      "exemplars": [
+        "The agreement renews automatically for another term unless you cancel before the notice date.",
+        "Unless either side gives written notice in time, the subscription continues for a further period.",
+        "On expiry this contract extends itself for successive terms of equal length.",
+        "To stop the renewal you must send notice before the end of the current term."
+      ],
+      "numbers": [
+        {
+          "key": "notice_window",
+          "kind": "duration",
+          "pick": "first",
+          "required": false,
+          "unit": "months",
+          "near": "notice|prior|before"
+        },
+        {
+          "key": "renewal_period_months",
+          "kind": "duration",
+          "pick": "first",
+          "required": false,
+          "unit": "months",
+          "near": "renew|successive|further|extend"
+        },
+        {
+          "key": "renewal_fee_amount",
+          "kind": "money",
+          "pick": "first",
+          "required": false,
+          "near": "renew|fee|charge|subscription"
+        }
+      ],
+      "flags": [
+        {
+          "id": "auto_renewal.auto",
+          "text": "Automatic renewal means missing the notice window can commit you to another term.",
+          "pattern": "\\bauto(matic(ally)?)?[- ]?renew"
+        }
+      ],
+      "text": {
+        "found": "The agreement renews automatically{notice_window? unless cancelled {notice_window} before the end}{renewal_fee_amount?; the renewal fee is {renewal_fee_amount}}.",
+        "missing": "The document does not say whether it renews automatically. Ask what happens when the term ends.",
+        "whyMatters": "An automatic renewal can lock you in again if you miss the cancellation window."
+      },
+      "question": "Can you state the auto-renewal in writing?"
+    },
+    {
+      "id": "data_sharing",
+      "title": "Data sharing",
+      "severity": "high",
+      "mustState": true,
+      "missingRank": 30,
+      "rules": [
+        {
+          "id": "data_sharing.r1",
+          "pattern": "\\b(share|disclos|transfer|sell|provid)\\w*\\b[^.]{0,80}\\b(personal\\s+(data|information)|your\\s+data|information)\\b[^.]{0,60}\\b(third\\s+part\\w+|affiliates?|partners?|advertisers?)\\b",
+          "flags": "i",
+          "confidence": 0.9
+        },
+        {
+          "id": "data_sharing.r2",
+          "pattern": "\\b(third\\s+part\\w+|affiliates?)\\b[^.]{0,60}\\b(personal\\s+(data|information)|your\\s+data)\\b",
+          "flags": "i",
+          "confidence": 0.85
+        }
+      ],
+      "exemplars": [
+        "We may share your personal information with our partners and affiliates for their own purposes.",
+        "Your data can be disclosed to third parties, including advertisers, without further consent.",
+        "Information you provide may be transferred to group companies and service providers.",
+        "We reserve the right to pass your details to selected third parties for marketing."
+      ],
+      "flags": [
+        {
+          "id": "data_sharing.third",
+          "text": "Sharing data with third parties for their own purposes is worth checking.",
+          "pattern": "\\b(advertisers?|marketing|their\\s+own\\s+purposes|sell)\\b"
+        }
+      ],
+      "text": {
+        "found": "Your data may be shared with third parties or affiliates.",
+        "missing": "The document does not say whether your data is shared with others. Ask who receives it.",
+        "whyMatters": "Shared data is hard to take back once it leaves the first company."
+      },
+      "question": "Can you state the data sharing in writing?"
+    },
+    {
+      "id": "liability_cap",
+      "title": "Liability cap",
+      "severity": "high",
+      "mustState": true,
+      "missingRank": 35,
+      "rules": [
+        {
+          "id": "liability_cap.r1",
+          "pattern": "\\b(liabilit\\w*)\\b[^.]{0,80}\\b(limited|capped|shall\\s+not\\s+exceed|restricted)\\b",
+          "flags": "i",
+          "confidence": 0.9
+        },
+        {
+          "id": "liability_cap.r2",
+          "pattern": "\\b(shall\\s+not\\s+be\\s+liable|no\\s+liability|excludes?\\s+(all\\s+)?liability)\\b",
+          "flags": "i",
+          "confidence": 0.85
+        },
+        {
+          "id": "liability_cap.r3",
+          "pattern": "\\b(aggregate|total)\\s+liability\\b",
+          "flags": "i",
+          "confidence": 0.85
+        }
+      ],
+      "exemplars": [
+        "Our total liability under this agreement is limited to the fees you paid in the last twelve months.",
+        "Neither party will be liable for indirect or consequential loss of any kind.",
+        "The provider shall not be liable for any damages beyond the amount paid for the service.",
+        "In no event will the aggregate liability of the company exceed the stated amount."
+      ],
+      "numbers": [
+        {
+          "key": "liability_cap_amount",
+          "kind": "money",
+          "pick": "first",
+          "required": false,
+          "near": "liabilit|exceed|limited"
+        }
+      ],
+      "flags": [
+        {
+          "id": "liability_cap.excl",
+          "text": "A broad exclusion of liability limits what you can recover if something goes wrong.",
+          "pattern": "\\b(shall\\s+not\\s+be\\s+liable|no\\s+liability|excludes?\\s+(all\\s+)?liability)\\b"
+        }
+      ],
+      "text": {
+        "found": "Liability is limited or excluded{liability_cap_amount? up to {liability_cap_amount}}.",
+        "missing": "The document does not state any limit on liability. Ask whether either side is capped.",
+        "whyMatters": "A cap decides how much you can recover if the other side causes a loss."
+      },
+      "question": "Can you state the liability cap in writing?"
+    },
+    {
+      "id": "unilateral_changes",
+      "title": "Changes by one side",
+      "severity": "high",
+      "mustState": true,
+      "missingRank": 40,
+      "rules": [
+        {
+          "id": "unilateral_changes.r1",
+          "pattern": "\\b(reserve[sd]?|right)\\b[^.]{0,60}\\b(modify|amend|change|vary|revise|update)\\b[^.]{0,60}\\b(terms|agreement|policy|policies|fees|charges)\\b",
+          "flags": "i",
+          "confidence": 0.9
+        },
+        {
+          "id": "unilateral_changes.r2",
+          "pattern": "\\b(at\\s+(its|our|the\\s+company's)\\s+(sole\\s+)?discretion|without\\s+(prior\\s+)?notice)\\b[^.]{0,60}\\b(change|modify|amend|alter|revise)\\w*\\b",
+          "flags": "i",
+          "confidence": 0.85
+        },
+        {
+          "id": "unilateral_changes.r3",
+          "pattern": "\\b(terms|fees|charges)\\b[^.]{0,40}\\b(may|can|shall)\\s+be\\s+(changed|modified|amended|revised)\\s+(from\\s+time\\s+to\\s+time|at\\s+any\\s+time)",
+          "flags": "i",
+          "confidence": 0.85
+        }
+      ],
+      "exemplars": [
+        "We may change these terms at any time and your continued use means you accept the new terms.",
+        "The company reserves the right to amend fees and conditions from time to time without prior notice.",
+        "We can update this agreement at our discretion and will post the changes on our website.",
+        "The provider may alter the charges or features of the service whenever it considers necessary."
+      ],
+      "flags": [
+        {
+          "id": "unilateral_changes.nonotice",
+          "text": "Changes without prior notice leave you no time to object or leave.",
+          "pattern": "\\bwithout\\s+(prior\\s+)?notice\\b"
+        }
+      ],
+      "text": {
+        "found": "One side may change the terms after you agree.",
+        "missing": "The document does not say whether the terms can be changed later. Ask how changes are notified.",
+        "whyMatters": "If one side can change terms alone, the deal you read may not be the deal you keep."
+      },
+      "question": "Can you state the changes by one side in writing?"
+    },
+    {
+      "id": "arbitration_jurisdiction",
+      "title": "Arbitration and jurisdiction",
+      "severity": "medium",
+      "mustState": true,
+      "missingRank": 45,
+      "rules": [
+        {
+          "id": "arbitration_jurisdiction.r1",
+          "pattern": "\\barbitrat\\w*\\b",
+          "flags": "i",
+          "confidence": 0.85
+        },
+        {
+          "id": "arbitration_jurisdiction.r2",
+          "pattern": "\\b(exclusive\\s+jurisdiction|seat\\s+of\\s+(the\\s+)?arbitration|courts?\\s+(at|in)\\s+[A-Za-z\\[\\]_ ]{2,30}\\s+(alone|only|shall\\s+have))",
+          "flags": "i",
+          "confidence": 0.9,
+          "set": {
+            "exclusiveForum": true
+          }
+        },
+        {
+          "id": "arbitration_jurisdiction.r3",
+          "pattern": "\\bgoverned\\s+by\\b[^.]{0,40}\\blaws?\\s+of\\b|\\bsubject\\s+to\\b[^.]{0,30}\\bjurisdiction\\b",
+          "flags": "i",
+          "confidence": 0.8
+        }
+      ],
+      "exemplars": [
+        "Any dispute will be settled by arbitration and the courts of one named city alone will have jurisdiction.",
+        "Disputes arising from this agreement go to a sole arbitrator and not to a court of general choice.",
+        "This agreement is governed by the laws of India and the stated courts have exclusive jurisdiction.",
+        "The seat of arbitration is the city named in the schedule and its decision binds both sides."
+      ],
+      "text": {
+        "found": "Disputes are handled by arbitration or in the courts of a named place.",
+        "missing": "The document does not say how disputes are settled or which courts apply.",
+        "whyMatters": "A distant forum or mandatory arbitration can make it costly to pursue a claim."
+      },
+      "question": "Can you state the arbitration and jurisdiction in writing?"
+    },
+    {
+      "id": "non_solicit",
+      "title": "Non-solicitation",
+      "severity": "medium",
+      "mustState": false,
+      "missingRank": 70,
+      "kind": "riskOnly",
+      "rules": [
+        {
+          "id": "non_solicit.r1",
+          "pattern": "\\bnon[- ]?solicit\\w*\\b|\\bshall\\s+not\\b[^.]{0,60}\\b(solicit|poach|entice|induce)\\b",
+          "flags": "i",
+          "confidence": 0.9
+        }
+      ],
+      "exemplars": [
+        "You will not solicit or hire the other side's employees or customers during and after the term.",
+        "For a period after leaving, you may not entice colleagues or clients to join another business.",
+        "Neither party shall approach the other's staff or clients for employment or business.",
+        "A non-solicitation promise applies for the stated period after this agreement ends."
+      ],
+      "numbers": [
+        {
+          "key": "nonsolicit_months",
+          "kind": "duration",
+          "pick": "first",
+          "required": false,
+          "unit": "months",
+          "near": "solicit|poach|entice|induce"
+        }
+      ],
+      "flags": [
+        {
+          "id": "non_solicit.long",
+          "text": "A non-solicitation period of 12 months or more can limit who you may work with later.",
+          "when": {
+            "key": "nonsolicit_months",
+            "op": ">=",
+            "value": 12
+          }
+        }
+      ],
+      "text": {
+        "found": "A non-solicitation restriction applies{nonsolicit_months? for {nonsolicit_months}}.",
+        "missing": "The document does not state the non-solicitation. Ask for it in writing before you sign.",
+        "whyMatters": "It limits who you may work with or hire after the arrangement ends."
+      },
+      "question": "Can you state the non-solicitation in writing?"
+    }
+  ]
+}

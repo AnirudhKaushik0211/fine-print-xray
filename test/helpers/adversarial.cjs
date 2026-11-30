@@ -86,4 +86,9 @@ const PLANTED = {
   email: 'write to asha.rao@example.org'
 };
 
-module.exports = { buildZip, makeDocx, docXml, para, fakeFile, bigFakeFile, fakePdfjs, PDF_BYTES, PLANTED, NS };
+// Regex safety set (design 7.2): every checklist and js/ regex must finish on each of these quickly.
+const ADVERSARIAL = [
+  'a'.repeat(20000), ' '.repeat(20000), '1,'.repeat(10000), 'Rs '.repeat(6667), '. '.repeat(10000), '0'.repeat(20000), '(a'.repeat(10000),
+  'Rs 1,00,000 per month. 5% (a) the Tenant: Mr. A B, 560001 '.repeat(3450)
+];
+module.exports = { ADVERSARIAL, buildZip, makeDocx, docXml, para, fakeFile, bigFakeFile, fakePdfjs, PDF_BYTES, PLANTED, NS };

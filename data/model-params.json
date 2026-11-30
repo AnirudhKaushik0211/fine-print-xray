@@ -1,0 +1,11 @@
+{
+  "T": 0.6,
+  "M": 0.03,
+  "W_RULES": 0.6,
+  "EMB_FLOOR": 0.15,
+  "EMB_SPAN": 0.5,
+  "ACCEPT_BLENDED": 0.3,
+  "ACCEPT_RULES_ONLY": 0.12,
+  "MARGIN_RATIO": 1.25,
+  "tuned": false
+}

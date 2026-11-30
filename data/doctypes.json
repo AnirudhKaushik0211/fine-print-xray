@@ -1,0 +1,346 @@
+{
+  "rental": {
+    "label": "Rental / leave-and-licence agreement",
+    "signals": [
+      {
+        "pattern": "\\b(licen[cs]or|licen[cs]ee|lessor|lessee|tenant|landlord)\\b",
+        "flags": "i",
+        "weight": 1
+      },
+      {
+        "pattern": "\\b(premises|flat|apartment|property)\\b",
+        "flags": "i",
+        "weight": 1
+      },
+      {
+        "pattern": "\\b(monthly\\s+rent|rent|licen[cs]e\\s+fee)\\b",
+        "flags": "i",
+        "weight": 1
+      },
+      {
+        "pattern": "\\bsecurity\\s+deposit\\b",
+        "flags": "i",
+        "weight": 1
+      },
+      {
+        "pattern": "\\block[- ]?in\\b",
+        "flags": "i",
+        "weight": 1
+      },
+      {
+        "pattern": "\\bvacat\\w*\\b",
+        "flags": "i",
+        "weight": 1
+      }
+    ],
+    "exemplars": [
+      "This agreement lets the tenant live in the flat for a fixed term against monthly rent.",
+      "The licensor grants the licensee the right to occupy the premises on payment of a licence fee.",
+      "A refundable security deposit is held by the landlord until the premises are handed back.",
+      "The tenant must vacate the property at the end of the lease or after giving notice.",
+      "Rent is payable every month and increases by a stated percentage each year.",
+      "The owner may inspect the residential premises with notice and the tenant keeps it in good condition."
+    ]
+  },
+  "employment": {
+    "label": "Employment offer / contract",
+    "signals": [
+      {
+        "pattern": "\\b(employee|employer|employment)\\b",
+        "flags": "i",
+        "weight": 1
+      },
+      {
+        "pattern": "\\b(CTC|cost\\s+to\\s+company|salary|compensation)\\b",
+        "flags": "i",
+        "weight": 1
+      },
+      {
+        "pattern": "\\bprobation\\w*\\b",
+        "flags": "i",
+        "weight": 1
+      },
+      {
+        "pattern": "\\bnotice\\s+period\\b",
+        "flags": "i",
+        "weight": 1
+      },
+      {
+        "pattern": "\\b(designation|joining\\s+date|date\\s+of\\s+joining|appointment)\\b",
+        "flags": "i",
+        "weight": 1
+      },
+      {
+        "pattern": "\\bnon[- ]?compet\\w*\\b",
+        "flags": "i",
+        "weight": 1
+      }
+    ],
+    "exemplars": [
+      "We are pleased to offer you the position on the terms in this letter of appointment.",
+      "Your annual cost to company and its components are shown in the salary annexure.",
+      "You will be on probation for the first months and confirmed after a satisfactory review.",
+      "Either side may end your employment by giving the notice period stated in this contract.",
+      "All inventions and work created during employment belong to the company.",
+      "After leaving you agree not to join a competitor or solicit the company's staff."
+    ]
+  },
+  "loan": {
+    "label": "Loan agreement",
+    "signals": [
+      {
+        "pattern": "\\b(borrower|lender|bank|nbfc)\\b",
+        "flags": "i",
+        "weight": 1
+      },
+      {
+        "pattern": "\\b(loan|sanction\\w*|disburs\\w*)\\b",
+        "flags": "i",
+        "weight": 1
+      },
+      {
+        "pattern": "\\b(emi|instal?lments?)\\b",
+        "flags": "i",
+        "weight": 1
+      },
+      {
+        "pattern": "\\b(rate\\s+of\\s+interest|interest\\s+rate|apr)\\b",
+        "flags": "i",
+        "weight": 1
+      },
+      {
+        "pattern": "\\b(foreclos\\w*|pre[- ]?payment|pre[- ]?closure)\\b",
+        "flags": "i",
+        "weight": 1
+      },
+      {
+        "pattern": "\\b(processing\\s+fee|principal)\\b",
+        "flags": "i",
+        "weight": 1
+      }
+    ],
+    "exemplars": [
+      "The lender agrees to advance the sanctioned loan amount to the borrower on the terms below.",
+      "The borrower will repay the principal with interest in equal monthly instalments.",
+      "A processing fee is deducted at the time the loan is disbursed.",
+      "Foreclosure or prepayment of the loan attracts a charge on the outstanding principal.",
+      "Penal interest is charged on overdue instalments in addition to the normal rate.",
+      "The annual percentage rate and the repayment schedule are given in the key facts statement."
+    ]
+  },
+  "card_emi": {
+    "label": "Credit card EMI / no-cost EMI offer",
+    "signals": [
+      {
+        "pattern": "\\b(credit\\s+card|card\\s*holder|cardholder|card\\s+account)\\b",
+        "flags": "i",
+        "weight": 1
+      },
+      {
+        "pattern": "\\b(emi|instal?lments?)\\b",
+        "flags": "i",
+        "weight": 1
+      },
+      {
+        "pattern": "\\b(no[- ]?cost|zero\\s+cost|0\\s*%)\\b",
+        "flags": "i",
+        "weight": 1
+      },
+      {
+        "pattern": "\\b(merchant|purchase|transaction|product\\s+price)\\b",
+        "flags": "i",
+        "weight": 1
+      },
+      {
+        "pattern": "\\b(foreclos\\w*|convert\\w*)\\b",
+        "flags": "i",
+        "weight": 1
+      },
+      {
+        "pattern": "\\b(statement|billing\\s+cycle)\\b",
+        "flags": "i",
+        "weight": 1
+      }
+    ],
+    "exemplars": [
+      "Your card purchase is converted into equal monthly instalments billed on your credit card statement.",
+      "This no-cost EMI offer applies to selected products bought with the card from the merchant.",
+      "A processing fee and taxes are charged on the converted EMI transaction.",
+      "Closing the EMI early attracts foreclosure charges on the remaining amount.",
+      "The merchant discount is adjusted against the interest so the offer is shown as no cost.",
+      "Instalments are posted to the card account every month until the tenure ends."
+    ]
+  },
+  "insurance": {
+    "label": "Insurance policy",
+    "signals": [
+      {
+        "pattern": "\\b(insurer|insured|policyholder|policy\\s+holder)\\b",
+        "flags": "i",
+        "weight": 1
+      },
+      {
+        "pattern": "\\b(premium|sum\\s+insured)\\b",
+        "flags": "i",
+        "weight": 1
+      },
+      {
+        "pattern": "\\b(claims?)\\b",
+        "flags": "i",
+        "weight": 1
+      },
+      {
+        "pattern": "\\b(exclusions?|waiting\\s+period)\\b",
+        "flags": "i",
+        "weight": 1
+      },
+      {
+        "pattern": "\\b(co[- ]?pay\\w*|sub[- ]?limits?|cashless)\\b",
+        "flags": "i",
+        "weight": 1
+      },
+      {
+        "pattern": "\\b(policy\\s+(schedule|period|year)|pre[- ]?existing)\\b",
+        "flags": "i",
+        "weight": 1
+      }
+    ],
+    "exemplars": [
+      "This policy pays the insured for the covered losses up to the sum insured shown in the schedule.",
+      "You must inform the insurer of a claim within the stated number of days.",
+      "Pre-existing conditions are covered only after the waiting period has passed.",
+      "The policyholder pays a share of each claim as co-payment and sub-limits apply to room rent.",
+      "Premium is payable every year and the policy can be renewed before the due date.",
+      "Exclusions list the events and treatments that the insurer will not pay for."
+    ]
+  },
+  "nda": {
+    "label": "Non-disclosure agreement",
+    "signals": [
+      {
+        "pattern": "\\b(non[- ]?disclosure|nda)\\b",
+        "flags": "i",
+        "weight": 2
+      },
+      {
+        "pattern": "\\b(disclosing\\s+party|receiving\\s+party|recipient|discloser)\\b",
+        "flags": "i",
+        "weight": 1
+      },
+      {
+        "pattern": "\\bconfidential\\s+information\\b",
+        "flags": "i",
+        "weight": 1
+      },
+      {
+        "pattern": "\\b(trade\\s+secrets?|proprietary)\\b",
+        "flags": "i",
+        "weight": 1
+      },
+      {
+        "pattern": "\\b(return|destroy)\\b[^.]{0,40}\\bconfidential\\b",
+        "flags": "i",
+        "weight": 1
+      },
+      {
+        "pattern": "\\bpermitted\\s+purpose\\b",
+        "flags": "i",
+        "weight": 1
+      }
+    ],
+    "exemplars": [
+      "The disclosing party will share confidential information with the receiving party for a permitted purpose.",
+      "The recipient must not disclose or use the confidential information for any other purpose.",
+      "Confidential information excludes anything already public or independently developed.",
+      "On request the receiving party must return or destroy all confidential material.",
+      "The duty of confidentiality continues for a stated period after this agreement ends.",
+      "This agreement does not give either party any licence to the other's intellectual property."
+    ]
+  },
+  "tos": {
+    "label": "Terms of service / subscription",
+    "signals": [
+      {
+        "pattern": "\\b(terms\\s+of\\s+(service|use)|terms\\s+and\\s+conditions)\\b",
+        "flags": "i",
+        "weight": 1
+      },
+      {
+        "pattern": "\\b(user|users|you)\\b[^.]{0,40}\\b(account|service|platform|app)\\b",
+        "flags": "i",
+        "weight": 1
+      },
+      {
+        "pattern": "\\b(subscription|subscribe\\w*)\\b",
+        "flags": "i",
+        "weight": 1
+      },
+      {
+        "pattern": "\\b(privacy\\s+policy|our\\s+website|the\\s+service)\\b",
+        "flags": "i",
+        "weight": 1
+      },
+      {
+        "pattern": "\\b(we\\s+may|we\\s+reserve)\\b",
+        "flags": "i",
+        "weight": 1
+      },
+      {
+        "pattern": "\\b(cancel\\w*|refund\\w*)\\b",
+        "flags": "i",
+        "weight": 1
+      }
+    ],
+    "exemplars": [
+      "By using the service you agree to these terms of use and our privacy policy.",
+      "Your subscription renews automatically each period unless you cancel before the renewal date.",
+      "We may suspend your account if you break these terms or misuse the platform.",
+      "We can change these terms from time to time and will post updates on our website.",
+      "Fees paid are non-refundable except where the law requires otherwise.",
+      "We may share your information with partners as described in our privacy policy."
+    ]
+  },
+  "vendor": {
+    "label": "Vendor / freelance service contract",
+    "signals": [
+      {
+        "pattern": "\\b(vendor|contractor|freelancer|service\\s+provider|consultant)\\b",
+        "flags": "i",
+        "weight": 1
+      },
+      {
+        "pattern": "\\b(client|customer)\\b",
+        "flags": "i",
+        "weight": 1
+      },
+      {
+        "pattern": "\\b(deliverables?|scope\\s+of\\s+(work|services)|statement\\s+of\\s+work)\\b",
+        "flags": "i",
+        "weight": 1
+      },
+      {
+        "pattern": "\\b(milestones?|invoice\\w*)\\b",
+        "flags": "i",
+        "weight": 1
+      },
+      {
+        "pattern": "\\b(change\\s+(request|order)s?|acceptance)\\b",
+        "flags": "i",
+        "weight": 1
+      },
+      {
+        "pattern": "\\b(independent\\s+contractor|services\\s+agreement)\\b",
+        "flags": "i",
+        "weight": 1
+      }
+    ],
+    "exemplars": [
+      "The vendor will perform the services and provide the deliverables described in the statement of work.",
+      "The client pays invoices raised at each milestone within the stated number of days.",
+      "Work is accepted when it meets the criteria or is deemed accepted after the review period.",
+      "Changes to the scope need a written change request and may change the fee.",
+      "The contractor is an independent contractor and not an employee of the client.",
+      "Either party may terminate on notice and the client pays for the work completed."
+    ]
+  }
+}

@@ -1,0 +1,524 @@
+{
+  "schemaVersion": 1,
+  "docType": "employment",
+  "label": "Employment offer / contract",
+  "items": [
+    {
+      "id": "term_and_start",
+      "title": "Start date and term",
+      "severity": "low",
+      "mustState": false,
+      "missingRank": 90,
+      "rules": [
+        {
+          "id": "term_and_start.r1",
+          "pattern": "\\b(shall\\s+)?commenc\\w*\\b[^.]{0,60}\\b(on|from)\\b|\\bwith\\s+effect\\s+from\\b|\\beffective\\s+date\\b",
+          "flags": "i",
+          "confidence": 0.85
+        },
+        {
+          "id": "term_and_start.r2",
+          "pattern": "\\bfor\\s+a\\s+(term|period)\\s+of\\b|\\bvalid\\s+for\\b|\\bterm\\s+of\\s+(\\d+|one|two|three|five)\\b",
+          "flags": "i",
+          "confidence": 0.8
+        }
+      ],
+      "exemplars": [
+        "This agreement starts on the date written above and continues for the stated term.",
+        "The arrangement takes effect from the commencement date and runs for a fixed period.",
+        "The contract is valid for a period of twelve months from the date it is signed.",
+        "The term begins on the effective date and ends on the date given in the schedule."
+      ],
+      "numbers": [
+        {
+          "key": "start_date",
+          "kind": "date",
+          "pick": "first",
+          "required": false,
+          "near": "commenc|with effect|effective date|starts?\\b"
+        },
+        {
+          "key": "term_months",
+          "kind": "duration",
+          "pick": "first",
+          "required": false,
+          "unit": "months",
+          "near": "term|period|valid"
+        }
+      ],
+      "text": {
+        "found": "The document gives a start date and term{term_months? of {term_months}}.",
+        "missing": "The document does not state a start date or term.",
+        "whyMatters": "The start date and term decide when your rights and duties begin and end."
+      }
+    },
+    {
+      "id": "ctc_amount",
+      "title": "Compensation (CTC)",
+      "severity": "high",
+      "mustState": true,
+      "missingRank": 10,
+      "rules": [
+        {
+          "id": "ctc_amount.r1",
+          "pattern": "\\b(CTC|cost\\s+to\\s+company|annual\\s+(salary|compensation)|gross\\s+salary)\\b[^.]{0,80}(?:Rs\\.?|INR|\\u20B9|rupees)",
+          "flags": "i",
+          "confidence": 0.9
+        },
+        {
+          "id": "ctc_amount.r2",
+          "pattern": "\\b(CTC|cost\\s+to\\s+company)\\b",
+          "flags": "i",
+          "confidence": 0.85
+        }
+      ],
+      "exemplars": [
+        "Your total annual compensation will be as per the annexure to this letter.",
+        "The cost to company for this role is stated as a yearly figure including all components.",
+        "You will receive a gross annual package made up of fixed and variable parts.",
+        "Salary is paid monthly and the annual total is shown in the compensation table."
+      ],
+      "numbers": [
+        {
+          "key": "ctc_annual",
+          "kind": "money",
+          "pick": "first",
+          "required": false,
+          "basis": "annual",
+          "near": "CTC|cost\\s+to\\s+company|annual|gross|compensation|package"
+        }
+      ],
+      "text": {
+        "found": "Your annual compensation is{ctc_annual? {ctc_annual}} as stated in the document.",
+        "missing": "The document does not state your compensation. Ask for the full break-up.",
+        "whyMatters": "All other terms are priced against the total package."
+      },
+      "question": "Can you state the compensation (ctc) in writing?"
+    },
+    {
+      "id": "notice_period",
+      "title": "Notice period",
+      "severity": "high",
+      "mustState": true,
+      "missingRank": 20,
+      "rules": [
+        {
+          "id": "notice_period.r1",
+          "pattern": "\\b(\\d+|one|two|three|six)\\s*(\\(\\d+\\)\\s*)?(months?|days?)['\\u2019]?\\s*(prior\\s+|advance\\s+|written\\s+)?notice\\b",
+          "flags": "i",
+          "confidence": 0.9
+        },
+        {
+          "id": "notice_period.r2",
+          "pattern": "\\bnotice\\s+period\\b",
+          "flags": "i",
+          "confidence": 0.9
+        },
+        {
+          "id": "notice_period.r3",
+          "pattern": "\\b(pay|payment)\\s+(in\\s+)?lieu\\s+of\\s+(the\\s+)?notice\\b|\\bin\\s+lieu\\s+of\\s+(the\\s+)?notice\\b|\\bbuy[- ]?out\\b",
+          "flags": "i",
+          "confidence": 0.9,
+          "set": {
+            "inLieuOfNotice": true
+          }
+        }
+      ],
+      "exemplars": [
+        "Either side may end the employment by giving the other written notice of the stated length.",
+        "You must serve a notice period before your last working day.",
+        "The company may relieve you early by paying salary for the unserved part of the notice.",
+        "Resignation takes effect only after the notice period has been completed."
+      ],
+      "numbers": [
+        {
+          "key": "notice_duration",
+          "kind": "duration",
+          "pick": "first",
+          "required": false,
+          "unit": "months",
+          "near": "notice"
+        }
+      ],
+      "flags": [
+        {
+          "id": "notice_period.long",
+          "text": "A notice period of three months or more can delay a job change.",
+          "when": {
+            "key": "notice_duration",
+            "op": ">=",
+            "value": 3
+          }
+        }
+      ],
+      "text": {
+        "found": "Leaving the job needs notice{notice_duration? of {notice_duration}}.",
+        "missing": "The document does not state a notice period. Ask how much notice either side must give.",
+        "whyMatters": "Notice decides how fast you can move on and what you may owe."
+      },
+      "question": "Can you state the notice period in writing?"
+    },
+    {
+      "id": "non_compete",
+      "title": "Non-compete",
+      "severity": "high",
+      "mustState": false,
+      "missingRank": 70,
+      "kind": "riskOnly",
+      "rules": [
+        {
+          "id": "non_compete.r1",
+          "pattern": "\\bnon[- ]?compet\\w*\\b",
+          "flags": "i",
+          "confidence": 0.95
+        },
+        {
+          "id": "non_compete.r2",
+          "pattern": "\\b(shall|will)\\s+not\\b[^.]{0,80}\\b(compet\\w*|engage|join|work)\\b[^.]{0,60}\\b(competitor|competing|similar\\s+business)\\b",
+          "flags": "i",
+          "confidence": 0.85
+        }
+      ],
+      "exemplars": [
+        "After leaving, you may not work for a competing business for the stated period.",
+        "You agree not to join a rival firm in the same field after your employment ends.",
+        "A restriction on taking similar work elsewhere continues after your last day.",
+        "During and after the term you shall not engage in any business that competes with the company."
+      ],
+      "numbers": [
+        {
+          "key": "noncompete_months",
+          "kind": "duration",
+          "pick": "first",
+          "required": false,
+          "unit": "months",
+          "near": "compet|rival|similar"
+        }
+      ],
+      "flags": [
+        {
+          "id": "non_compete.long",
+          "text": "A non-compete of 6 months or more after leaving can block your next job.",
+          "when": {
+            "key": "noncompete_months",
+            "op": ">=",
+            "value": 6
+          }
+        }
+      ],
+      "text": {
+        "found": "A non-compete restriction applies{noncompete_months? for {noncompete_months}}.",
+        "missing": "The document does not state the non-compete. Ask for it in writing before you sign.",
+        "whyMatters": "It can stop you from taking a similar job after you leave."
+      },
+      "question": "Can you state the non-compete in writing?"
+    },
+    {
+      "id": "non_solicit",
+      "title": "Non-solicitation",
+      "severity": "medium",
+      "mustState": false,
+      "missingRank": 75,
+      "kind": "riskOnly",
+      "rules": [
+        {
+          "id": "non_solicit.r1",
+          "pattern": "\\bnon[- ]?solicit\\w*\\b|\\bshall\\s+not\\b[^.]{0,60}\\b(solicit|poach|entice|induce)\\b",
+          "flags": "i",
+          "confidence": 0.9
+        }
+      ],
+      "exemplars": [
+        "You will not solicit or hire the other side's employees or customers during and after the term.",
+        "For a period after leaving, you may not entice colleagues or clients to join another business.",
+        "Neither party shall approach the other's staff or clients for employment or business.",
+        "A non-solicitation promise applies for the stated period after this agreement ends."
+      ],
+      "numbers": [
+        {
+          "key": "nonsolicit_months",
+          "kind": "duration",
+          "pick": "first",
+          "required": false,
+          "unit": "months",
+          "near": "solicit|poach|entice|induce"
+        }
+      ],
+      "flags": [
+        {
+          "id": "non_solicit.long",
+          "text": "A non-solicitation period of 12 months or more can limit who you may work with later.",
+          "when": {
+            "key": "nonsolicit_months",
+            "op": ">=",
+            "value": 12
+          }
+        }
+      ],
+      "text": {
+        "found": "A non-solicitation restriction applies{nonsolicit_months? for {nonsolicit_months}}.",
+        "missing": "The document does not state the non-solicitation. Ask for it in writing before you sign.",
+        "whyMatters": "It limits who you may work with or hire after the arrangement ends."
+      },
+      "question": "Can you state the non-solicitation in writing?"
+    },
+    {
+      "id": "joining_bonus_clawback",
+      "title": "Joining bonus clawback",
+      "severity": "high",
+      "mustState": false,
+      "missingRank": 72,
+      "kind": "riskOnly",
+      "rules": [
+        {
+          "id": "joining_bonus_clawback.r1",
+          "pattern": "\\b(joining|sign[- ]?on|signing)\\s+bonus\\b[^.]{0,120}\\b(repay|refund|recover|claw\\w*|return)\\w*\\b|\\b(repay|refund|recover|claw\\w*|return)\\w*\\b[^.]{0,120}\\b(joining|sign[- ]?on|signing)\\s+bonus\\b",
+          "flags": "i",
+          "confidence": 0.9
+        }
+      ],
+      "exemplars": [
+        "If you leave within the stated period, the joining bonus must be paid back in full.",
+        "The sign-on amount is recoverable from you when you resign before completing the minimum service.",
+        "A signing bonus will be refunded to the company if employment ends early.",
+        "Early exit makes the bonus you received repayable on a pro rata or full basis."
+      ],
+      "numbers": [
+        {
+          "key": "joining_bonus_amount",
+          "kind": "money",
+          "pick": "first",
+          "required": false,
+          "near": "bonus"
+        },
+        {
+          "key": "joining_bonus_clawback_months",
+          "kind": "duration",
+          "pick": "first",
+          "required": false,
+          "unit": "months",
+          "near": "within|before|period|repay|refund|recover"
+        }
+      ],
+      "flags": [
+        {
+          "id": "joining_bonus_clawback.long",
+          "text": "A bonus clawback running 12 months or more ties you to the job.",
+          "when": {
+            "key": "joining_bonus_clawback_months",
+            "op": ">=",
+            "value": 12
+          }
+        }
+      ],
+      "text": {
+        "found": "A joining bonus{joining_bonus_amount? of {joining_bonus_amount}} must be repaid if you leave early{joining_bonus_clawback_months? within {joining_bonus_clawback_months}}.",
+        "missing": "The document does not state the joining bonus clawback. Ask for it in writing before you sign.",
+        "whyMatters": "Leaving early could cost you the whole bonus."
+      },
+      "question": "Can you state the joining bonus clawback in writing?"
+    },
+    {
+      "id": "relocation_clawback",
+      "title": "Relocation clawback",
+      "severity": "medium",
+      "mustState": false,
+      "missingRank": 74,
+      "kind": "riskOnly",
+      "rules": [
+        {
+          "id": "relocation_clawback.r1",
+          "pattern": "\\brelocation\\b[^.]{0,120}\\b(repay|refund|recover|claw\\w*|return)\\w*\\b|\\b(repay|refund|recover|claw\\w*|return)\\w*\\b[^.]{0,120}\\brelocation\\b",
+          "flags": "i",
+          "confidence": 0.9
+        }
+      ],
+      "exemplars": [
+        "Relocation expenses paid by the company are repayable if you resign within the stated time.",
+        "You must refund the relocation allowance when you leave before the minimum period.",
+        "The cost of moving you is recoverable if your employment ends early.",
+        "Relocation support is conditional on staying for the minimum service period."
+      ],
+      "numbers": [
+        {
+          "key": "relocation_amount",
+          "kind": "money",
+          "pick": "first",
+          "required": false,
+          "near": "relocation"
+        },
+        {
+          "key": "relocation_clawback_months",
+          "kind": "duration",
+          "pick": "first",
+          "required": false,
+          "unit": "months",
+          "near": "within|before|period|repay|refund|recover"
+        }
+      ],
+      "text": {
+        "found": "Relocation support{relocation_amount? of {relocation_amount}} must be repaid if you leave early{relocation_clawback_months? within {relocation_clawback_months}}.",
+        "missing": "The document does not state the relocation clawback. Ask for it in writing before you sign.",
+        "whyMatters": "Moving costs can become a debt if you leave early."
+      }
+    },
+    {
+      "id": "probation",
+      "title": "Probation",
+      "severity": "medium",
+      "mustState": true,
+      "missingRank": 40,
+      "rules": [
+        {
+          "id": "probation.r1",
+          "pattern": "\\bprobation\\w*\\b",
+          "flags": "i",
+          "confidence": 0.9
+        },
+        {
+          "id": "probation.r2",
+          "pattern": "\\bconfirmation\\b[^.]{0,60}\\b(service|employment|employee)\\b",
+          "flags": "i",
+          "confidence": 0.8
+        }
+      ],
+      "exemplars": [
+        "You will be on probation for an initial period after which your role is reviewed.",
+        "Confirmation of employment follows a satisfactory review at the end of the probation.",
+        "During the probationary months either side may end employment on shorter notice.",
+        "Your service is not confirmed until the company writes to you after the trial period."
+      ],
+      "numbers": [
+        {
+          "key": "probation_months",
+          "kind": "duration",
+          "pick": "first",
+          "required": false,
+          "unit": "months",
+          "near": "probation|confirmation"
+        }
+      ],
+      "text": {
+        "found": "There is a probation period{probation_months? of {probation_months}}.",
+        "missing": "The document does not mention probation. Ask when your job becomes confirmed.",
+        "whyMatters": "During probation you may have fewer protections."
+      },
+      "question": "Can you state the probation in writing?"
+    },
+    {
+      "id": "ip_assignment",
+      "title": "IP assignment",
+      "severity": "medium",
+      "mustState": true,
+      "missingRank": 50,
+      "rules": [
+        {
+          "id": "ip_assignment.r1",
+          "pattern": "\\b(intellectual\\s+property|inventions?|copyright|work\\s+product)\\b[^.]{0,80}\\b(assign\\w*|vest\\w*|belong\\w*|owned|property\\s+of)\\b",
+          "flags": "i",
+          "confidence": 0.9
+        },
+        {
+          "id": "ip_assignment.r2",
+          "pattern": "\\b(assign\\w*|vest\\w*)\\b[^.]{0,60}\\b(intellectual\\s+property|inventions?|copyright)\\b",
+          "flags": "i",
+          "confidence": 0.85
+        }
+      ],
+      "exemplars": [
+        "Everything you create in the course of your job belongs to the company.",
+        "You assign to the employer all rights in inventions and work made during employment.",
+        "Intellectual property developed by you for the company is the company's property.",
+        "Ownership of your work product passes to the organisation as soon as it is created."
+      ],
+      "text": {
+        "found": "Work you create is assigned to the employer.",
+        "missing": "The document does not say who owns what you create. Ask about ownership of your work.",
+        "whyMatters": "It decides whether you keep any rights to your own work."
+      },
+      "question": "Can you state the ip assignment in writing?"
+    },
+    {
+      "id": "termination",
+      "title": "Termination",
+      "severity": "high",
+      "mustState": true,
+      "missingRank": 30,
+      "rules": [
+        {
+          "id": "termination.r1",
+          "pattern": "\\b(terminat\\w*|dismiss\\w*)\\b[^.]{0,80}\\b(without\\s+(notice|cause)|for\\s+cause|misconduct|immediate\\w*|summar\\w*)\\b",
+          "flags": "i",
+          "confidence": 0.9
+        },
+        {
+          "id": "termination.r2",
+          "pattern": "\\bgrounds\\s+for\\s+termination\\b|\\bemployment\\s+may\\s+be\\s+terminated\\b",
+          "flags": "i",
+          "confidence": 0.85
+        }
+      ],
+      "exemplars": [
+        "The company may end your employment at once in cases of serious misconduct.",
+        "Employment can be terminated without notice for breach of policy.",
+        "Either side may terminate for cause by written notice stating the reasons.",
+        "Summary dismissal applies where the employee acts against the interests of the company."
+      ],
+      "flags": [
+        {
+          "id": "termination.nocause",
+          "text": "Termination without cause or notice gives you little protection.",
+          "pattern": "without\\s+(notice|cause)"
+        }
+      ],
+      "text": {
+        "found": "The document lists how the employment can be ended.",
+        "missing": "The document does not say how employment can be ended. Ask about grounds and process.",
+        "whyMatters": "It decides your job security."
+      },
+      "question": "Can you state the termination in writing?"
+    },
+    {
+      "id": "arbitration_jurisdiction",
+      "title": "Arbitration and jurisdiction",
+      "severity": "medium",
+      "mustState": true,
+      "missingRank": 80,
+      "rules": [
+        {
+          "id": "arbitration_jurisdiction.r1",
+          "pattern": "\\barbitrat\\w*\\b",
+          "flags": "i",
+          "confidence": 0.85
+        },
+        {
+          "id": "arbitration_jurisdiction.r2",
+          "pattern": "\\b(exclusive\\s+jurisdiction|seat\\s+of\\s+(the\\s+)?arbitration|courts?\\s+(at|in)\\s+[A-Za-z\\[\\]_ ]{2,30}\\s+(alone|only|shall\\s+have))",
+          "flags": "i",
+          "confidence": 0.9,
+          "set": {
+            "exclusiveForum": true
+          }
+        },
+        {
+          "id": "arbitration_jurisdiction.r3",
+          "pattern": "\\bgoverned\\s+by\\b[^.]{0,40}\\blaws?\\s+of\\b|\\bsubject\\s+to\\b[^.]{0,30}\\bjurisdiction\\b",
+          "flags": "i",
+          "confidence": 0.8
+        }
+      ],
+      "exemplars": [
+        "Any dispute will be settled by arbitration and the courts of one named city alone will have jurisdiction.",
+        "Disputes arising from this agreement go to a sole arbitrator and not to a court of general choice.",
+        "This agreement is governed by the laws of India and the stated courts have exclusive jurisdiction.",
+        "The seat of arbitration is the city named in the schedule and its decision binds both sides."
+      ],
+      "text": {
+        "found": "Disputes are handled by arbitration or in the courts of a named place.",
+        "missing": "The document does not say how disputes are settled or which courts apply.",
+        "whyMatters": "A distant forum or mandatory arbitration can make it costly to pursue a claim."
+      },
+      "question": "Can you state the arbitration and jurisdiction in writing?"
+    }
+  ]
+}

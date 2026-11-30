@@ -1,0 +1,415 @@
+{
+  "schemaVersion": 1,
+  "docType": "loan",
+  "label": "Loan agreement",
+  "items": [
+    {
+      "id": "loan_terms",
+      "title": "Loan amount, tenure and EMI",
+      "severity": "high",
+      "mustState": true,
+      "missingRank": 10,
+      "rules": [
+        {
+          "id": "loan_terms.r1",
+          "pattern": "\\b(loan\\s+amount|principal|amount\\s+financed|sanctioned|product\\s+price|purchase\\s+amount)\\b[^.]{0,60}(?:Rs\\.?|INR|\\u20B9|rupees)",
+          "flags": "i",
+          "confidence": 0.9
+        },
+        {
+          "id": "loan_terms.r2",
+          "pattern": "\\b(\\d+|one|two|three|six|twelve)\\s*(equated\\s+)?(monthly\\s+)?(instal?lments|emis?)\\b|\\btenure\\b[^.]{0,40}\\b(months?|years?)\\b",
+          "flags": "i",
+          "confidence": 0.85
+        },
+        {
+          "id": "loan_terms.r3",
+          "pattern": "\\b(first\\s+emi|emi)\\b[^.]{0,60}\\b(in\\s+advance|on\\s+or\\s+before\\s+disbursal|at\\s+the\\s+time\\s+of)\\b|\\badvance\\s+emi\\b",
+          "flags": "i",
+          "confidence": 0.9,
+          "set": {
+            "emiInAdvance": true
+          }
+        }
+      ],
+      "exemplars": [
+        "The amount financed is repayable in equal monthly instalments over the stated tenure.",
+        "You will repay the loan through a fixed EMI every month until the end of the tenure.",
+        "The principal sanctioned and the number of instalments are set out in the schedule.",
+        "The purchase is converted into easy monthly instalments of an equal amount."
+      ],
+      "numbers": [
+        {
+          "key": "principal",
+          "kind": "money",
+          "pick": "first",
+          "required": false,
+          "near": "loan\\s+amount|principal|amount\\s+financed|sanctioned|product\\s+price|purchase\\s+amount"
+        },
+        {
+          "key": "tenure_months",
+          "kind": "duration",
+          "pick": "first",
+          "required": false,
+          "unit": "months",
+          "near": "tenure|instal?ments|emis?|period"
+        },
+        {
+          "key": "emi_amount",
+          "kind": "money",
+          "pick": "first",
+          "required": false,
+          "near": "emi|instal?ment"
+        }
+      ],
+      "text": {
+        "found": "The loan is{principal? {principal}}{tenure_months? over {tenure_months}}{emi_amount? with an EMI of {emi_amount}}.",
+        "missing": "The document does not state the amount, tenure and EMI together. Ask for all three in writing.",
+        "whyMatters": "These three numbers are what the true cost is calculated from."
+      },
+      "question": "Can you state the loan amount, tenure and emi in writing?"
+    },
+    {
+      "id": "apr_effective_rate",
+      "title": "Effective interest rate",
+      "severity": "high",
+      "mustState": true,
+      "missingRank": 12,
+      "rules": [
+        {
+          "id": "apr_effective_rate.r1",
+          "pattern": "\\b(rate\\s+of\\s+interest|interest\\s+rate|apr|annual\\s+percentage\\s+rate|effective\\s+(interest\\s+)?rate)\\b",
+          "flags": "i",
+          "confidence": 0.9
+        },
+        {
+          "id": "apr_effective_rate.r2",
+          "pattern": "\\bflat\\s+(rate|interest)\\b|\\b\\d+(\\.\\d+)?\\s*%\\s*flat\\b",
+          "flags": "i",
+          "confidence": 0.9,
+          "set": {
+            "rateMethod": "flat"
+          }
+        },
+        {
+          "id": "apr_effective_rate.r3",
+          "pattern": "\\b(reducing|diminishing)\\s+(balance|rate)\\b",
+          "flags": "i",
+          "confidence": 0.9,
+          "set": {
+            "rateMethod": "reducing"
+          }
+        }
+      ],
+      "exemplars": [
+        "Interest is charged at the rate stated in the schedule, calculated on the outstanding balance.",
+        "The annual percentage rate applicable to this credit is given in the key facts statement.",
+        "The stated interest rate is applied to the amount financed for the full tenure.",
+        "A fixed rate of interest per annum applies from the date of disbursal."
+      ],
+      "numbers": [
+        {
+          "key": "stated_rate_pct",
+          "kind": "percent",
+          "pick": "first",
+          "required": false,
+          "basis": "annual",
+          "near": "rate|interest|apr"
+        }
+      ],
+      "flags": [
+        {
+          "id": "apr_effective_rate.flat",
+          "text": "A flat rate is applied to the original amount, so the effective rate is much higher than it looks.",
+          "pattern": "\\bflat\\b"
+        }
+      ],
+      "text": {
+        "found": "The stated interest rate is{stated_rate_pct? {stated_rate_pct}}.",
+        "missing": "The document does not state an interest rate. Ask for the effective annual rate.",
+        "whyMatters": "The rate is the main driver of what the credit costs."
+      },
+      "question": "Can you state the effective interest rate in writing?"
+    },
+    {
+      "id": "processing_fee",
+      "title": "Processing fee",
+      "severity": "medium",
+      "mustState": true,
+      "missingRank": 20,
+      "rules": [
+        {
+          "id": "processing_fee.r1",
+          "pattern": "\\b(processing|documentation|administrative|origination)\\s+(fee|charges?)\\b",
+          "flags": "i",
+          "confidence": 0.9
+        }
+      ],
+      "exemplars": [
+        "A one-time processing fee is deducted from the amount before it is paid out to you.",
+        "The lender charges an upfront administrative fee plus applicable taxes.",
+        "Documentation charges are payable at the time of sanction.",
+        "A fee of a stated percentage of the amount is collected for processing the application."
+      ],
+      "numbers": [
+        {
+          "key": "processing_fee_amount",
+          "kind": "money",
+          "pick": "first",
+          "required": false,
+          "near": "processing|documentation|administrative|origination"
+        },
+        {
+          "key": "processing_fee_pct",
+          "kind": "percent",
+          "pick": "first",
+          "required": false,
+          "near": "processing|documentation|administrative|origination"
+        },
+        {
+          "key": "fee_gst_pct",
+          "kind": "percent",
+          "pick": "first",
+          "required": false,
+          "near": "gst|tax"
+        }
+      ],
+      "text": {
+        "found": "A processing fee applies{processing_fee_amount? of {processing_fee_amount}}{processing_fee_pct? of {processing_fee_pct}}.",
+        "missing": "The document does not state a processing fee. Ask whether any upfront charge applies.",
+        "whyMatters": "Upfront fees raise the real cost of borrowing."
+      },
+      "question": "Can you state the processing fee in writing?"
+    },
+    {
+      "id": "prepayment_foreclosure",
+      "title": "Prepayment and foreclosure",
+      "severity": "high",
+      "mustState": true,
+      "missingRank": 25,
+      "rules": [
+        {
+          "id": "prepayment_foreclosure.r1",
+          "pattern": "\\b(pre[- ]?payment|foreclos\\w*|pre[- ]?closure|part[- ]?payment)\\b",
+          "flags": "i",
+          "confidence": 0.9
+        }
+      ],
+      "exemplars": [
+        "If you close the loan before the tenure ends, a charge on the outstanding principal applies.",
+        "Foreclosure of the account attracts a fee calculated as a percentage of the balance.",
+        "Prepayment is permitted after a minimum number of instalments on payment of a charge.",
+        "Early closure of the credit facility is subject to the charges in the schedule."
+      ],
+      "numbers": [
+        {
+          "key": "prepayment_pct",
+          "kind": "percent",
+          "pick": "first",
+          "required": false,
+          "near": "pre[- ]?payment|foreclos|pre[- ]?closure|part[- ]?payment"
+        }
+      ],
+      "flags": [
+        {
+          "id": "prepayment_foreclosure.high",
+          "text": "A foreclosure charge of 4 percent or more makes early repayment costly.",
+          "when": {
+            "key": "prepayment_pct",
+            "op": ">=",
+            "value": 4
+          }
+        }
+      ],
+      "text": {
+        "found": "Closing early has a charge{prepayment_pct? of {prepayment_pct} of the outstanding amount}.",
+        "missing": "The document does not state the cost of repaying early. Ask about prepayment and foreclosure charges.",
+        "whyMatters": "It decides whether you can save interest by paying off early."
+      },
+      "question": "Can you state the prepayment and foreclosure in writing?"
+    },
+    {
+      "id": "late_fee",
+      "title": "Late fee",
+      "severity": "medium",
+      "mustState": true,
+      "missingRank": 45,
+      "rules": [
+        {
+          "id": "late_fee.r1",
+          "pattern": "\\b(late|delay\\w*)\\s+(payment\\s+)?(fee|charge|penalt\\w*)\\b",
+          "flags": "i",
+          "confidence": 0.9
+        },
+        {
+          "id": "late_fee.r2",
+          "pattern": "\\blate\\b[^.]{0,40}\\b(payment|instal?lment|rent|emi)\\b[^.]{0,60}\\b(charge|fee|penalt\\w*|interest)\\b",
+          "flags": "i",
+          "confidence": 0.85
+        }
+      ],
+      "exemplars": [
+        "A late payment fee applies if any instalment is not paid by its due date.",
+        "Delayed payments attract a charge for each day or month of delay.",
+        "If the amount is paid after the due date, a penalty fee will be added to the bill.",
+        "The borrower will pay a fixed charge on every overdue instalment."
+      ],
+      "numbers": [
+        {
+          "key": "late_fee_amount",
+          "kind": "money",
+          "pick": "first",
+          "required": false,
+          "near": "late|delay|overdue"
+        },
+        {
+          "key": "late_fee_pct",
+          "kind": "percent",
+          "pick": "first",
+          "required": false,
+          "near": "late|delay|overdue"
+        }
+      ],
+      "text": {
+        "found": "A late fee applies{late_fee_amount? of {late_fee_amount}}{late_fee_pct? at {late_fee_pct}}.",
+        "missing": "The document does not state a late fee. Ask what happens if a payment is late.",
+        "whyMatters": "Late fees add to the real cost if a payment slips."
+      },
+      "question": "Can you state the late fee in writing?"
+    },
+    {
+      "id": "penal_interest",
+      "title": "Penal interest",
+      "severity": "high",
+      "mustState": true,
+      "missingRank": 40,
+      "rules": [
+        {
+          "id": "penal_interest.r1",
+          "pattern": "\\bpenal\\s+(interest|charges?)\\b|\\boverdue\\s+interest\\b|\\bdefault\\s+interest\\b",
+          "flags": "i",
+          "confidence": 0.9
+        }
+      ],
+      "exemplars": [
+        "Additional interest is charged on overdue amounts from the due date until they are paid.",
+        "A higher rate applies to any amount that remains unpaid after its due date.",
+        "Penal charges are levied on defaults in addition to the normal interest.",
+        "Interest on delayed payments is charged at a rate above the contractual rate."
+      ],
+      "numbers": [
+        {
+          "key": "penal_rate_pct",
+          "kind": "percent",
+          "pick": "first",
+          "required": false,
+          "near": "penal|overdue|default|delayed"
+        }
+      ],
+      "text": {
+        "found": "Penal interest applies on overdue amounts{penal_rate_pct? at {penal_rate_pct}}.",
+        "missing": "The document does not state penal interest. Ask what an overdue amount costs.",
+        "whyMatters": "Penal rates can be far above the normal rate."
+      },
+      "question": "Can you state the penal interest in writing?"
+    },
+    {
+      "id": "bundled_insurance",
+      "title": "Bundled insurance",
+      "severity": "medium",
+      "mustState": false,
+      "missingRank": 60,
+      "kind": "riskOnly",
+      "rules": [
+        {
+          "id": "bundled_insurance.r1",
+          "pattern": "\\binsurance\\b[^.]{0,80}\\b(premium|bundled|mandatory|compulsory|opt|financed)\\b|\\b(credit\\s+shield|credit\\s+protect\\w*)\\b",
+          "flags": "i",
+          "confidence": 0.85
+        }
+      ],
+      "exemplars": [
+        "An insurance premium is added to the loan and paid from the amount sanctioned.",
+        "Credit life cover is bundled with this credit and its premium is financed.",
+        "The borrower must take the insurance policy offered along with this facility.",
+        "A protection plan premium is collected together with the first instalment."
+      ],
+      "numbers": [
+        {
+          "key": "insurance_premium_amount",
+          "kind": "money",
+          "pick": "first",
+          "required": false,
+          "near": "insurance|premium|cover|protect"
+        }
+      ],
+      "flags": [
+        {
+          "id": "bundled_insurance.mandatory",
+          "text": "Insurance described as mandatory or bundled may be an optional product sold with the credit.",
+          "pattern": "\\b(mandatory|compulsory|bundled|must\\s+take)\\b"
+        }
+      ],
+      "text": {
+        "found": "An insurance premium is bundled{insurance_premium_amount? at {insurance_premium_amount}}.",
+        "missing": "The document does not state the bundled insurance. Ask for it in writing before you sign.",
+        "whyMatters": "A bundled premium raises the cost and may be optional."
+      },
+      "question": "Can you state the bundled insurance in writing?"
+    },
+    {
+      "id": "auto_debit",
+      "title": "Auto-debit",
+      "severity": "medium",
+      "mustState": true,
+      "missingRank": 50,
+      "rules": [
+        {
+          "id": "auto_debit.r1",
+          "pattern": "\\b(auto[- ]?debit|nach|ecs|standing\\s+instruction|e-?mandate|post[- ]?dated\\s+cheques?)\\b",
+          "flags": "i",
+          "confidence": 0.9
+        }
+      ],
+      "exemplars": [
+        "Instalments are collected automatically from your bank account on the due date.",
+        "You authorise a standing instruction for the monthly payment.",
+        "An electronic mandate allows the lender to debit the amount when it falls due.",
+        "Post-dated cheques or a mandate must be given for every instalment."
+      ],
+      "text": {
+        "found": "Payments are collected by auto-debit or mandate.",
+        "missing": "The document does not say how payments are collected. Ask whether an auto-debit mandate is required.",
+        "whyMatters": "A mandate lets the lender take money without a fresh approval."
+      },
+      "question": "Can you state the auto-debit in writing?"
+    },
+    {
+      "id": "kfs_provided",
+      "title": "Key facts statement",
+      "severity": "medium",
+      "mustState": true,
+      "missingRank": 70,
+      "rules": [
+        {
+          "id": "kfs_provided.r1",
+          "pattern": "\\bkey\\s+fact\\w*\\s+(statement|sheet)\\b|\\bkfs\\b",
+          "flags": "i",
+          "confidence": 0.9
+        }
+      ],
+      "exemplars": [
+        "A key facts statement summarising the cost of the loan is provided to the borrower.",
+        "The lender has handed over a one-page statement of the main terms before disbursal.",
+        "Annual percentage rate and all fees are listed in the key facts statement.",
+        "The borrower acknowledges receipt of the key fact statement for this loan."
+      ],
+      "text": {
+        "found": "A key facts statement is mentioned.",
+        "missing": "The document does not mention a key facts statement. Ask for one that lists the full cost.",
+        "whyMatters": "It shows all costs in one place."
+      },
+      "question": "Can you state the key facts statement in writing?"
+    }
+  ]
+}

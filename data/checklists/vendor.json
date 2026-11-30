@@ -1,0 +1,606 @@
+{
+  "schemaVersion": 1,
+  "docType": "vendor",
+  "label": "Vendor / freelance service contract",
+  "items": [
+    {
+      "id": "term_and_start",
+      "title": "Start date and term",
+      "severity": "low",
+      "mustState": false,
+      "missingRank": 90,
+      "rules": [
+        {
+          "id": "term_and_start.r1",
+          "pattern": "\\b(shall\\s+)?commenc\\w*\\b[^.]{0,60}\\b(on|from)\\b|\\bwith\\s+effect\\s+from\\b|\\beffective\\s+date\\b",
+          "flags": "i",
+          "confidence": 0.85
+        },
+        {
+          "id": "term_and_start.r2",
+          "pattern": "\\bfor\\s+a\\s+(term|period)\\s+of\\b|\\bvalid\\s+for\\b|\\bterm\\s+of\\s+(\\d+|one|two|three|five)\\b",
+          "flags": "i",
+          "confidence": 0.8
+        }
+      ],
+      "exemplars": [
+        "This agreement starts on the date written above and continues for the stated term.",
+        "The arrangement takes effect from the commencement date and runs for a fixed period.",
+        "The contract is valid for a period of twelve months from the date it is signed.",
+        "The term begins on the effective date and ends on the date given in the schedule."
+      ],
+      "numbers": [
+        {
+          "key": "start_date",
+          "kind": "date",
+          "pick": "first",
+          "required": false,
+          "near": "commenc|with effect|effective date|starts?\\b"
+        },
+        {
+          "key": "term_months",
+          "kind": "duration",
+          "pick": "first",
+          "required": false,
+          "unit": "months",
+          "near": "term|period|valid"
+        }
+      ],
+      "text": {
+        "found": "The document gives a start date and term{term_months? of {term_months}}.",
+        "missing": "The document does not state a start date or term.",
+        "whyMatters": "The start date and term decide when your rights and duties begin and end."
+      }
+    },
+    {
+      "id": "auto_renewal",
+      "title": "Auto-renewal",
+      "severity": "high",
+      "mustState": true,
+      "missingRank": 40,
+      "rules": [
+        {
+          "id": "auto_renewal.r1",
+          "pattern": "\\bauto(matic(ally)?)?[- ]?renew\\w*\\b",
+          "flags": "i",
+          "confidence": 0.95,
+          "set": {
+            "autoRenew": true
+          }
+        },
+        {
+          "id": "auto_renewal.r2",
+          "pattern": "\\b(renew\\w*|extend\\w*)\\b[^.]{0,60}\\b(unless|until)\\b[^.]{0,60}\\bnotice\\b",
+          "flags": "i",
+          "confidence": 0.9,
+          "set": {
+            "autoRenew": true
+          }
+        },
+        {
+          "id": "auto_renewal.r3",
+          "pattern": "\\bsuccessive\\b[^.]{0,40}\\b(terms?|periods?)\\b",
+          "flags": "i",
+          "confidence": 0.8,
+          "set": {
+            "autoRenew": true
+          }
+        }
+      ],
+      "exemplars": [
+        "The agreement renews automatically for another term unless you cancel before the notice date.",
+        "Unless either side gives written notice in time, the subscription continues for a further period.",
+        "On expiry this contract extends itself for successive terms of equal length.",
+        "To stop the renewal you must send notice before the end of the current term."
+      ],
+      "numbers": [
+        {
+          "key": "notice_window",
+          "kind": "duration",
+          "pick": "first",
+          "required": false,
+          "unit": "months",
+          "near": "notice|prior|before"
+        },
+        {
+          "key": "renewal_period_months",
+          "kind": "duration",
+          "pick": "first",
+          "required": false,
+          "unit": "months",
+          "near": "renew|successive|further|extend"
+        },
+        {
+          "key": "renewal_fee_amount",
+          "kind": "money",
+          "pick": "first",
+          "required": false,
+          "near": "renew|fee|charge|subscription"
+        }
+      ],
+      "flags": [
+        {
+          "id": "auto_renewal.auto",
+          "text": "Automatic renewal means missing the notice window can commit you to another term.",
+          "pattern": "\\bauto(matic(ally)?)?[- ]?renew"
+        }
+      ],
+      "text": {
+        "found": "The agreement renews automatically{notice_window? unless cancelled {notice_window} before the end}{renewal_fee_amount?; the renewal fee is {renewal_fee_amount}}.",
+        "missing": "The document does not say whether it renews automatically. Ask what happens when the term ends.",
+        "whyMatters": "An automatic renewal can lock you in again if you miss the cancellation window."
+      },
+      "question": "Can you state the auto-renewal in writing?"
+    },
+    {
+      "id": "scope_deliverables",
+      "title": "Scope and deliverables",
+      "severity": "high",
+      "mustState": true,
+      "missingRank": 10,
+      "rules": [
+        {
+          "id": "scope_deliverables.r1",
+          "pattern": "\\b(scope\\s+of\\s+(work|services)|deliverables?|statement\\s+of\\s+work)\\b",
+          "flags": "i",
+          "confidence": 0.9
+        }
+      ],
+      "exemplars": [
+        "The vendor will provide the services and deliverables described in the attached statement of work.",
+        "The scope of work covers only the tasks that are listed in the schedule.",
+        "Deliverables include the items named below and nothing else unless agreed in writing.",
+        "The services to be performed are set out in the project description."
+      ],
+      "text": {
+        "found": "The document describes the scope and deliverables.",
+        "missing": "The document does not define scope or deliverables. Ask for a written list of what will be delivered.",
+        "whyMatters": "Without scope, disputes about what was promised are hard to settle."
+      },
+      "question": "Can you state the scope and deliverables in writing?"
+    },
+    {
+      "id": "milestones_timelines",
+      "title": "Milestones and timelines",
+      "severity": "medium",
+      "mustState": true,
+      "missingRank": 20,
+      "rules": [
+        {
+          "id": "milestones_timelines.r1",
+          "pattern": "\\b(milestones?|timeline|delivery\\s+date|deadline|schedule)\\b[^.]{0,60}\\b(days?|weeks?|months?|date)\\b",
+          "flags": "i",
+          "confidence": 0.85
+        },
+        {
+          "id": "milestones_timelines.r2",
+          "pattern": "\\bmilestones?\\b",
+          "flags": "i",
+          "confidence": 0.85
+        }
+      ],
+      "exemplars": [
+        "Work will be delivered in stages, each due on the date shown in the project plan.",
+        "The vendor shall complete each milestone within the number of days stated.",
+        "The final delivery date is fixed in the schedule and delays must be reported at once.",
+        "Timelines for the project are set by the milestones listed below."
+      ],
+      "text": {
+        "found": "Milestones or timelines are stated.",
+        "missing": "The document does not give milestones or timelines. Ask for dates.",
+        "whyMatters": "Dates tell you when to expect work and when to pay."
+      },
+      "question": "Can you state the milestones and timelines in writing?"
+    },
+    {
+      "id": "acceptance_criteria",
+      "title": "Acceptance criteria",
+      "severity": "medium",
+      "mustState": true,
+      "missingRank": 25,
+      "rules": [
+        {
+          "id": "acceptance_criteria.r1",
+          "pattern": "\\baccept\\w*\\b[^.]{0,80}\\b(criteria|testing|review|deemed|deliverables?)\\b",
+          "flags": "i",
+          "confidence": 0.9
+        },
+        {
+          "id": "acceptance_criteria.r2",
+          "pattern": "\\bdeemed\\s+(accepted|approved)\\b",
+          "flags": "i",
+          "confidence": 0.9
+        }
+      ],
+      "exemplars": [
+        "The client has a set number of days to review the work and either accept it or report defects.",
+        "Work is deemed accepted if no written objection is raised within the review period.",
+        "Acceptance depends on the deliverables meeting the criteria written in the specification.",
+        "Payment for a stage is due once the stage has been formally accepted."
+      ],
+      "flags": [
+        {
+          "id": "acceptance_criteria.deemed",
+          "text": "Deemed acceptance means silence counts as approval.",
+          "pattern": "\\bdeemed\\s+(accepted|approved)\\b"
+        }
+      ],
+      "text": {
+        "found": "The document says how work is accepted.",
+        "missing": "The document does not say how work is accepted. Ask how and when approval happens.",
+        "whyMatters": "Acceptance usually triggers payment and ends the right to complain."
+      },
+      "question": "Can you state the acceptance criteria in writing?"
+    },
+    {
+      "id": "payment_schedule",
+      "title": "Payment schedule",
+      "severity": "high",
+      "mustState": true,
+      "missingRank": 15,
+      "rules": [
+        {
+          "id": "payment_schedule.r1",
+          "pattern": "\\b(fees?|invoice|payment|consideration|charges)\\b[^.]{0,80}(?:Rs\\.?|INR|\\u20B9|rupees)",
+          "flags": "i",
+          "confidence": 0.9
+        },
+        {
+          "id": "payment_schedule.r2",
+          "pattern": "\\b(invoice\\w*|payable)\\b[^.]{0,60}\\b(within|net)\\b[^.]{0,20}\\b(\\d+)\\s*days?\\b",
+          "flags": "i",
+          "confidence": 0.9
+        }
+      ],
+      "exemplars": [
+        "Invoices are payable within a stated number of days from the date they are received.",
+        "The fee is paid in instalments tied to the milestones in the schedule.",
+        "An advance is due at the start and the balance on completion of the work.",
+        "Payment terms and amounts are set out in the commercial annexure."
+      ],
+      "numbers": [
+        {
+          "key": "contract_value",
+          "kind": "money",
+          "pick": "first",
+          "required": false,
+          "near": "total|contract|fee|consideration|value"
+        },
+        {
+          "key": "payment_days",
+          "kind": "duration",
+          "pick": "first",
+          "required": false,
+          "near": "within|net|invoice|payable"
+        }
+      ],
+      "text": {
+        "found": "The document sets a payment schedule{payment_days? with payment due within {payment_days}}.",
+        "missing": "The document does not state when and how much is paid. Ask for the payment schedule.",
+        "whyMatters": "Payment terms decide your cash flow or your cost."
+      },
+      "question": "Can you state the payment schedule in writing?"
+    },
+    {
+      "id": "late_payment",
+      "title": "Late payment terms",
+      "severity": "medium",
+      "mustState": true,
+      "missingRank": 45,
+      "rules": [
+        {
+          "id": "late_payment.r1",
+          "pattern": "\\b(late|delay\\w*|overdue)\\b[^.]{0,60}\\b(payment|invoice)s?\\b[^.]{0,60}\\b(interest|charge|fee|penalt\\w*)\\b",
+          "flags": "i",
+          "confidence": 0.9
+        },
+        {
+          "id": "late_payment.r2",
+          "pattern": "\\binterest\\b[^.]{0,40}\\b(overdue|unpaid|late)\\b",
+          "flags": "i",
+          "confidence": 0.85
+        }
+      ],
+      "exemplars": [
+        "Overdue invoices attract interest at the rate stated until the amount is paid.",
+        "A charge is added to any payment that is not made by its due date.",
+        "Late payment will lead to a penalty on the outstanding invoice.",
+        "Interest accrues on unpaid sums from the day after they fall due."
+      ],
+      "numbers": [
+        {
+          "key": "late_interest_pct",
+          "kind": "percent",
+          "pick": "first",
+          "required": false,
+          "near": "interest|late|overdue|delay"
+        }
+      ],
+      "text": {
+        "found": "Late payment has a cost{late_interest_pct? of {late_interest_pct}}.",
+        "missing": "The document does not say what happens if payment is late.",
+        "whyMatters": "It tells you what delays cost or earn."
+      },
+      "question": "Can you state the late payment terms in writing?"
+    },
+    {
+      "id": "change_requests",
+      "title": "Change requests",
+      "severity": "medium",
+      "mustState": true,
+      "missingRank": 50,
+      "rules": [
+        {
+          "id": "change_requests.r1",
+          "pattern": "\\b(change\\s+(request|order)s?|variations?|scope\\s+change)\\b",
+          "flags": "i",
+          "confidence": 0.9
+        },
+        {
+          "id": "change_requests.r2",
+          "pattern": "\\b(additional|extra)\\s+work\\b[^.]{0,60}\\b(charged|fee|agreed|written)\\b",
+          "flags": "i",
+          "confidence": 0.85
+        }
+      ],
+      "exemplars": [
+        "Any change to the scope must be agreed in writing and may change the fee and the schedule.",
+        "Extra work requested by the client is charged separately at the agreed rate.",
+        "A change order is needed before the vendor starts work that is outside the original scope.",
+        "Variations to the project are priced and approved before they are carried out."
+      ],
+      "text": {
+        "found": "The document sets a process for changes.",
+        "missing": "The document does not say how changes to scope are handled. Ask how extra work is priced.",
+        "whyMatters": "Uncontrolled changes are a common source of cost overruns."
+      },
+      "question": "Can you state the change requests in writing?"
+    },
+    {
+      "id": "exclusions",
+      "title": "Exclusions",
+      "severity": "medium",
+      "mustState": true,
+      "missingRank": 55,
+      "rules": [
+        {
+          "id": "exclusions.r1",
+          "pattern": "\\b(exclusions?|excluded|out\\s+of\\s+scope|does\\s+not\\s+include|not\\s+included)\\b",
+          "flags": "i",
+          "confidence": 0.9
+        }
+      ],
+      "exemplars": [
+        "The following items are not included in the fee and would be charged separately.",
+        "Anything not listed in the scope is out of scope and needs a separate agreement.",
+        "Third-party costs and travel expenses are excluded from the price.",
+        "The service does not include hosting, licences or ongoing support unless stated."
+      ],
+      "text": {
+        "found": "The document lists exclusions.",
+        "missing": "The document does not list exclusions. Ask what is not included in the price.",
+        "whyMatters": "Excluded items are where surprise charges come from."
+      },
+      "question": "Can you state the exclusions in writing?"
+    },
+    {
+      "id": "ip_deliverables",
+      "title": "Ownership of deliverables",
+      "severity": "high",
+      "mustState": true,
+      "missingRank": 30,
+      "rules": [
+        {
+          "id": "ip_deliverables.r1",
+          "pattern": "\\b(intellectual\\s+property|ownership|copyright|rights?)\\b[^.]{0,80}\\b(deliverables?|work\\s+product|work\\s+created)\\b",
+          "flags": "i",
+          "confidence": 0.9
+        },
+        {
+          "id": "ip_deliverables.r2",
+          "pattern": "\\b(assign\\w*|transfer\\w*|licen[cs]e)\\b[^.]{0,60}\\b(intellectual\\s+property|copyright|deliverables?)\\b",
+          "flags": "i",
+          "confidence": 0.85
+        }
+      ],
+      "exemplars": [
+        "Ownership of the deliverables passes to the client only after full payment is received.",
+        "The vendor keeps the rights in its tools and grants the client a licence to use the output.",
+        "All work product created under this contract belongs to the client on creation.",
+        "Copyright in the final deliverables is assigned to the customer once paid for."
+      ],
+      "flags": [
+        {
+          "id": "ip_deliverables.retain",
+          "text": "If the vendor keeps ownership, you may only hold a licence to what you paid for.",
+          "pattern": "\\b(retains?|keeps?|remains?)\\b[^.]{0,40}\\b(ownership|rights|copyright)\\b"
+        }
+      ],
+      "text": {
+        "found": "The document says who owns the deliverables.",
+        "missing": "The document does not say who owns the deliverables. Ask for ownership in writing.",
+        "whyMatters": "Ownership decides what you may reuse or sell."
+      },
+      "question": "Can you state the ownership of deliverables in writing?"
+    },
+    {
+      "id": "termination_kill_fee",
+      "title": "Termination and kill fee",
+      "severity": "high",
+      "mustState": true,
+      "missingRank": 35,
+      "rules": [
+        {
+          "id": "termination_kill_fee.r1",
+          "pattern": "\\b(terminat\\w*|cancel\\w*)\\b[^.]{0,80}\\b(fee|charges?|notice|payable|compensat\\w*|kill)\\b",
+          "flags": "i",
+          "confidence": 0.9
+        },
+        {
+          "id": "termination_kill_fee.r2",
+          "pattern": "\\bkill\\s+fee\\b",
+          "flags": "i",
+          "confidence": 0.95
+        }
+      ],
+      "exemplars": [
+        "Either side may end the contract on written notice and the client pays for work done so far.",
+        "If the client cancels, a percentage of the remaining fee is payable to the vendor.",
+        "A cancellation charge applies when the project is stopped after work has started.",
+        "On termination the vendor will hand over completed work against payment of the dues."
+      ],
+      "numbers": [
+        {
+          "key": "kill_fee_pct",
+          "kind": "percent",
+          "pick": "first",
+          "required": false,
+          "near": "terminat|cancel|kill"
+        },
+        {
+          "key": "kill_fee_amount",
+          "kind": "money",
+          "pick": "first",
+          "required": false,
+          "near": "terminat|cancel|kill"
+        }
+      ],
+      "text": {
+        "found": "The document sets terms for ending the contract{kill_fee_pct? with a charge of {kill_fee_pct}}{kill_fee_amount? of {kill_fee_amount}}.",
+        "missing": "The document does not say how the contract can be ended or what that costs. Ask for the exit terms.",
+        "whyMatters": "It decides what stopping the work costs you."
+      },
+      "question": "Can you state the termination and kill fee in writing?"
+    },
+    {
+      "id": "liability_cap",
+      "title": "Liability cap",
+      "severity": "high",
+      "mustState": true,
+      "missingRank": 60,
+      "rules": [
+        {
+          "id": "liability_cap.r1",
+          "pattern": "\\b(liabilit\\w*)\\b[^.]{0,80}\\b(limited|capped|shall\\s+not\\s+exceed|restricted)\\b",
+          "flags": "i",
+          "confidence": 0.9
+        },
+        {
+          "id": "liability_cap.r2",
+          "pattern": "\\b(shall\\s+not\\s+be\\s+liable|no\\s+liability|excludes?\\s+(all\\s+)?liability)\\b",
+          "flags": "i",
+          "confidence": 0.85
+        },
+        {
+          "id": "liability_cap.r3",
+          "pattern": "\\b(aggregate|total)\\s+liability\\b",
+          "flags": "i",
+          "confidence": 0.85
+        }
+      ],
+      "exemplars": [
+        "Our total liability under this agreement is limited to the fees you paid in the last twelve months.",
+        "Neither party will be liable for indirect or consequential loss of any kind.",
+        "The provider shall not be liable for any damages beyond the amount paid for the service.",
+        "In no event will the aggregate liability of the company exceed the stated amount."
+      ],
+      "numbers": [
+        {
+          "key": "liability_cap_amount",
+          "kind": "money",
+          "pick": "first",
+          "required": false,
+          "near": "liabilit|exceed|limited"
+        }
+      ],
+      "flags": [
+        {
+          "id": "liability_cap.excl",
+          "text": "A broad exclusion of liability limits what you can recover if something goes wrong.",
+          "pattern": "\\b(shall\\s+not\\s+be\\s+liable|no\\s+liability|excludes?\\s+(all\\s+)?liability)\\b"
+        }
+      ],
+      "text": {
+        "found": "Liability is limited or excluded{liability_cap_amount? up to {liability_cap_amount}}.",
+        "missing": "The document does not state any limit on liability. Ask whether either side is capped.",
+        "whyMatters": "A cap decides how much you can recover if the other side causes a loss."
+      },
+      "question": "Can you state the liability cap in writing?"
+    },
+    {
+      "id": "confidentiality",
+      "title": "Confidentiality",
+      "severity": "medium",
+      "mustState": true,
+      "missingRank": 65,
+      "rules": [
+        {
+          "id": "confidentiality.r1",
+          "pattern": "\\bconfidential\\w*\\b",
+          "flags": "i",
+          "confidence": 0.85
+        },
+        {
+          "id": "confidentiality.r2",
+          "pattern": "\\b(shall|will)\\s+not\\s+(disclose|divulge|reveal)\\b",
+          "flags": "i",
+          "confidence": 0.85
+        }
+      ],
+      "exemplars": [
+        "Each side will keep the other's confidential information secret and use it only for this purpose.",
+        "The recipient shall not disclose proprietary information to any third party.",
+        "Confidential material must be protected with the same care as one's own secrets.",
+        "These duties of secrecy continue after the agreement ends."
+      ],
+      "text": {
+        "found": "The document sets confidentiality duties.",
+        "missing": "The document has no confidentiality clause. Ask whether your information is protected.",
+        "whyMatters": "Without it, what you share may be used freely."
+      },
+      "question": "Can you state the confidentiality in writing?"
+    },
+    {
+      "id": "arbitration_jurisdiction",
+      "title": "Arbitration and jurisdiction",
+      "severity": "medium",
+      "mustState": true,
+      "missingRank": 70,
+      "rules": [
+        {
+          "id": "arbitration_jurisdiction.r1",
+          "pattern": "\\barbitrat\\w*\\b",
+          "flags": "i",
+          "confidence": 0.85
+        },
+        {
+          "id": "arbitration_jurisdiction.r2",
+          "pattern": "\\b(exclusive\\s+jurisdiction|seat\\s+of\\s+(the\\s+)?arbitration|courts?\\s+(at|in)\\s+[A-Za-z\\[\\]_ ]{2,30}\\s+(alone|only|shall\\s+have))",
+          "flags": "i",
+          "confidence": 0.9,
+          "set": {
+            "exclusiveForum": true
+          }
+        },
+        {
+          "id": "arbitration_jurisdiction.r3",
+          "pattern": "\\bgoverned\\s+by\\b[^.]{0,40}\\blaws?\\s+of\\b|\\bsubject\\s+to\\b[^.]{0,30}\\bjurisdiction\\b",
+          "flags": "i",
+          "confidence": 0.8
+        }
+      ],
+      "exemplars": [
+        "Any dispute will be settled by arbitration and the courts of one named city alone will have jurisdiction.",
+        "Disputes arising from this agreement go to a sole arbitrator and not to a court of general choice.",
+        "This agreement is governed by the laws of India and the stated courts have exclusive jurisdiction.",
+        "The seat of arbitration is the city named in the schedule and its decision binds both sides."
+      ],
+      "text": {
+        "found": "Disputes are handled by arbitration or in the courts of a named place.",
+        "missing": "The document does not say how disputes are settled or which courts apply.",
+        "whyMatters": "A distant forum or mandatory arbitration can make it costly to pursue a claim."
+      },
+      "question": "Can you state the arbitration and jurisdiction in writing?"
+    }
+  ]
+}

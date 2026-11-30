@@ -1,0 +1,377 @@
+{
+  "schemaVersion": 1,
+  "docType": "insurance",
+  "label": "Insurance policy",
+  "items": [
+    {
+      "id": "sum_insured",
+      "title": "Sum insured",
+      "severity": "high",
+      "mustState": true,
+      "missingRank": 10,
+      "rules": [
+        {
+          "id": "sum_insured.r1",
+          "pattern": "\\bsum\\s+insured\\b[^.]{0,60}(?:Rs\\.?|INR|\\u20B9|rupees)",
+          "flags": "i",
+          "confidence": 0.9
+        },
+        {
+          "id": "sum_insured.r2",
+          "pattern": "\\bsum\\s+insured\\b|\\bcover(age)?\\s+(amount|limit)\\b",
+          "flags": "i",
+          "confidence": 0.85
+        }
+      ],
+      "exemplars": [
+        "The maximum amount we will pay in a policy year is the sum insured shown in the schedule.",
+        "Cover is limited to the sum insured chosen at the time of purchase.",
+        "The insured amount is the upper limit of the insurer's liability for all claims.",
+        "Your coverage amount is stated in the policy schedule."
+      ],
+      "numbers": [
+        {
+          "key": "sum_insured_amount",
+          "kind": "money",
+          "pick": "first",
+          "required": false,
+          "near": "sum\\s+insured|cover|insured"
+        }
+      ],
+      "text": {
+        "found": "The sum insured is{sum_insured_amount? {sum_insured_amount}}.",
+        "missing": "The document does not state the sum insured. Ask for the coverage limit.",
+        "whyMatters": "It is the most the policy will ever pay."
+      },
+      "question": "Can you state the sum insured in writing?"
+    },
+    {
+      "id": "exclusions",
+      "title": "Exclusions",
+      "severity": "high",
+      "mustState": true,
+      "missingRank": 15,
+      "rules": [
+        {
+          "id": "exclusions.r1",
+          "pattern": "\\bexclusions?\\b|\\bnot\\s+covered\\b|\\bshall\\s+not\\s+be\\s+liable\\s+to\\s+pay\\b|\\bwe\\s+will\\s+not\\s+pay\\b",
+          "flags": "i",
+          "confidence": 0.9
+        }
+      ],
+      "exemplars": [
+        "The policy does not pay for losses arising from the causes listed in this section.",
+        "Claims related to the conditions named below are not covered.",
+        "The insurer will not be liable for any expense that falls under the exclusions.",
+        "Pre-existing conditions and certain treatments are excluded from cover."
+      ],
+      "flags": [
+        {
+          "id": "exclusions.preex",
+          "text": "Exclusion of pre-existing conditions can remove cover for the reason you bought the policy.",
+          "pattern": "pre[- ]?existing"
+        }
+      ],
+      "text": {
+        "found": "The policy lists exclusions.",
+        "missing": "The document does not list exclusions. Ask what the policy does not cover.",
+        "whyMatters": "Exclusions decide which claims are rejected."
+      },
+      "question": "Can you state the exclusions in writing?"
+    },
+    {
+      "id": "waiting_period",
+      "title": "Waiting period",
+      "severity": "high",
+      "mustState": true,
+      "missingRank": 20,
+      "rules": [
+        {
+          "id": "waiting_period.r1",
+          "pattern": "\\bwaiting\\s+period\\b",
+          "flags": "i",
+          "confidence": 0.95
+        },
+        {
+          "id": "waiting_period.r2",
+          "pattern": "\\b(no\\s+claim|claims?)\\b[^.]{0,60}\\b(first|initial)\\s+(\\d+|thirty|ninety)\\s*(days?|months?|years?)\\b",
+          "flags": "i",
+          "confidence": 0.85
+        }
+      ],
+      "exemplars": [
+        "Claims for certain illnesses are accepted only after the stated waiting period has passed.",
+        "Cover for specified conditions starts after an initial period from the policy start date.",
+        "No claim is payable for the named treatments during the first months of the policy.",
+        "A waiting period applies before pre-existing conditions are covered."
+      ],
+      "numbers": [
+        {
+          "key": "waiting_months",
+          "kind": "duration",
+          "pick": "first",
+          "required": false,
+          "unit": "months",
+          "near": "waiting|first|initial"
+        }
+      ],
+      "flags": [
+        {
+          "id": "waiting_period.long",
+          "text": "A waiting period of 24 months or more delays cover for the conditions you may care most about.",
+          "when": {
+            "key": "waiting_months",
+            "op": ">=",
+            "value": 24
+          }
+        }
+      ],
+      "text": {
+        "found": "A waiting period applies{waiting_months? of {waiting_months}}.",
+        "missing": "The document does not state a waiting period. Ask when cover starts for each condition.",
+        "whyMatters": "It decides when you can first claim."
+      },
+      "question": "Can you state the waiting period in writing?"
+    },
+    {
+      "id": "co_pay",
+      "title": "Co-payment",
+      "severity": "high",
+      "mustState": true,
+      "missingRank": 25,
+      "rules": [
+        {
+          "id": "co_pay.r1",
+          "pattern": "\\bco[- ]?pay(ment)?\\b|\\bco[- ]?insurance\\b",
+          "flags": "i",
+          "confidence": 0.95
+        },
+        {
+          "id": "co_pay.r2",
+          "pattern": "\\b(insured|you)\\s+(shall|will|must)\\s+bear\\b[^.]{0,40}\\b\\d+(\\.\\d+)?\\s*%",
+          "flags": "i",
+          "confidence": 0.85
+        }
+      ],
+      "exemplars": [
+        "You pay a fixed share of every admissible claim and the insurer pays the rest.",
+        "A percentage of each claim amount is borne by the policyholder.",
+        "Co-payment applies on all claims, and the insurer settles the balance.",
+        "The insured contributes a stated portion of every claim from their own pocket."
+      ],
+      "numbers": [
+        {
+          "key": "copay_pct",
+          "kind": "percent",
+          "pick": "first",
+          "required": false,
+          "near": "co[- ]?pay|co[- ]?insurance|bear|share|contribut"
+        }
+      ],
+      "flags": [
+        {
+          "id": "co_pay.high",
+          "text": "A co-payment of 20 percent or more leaves you with a large share of every claim.",
+          "when": {
+            "key": "copay_pct",
+            "op": ">=",
+            "value": 20
+          }
+        }
+      ],
+      "text": {
+        "found": "You share part of each claim{copay_pct? ({copay_pct} co-payment)}.",
+        "missing": "The document does not mention co-payment. Ask what share of a claim you must pay.",
+        "whyMatters": "It sets how much of each claim you pay yourself."
+      },
+      "question": "Can you state the co-payment in writing?"
+    },
+    {
+      "id": "sub_limits",
+      "title": "Sub-limits",
+      "severity": "high",
+      "mustState": true,
+      "missingRank": 30,
+      "rules": [
+        {
+          "id": "sub_limits.r1",
+          "pattern": "\\bsub[- ]?limits?\\b|\\bcapped\\s+at\\b|\\bmaximum\\s+(of|limit)\\b[^.]{0,40}\\b(per\\s+day|per\\s+claim|room\\s+rent)\\b|\\broom\\s+rent\\b[^.]{0,40}\\b(limit|capped|restricted)\\b",
+          "flags": "i",
+          "confidence": 0.9
+        }
+      ],
+      "exemplars": [
+        "Room rent is limited to a fixed amount per day and other charges are reduced in proportion.",
+        "Payment for specified treatments is capped at a lower amount than the sum insured.",
+        "A sub-limit applies to certain procedures regardless of the actual bill.",
+        "The insurer will pay up to a set maximum for each listed item."
+      ],
+      "numbers": [
+        {
+          "key": "sublimit_amount",
+          "kind": "money",
+          "pick": "first",
+          "required": false,
+          "near": "sub[- ]?limit|capped|maximum|room\\s+rent"
+        }
+      ],
+      "text": {
+        "found": "Some benefits have sub-limits{sublimit_amount? (for example {sublimit_amount})}.",
+        "missing": "The document does not mention sub-limits. Ask whether any benefit is capped below the sum insured.",
+        "whyMatters": "Sub-limits can cut a claim well below the total cover."
+      },
+      "question": "Can you state the sub-limits in writing?"
+    },
+    {
+      "id": "claim_deadline",
+      "title": "Claim deadline",
+      "severity": "high",
+      "mustState": true,
+      "missingRank": 35,
+      "rules": [
+        {
+          "id": "claim_deadline.r1",
+          "pattern": "\\b(intimat\\w*|notify|notice\\s+of\\s+claim|submit\\w*)\\b[^.]{0,80}\\b(within|not\\s+later\\s+than|before)\\b[^.]{0,30}\\b(\\d+|one|two|three|seven|fifteen|thirty|sixty|ninety)\\s*(hours?|days?)\\b",
+          "flags": "i",
+          "confidence": 0.9
+        },
+        {
+          "id": "claim_deadline.r2",
+          "pattern": "\\bclaims?\\b[^.]{0,60}\\b(within|not\\s+later\\s+than)\\b[^.]{0,30}\\b(\\d+|seven|fifteen|thirty|sixty|ninety)\\s*days?\\b",
+          "flags": "i",
+          "confidence": 0.85
+        }
+      ],
+      "exemplars": [
+        "You must inform the insurer of a claim within a stated number of days of the event.",
+        "Documents for the claim have to be submitted before the deadline given in this clause.",
+        "Late intimation of a claim may lead to its rejection.",
+        "Written notice of loss must reach the company within the time shown in the schedule."
+      ],
+      "numbers": [
+        {
+          "key": "claim_deadline_days",
+          "kind": "duration",
+          "pick": "first",
+          "required": false,
+          "near": "claim|intimat|notify|notice|submit"
+        }
+      ],
+      "flags": [
+        {
+          "id": "claim_deadline.short",
+          "text": "A claim deadline of a few days is easy to miss in an emergency.",
+          "pattern": "\\bwithin\\s+(24|48|72)\\s*hours|\\bwithin\\s+(one|two|three|seven|\\d)\\s*(days?)\\b"
+        }
+      ],
+      "text": {
+        "found": "You must report claims{claim_deadline_days? within {claim_deadline_days}}.",
+        "missing": "The document does not state a deadline to report a claim. Ask how soon you must inform the insurer.",
+        "whyMatters": "A missed deadline can mean a rejected claim."
+      },
+      "question": "Can you state the claim deadline in writing?"
+    },
+    {
+      "id": "renewal_terms",
+      "title": "Renewal terms",
+      "severity": "medium",
+      "mustState": false,
+      "missingRank": 60,
+      "rules": [
+        {
+          "id": "renewal_terms.r1",
+          "pattern": "\\brenew\\w*\\b",
+          "flags": "i",
+          "confidence": 0.85
+        },
+        {
+          "id": "renewal_terms.r2",
+          "pattern": "\\bauto(matic(ally)?)?[- ]?renew\\w*\\b",
+          "flags": "i",
+          "confidence": 0.95,
+          "set": {
+            "autoRenew": true
+          }
+        }
+      ],
+      "exemplars": [
+        "The policy can be renewed each year on payment of the premium before the due date.",
+        "Renewal is guaranteed for life subject to the premium being paid on time.",
+        "The insurer may revise the premium at the time of renewal.",
+        "A grace period is allowed for paying the renewal premium."
+      ],
+      "numbers": [
+        {
+          "key": "notice_window",
+          "kind": "duration",
+          "pick": "first",
+          "required": false,
+          "unit": "months",
+          "near": "notice|prior|before|grace"
+        },
+        {
+          "key": "renewal_period_months",
+          "kind": "duration",
+          "pick": "first",
+          "required": false,
+          "unit": "months",
+          "near": "renew|period|term"
+        }
+      ],
+      "text": {
+        "found": "The document explains renewal.",
+        "missing": "The document does not state the renewal terms. Ask for it in writing before you sign.",
+        "whyMatters": "Renewal terms decide whether you can keep the cover."
+      }
+    },
+    {
+      "id": "term_and_start",
+      "title": "Start date and term",
+      "severity": "low",
+      "mustState": false,
+      "missingRank": 90,
+      "rules": [
+        {
+          "id": "term_and_start.r1",
+          "pattern": "\\b(shall\\s+)?commenc\\w*\\b[^.]{0,60}\\b(on|from)\\b|\\bwith\\s+effect\\s+from\\b|\\beffective\\s+date\\b",
+          "flags": "i",
+          "confidence": 0.85
+        },
+        {
+          "id": "term_and_start.r2",
+          "pattern": "\\bfor\\s+a\\s+(term|period)\\s+of\\b|\\bvalid\\s+for\\b|\\bterm\\s+of\\s+(\\d+|one|two|three|five)\\b",
+          "flags": "i",
+          "confidence": 0.8
+        }
+      ],
+      "exemplars": [
+        "This agreement starts on the date written above and continues for the stated term.",
+        "The arrangement takes effect from the commencement date and runs for a fixed period.",
+        "The contract is valid for a period of twelve months from the date it is signed.",
+        "The term begins on the effective date and ends on the date given in the schedule."
+      ],
+      "numbers": [
+        {
+          "key": "start_date",
+          "kind": "date",
+          "pick": "first",
+          "required": false,
+          "near": "commenc|with effect|effective date|starts?\\b"
+        },
+        {
+          "key": "term_months",
+          "kind": "duration",
+          "pick": "first",
+          "required": false,
+          "unit": "months",
+          "near": "term|period|valid"
+        }
+      ],
+      "text": {
+        "found": "The document gives a start date and term{term_months? of {term_months}}.",
+        "missing": "The document does not state a start date or term.",
+        "whyMatters": "The start date and term decide when your rights and duties begin and end."
+      }
+    }
+  ]
+}

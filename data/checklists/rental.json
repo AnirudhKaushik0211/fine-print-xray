@@ -1,0 +1,711 @@
+{
+  "schemaVersion": 1,
+  "docType": "rental",
+  "label": "Rental / leave-and-licence agreement",
+  "items": [
+    {
+      "id": "rent_amount",
+      "title": "Rent amount",
+      "severity": "medium",
+      "mustState": true,
+      "missingRank": 10,
+      "rules": [
+        {
+          "id": "rent_amount.r1",
+          "pattern": "\\b(monthly\\s+)?(rent|licen[cs]e\\s+fee|rental)\\b[^.]{0,60}(?:Rs\\.?|INR|\\u20B9|rupees)\\s*\\d",
+          "flags": "i",
+          "confidence": 0.9
+        },
+        {
+          "id": "rent_amount.r2",
+          "pattern": "(?:Rs\\.?|INR|\\u20B9|rupees)\\s*[\\d,]+(\\.\\d+)?(\\s*\\/-)?\\s*(per\\s+month|p\\.m\\.|monthly)\\b",
+          "flags": "i",
+          "confidence": 0.8
+        }
+      ],
+      "exemplars": [
+        "The licensee shall pay a monthly licence fee on or before the fifth day of each month.",
+        "Rent for the flat is fixed at an agreed amount per month, payable in advance.",
+        "The tenant agrees to pay the monthly rent through bank transfer by the due date.",
+        "The occupant will pay the agreed rental every month for the premises."
+      ],
+      "numbers": [
+        {
+          "key": "rent_monthly",
+          "kind": "money",
+          "pick": "first",
+          "required": false,
+          "basis": "monthly",
+          "near": "\\b(rent|licen[cs]e\\s+fee|rental)\\b"
+        }
+      ],
+      "text": {
+        "found": "The monthly rent is {rent_monthly}.",
+        "missing": "The document does not state the monthly rent.",
+        "whyMatters": "Rent is the base for every other cost in this agreement."
+      },
+      "question": "Can you state the rent amount in writing?"
+    },
+    {
+      "id": "lock_in",
+      "title": "Lock-in period",
+      "severity": "high",
+      "mustState": true,
+      "missingRank": 20,
+      "rules": [
+        {
+          "id": "lock_in.r1",
+          "pattern": "\\block[- ]?in\\b",
+          "flags": "i",
+          "confidence": 0.95
+        },
+        {
+          "id": "lock_in.r2",
+          "pattern": "\\b(shall|will|may)\\s+not\\b[^.]{0,80}\\b(terminate|vacate|leave)\\b[^.]{0,60}\\bbefore\\b[^.]{0,40}\\b(months?|years?)\\b",
+          "flags": "i",
+          "confidence": 0.85
+        }
+      ],
+      "exemplars": [
+        "Neither party may end this agreement during the first eleven months.",
+        "The tenant is bound to stay for a minimum period of 11 months from the start date.",
+        "No termination is permitted before the completion of the initial term.",
+        "If the occupant leaves before the minimum stay ends, rent for the balance period is payable.",
+        "The licensee commits to occupy the premises for at least one year."
+      ],
+      "numbers": [
+        {
+          "key": "lock_in_months",
+          "kind": "duration",
+          "pick": "first",
+          "required": false,
+          "unit": "months",
+          "near": "lock[- ]?in|minimum|before|bound|period"
+        }
+      ],
+      "flags": [
+        {
+          "id": "lock_in.long",
+          "text": "A lock-in of 11 months or more means leaving early usually costs rent for the balance period.",
+          "when": {
+            "key": "lock_in_months",
+            "op": ">=",
+            "value": 11
+          }
+        }
+      ],
+      "text": {
+        "found": "The agreement locks you in{lock_in_months? for {lock_in_months}}. Leaving earlier can trigger the penalty clauses.",
+        "missing": "The document does not state a lock-in period. Ask whether you can leave at any time and with what notice, and get the answer in writing.",
+        "whyMatters": "A lock-in decides how much it costs to leave early."
+      },
+      "question": "Can you state the lock-in period in writing?"
+    },
+    {
+      "id": "notice_period",
+      "title": "Notice period",
+      "severity": "medium",
+      "mustState": true,
+      "missingRank": 30,
+      "rules": [
+        {
+          "id": "notice_period.r1",
+          "pattern": "\\b(\\d+|one|two|three|six)\\s*(\\(\\d+\\)\\s*)?(months?|days?)['\\u2019]?\\s*(prior\\s+|advance\\s+|written\\s+)?notice\\b",
+          "flags": "i",
+          "confidence": 0.9
+        },
+        {
+          "id": "notice_period.r2",
+          "pattern": "\\bnotice\\b[^.]{0,60}\\b(terminat\\w*|vacat\\w*|determin\\w*|quit)\\b",
+          "flags": "i",
+          "confidence": 0.8
+        },
+        {
+          "id": "notice_period.r3",
+          "pattern": "\\bin\\s+lieu\\s+of\\s+(the\\s+)?notice\\b|\\bnotice\\s+pay\\b",
+          "flags": "i",
+          "confidence": 0.9,
+          "set": {
+            "inLieuOfNotice": true
+          }
+        }
+      ],
+      "exemplars": [
+        "Either party may end the arrangement by giving two months written notice to the other.",
+        "The tenant must give advance notice before vacating the premises.",
+        "A notice of thirty days is required from the side that wants to terminate.",
+        "Termination takes effect only after the notice period has run out."
+      ],
+      "numbers": [
+        {
+          "key": "notice_months",
+          "kind": "duration",
+          "pick": "first",
+          "required": false,
+          "unit": "months",
+          "near": "notice"
+        }
+      ],
+      "flags": [
+        {
+          "id": "notice_period.long",
+          "text": "A notice period of three months or more is long for a rental.",
+          "when": {
+            "key": "notice_months",
+            "op": ">=",
+            "value": 3
+          }
+        }
+      ],
+      "text": {
+        "found": "Ending the agreement needs notice{notice_months? of {notice_months}}.",
+        "missing": "The document does not state a notice period for leaving.",
+        "whyMatters": "Notice decides how fast you can leave and what you pay in the meantime."
+      },
+      "question": "Can you state the notice period in writing?"
+    },
+    {
+      "id": "rent_escalation",
+      "title": "Rent escalation",
+      "severity": "medium",
+      "mustState": true,
+      "missingRank": 40,
+      "rules": [
+        {
+          "id": "rent_escalation.r1",
+          "pattern": "\\b(escalat\\w*|increase|enhance\\w*)\\b[^.]{0,60}\\b(rent|licen[cs]e\\s+fee)\\b",
+          "flags": "i",
+          "confidence": 0.9
+        },
+        {
+          "id": "rent_escalation.r2",
+          "pattern": "\\b(rent|licen[cs]e\\s+fee)\\b[^.]{0,60}\\b(escalat\\w*|increase\\w*|enhance\\w*|revised)\\b",
+          "flags": "i",
+          "confidence": 0.85
+        }
+      ],
+      "exemplars": [
+        "The rent will rise by a fixed percentage at the end of every year of occupation.",
+        "After each completed year the monthly licence fee shall be enhanced.",
+        "An annual increase applies to the rent from the second year onwards.",
+        "Rent is revised upward at the stated interval during the term."
+      ],
+      "numbers": [
+        {
+          "key": "escalation_pct",
+          "kind": "percent",
+          "pick": "first",
+          "required": false,
+          "basis": "annual",
+          "near": "escalat|increase|enhance|revis"
+        },
+        {
+          "key": "escalation_interval_months",
+          "kind": "duration",
+          "pick": "first",
+          "required": false,
+          "unit": "months",
+          "near": "every|each|after|annual|interval|escalat|increase|enhance"
+        }
+      ],
+      "flags": [
+        {
+          "id": "rent_escalation.high",
+          "text": "An escalation of 10 percent or more compounds quickly over a few years.",
+          "when": {
+            "key": "escalation_pct",
+            "op": ">=",
+            "value": 10
+          }
+        }
+      ],
+      "text": {
+        "found": "Rent goes up{escalation_pct? by {escalation_pct}}{escalation_interval_months? every {escalation_interval_months}}.",
+        "missing": "The document does not state any rent increase. Ask whether rent can rise during the term.",
+        "whyMatters": "Escalation raises the total you pay over the stay."
+      },
+      "question": "Can you state the rent escalation in writing?"
+    },
+    {
+      "id": "security_deposit",
+      "title": "Security deposit",
+      "severity": "high",
+      "mustState": true,
+      "missingRank": 15,
+      "rules": [
+        {
+          "id": "security_deposit.r1",
+          "pattern": "\\b(security\\s+deposit|deposit|advance\\s+deposit)\\b[^.]{0,80}((?:Rs\\.?|INR|\\u20B9|rupees)|\\d+\\s*months?)",
+          "flags": "i",
+          "confidence": 0.9
+        },
+        {
+          "id": "security_deposit.r2",
+          "pattern": "\\bsecurity\\s+deposit\\b",
+          "flags": "i",
+          "confidence": 0.85
+        },
+        {
+          "id": "security_deposit.r3",
+          "pattern": "\\b(forfeit\\w*|shall\\s+stand\\s+forfeited)\\b[^.]{0,60}\\bdeposit\\b|\\bdeposit\\b[^.]{0,60}\\b(forfeit\\w*|stand\\s+forfeited)\\b",
+          "flags": "i",
+          "confidence": 0.9,
+          "set": {
+            "forfeitDeposit": true
+          }
+        }
+      ],
+      "exemplars": [
+        "The tenant has paid an interest-free refundable security deposit at the time of signing.",
+        "A deposit equal to several months of rent is held by the landlord as security.",
+        "The licensee shall deposit an amount as security for dues and damages.",
+        "The refundable advance is kept with the owner until the premises are handed back."
+      ],
+      "numbers": [
+        {
+          "key": "deposit_amount",
+          "kind": "money",
+          "pick": "first",
+          "required": false,
+          "near": "deposit|security|advance"
+        },
+        {
+          "key": "deposit_multiple",
+          "kind": "multiple",
+          "pick": "first",
+          "required": false,
+          "near": "deposit|security|advance"
+        }
+      ],
+      "flags": [
+        {
+          "id": "security_deposit.multiple",
+          "text": "A deposit of three months of rent or more locks up a lot of your cash.",
+          "when": {
+            "key": "deposit_multiple",
+            "op": ">=",
+            "value": 3
+          }
+        }
+      ],
+      "text": {
+        "found": "You pay a security deposit{deposit_amount? of {deposit_amount}}{deposit_multiple? of {deposit_multiple}}.",
+        "missing": "The document does not state a security deposit. Ask whether one is required and how much.",
+        "whyMatters": "The deposit is money you do not have access to while you live there."
+      },
+      "question": "Can you state the security deposit in writing?"
+    },
+    {
+      "id": "deposit_refund_timeline",
+      "title": "Deposit refund timeline",
+      "severity": "high",
+      "mustState": true,
+      "missingRank": 25,
+      "rules": [
+        {
+          "id": "deposit_refund_timeline.r1",
+          "pattern": "\\b(refund\\w*|return\\w*|repa[yi]\\w*)\\b[^.]{0,80}\\bdeposit\\b|\\bdeposit\\b[^.]{0,80}\\b(refund\\w*|returned|repaid)\\b",
+          "flags": "i",
+          "confidence": 0.9
+        }
+      ],
+      "exemplars": [
+        "The deposit will be returned within a stated number of days after the premises are handed over.",
+        "Refund of the security amount is made once dues and damages have been adjusted.",
+        "The owner shall repay the advance on vacation of the flat, less any deductions.",
+        "Return of the deposit happens after inspection and settlement of all outstanding bills."
+      ],
+      "numbers": [
+        {
+          "key": "refund_months",
+          "kind": "duration",
+          "pick": "first",
+          "required": false,
+          "unit": "months",
+          "near": "refund|return|repay"
+        }
+      ],
+      "flags": [
+        {
+          "id": "deposit_refund_timeline.long",
+          "text": "A refund that takes more than a month leaves your money tied up after you move out.",
+          "when": {
+            "key": "refund_months",
+            "op": ">",
+            "value": 1
+          }
+        }
+      ],
+      "text": {
+        "found": "The deposit is refunded{refund_months? within {refund_months}} after you leave.",
+        "missing": "The document does not say when the deposit comes back. Ask for a refund deadline in writing.",
+        "whyMatters": "Without a deadline the owner can hold your deposit for a long time."
+      },
+      "question": "Can you state the deposit refund timeline in writing?"
+    },
+    {
+      "id": "maintenance_charges",
+      "title": "Maintenance charges",
+      "severity": "medium",
+      "mustState": true,
+      "missingRank": 50,
+      "rules": [
+        {
+          "id": "maintenance_charges.r1",
+          "pattern": "\\bmaintenance\\b[^.]{0,80}\\b(charges?|fees?|payable|borne|paid)\\b",
+          "flags": "i",
+          "confidence": 0.9
+        },
+        {
+          "id": "maintenance_charges.r2",
+          "pattern": "\\b(society|association)\\s+(charges|dues|fees)\\b",
+          "flags": "i",
+          "confidence": 0.85
+        }
+      ],
+      "exemplars": [
+        "Society maintenance charges are to be paid by the tenant along with the rent.",
+        "The occupant bears the monthly maintenance and utility bills for the flat.",
+        "Maintenance dues of the building are payable by the licensee each month.",
+        "Repairs and upkeep charges up to a stated limit are borne by the owner."
+      ],
+      "numbers": [
+        {
+          "key": "maintenance_monthly",
+          "kind": "money",
+          "pick": "first",
+          "required": false,
+          "basis": "monthly",
+          "near": "maintenance|society|association"
+        }
+      ],
+      "text": {
+        "found": "Maintenance is charged{maintenance_monthly? at {maintenance_monthly}} on top of rent.",
+        "missing": "The document does not say who pays maintenance. Ask whether it is included in the rent.",
+        "whyMatters": "Maintenance can add a recurring cost on top of the rent."
+      },
+      "question": "Can you state the maintenance charges in writing?"
+    },
+    {
+      "id": "penalties_forfeiture",
+      "title": "Penalties and forfeiture",
+      "severity": "high",
+      "mustState": true,
+      "missingRank": 35,
+      "rules": [
+        {
+          "id": "penalties_forfeiture.r1",
+          "pattern": "\\b(penalt(y|ies)|forfeit\\w*|liquidated\\s+damages)\\b",
+          "flags": "i",
+          "confidence": 0.85
+        },
+        {
+          "id": "penalties_forfeiture.r2",
+          "pattern": "\\b(balance|remaining|unexpired)\\s+(of\\s+)?(the\\s+)?(lock[- ]?in|period|term)\\b",
+          "flags": "i",
+          "confidence": 0.9,
+          "set": {
+            "penaltyKind": "balance"
+          }
+        },
+        {
+          "id": "penalties_forfeiture.r3",
+          "pattern": "\\bpenalty\\s+of\\s+(?:Rs\\.?|INR|\\u20B9|rupees)",
+          "flags": "i",
+          "confidence": 0.9,
+          "set": {
+            "penaltyKind": "fixed"
+          }
+        }
+      ],
+      "exemplars": [
+        "If the tenant defaults, the amount of the deposit may be forfeited by the owner.",
+        "A penalty is payable for any breach of the conditions of this agreement.",
+        "Violation of the terms leads to deduction of damages from the deposit.",
+        "The licensor may recover compensation from the licensee for breach of the terms."
+      ],
+      "flags": [
+        {
+          "id": "penalties_forfeiture.forfeit",
+          "text": "Deposit forfeiture on breach is worth checking against what counts as a breach.",
+          "pattern": "forfeit"
+        }
+      ],
+      "text": {
+        "found": "The document sets penalties or forfeiture for breach.",
+        "missing": "The document does not mention penalties for breaking the agreement. Ask what happens if you leave early.",
+        "whyMatters": "Penalty terms decide how much a breach costs."
+      },
+      "question": "Can you state the penalties and forfeiture in writing?"
+    },
+    {
+      "id": "early_exit_cost",
+      "title": "Cost of leaving early",
+      "severity": "high",
+      "mustState": true,
+      "missingRank": 30,
+      "rules": [
+        {
+          "id": "early_exit_cost.r1",
+          "pattern": "\\b(early|premature)\\s+(termination|exit|vacat\\w*|surrender)\\b",
+          "flags": "i",
+          "confidence": 0.9
+        },
+        {
+          "id": "early_exit_cost.r2",
+          "pattern": "\\b(terminat\\w*|vacat\\w*|leav\\w*)\\b[^.]{0,60}\\bbefore\\b[^.]{0,60}\\b(lock[- ]?in|expiry|completion|end)\\b",
+          "flags": "i",
+          "confidence": 0.85
+        },
+        {
+          "id": "early_exit_cost.r3",
+          "pattern": "\\bin\\s+lieu\\s+of\\s+(the\\s+)?notice\\b",
+          "flags": "i",
+          "confidence": 0.9,
+          "set": {
+            "inLieuOfNotice": true
+          }
+        },
+        {
+          "id": "early_exit_cost.r4",
+          "pattern": "\\b(balance|remaining|unexpired)\\s+(of\\s+)?(the\\s+)?(lock[- ]?in|period|term)\\b",
+          "flags": "i",
+          "confidence": 0.9,
+          "set": {
+            "penaltyKind": "balance"
+          }
+        },
+        {
+          "id": "early_exit_cost.r5",
+          "pattern": "\\b(penalty|compensation|exit\\s+charges?|(early|premature)\\s+(exit|termination|surrender)\\s+(charges?|fee))\\s+of\\s+(?:Rs\\.?|INR|\\u20B9|rupees)",
+          "flags": "i",
+          "confidence": 0.9,
+          "set": {
+            "penaltyKind": "fixed"
+          }
+        },
+        {
+          "id": "early_exit_cost.r6",
+          "pattern": "\\b(penalty|compensation|damages)\\b[^.]{0,40}\\b\\d+(\\.\\d+)?\\s*months?['\\u2019]?\\s*(of\\s+)?(the\\s+)?(monthly\\s+)?rent\\b",
+          "flags": "i",
+          "confidence": 0.9,
+          "set": {
+            "penaltyKind": "multiple"
+          }
+        }
+      ],
+      "exemplars": [
+        "If the tenant leaves before the lock-in ends, rent for the balance of that period becomes payable.",
+        "Early surrender of the premises attracts a charge as set out in this clause.",
+        "Vacating ahead of time makes the licensee liable to pay compensation to the owner.",
+        "The occupant who exits during the minimum stay must pay the agreed exit charge."
+      ],
+      "numbers": [
+        {
+          "key": "exit_penalty_amount",
+          "kind": "money",
+          "pick": "first",
+          "required": false,
+          "near": "penalt|charge|compensation|damages|forfeit"
+        },
+        {
+          "key": "exit_penalty_multiple",
+          "kind": "multiple",
+          "pick": "first",
+          "required": false,
+          "near": "penalt|charge|compensation|damages|forfeit"
+        }
+      ],
+      "flags": [
+        {
+          "id": "early_exit_cost.forfeit",
+          "text": "Losing the deposit and paying rent for the rest of the lock-in can add up to a large exit cost.",
+          "pattern": "forfeit|balance\\s+of|remaining\\s+(lock|period|term)"
+        }
+      ],
+      "text": {
+        "found": "Leaving early has a cost{exit_penalty_amount? of {exit_penalty_amount}}{exit_penalty_multiple? of {exit_penalty_multiple}}.",
+        "missing": "The document does not state what leaving early costs. Ask for the exact amount before you sign.",
+        "whyMatters": "This is the price of changing your mind."
+      },
+      "question": "Can you state the cost of leaving early in writing?"
+    },
+    {
+      "id": "renewal",
+      "title": "Renewal",
+      "severity": "medium",
+      "mustState": true,
+      "missingRank": 60,
+      "rules": [
+        {
+          "id": "renewal.r1",
+          "pattern": "\\b(renew\\w*|extension|extend\\w*)\\b[^.]{0,80}\\b(term|period|agreement|licen[cs]e|lease)\\b",
+          "flags": "i",
+          "confidence": 0.85
+        },
+        {
+          "id": "renewal.r2",
+          "pattern": "\\bauto(matic(ally)?)?[- ]?renew\\w*\\b",
+          "flags": "i",
+          "confidence": 0.95,
+          "set": {
+            "autoRenew": true
+          }
+        }
+      ],
+      "exemplars": [
+        "The agreement may be renewed for a further period on terms agreed by both sides.",
+        "At expiry the tenancy can be extended by mutual consent, with revised rent.",
+        "The licence is renewable for another term if notice is given before it ends.",
+        "A fresh agreement will be signed on renewal with the rent increased as agreed."
+      ],
+      "numbers": [
+        {
+          "key": "notice_window",
+          "kind": "duration",
+          "pick": "first",
+          "required": false,
+          "unit": "months",
+          "near": "notice|prior|before"
+        },
+        {
+          "key": "renewal_period_months",
+          "kind": "duration",
+          "pick": "first",
+          "required": false,
+          "unit": "months",
+          "near": "renew|extend|further|successive"
+        }
+      ],
+      "text": {
+        "found": "The agreement can be renewed{renewal_period_months? for {renewal_period_months}}.",
+        "missing": "The document does not say how the agreement is renewed. Ask what happens at the end of the term.",
+        "whyMatters": "Renewal terms decide whether you can stay on and at what rent."
+      },
+      "question": "Can you state the renewal in writing?"
+    },
+    {
+      "id": "term_and_start",
+      "title": "Start date and term",
+      "severity": "low",
+      "mustState": false,
+      "missingRank": 90,
+      "rules": [
+        {
+          "id": "term_and_start.r1",
+          "pattern": "\\b(shall\\s+)?commenc\\w*\\b[^.]{0,60}\\b(on|from)\\b|\\bwith\\s+effect\\s+from\\b|\\beffective\\s+date\\b",
+          "flags": "i",
+          "confidence": 0.85
+        },
+        {
+          "id": "term_and_start.r2",
+          "pattern": "\\bfor\\s+a\\s+(term|period)\\s+of\\b|\\bvalid\\s+for\\b|\\bterm\\s+of\\s+(\\d+|one|two|three|five)\\b",
+          "flags": "i",
+          "confidence": 0.8
+        }
+      ],
+      "exemplars": [
+        "This agreement starts on the date written above and continues for the stated term.",
+        "The arrangement takes effect from the commencement date and runs for a fixed period.",
+        "The contract is valid for a period of twelve months from the date it is signed.",
+        "The term begins on the effective date and ends on the date given in the schedule."
+      ],
+      "numbers": [
+        {
+          "key": "start_date",
+          "kind": "date",
+          "pick": "first",
+          "required": false,
+          "near": "commenc|with effect|effective date|starts?\\b"
+        },
+        {
+          "key": "term_months",
+          "kind": "duration",
+          "pick": "first",
+          "required": false,
+          "unit": "months",
+          "near": "term|period|valid"
+        }
+      ],
+      "text": {
+        "found": "The document gives a start date and term{term_months? of {term_months}}.",
+        "missing": "The document does not state a start date or term.",
+        "whyMatters": "The start date and term decide when your rights and duties begin and end."
+      }
+    },
+    {
+      "id": "lessor_entry",
+      "title": "Owner entry rights",
+      "severity": "low",
+      "mustState": false,
+      "missingRank": 95,
+      "rules": [
+        {
+          "id": "lessor_entry.r1",
+          "pattern": "\\b(owner|landlord|licensor|lessor)\\b[^.]{0,60}\\b(enter|inspect|visit)\\w*\\b",
+          "flags": "i",
+          "confidence": 0.85
+        }
+      ],
+      "exemplars": [
+        "The owner may enter the premises at reasonable times to inspect their condition.",
+        "The landlord has the right to visit the flat after giving prior notice.",
+        "Inspection by the licensor is allowed during working hours with advance intimation.",
+        "The lessor may access the property for repairs and showing it to new occupants."
+      ],
+      "text": {
+        "found": "The owner has rights to enter or inspect the premises.",
+        "missing": "The document does not state the owner entry rights. Ask for it in writing before you sign.",
+        "whyMatters": "It decides how much privacy you have in the home."
+      }
+    },
+    {
+      "id": "late_fee",
+      "title": "Late fee",
+      "severity": "medium",
+      "mustState": false,
+      "missingRank": 80,
+      "rules": [
+        {
+          "id": "late_fee.r1",
+          "pattern": "\\b(late|delay\\w*)\\s+(payment\\s+)?(fee|charge|penalt\\w*)\\b",
+          "flags": "i",
+          "confidence": 0.9
+        },
+        {
+          "id": "late_fee.r2",
+          "pattern": "\\blate\\b[^.]{0,40}\\b(payment|instal?lment|rent|emi)\\b[^.]{0,60}\\b(charge|fee|penalt\\w*|interest)\\b",
+          "flags": "i",
+          "confidence": 0.85
+        }
+      ],
+      "exemplars": [
+        "A late payment fee applies if any instalment is not paid by its due date.",
+        "Delayed payments attract a charge for each day or month of delay.",
+        "If the amount is paid after the due date, a penalty fee will be added to the bill.",
+        "The borrower will pay a fixed charge on every overdue instalment."
+      ],
+      "numbers": [
+        {
+          "key": "late_fee_amount",
+          "kind": "money",
+          "pick": "first",
+          "required": false,
+          "near": "late|delay|overdue"
+        },
+        {
+          "key": "late_fee_pct",
+          "kind": "percent",
+          "pick": "first",
+          "required": false,
+          "near": "late|delay|overdue"
+        }
+      ],
+      "text": {
+        "found": "A late fee applies{late_fee_amount? of {late_fee_amount}}{late_fee_pct? at {late_fee_pct}}.",
+        "missing": "The document does not state a late fee. Ask what happens if a payment is late.",
+        "whyMatters": "Late fees add to the real cost if a payment slips."
+      }
+    }
+  ]
+}

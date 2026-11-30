@@ -1,0 +1,8 @@
+# secrets and env
+.env
+.env.*
+*.key
+*.pem
+secrets*
+node_modules/
+# note: eval/cache/ is intentionally NOT ignored

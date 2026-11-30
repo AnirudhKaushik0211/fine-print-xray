@@ -1,0 +1,20 @@
+{
+  "name": "fine-print-xray",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Client-only fine print analyser. Redacts personal details in the browser before analysis.",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test \"test/**/*.test.cjs\"",
+    "serve": "node scripts/serve.cjs",
+    "fetch-assets": "node scripts/fetch-assets.cjs",
+    "verify-assets": "node scripts/verify-assets.cjs",
+    "build-csp": "node scripts/build-csp.cjs",
+    "smoke": "node scripts/smoke.cjs",
+    "screenshots": "node scripts/screenshots.cjs",
+    "selfscan": "node scripts/selfscan.cjs",
+    "eval:dev": "node eval/run.cjs --split dev",
+    "eval:heldout": "node eval/run.cjs --split heldout",
+    "tune": "node eval/tune.cjs"
+  }
+}

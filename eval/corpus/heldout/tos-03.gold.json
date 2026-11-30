@@ -1,0 +1,167 @@
+{
+  "id": "tos-03",
+  "type": "tos",
+  "split": "heldout",
+  "items": {
+    "term_and_start": {
+      "present": true,
+      "spans": [
+        {
+          "start": 190,
+          "end": 254
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "auto_renewal": {
+      "present": true,
+      "spans": [
+        {
+          "start": 258,
+          "end": 364
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "data_sharing": {
+      "present": true,
+      "spans": [
+        {
+          "start": 368,
+          "end": 485
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "liability_cap": {
+      "present": true,
+      "spans": [
+        {
+          "start": 489,
+          "end": 543
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "unilateral_changes": {
+      "present": true,
+      "spans": [
+        {
+          "start": 547,
+          "end": 642
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "arbitration_jurisdiction": {
+      "present": true,
+      "spans": [
+        {
+          "start": 646,
+          "end": 756
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "cancellation_refund": {
+      "present": false
+    }
+  },
+  "numbers": {
+    "start_date": "2027-05-01",
+    "term_months": 3,
+    "renewal_period_months": 3,
+    "notice_window": 5,
+    "renewal_fee_amount": 149900,
+    "liability_cap_amount": 149900
+  },
+  "cost": [
+    {
+      "calculator": "renewal.exposure",
+      "expect": {
+        "status": "ok",
+        "valuePaise": 149900
+      }
+    }
+  ],
+  "pii": [
+    {
+      "type": "NAME",
+      "start": 47,
+      "end": 59,
+      "value": "Kunal Bhatia",
+      "form": "honorific",
+      "expectedMiss": false
+    },
+    {
+      "type": "EMAIL",
+      "start": 78,
+      "end": 102,
+      "value": "kunal.bhatia@example.com",
+      "form": "plain",
+      "expectedMiss": false
+    },
+    {
+      "type": "PHONE",
+      "start": 119,
+      "end": 134,
+      "value": "+91 77100 45671",
+      "form": "plus91",
+      "expectedMiss": false
+    },
+    {
+      "type": "UPI",
+      "start": 151,
+      "end": 164,
+      "value": "kunal.b@oksbi",
+      "form": "known-handle",
+      "expectedMiss": false
+    },
+    {
+      "type": "ID_NUMBER",
+      "start": 176,
+      "end": 186,
+      "value": "LP-3382-77",
+      "form": "labelled",
+      "expectedMiss": false
+    }
+  ],
+  "protected": [
+    {
+      "kind": "date",
+      "start": 217,
+      "end": 227
+    },
+    {
+      "kind": "duration",
+      "start": 245,
+      "end": 253
+    },
+    {
+      "kind": "duration",
+      "start": 294,
+      "end": 302
+    },
+    {
+      "kind": "money",
+      "start": 306,
+      "end": 314
+    },
+    {
+      "kind": "duration",
+      "start": 333,
+      "end": 339
+    },
+    {
+      "kind": "money",
+      "start": 534,
+      "end": 542
+    }
+  ]
+}

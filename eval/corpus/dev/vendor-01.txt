@@ -1,0 +1,36 @@
+WEB DEVELOPMENT SERVICES AGREEMENT
+
+This agreement is made on 25 July 2026 between the Client, Larkspur Foods Private Limited, and the Contractor, Mr. Dev Malhotra (the freelancer).
+
+Client GSTIN: 07ABCPL1234F1Z6
+Contractor PAN: CSTPM3345J
+Contractor phone: +91 98100 77661
+Contractor email: dev.malhotra@example.com
+Invoices are paid to Account No. 917020045612345, IFSC: ZKBL0000417
+
+1. The engagement commences on 1 August 2026 for a period of 6 months.
+
+2. The agreement renews automatically for another 6 months unless either party gives 30 days notice before the end of the period.
+
+3. The scope of work and the deliverables are the website, the admin panel and the training session listed in Schedule 1.
+
+4. Milestones are due on the dates in Schedule 1; the final delivery date is 31 December 2026.
+
+5. The fees are Rs 8,50,000 in total. Each invoice is payable within 30 days of receipt.
+
+6. Any work outside Schedule 1 is a change request and must be agreed in writing with its price before work begins.
+
+7. Intellectual property in the deliverables is assigned to the Client on payment of the final invoice.
+
+8. The Client may terminate this agreement with 15 days notice and shall pay a kill fee of 25% of the unpaid fees.
+
+9. The Contractor's total liability shall not exceed the fees paid, being Rs 8,50,000.
+
+10. Each party will keep the other's confidential information secret.
+
+11. Disputes shall be settled by arbitration in Delhi and the courts at Delhi shall have exclusive jurisdiction.
+
+General provisions
+Messages under this document are sent to the addresses written at the top of it, by hand or by registered post. A message sent by registered post is treated as received on the fifth working day after posting. A change of address must be told to the other side in writing.
+
+Words in the singular include the plural and the other way round. This document is the whole understanding between the parties on its subject and replaces earlier talks. A change to it is valid only if written and signed by both parties. Time is of importance for every date stated here.

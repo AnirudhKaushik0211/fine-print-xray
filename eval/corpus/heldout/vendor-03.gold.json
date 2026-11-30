@@ -1,0 +1,245 @@
+{
+  "id": "vendor-03",
+  "type": "vendor",
+  "split": "heldout",
+  "items": {
+    "term_and_start": {
+      "present": true,
+      "spans": [
+        {
+          "start": 291,
+          "end": 355
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "auto_renewal": {
+      "present": true,
+      "spans": [
+        {
+          "start": 359,
+          "end": 456
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "scope_deliverables": {
+      "present": true,
+      "spans": [
+        {
+          "start": 460,
+          "end": 577
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "milestones_timelines": {
+      "present": true,
+      "spans": [
+        {
+          "start": 581,
+          "end": 665
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "payment_schedule": {
+      "present": true,
+      "spans": [
+        {
+          "start": 669,
+          "end": 756
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "change_requests": {
+      "present": true,
+      "spans": [
+        {
+          "start": 760,
+          "end": 838
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "ip_deliverables": {
+      "present": true,
+      "spans": [
+        {
+          "start": 842,
+          "end": 911
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "termination_kill_fee": {
+      "present": true,
+      "spans": [
+        {
+          "start": 915,
+          "end": 1007
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "liability_cap": {
+      "present": true,
+      "spans": [
+        {
+          "start": 1011,
+          "end": 1073
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "confidentiality": {
+      "present": true,
+      "spans": [
+        {
+          "start": 1078,
+          "end": 1159
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "arbitration_jurisdiction": {
+      "present": true,
+      "spans": [
+        {
+          "start": 1164,
+          "end": 1255
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "acceptance_criteria": {
+      "present": false
+    },
+    "late_payment": {
+      "present": false
+    },
+    "exclusions": {
+      "present": false
+    }
+  },
+  "numbers": {
+    "start_date": "2027-06-01",
+    "term_months": 9,
+    "contract_value": 125000000,
+    "payment_days": 30,
+    "kill_fee_pct": 20,
+    "liability_cap_amount": 125000000,
+    "renewal_period_months": 3,
+    "notice_window": 45
+  },
+  "cost": [],
+  "pii": [
+    {
+      "type": "NAME",
+      "start": 105,
+      "end": 117,
+      "value": "Ritu Banerji",
+      "form": "honorific",
+      "expectedMiss": false
+    },
+    {
+      "type": "PAN",
+      "start": 167,
+      "end": 177,
+      "value": "AFQPB6205G",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "GSTIN",
+      "start": 192,
+      "end": 207,
+      "value": "19ABCPD1234F1Z9",
+      "form": "plain",
+      "expectedMiss": false
+    },
+    {
+      "type": "PHONE",
+      "start": 223,
+      "end": 233,
+      "value": "9830567890",
+      "form": "labelled10",
+      "expectedMiss": false
+    },
+    {
+      "type": "BANK_ACCOUNT",
+      "start": 255,
+      "end": 268,
+      "value": "1234567890123",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "IFSC",
+      "start": 276,
+      "end": 287,
+      "value": "ZKBL0002277",
+      "form": "canonical-labelled",
+      "expectedMiss": false
+    }
+  ],
+  "protected": [
+    {
+      "kind": "date",
+      "start": 40,
+      "end": 51
+    },
+    {
+      "kind": "date",
+      "start": 318,
+      "end": 329
+    },
+    {
+      "kind": "duration",
+      "start": 346,
+      "end": 354
+    },
+    {
+      "kind": "duration",
+      "start": 406,
+      "end": 414
+    },
+    {
+      "kind": "duration",
+      "start": 441,
+      "end": 448
+    },
+    {
+      "kind": "money",
+      "start": 682,
+      "end": 696
+    },
+    {
+      "kind": "duration",
+      "start": 748,
+      "end": 755
+    },
+    {
+      "kind": "percent",
+      "start": 983,
+      "end": 986
+    },
+    {
+      "kind": "money",
+      "start": 1058,
+      "end": 1072
+    }
+  ]
+}

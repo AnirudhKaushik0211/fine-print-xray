@@ -1,0 +1,184 @@
+{
+  "id": "card_emi-03",
+  "type": "card_emi",
+  "split": "heldout",
+  "items": {
+    "emi_terms": {
+      "present": true,
+      "spans": [
+        {
+          "start": 201,
+          "end": 285
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "stated_interest_rate": {
+      "present": true,
+      "spans": [
+        {
+          "start": 289,
+          "end": 361
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "processing_fee": {
+      "present": true,
+      "spans": [
+        {
+          "start": 365,
+          "end": 426
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "foreclosure_charges": {
+      "present": true,
+      "spans": [
+        {
+          "start": 430,
+          "end": 519
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "late_fee": {
+      "present": true,
+      "spans": [
+        {
+          "start": 523,
+          "end": 583
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "auto_debit": {
+      "present": true,
+      "spans": [
+        {
+          "start": 587,
+          "end": 661
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "penal_interest": {
+      "present": false
+    },
+    "bundled_insurance": {
+      "present": false
+    },
+    "annual_fee": {
+      "present": false
+    }
+  },
+  "numbers": {
+    "principal": 9000000,
+    "tenure_months": 9,
+    "emi_amount": 1067800,
+    "stated_rate_pct": 16,
+    "processing_fee_pct": 1,
+    "fee_gst_pct": 18,
+    "late_fee_amount": 40000
+  },
+  "cost": [
+    {
+      "calculator": "credit.effective_rate",
+      "expect": {
+        "status": "ok",
+        "valuePct": 20.6701
+      }
+    }
+  ],
+  "pii": [
+    {
+      "type": "NAME",
+      "start": 78,
+      "end": 92,
+      "value": "Shalini Pillai",
+      "form": "honorific",
+      "expectedMiss": false
+    },
+    {
+      "type": "CARD",
+      "start": 99,
+      "end": 118,
+      "value": "3782 8224 6310 0052",
+      "form": "spaced",
+      "expectedMiss": false
+    },
+    {
+      "type": "GSTIN",
+      "start": 126,
+      "end": 141,
+      "value": "32ABCPK1234F1ZE",
+      "form": "plain",
+      "expectedMiss": false
+    },
+    {
+      "type": "EMAIL",
+      "start": 149,
+      "end": 175,
+      "value": "shalini.pillai@example.com",
+      "form": "plain",
+      "expectedMiss": false
+    },
+    {
+      "type": "ID_NUMBER",
+      "start": 189,
+      "end": 197,
+      "value": "N9921034",
+      "form": "labelled",
+      "expectedMiss": false
+    }
+  ],
+  "protected": [
+    {
+      "kind": "date",
+      "start": 44,
+      "end": 60
+    },
+    {
+      "kind": "money",
+      "start": 218,
+      "end": 227
+    },
+    {
+      "kind": "money",
+      "start": 275,
+      "end": 284
+    },
+    {
+      "kind": "percent",
+      "start": 313,
+      "end": 316
+    },
+    {
+      "kind": "percent",
+      "start": 390,
+      "end": 392
+    },
+    {
+      "kind": "percent",
+      "start": 422,
+      "end": 425
+    },
+    {
+      "kind": "percent",
+      "start": 487,
+      "end": 489
+    },
+    {
+      "kind": "money",
+      "start": 545,
+      "end": 551
+    }
+  ]
+}

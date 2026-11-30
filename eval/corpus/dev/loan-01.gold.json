@@ -1,0 +1,228 @@
+{
+  "id": "loan-01",
+  "type": "loan",
+  "split": "dev",
+  "items": {
+    "loan_terms": {
+      "present": true,
+      "spans": [
+        {
+          "start": 311,
+          "end": 436
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "apr_effective_rate": {
+      "present": true,
+      "spans": [
+        {
+          "start": 441,
+          "end": 509
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "processing_fee": {
+      "present": true,
+      "spans": [
+        {
+          "start": 514,
+          "end": 610
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "prepayment_foreclosure": {
+      "present": true,
+      "spans": [
+        {
+          "start": 615,
+          "end": 732
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "late_fee": {
+      "present": true,
+      "spans": [
+        {
+          "start": 737,
+          "end": 827
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "penal_interest": {
+      "present": true,
+      "spans": [
+        {
+          "start": 832,
+          "end": 913
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "auto_debit": {
+      "present": true,
+      "spans": [
+        {
+          "start": 918,
+          "end": 1035
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "bundled_insurance": {
+      "present": false
+    },
+    "kfs_provided": {
+      "present": false
+    }
+  },
+  "numbers": {
+    "principal": 50000000,
+    "tenure_months": 36,
+    "emi_amount": 1696800,
+    "stated_rate_pct": 13.5,
+    "processing_fee_pct": 2,
+    "fee_gst_pct": 18,
+    "prepayment_pct": 3,
+    "late_fee_amount": 50000,
+    "penal_rate_pct": 24
+  },
+  "cost": [
+    {
+      "calculator": "credit.effective_rate",
+      "expect": {
+        "status": "ok",
+        "valuePct": 16.2883
+      }
+    }
+  ],
+  "pii": [
+    {
+      "type": "NAME",
+      "start": 60,
+      "end": 73,
+      "value": "Sanjay Kapoor",
+      "form": "honorific",
+      "expectedMiss": false
+    },
+    {
+      "type": "ID_NUMBER",
+      "start": 91,
+      "end": 105,
+      "value": "PL-2026-004411",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "PAN",
+      "start": 111,
+      "end": 121,
+      "value": "AJRPK6182D",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "AADHAAR",
+      "start": 131,
+      "end": 143,
+      "value": "678901234560",
+      "form": "unspaced",
+      "expectedMiss": false
+    },
+    {
+      "type": "PHONE",
+      "start": 152,
+      "end": 167,
+      "value": "+91 99100 45612",
+      "form": "plus91",
+      "expectedMiss": false
+    },
+    {
+      "type": "EMAIL",
+      "start": 175,
+      "end": 200,
+      "value": "sanjay.kapoor@example.com",
+      "form": "plain",
+      "expectedMiss": false
+    },
+    {
+      "type": "ADDRESS",
+      "start": 210,
+      "end": 254,
+      "value": "B-14, Green Park Extension, New Delhi 110016",
+      "form": "labelled-pin",
+      "expectedMiss": false
+    },
+    {
+      "type": "BANK_ACCOUNT",
+      "start": 292,
+      "end": 306,
+      "value": "40012345678912",
+      "form": "bare",
+      "expectedMiss": true
+    }
+  ],
+  "protected": [
+    {
+      "kind": "date",
+      "start": 31,
+      "end": 44
+    },
+    {
+      "kind": "money",
+      "start": 346,
+      "end": 357
+    },
+    {
+      "kind": "money",
+      "start": 421,
+      "end": 430
+    },
+    {
+      "kind": "percent",
+      "start": 465,
+      "end": 470
+    },
+    {
+      "kind": "percent",
+      "start": 534,
+      "end": 536
+    },
+    {
+      "kind": "percent",
+      "start": 568,
+      "end": 571
+    },
+    {
+      "kind": "duration",
+      "start": 654,
+      "end": 662
+    },
+    {
+      "kind": "percent",
+      "start": 700,
+      "end": 702
+    },
+    {
+      "kind": "money",
+      "start": 759,
+      "end": 765
+    },
+    {
+      "kind": "percent",
+      "start": 850,
+      "end": 853
+    }
+  ]
+}

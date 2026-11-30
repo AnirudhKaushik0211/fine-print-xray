@@ -1,3 +1,5 @@
 js/pii/vendor/* -text
 vendor/** -text
 test/fixtures/* -text
+eval/corpus/** -text
+eval/corpus-addendum/** -text

@@ -1,0 +1,183 @@
+{
+  "id": "card_emi-02",
+  "type": "card_emi",
+  "split": "dev",
+  "items": {
+    "emi_terms": {
+      "present": true,
+      "spans": [
+        {
+          "start": 244,
+          "end": 332
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "stated_interest_rate": {
+      "present": true,
+      "spans": [
+        {
+          "start": 337,
+          "end": 467
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "processing_fee": {
+      "present": true,
+      "spans": [
+        {
+          "start": 472,
+          "end": 542
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "bundled_insurance": {
+      "present": true,
+      "spans": [
+        {
+          "start": 547,
+          "end": 662
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "late_fee": {
+      "present": true,
+      "spans": [
+        {
+          "start": 667,
+          "end": 744
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "penal_interest": {
+      "present": true,
+      "spans": [
+        {
+          "start": 749,
+          "end": 831
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "foreclosure_charges": {
+      "present": false
+    },
+    "auto_debit": {
+      "present": false
+    },
+    "annual_fee": {
+      "present": false
+    }
+  },
+  "numbers": {
+    "principal": 12000000,
+    "tenure_months": 6,
+    "stated_rate_pct": 15,
+    "processing_fee_pct": 1,
+    "insurance_premium_amount": 120000
+  },
+  "cost": [
+    {
+      "calculator": "credit.effective_rate",
+      "expect": {
+        "status": "cannot_compute"
+      }
+    },
+    {
+      "calculator": "credit.prepayment_cost",
+      "user": {
+        "month": 3
+      },
+      "expect": {
+        "status": "cannot_compute"
+      }
+    }
+  ],
+  "pii": [
+    {
+      "type": "NAME",
+      "start": 56,
+      "end": 69,
+      "value": "Neha Banerjee",
+      "form": "label",
+      "expectedMiss": false
+    },
+    {
+      "type": "ID_NUMBER",
+      "start": 83,
+      "end": 97,
+      "value": "CUST-882104-IN",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "EMAIL",
+      "start": 105,
+      "end": 130,
+      "value": "neha.banerjee@example.com",
+      "form": "plain",
+      "expectedMiss": false
+    },
+    {
+      "type": "PHONE",
+      "start": 140,
+      "end": 150,
+      "value": "9830012345",
+      "form": "labelled10",
+      "expectedMiss": false
+    },
+    {
+      "type": "CARD",
+      "start": 200,
+      "end": 216,
+      "value": "5456789012345670",
+      "form": "unspaced",
+      "expectedMiss": false
+    },
+    {
+      "type": "IFSC",
+      "start": 228,
+      "end": 239,
+      "value": "ZKBL0001299",
+      "form": "canonical-labelled",
+      "expectedMiss": false
+    }
+  ],
+  "protected": [
+    {
+      "kind": "date",
+      "start": 33,
+      "end": 44
+    },
+    {
+      "kind": "money",
+      "start": 256,
+      "end": 267
+    },
+    {
+      "kind": "percent",
+      "start": 358,
+      "end": 361
+    },
+    {
+      "kind": "percent",
+      "start": 495,
+      "end": 497
+    },
+    {
+      "kind": "money",
+      "start": 621,
+      "end": 629
+    }
+  ]
+}

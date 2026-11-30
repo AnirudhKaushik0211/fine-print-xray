@@ -1,0 +1,205 @@
+{
+  "id": "insurance-01",
+  "type": "insurance",
+  "split": "dev",
+  "items": {
+    "term_and_start": {
+      "present": true,
+      "spans": [
+        {
+          "start": 267,
+          "end": 335
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "sum_insured": {
+      "present": true,
+      "spans": [
+        {
+          "start": 340,
+          "end": 428
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "waiting_period": {
+      "present": true,
+      "spans": [
+        {
+          "start": 433,
+          "end": 509
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "exclusions": {
+      "present": true,
+      "spans": [
+        {
+          "start": 514,
+          "end": 654
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "co_pay": {
+      "present": true,
+      "spans": [
+        {
+          "start": 659,
+          "end": 728
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "claim_deadline": {
+      "present": true,
+      "spans": [
+        {
+          "start": 733,
+          "end": 841
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "renewal_terms": {
+      "present": true,
+      "spans": [
+        {
+          "start": 846,
+          "end": 929
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "sub_limits": {
+      "present": false
+    }
+  },
+  "numbers": {
+    "sum_insured_amount": 50000000,
+    "waiting_months": 24,
+    "copay_pct": 20,
+    "claim_deadline_days": 30,
+    "start_date": "2026-09-01",
+    "term_months": 12
+  },
+  "cost": [
+    {
+      "calculator": "insurance.copay_example",
+      "user": {
+        "claim": 100000
+      },
+      "expect": {
+        "status": "ok",
+        "valuePaise": 2000000
+      }
+    }
+  ],
+  "pii": [
+    {
+      "type": "ID_NUMBER",
+      "start": 49,
+      "end": 64,
+      "value": "HLT/2026/778120",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "NAME",
+      "start": 75,
+      "end": 90,
+      "value": "Rajesh Malhotra",
+      "form": "label",
+      "expectedMiss": false
+    },
+    {
+      "type": "DOB",
+      "start": 106,
+      "end": 116,
+      "value": "17/02/1979",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "AADHAAR",
+      "start": 126,
+      "end": 140,
+      "value": "7890 1234 5674",
+      "form": "spaced",
+      "expectedMiss": false
+    },
+    {
+      "type": "PAN",
+      "start": 146,
+      "end": 156,
+      "value": "AQDPM8812R",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "PHONE",
+      "start": 165,
+      "end": 175,
+      "value": "9810098100",
+      "form": "labelled10",
+      "expectedMiss": false
+    },
+    {
+      "type": "EMAIL",
+      "start": 183,
+      "end": 210,
+      "value": "rajesh.malhotra@example.com",
+      "form": "plain",
+      "expectedMiss": false
+    },
+    {
+      "type": "ADDRESS",
+      "start": 235,
+      "end": 262,
+      "value": "221 Sector 18, Noida 201301",
+      "form": "labelled-pin",
+      "expectedMiss": false
+    }
+  ],
+  "protected": [
+    {
+      "kind": "date",
+      "start": 291,
+      "end": 307
+    },
+    {
+      "kind": "duration",
+      "start": 325,
+      "end": 334
+    },
+    {
+      "kind": "money",
+      "start": 377,
+      "end": 388
+    },
+    {
+      "kind": "duration",
+      "start": 453,
+      "end": 462
+    },
+    {
+      "kind": "percent",
+      "start": 698,
+      "end": 701
+    },
+    {
+      "kind": "duration",
+      "start": 798,
+      "end": 805
+    }
+  ]
+}

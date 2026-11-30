@@ -1,0 +1,202 @@
+{
+  "id": "card_emi-01",
+  "type": "card_emi",
+  "split": "dev",
+  "items": {
+    "emi_terms": {
+      "present": true,
+      "spans": [
+        {
+          "start": 278,
+          "end": 414
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "stated_interest_rate": {
+      "present": true,
+      "spans": [
+        {
+          "start": 419,
+          "end": 484
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "processing_fee": {
+      "present": true,
+      "spans": [
+        {
+          "start": 489,
+          "end": 568
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "foreclosure_charges": {
+      "present": true,
+      "spans": [
+        {
+          "start": 573,
+          "end": 673
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "annual_fee": {
+      "present": true,
+      "spans": [
+        {
+          "start": 678,
+          "end": 759
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "auto_debit": {
+      "present": true,
+      "spans": [
+        {
+          "start": 764,
+          "end": 901
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "late_fee": {
+      "present": false
+    },
+    "penal_interest": {
+      "present": false
+    },
+    "bundled_insurance": {
+      "present": false
+    }
+  },
+  "numbers": {
+    "principal": 6000000,
+    "tenure_months": 12,
+    "emi_amount": 570000,
+    "stated_rate_pct": 14,
+    "processing_fee_amount": 99900,
+    "fee_gst_pct": 18,
+    "prepayment_pct": 4,
+    "annual_fee_amount": 50000
+  },
+  "cost": [
+    {
+      "calculator": "credit.effective_rate",
+      "expect": {
+        "status": "ok",
+        "valuePct": 32.9388
+      }
+    },
+    {
+      "calculator": "credit.prepayment_cost",
+      "user": {
+        "month": 4
+      },
+      "expect": {
+        "status": "cannot_compute"
+      }
+    }
+  ],
+  "pii": [
+    {
+      "type": "NAME",
+      "start": 69,
+      "end": 82,
+      "value": "Imran Qureshi",
+      "form": "honorific",
+      "expectedMiss": false
+    },
+    {
+      "type": "CARD",
+      "start": 96,
+      "end": 115,
+      "value": "4532 0151 1283 0366",
+      "form": "spaced",
+      "expectedMiss": false
+    },
+    {
+      "type": "PHONE",
+      "start": 124,
+      "end": 139,
+      "value": "+91 98765 43210",
+      "form": "plus91",
+      "expectedMiss": false
+    },
+    {
+      "type": "EMAIL",
+      "start": 147,
+      "end": 166,
+      "value": "imran.q@example.org",
+      "form": "plain",
+      "expectedMiss": false
+    },
+    {
+      "type": "GSTIN",
+      "start": 186,
+      "end": 201,
+      "value": "29ABCPE1234F1Z7",
+      "form": "plain",
+      "expectedMiss": false
+    },
+    {
+      "type": "ADDRESS",
+      "start": 221,
+      "end": 273,
+      "value": "19 Lakeview Apartments, HSR Layout, Bengaluru 560102",
+      "form": "labelled-pin",
+      "expectedMiss": false
+    }
+  ],
+  "protected": [
+    {
+      "kind": "date",
+      "start": 39,
+      "end": 51
+    },
+    {
+      "kind": "money",
+      "start": 301,
+      "end": 310
+    },
+    {
+      "kind": "money",
+      "start": 379,
+      "end": 387
+    },
+    {
+      "kind": "percent",
+      "start": 442,
+      "end": 445
+    },
+    {
+      "kind": "money",
+      "start": 509,
+      "end": 515
+    },
+    {
+      "kind": "percent",
+      "start": 528,
+      "end": 531
+    },
+    {
+      "kind": "percent",
+      "start": 636,
+      "end": 638
+    },
+    {
+      "kind": "money",
+      "start": 713,
+      "end": 719
+    }
+  ]
+}

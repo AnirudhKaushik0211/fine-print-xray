@@ -1,0 +1,120 @@
+{
+  "id": "tos-04",
+  "type": "tos",
+  "split": "heldout",
+  "items": {
+    "auto_renewal": {
+      "present": true,
+      "spans": [
+        {
+          "start": 198,
+          "end": 326
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "cancellation_refund": {
+      "present": true,
+      "spans": [
+        {
+          "start": 330,
+          "end": 441
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "data_sharing": {
+      "present": true,
+      "spans": [
+        {
+          "start": 445,
+          "end": 542
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "unilateral_changes": {
+      "present": true,
+      "spans": [
+        {
+          "start": 546,
+          "end": 626
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "term_and_start": {
+      "present": false
+    },
+    "liability_cap": {
+      "present": false
+    },
+    "arbitration_jurisdiction": {
+      "present": false
+    }
+  },
+  "numbers": {
+    "refund_window_days": 7
+  },
+  "cost": [
+    {
+      "calculator": "renewal.exposure",
+      "expect": {
+        "status": "cannot_compute"
+      }
+    }
+  ],
+  "pii": [
+    {
+      "type": "NAME",
+      "start": 48,
+      "end": 62,
+      "value": "Rhea Fernandes",
+      "form": "label",
+      "expectedMiss": false
+    },
+    {
+      "type": "EMAIL",
+      "start": 78,
+      "end": 104,
+      "value": "rhea.fernandes@example.org",
+      "form": "plain",
+      "expectedMiss": false
+    },
+    {
+      "type": "PHONE",
+      "start": 121,
+      "end": 131,
+      "value": "9223344556",
+      "form": "labelled10",
+      "expectedMiss": false
+    },
+    {
+      "type": "CARD",
+      "start": 146,
+      "end": 162,
+      "value": "6011000000000004",
+      "form": "unspaced",
+      "expectedMiss": false
+    },
+    {
+      "type": "GSTIN",
+      "start": 179,
+      "end": 194,
+      "value": "27ABCPF1234F1ZA",
+      "form": "plain",
+      "expectedMiss": false
+    }
+  ],
+  "protected": [
+    {
+      "kind": "duration",
+      "start": 350,
+      "end": 356
+    }
+  ]
+}

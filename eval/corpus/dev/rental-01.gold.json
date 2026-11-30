@@ -1,0 +1,320 @@
+{
+  "id": "rental-01",
+  "type": "rental",
+  "split": "dev",
+  "items": {
+    "term_and_start": {
+      "present": true,
+      "spans": [
+        {
+          "start": 409,
+          "end": 481
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "rent_amount": {
+      "present": true,
+      "spans": [
+        {
+          "start": 486,
+          "end": 570
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "security_deposit": {
+      "present": true,
+      "spans": [
+        {
+          "start": 575,
+          "end": 657
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "lock_in": {
+      "present": true,
+      "spans": [
+        {
+          "start": 662,
+          "end": 769
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "early_exit_cost": {
+      "present": true,
+      "spans": [
+        {
+          "start": 774,
+          "end": 891
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "penalties_forfeiture": {
+      "present": true,
+      "spans": [
+        {
+          "start": 774,
+          "end": 891
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "notice_period": {
+      "present": true,
+      "spans": [
+        {
+          "start": 896,
+          "end": 983
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "rent_escalation": {
+      "present": true,
+      "spans": [
+        {
+          "start": 988,
+          "end": 1047
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "maintenance_charges": {
+      "present": true,
+      "spans": [
+        {
+          "start": 1052,
+          "end": 1130
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "late_fee": {
+      "present": true,
+      "spans": [
+        {
+          "start": 1135,
+          "end": 1215
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "lessor_entry": {
+      "present": true,
+      "spans": [
+        {
+          "start": 1221,
+          "end": 1303
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "deposit_refund_timeline": {
+      "present": false
+    },
+    "renewal": {
+      "present": false
+    }
+  },
+  "numbers": {
+    "start_date": "2026-04-01",
+    "term_months": 24,
+    "rent_monthly": 3250000,
+    "deposit_amount": 15000000,
+    "lock_in_months": 11,
+    "exit_penalty_amount": 6500000,
+    "notice_months": 2,
+    "escalation_pct": 5,
+    "escalation_interval_months": 12,
+    "maintenance_monthly": 280000,
+    "late_fee_amount": 50000
+  },
+  "cost": [
+    {
+      "calculator": "rental.early_exit",
+      "user": {
+        "month": 6
+      },
+      "terms": [
+        "penalty"
+      ],
+      "expect": {
+        "status": "ok",
+        "valuePaise": 6500000
+      }
+    },
+    {
+      "calculator": "rental.rent_projection",
+      "expect": {
+        "status": "ok",
+        "valuePaise": 122947500
+      }
+    },
+    {
+      "calculator": "rental.deposit_locked",
+      "expect": {
+        "status": "ok",
+        "valuePaise": 15000000
+      }
+    }
+  ],
+  "pii": [
+    {
+      "type": "NAME",
+      "start": 142,
+      "end": 155,
+      "value": "Anil Kulkarni",
+      "form": "honorific",
+      "expectedMiss": false
+    },
+    {
+      "type": "PAN",
+      "start": 161,
+      "end": 171,
+      "value": "BQXPK3821L",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "PHONE",
+      "start": 180,
+      "end": 190,
+      "value": "9820011432",
+      "form": "labelled10",
+      "expectedMiss": false
+    },
+    {
+      "type": "EMAIL",
+      "start": 198,
+      "end": 223,
+      "value": "anil.kulkarni@example.com",
+      "form": "plain",
+      "expectedMiss": false
+    },
+    {
+      "type": "NAME",
+      "start": 238,
+      "end": 250,
+      "value": "Sunita Joshi",
+      "form": "honorific",
+      "expectedMiss": false
+    },
+    {
+      "type": "AADHAAR",
+      "start": 260,
+      "end": 274,
+      "value": "3456 7890 1238",
+      "form": "spaced",
+      "expectedMiss": false
+    },
+    {
+      "type": "ADDRESS",
+      "start": 284,
+      "end": 329,
+      "value": "Flat 12, Sai Heights, Baner Road, Pune 411045",
+      "form": "labelled-pin",
+      "expectedMiss": false
+    },
+    {
+      "type": "BANK_ACCOUNT",
+      "start": 371,
+      "end": 385,
+      "value": "50100234567891",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "IFSC",
+      "start": 393,
+      "end": 404,
+      "value": "ZKBL0004521",
+      "form": "canonical-labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "NAME",
+      "start": 1356,
+      "end": 1367,
+      "value": "Rohan Patil",
+      "form": "bare",
+      "expectedMiss": true
+    }
+  ],
+  "protected": [
+    {
+      "kind": "date",
+      "start": 73,
+      "end": 85
+    },
+    {
+      "kind": "date",
+      "start": 435,
+      "end": 447
+    },
+    {
+      "kind": "duration",
+      "start": 471,
+      "end": 480
+    },
+    {
+      "kind": "money",
+      "start": 513,
+      "end": 522
+    },
+    {
+      "kind": "money",
+      "start": 634,
+      "end": 645
+    },
+    {
+      "kind": "duration",
+      "start": 684,
+      "end": 693
+    },
+    {
+      "kind": "money",
+      "start": 859,
+      "end": 868
+    },
+    {
+      "kind": "duration",
+      "start": 959,
+      "end": 967
+    },
+    {
+      "kind": "percent",
+      "start": 1022,
+      "end": 1024
+    },
+    {
+      "kind": "duration",
+      "start": 1037,
+      "end": 1046
+    },
+    {
+      "kind": "money",
+      "start": 1083,
+      "end": 1091
+    },
+    {
+      "kind": "money",
+      "start": 1149,
+      "end": 1155
+    }
+  ]
+}

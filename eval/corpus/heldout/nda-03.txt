@@ -1,0 +1,19 @@
+BILATERAL CONFIDENTIALITY AGREEMENT
+Effective date: 1 February 2027
+Between Kestrel Systems Private Limited and Mr. Anand Krishnamurthy (the Consultant).
+Consultant PAN: bkepa7782m
+Consultant phone: 9741234500
+Consultant email: anand.k@example.org
+Kestrel GSTIN: 29ABCPK1234F1Z1
+1. This agreement runs for a term of 18 months from the effective date.
+2. Confidential information stays protected for a period of 3 years after it is disclosed.
+3. The agreement continues for successive periods of 12 months unless a party ends it by 30 days notice before a period ends.
+4. Kestrel may change any part of this agreement by informing the Consultant by email and the change binds the Consultant from the date of that email.
+5. Any dispute shall be resolved by arbitration at Bengaluru, and this agreement is governed by the laws of India.
+
+General provisions
+Both sides have gone through every page, and the pages carry their initials. Section titles are used only for ease of reading. A reference to a person covers that person's legal heirs and approved successors.
+
+Should any one provision be held void, every other provision continues to apply. A party that delays in exercising a right does not give that right up. The document may be signed in several copies, each being equally valid.
+
+Letters under this document are to be delivered by hand or by registered post to the address given at the top. A letter posted by registered post is deemed to have been received five working days after it is posted.

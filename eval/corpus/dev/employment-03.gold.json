@@ -1,0 +1,212 @@
+{
+  "id": "employment-03",
+  "type": "employment",
+  "split": "dev",
+  "items": {
+    "ctc_amount": {
+      "present": true,
+      "spans": [
+        {
+          "start": 240,
+          "end": 292
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "probation": {
+      "present": true,
+      "spans": [
+        {
+          "start": 297,
+          "end": 358
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "non_compete": {
+      "present": true,
+      "spans": [
+        {
+          "start": 363,
+          "end": 456
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "ip_assignment": {
+      "present": true,
+      "spans": [
+        {
+          "start": 461,
+          "end": 565
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "termination": {
+      "present": true,
+      "spans": [
+        {
+          "start": 570,
+          "end": 659
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "arbitration_jurisdiction": {
+      "present": true,
+      "spans": [
+        {
+          "start": 664,
+          "end": 763
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "non_solicit": {
+      "present": true,
+      "spans": [
+        {
+          "start": 883,
+          "end": 976
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "annexure"
+    },
+    "term_and_start": {
+      "present": false
+    },
+    "notice_period": {
+      "present": false
+    },
+    "joining_bonus_clawback": {
+      "present": false
+    },
+    "relocation_clawback": {
+      "present": false
+    }
+  },
+  "numbers": {
+    "ctc_annual": 96000000,
+    "probation_months": 3,
+    "noncompete_months": 6,
+    "nonsolicit_months": 12
+  },
+  "cost": [
+    {
+      "calculator": "employment.notice_buyout",
+      "expect": {
+        "status": "cannot_compute"
+      }
+    },
+    {
+      "calculator": "employment.clawback_exposure",
+      "user": {
+        "month": 6
+      },
+      "expect": {
+        "status": "cannot_compute"
+      }
+    }
+  ],
+  "pii": [
+    {
+      "type": "NAME",
+      "start": 50,
+      "end": 67,
+      "value": "Lakshmi Narayanan",
+      "form": "honorific",
+      "expectedMiss": false
+    },
+    {
+      "type": "ID_NUMBER",
+      "start": 81,
+      "end": 93,
+      "value": "LN/2027/0091",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "AADHAAR",
+      "start": 103,
+      "end": 117,
+      "value": "5678 9012 3458",
+      "form": "spaced",
+      "expectedMiss": false
+    },
+    {
+      "type": "EMAIL",
+      "start": 125,
+      "end": 146,
+      "value": "lakshmi.n@example.com",
+      "form": "plain",
+      "expectedMiss": false
+    },
+    {
+      "type": "PHONE",
+      "start": 154,
+      "end": 164,
+      "value": "8123490056",
+      "form": "labelled10",
+      "expectedMiss": false
+    },
+    {
+      "type": "ADDRESS",
+      "start": 171,
+      "end": 214,
+      "value": "the second house after the temple, Mylapore",
+      "form": "unlabelled",
+      "expectedMiss": true
+    },
+    {
+      "type": "NAME",
+      "start": 225,
+      "end": 234,
+      "value": "Narayanan",
+      "form": "honorific",
+      "expectedMiss": false
+    },
+    {
+      "type": "NAME",
+      "start": 995,
+      "end": 1007,
+      "value": "Prakash Iyer",
+      "form": "signature",
+      "expectedMiss": false
+    }
+  ],
+  "protected": [
+    {
+      "kind": "date",
+      "start": 26,
+      "end": 40
+    },
+    {
+      "kind": "money",
+      "start": 270,
+      "end": 281
+    },
+    {
+      "kind": "duration",
+      "start": 326,
+      "end": 334
+    },
+    {
+      "kind": "duration",
+      "start": 389,
+      "end": 397
+    },
+    {
+      "kind": "duration",
+      "start": 887,
+      "end": 896
+    }
+  ]
+}

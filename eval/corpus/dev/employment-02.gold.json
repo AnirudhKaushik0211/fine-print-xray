@@ -1,0 +1,192 @@
+{
+  "id": "employment-02",
+  "type": "employment",
+  "split": "dev",
+  "items": {
+    "probation": {
+      "present": true,
+      "spans": [
+        {
+          "start": 407,
+          "end": 497
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "notice_period": {
+      "present": true,
+      "spans": [
+        {
+          "start": 502,
+          "end": 600
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "non_solicit": {
+      "present": true,
+      "spans": [
+        {
+          "start": 605,
+          "end": 732
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "relocation_clawback": {
+      "present": true,
+      "spans": [
+        {
+          "start": 737,
+          "end": 866
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "termination": {
+      "present": true,
+      "spans": [
+        {
+          "start": 871,
+          "end": 968
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "ip_assignment": {
+      "present": true,
+      "spans": [
+        {
+          "start": 973,
+          "end": 1060
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "term_and_start": {
+      "present": false
+    },
+    "ctc_amount": {
+      "present": false
+    },
+    "non_compete": {
+      "present": false
+    },
+    "joining_bonus_clawback": {
+      "present": false
+    },
+    "arbitration_jurisdiction": {
+      "present": false
+    }
+  },
+  "numbers": {
+    "probation_months": 6,
+    "notice_duration": 3,
+    "nonsolicit_months": 18,
+    "relocation_amount": 7500000,
+    "relocation_clawback_months": 24
+  },
+  "cost": [
+    {
+      "calculator": "employment.notice_buyout",
+      "expect": {
+        "status": "cannot_compute"
+      }
+    },
+    {
+      "calculator": "employment.clawback_exposure",
+      "user": {
+        "month": 30
+      },
+      "expect": {
+        "status": "ok",
+        "valuePaise": 0
+      }
+    }
+  ],
+  "pii": [
+    {
+      "type": "NAME",
+      "start": 106,
+      "end": 124,
+      "value": "Arjun Bhattacharya",
+      "form": "honorific",
+      "expectedMiss": false
+    },
+    {
+      "type": "PAN",
+      "start": 148,
+      "end": 158,
+      "value": "DXPPB5521M",
+      "form": "canonical",
+      "expectedMiss": false
+    },
+    {
+      "type": "PHONE",
+      "start": 166,
+      "end": 176,
+      "value": "9733456120",
+      "form": "labelled10",
+      "expectedMiss": false
+    },
+    {
+      "type": "UPI",
+      "start": 208,
+      "end": 222,
+      "value": "arjun.b@zippay",
+      "form": "unknown-handle",
+      "expectedMiss": false
+    },
+    {
+      "type": "ID_NUMBER",
+      "start": 248,
+      "end": 256,
+      "value": "M5524119",
+      "form": "unlabelled",
+      "expectedMiss": true
+    }
+  ],
+  "protected": [
+    {
+      "kind": "date",
+      "start": 85,
+      "end": 99
+    },
+    {
+      "kind": "date",
+      "start": 287,
+      "end": 303
+    },
+    {
+      "kind": "money",
+      "start": 320,
+      "end": 329
+    },
+    {
+      "kind": "duration",
+      "start": 417,
+      "end": 425
+    },
+    {
+      "kind": "duration",
+      "start": 609,
+      "end": 618
+    },
+    {
+      "kind": "money",
+      "start": 751,
+      "end": 760
+    },
+    {
+      "kind": "duration",
+      "start": 816,
+      "end": 825
+    }
+  ]
+}

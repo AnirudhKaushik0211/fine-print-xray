@@ -1,0 +1,155 @@
+{
+  "id": "nda-03",
+  "type": "nda",
+  "split": "heldout",
+  "items": {
+    "term_and_start": {
+      "present": true,
+      "spans": [
+        {
+          "start": 282,
+          "end": 350
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "confidentiality_term": {
+      "present": true,
+      "spans": [
+        {
+          "start": 354,
+          "end": 441
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "auto_renewal": {
+      "present": true,
+      "spans": [
+        {
+          "start": 445,
+          "end": 567
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "unilateral_changes": {
+      "present": true,
+      "spans": [
+        {
+          "start": 571,
+          "end": 718
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "arbitration_jurisdiction": {
+      "present": true,
+      "spans": [
+        {
+          "start": 722,
+          "end": 833
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "data_sharing": {
+      "present": false
+    },
+    "liability_cap": {
+      "present": false
+    },
+    "non_solicit": {
+      "present": false
+    }
+  },
+  "numbers": {
+    "start_date": "2027-02-01",
+    "term_months": 18,
+    "confidentiality_months": 36,
+    "renewal_period_months": 12,
+    "notice_window": 30
+  },
+  "cost": [
+    {
+      "calculator": "renewal.exposure",
+      "expect": {
+        "status": "cannot_compute"
+      }
+    }
+  ],
+  "pii": [
+    {
+      "type": "NAME",
+      "start": 116,
+      "end": 135,
+      "value": "Anand Krishnamurthy",
+      "form": "honorific",
+      "expectedMiss": false
+    },
+    {
+      "type": "PAN",
+      "start": 170,
+      "end": 180,
+      "value": "bkepa7782m",
+      "form": "lowercase",
+      "expectedMiss": false
+    },
+    {
+      "type": "PHONE",
+      "start": 199,
+      "end": 209,
+      "value": "9741234500",
+      "form": "labelled10",
+      "expectedMiss": false
+    },
+    {
+      "type": "EMAIL",
+      "start": 228,
+      "end": 247,
+      "value": "anand.k@example.org",
+      "form": "plain",
+      "expectedMiss": false
+    },
+    {
+      "type": "GSTIN",
+      "start": 263,
+      "end": 278,
+      "value": "29ABCPK1234F1Z1",
+      "form": "plain",
+      "expectedMiss": false
+    }
+  ],
+  "protected": [
+    {
+      "kind": "date",
+      "start": 52,
+      "end": 67
+    },
+    {
+      "kind": "duration",
+      "start": 316,
+      "end": 325
+    },
+    {
+      "kind": "duration",
+      "start": 411,
+      "end": 418
+    },
+    {
+      "kind": "duration",
+      "start": 495,
+      "end": 504
+    },
+    {
+      "kind": "duration",
+      "start": 531,
+      "end": 538
+    }
+  ]
+}

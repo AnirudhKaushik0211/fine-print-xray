@@ -1,0 +1,178 @@
+{
+  "id": "loan-04",
+  "type": "loan",
+  "split": "heldout",
+  "items": {
+    "loan_terms": {
+      "present": true,
+      "spans": [
+        {
+          "start": 191,
+          "end": 272
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "apr_effective_rate": {
+      "present": true,
+      "spans": [
+        {
+          "start": 276,
+          "end": 340
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "processing_fee": {
+      "present": true,
+      "spans": [
+        {
+          "start": 344,
+          "end": 410
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "late_fee": {
+      "present": true,
+      "spans": [
+        {
+          "start": 414,
+          "end": 496
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "penal_interest": {
+      "present": true,
+      "spans": [
+        {
+          "start": 500,
+          "end": 566
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "auto_debit": {
+      "present": true,
+      "spans": [
+        {
+          "start": 570,
+          "end": 698
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "prepayment_foreclosure": {
+      "present": false
+    },
+    "bundled_insurance": {
+      "present": false
+    },
+    "kfs_provided": {
+      "present": false
+    }
+  },
+  "numbers": {
+    "principal": 40000000,
+    "tenure_months": 24,
+    "stated_rate_pct": 9,
+    "processing_fee_amount": 400000,
+    "fee_gst_pct": 18,
+    "late_fee_amount": 60000
+  },
+  "cost": [
+    {
+      "calculator": "credit.effective_rate",
+      "expect": {
+        "status": "ok",
+        "valuePct": 19.1468
+      }
+    }
+  ],
+  "pii": [
+    {
+      "type": "NAME",
+      "start": 68,
+      "end": 82,
+      "value": "Bhavna Trivedi",
+      "form": "honorific",
+      "expectedMiss": false
+    },
+    {
+      "type": "PHONE",
+      "start": 91,
+      "end": 101,
+      "value": "9726654321",
+      "form": "labelled10",
+      "expectedMiss": false
+    },
+    {
+      "type": "EMAIL",
+      "start": 109,
+      "end": 135,
+      "value": "bhavna.trivedi@example.org",
+      "form": "plain",
+      "expectedMiss": false
+    },
+    {
+      "type": "ID_NUMBER",
+      "start": 149,
+      "end": 160,
+      "value": "CF-90341-GJ",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "UPI",
+      "start": 172,
+      "end": 187,
+      "value": "bhavna.t@okaxis",
+      "form": "known-handle",
+      "expectedMiss": false
+    }
+  ],
+  "protected": [
+    {
+      "kind": "date",
+      "start": 38,
+      "end": 53
+    },
+    {
+      "kind": "money",
+      "start": 214,
+      "end": 225
+    },
+    {
+      "kind": "percent",
+      "start": 299,
+      "end": 301
+    },
+    {
+      "kind": "money",
+      "start": 364,
+      "end": 372
+    },
+    {
+      "kind": "percent",
+      "start": 385,
+      "end": 388
+    },
+    {
+      "kind": "money",
+      "start": 474,
+      "end": 480
+    },
+    {
+      "kind": "percent",
+      "start": 555,
+      "end": 557
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "id": "vendor-04",
+  "type": "vendor",
+  "split": "heldout",
+  "items": {
+    "payment_schedule": {
+      "present": true,
+      "spans": [
+        {
+          "start": 312,
+          "end": 428
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "late_payment": {
+      "present": true,
+      "spans": [
+        {
+          "start": 432,
+          "end": 500
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "acceptance_criteria": {
+      "present": true,
+      "spans": [
+        {
+          "start": 504,
+          "end": 607
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "exclusions": {
+      "present": true,
+      "spans": [
+        {
+          "start": 611,
+          "end": 692
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "confidentiality": {
+      "present": true,
+      "spans": [
+        {
+          "start": 696,
+          "end": 771
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "arbitration_jurisdiction": {
+      "present": true,
+      "spans": [
+        {
+          "start": 775,
+          "end": 823
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "change_requests": {
+      "present": true,
+      "spans": [
+        {
+          "start": 827,
+          "end": 920
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "milestones_timelines": {
+      "present": true,
+      "spans": [
+        {
+          "start": 924,
+          "end": 987
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "scope_deliverables": {
+      "present": true,
+      "spans": [
+        {
+          "start": 999,
+          "end": 1089
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "annexure"
+    },
+    "term_and_start": {
+      "present": false
+    },
+    "auto_renewal": {
+      "present": false
+    },
+    "ip_deliverables": {
+      "present": false
+    },
+    "termination_kill_fee": {
+      "present": false
+    },
+    "liability_cap": {
+      "present": false
+    }
+  },
+  "numbers": {
+    "late_interest_pct": 1.5,
+    "payment_days": 21
+  },
+  "cost": [],
+  "pii": [
+    {
+      "type": "NAME",
+      "start": 88,
+      "end": 99,
+      "value": "Akash Menon",
+      "form": "honorific",
+      "expectedMiss": false
+    },
+    {
+      "type": "NAME",
+      "start": 112,
+      "end": 127,
+      "value": "Priyanka Sharma",
+      "form": "honorific",
+      "expectedMiss": false
+    },
+    {
+      "type": "UPI",
+      "start": 146,
+      "end": 168,
+      "value": "akash.menon@okhdfcbank",
+      "form": "known-handle",
+      "expectedMiss": false
+    },
+    {
+      "type": "PHONE",
+      "start": 189,
+      "end": 199,
+      "value": "9845098450",
+      "form": "labelled10",
+      "expectedMiss": false
+    },
+    {
+      "type": "EMAIL",
+      "start": 214,
+      "end": 241,
+      "value": "priyanka.sharma@example.com",
+      "form": "plain",
+      "expectedMiss": false
+    },
+    {
+      "type": "ADDRESS",
+      "start": 258,
+      "end": 308,
+      "value": "the yellow gate house beside the park, Koramangala",
+      "form": "unlabelled",
+      "expectedMiss": true
+    }
+  ],
+  "protected": [
+    {
+      "kind": "date",
+      "start": 55,
+      "end": 68
+    },
+    {
+      "kind": "duration",
+      "start": 407,
+      "end": 414
+    },
+    {
+      "kind": "percent",
+      "start": 485,
+      "end": 489
+    }
+  ]
+}

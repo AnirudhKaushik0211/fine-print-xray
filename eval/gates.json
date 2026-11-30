@@ -1,0 +1,347 @@
+{
+  "schemaVersion": 1,
+  "note": "Pre-registered before any measurement. Gate text is copied verbatim from the frozen region of docs/eval/GATES.md.",
+  "gatesDoc": {
+    "file": "docs/eval/GATES.md",
+    "gatesCommit": "7351466",
+    "frozenRegionSha256": "5b57895a9882727a4882bf2a4410b67c6c1124a326b4eb214ad5f50a9dbcc576"
+  },
+  "initialParams": {
+    "T": 0.6,
+    "M": 0.03
+  },
+  "piiParams": {
+    "minConfidence": {
+      "AADHAAR": 0.5,
+      "PHONE": 0.5,
+      "EMAIL": 0.5,
+      "CARD": 0.5,
+      "GSTIN": 0.5,
+      "PAN": 0.35,
+      "IFSC": 0.35,
+      "UPI": 0.35,
+      "BANK_ACCOUNT": 0.35
+    }
+  },
+  "modelRuntime": "browser",
+  "fallbackRuntime": "node",
+  "split": {
+    "dev": 18,
+    "heldout": 16,
+    "perType": {
+      "rental": [
+        3,
+        2
+      ],
+      "employment": [
+        3,
+        2
+      ],
+      "loan": [
+        2,
+        2
+      ],
+      "card_emi": [
+        2,
+        2
+      ],
+      "insurance": [
+        2,
+        2
+      ],
+      "nda": [
+        2,
+        2
+      ],
+      "tos": [
+        2,
+        2
+      ],
+      "vendor": [
+        2,
+        2
+      ]
+    }
+  },
+  "gates": [
+    {
+      "id": "G1",
+      "metric": "Span grounding: every finding and number reference satisfies bounds and slice equality, and the quote shown equals the analysed text sliced at its span",
+      "threshold": "100 percent (by construction; any failure is a bug)",
+      "appliesTo": "every run, both modes",
+      "rule": {
+        "op": "==",
+        "value": 1
+      }
+    },
+    {
+      "id": "G2",
+      "metric": "Clause recall, model mode (TP / gold-present instances)",
+      "threshold": "at least 0.80",
+      "appliesTo": "held-out",
+      "rule": {
+        "op": ">=",
+        "value": 0.8
+      }
+    },
+    {
+      "id": "G3",
+      "metric": "Clause precision, model mode (findings matching a gold instance / all findings)",
+      "threshold": "at least 0.85",
+      "appliesTo": "held-out",
+      "rule": {
+        "op": ">=",
+        "value": 0.85
+      }
+    },
+    {
+      "id": "G4",
+      "metric": "Clause precision, rules mode",
+      "threshold": "at least 0.90",
+      "appliesTo": "held-out",
+      "rule": {
+        "op": ">=",
+        "value": 0.9
+      }
+    },
+    {
+      "id": "G5",
+      "metric": "Clause recall, rules mode (fallback floor)",
+      "threshold": "at least 0.50",
+      "appliesTo": "held-out",
+      "rule": {
+        "op": ">=",
+        "value": 0.5
+      }
+    },
+    {
+      "id": "G6",
+      "metric": "Model lift: recall(model) - recall(rules) over all gold-present instances; and model recall on the instances rules-only misses",
+      "threshold": "at least +0.10, and at least 0.25 on the rules-missed subset",
+      "appliesTo": "held-out",
+      "rule": {
+        "liftMin": 0.1,
+        "rulesMissedRecallMin": 0.25
+      }
+    },
+    {
+      "id": "G7",
+      "metric": "Precision of model-sourced findings",
+      "threshold": "at least 0.75",
+      "appliesTo": "held-out",
+      "rule": {
+        "op": ">=",
+        "value": 0.75
+      }
+    },
+    {
+      "id": "G8",
+      "metric": "Missing-clause recall, model mode (gold-absent mandatory items reported \"Not stated\")",
+      "threshold": "at least 0.85",
+      "appliesTo": "held-out",
+      "rule": {
+        "op": ">=",
+        "value": 0.85
+      }
+    },
+    {
+      "id": "G9",
+      "metric": "Missing-clause precision, model mode",
+      "threshold": "at least 0.85",
+      "appliesTo": "held-out",
+      "rule": {
+        "op": ">=",
+        "value": 0.85
+      }
+    },
+    {
+      "id": "G10",
+      "metric": "Document type accuracy, blended mode (\"unsure\" counts wrong)",
+      "threshold": "at least 0.90",
+      "appliesTo": "held-out",
+      "rule": {
+        "op": ">=",
+        "value": 0.9
+      }
+    },
+    {
+      "id": "G10b",
+      "metric": "Document type accuracy, rules-only mode",
+      "threshold": "at least 0.80",
+      "appliesTo": "held-out",
+      "rule": {
+        "op": ">=",
+        "value": 0.8
+      }
+    },
+    {
+      "id": "G11a",
+      "metric": "PII recall on planted structured identifiers in the gated group (AADHAAR, PAN incl. lowercase, PHONE, EMAIL, UPI incl. unknown-handle, IFSC incl. lowercase, labelled BANK_ACCOUNT, CARD, GSTIN), and leaks of those values in exported Markdown, HTML, summary text",
+      "threshold": "recall = 1.00 and exactly 0 leaks",
+      "appliesTo": "held-out (reported for dev)",
+      "rule": {
+        "recall": 1,
+        "leaks": 0
+      }
+    },
+    {
+      "id": "G11b",
+      "metric": "PII recall on planted heuristic types in the gated group (NAME, ADDRESS, DOB, ID_NUMBER, in the labelled or honorific forms the heuristics target), per type; every miss listed. NAME values planted with an honorific or \"Name:\" label must additionally have zero leaks in exported text",
+      "threshold": "at least 0.90 per type; zero leaks for honorific/labelled NAME",
+      "appliesTo": "held-out",
+      "rule": {
+        "recallPerTypeMin": 0.9,
+        "honorificOrLabelledNameLeaks": 0
+      }
+    },
+    {
+      "id": "G11c",
+      "metric": "Known-miss group (unlabelled account number, unlabelled DOB, unlabelled ID number, bare name, unlabelled address): counts redacted and leaked, listed one by one",
+      "threshold": "report only, no threshold",
+      "appliesTo": "held-out",
+      "rule": {
+        "reportOnly": true
+      }
+    },
+    {
+      "id": "G12",
+      "metric": "False redaction: protected money amounts, percentages, durations and obligation dates overlapped by any active redaction; and non-PII false positives per document",
+      "threshold": "exactly 0 protected spans redacted; non-PII false positives at most 2 per document on average",
+      "appliesTo": "held-out; the zero also on every run",
+      "rule": {
+        "protectedSpansRedacted": 0,
+        "nonPiiFalsePositivesPerDocMax": 2
+      }
+    },
+    {
+      "id": "G13",
+      "metric": "Number extraction exact match on gold numbers (Indian formats: lakh/crore, 1,50,000, Rs. 2.5 lakh)",
+      "threshold": "at least 0.95",
+      "appliesTo": "held-out",
+      "rule": {
+        "op": ">=",
+        "value": 0.95
+      }
+    },
+    {
+      "id": "G14",
+      "metric": "Cost exact match on computable cases (money equal within Rs 1; rates within 0.05 percentage points)",
+      "threshold": "100 percent",
+      "appliesTo": "held-out",
+      "rule": {
+        "op": "==",
+        "value": 1,
+        "moneyTolerancePaise": 100,
+        "rateTolerancePctPoints": 0.05
+      }
+    },
+    {
+      "id": "G15",
+      "metric": "Cannot-compute cases refused (\"cannot compute\" returned, no numeric value)",
+      "threshold": "100 percent",
+      "appliesTo": "held-out",
+      "rule": {
+        "op": "==",
+        "value": 1
+      }
+    },
+    {
+      "id": "G16",
+      "metric": "Export contains placeholders and not originals (string and DOM check, all export formats)",
+      "threshold": "pass",
+      "appliesTo": "static (smoke test)",
+      "rule": {
+        "pass": true
+      }
+    },
+    {
+      "id": "G17",
+      "metric": "Privacy smoke test: only 127.0.0.1 requests, no document text in browser storage",
+      "threshold": "pass",
+      "appliesTo": "static (smoke test)",
+      "rule": {
+        "pass": true
+      }
+    },
+    {
+      "id": "G19",
+      "metric": "Unit tests (redaction incl. not redacting money/percent/duration, span grounding, missing-clause logic, Indian number extraction, cost maths)",
+      "threshold": "all pass",
+      "appliesTo": "static",
+      "rule": {
+        "pass": true
+      }
+    }
+  ],
+  "corpus": {
+    "eval/corpus/dev/card_emi-01.gold.json": "84c20c2df572dbacc95f6310a436c8793d7708a5bf263537e2248f7f6dd0dfd6",
+    "eval/corpus/dev/card_emi-01.txt": "9e1aa674a7feb0a4873fde5471ebf38adc94d2589b780f586302205f8a8c12da",
+    "eval/corpus/dev/card_emi-02.gold.json": "a1e5db9a4a0438eaa718ab4fe4bf805eb7d3a11da7d9146298edcdb167600f44",
+    "eval/corpus/dev/card_emi-02.txt": "77ef7da4a93c28f268d448213aaf91d3ceb9443876cfe82a1cb60d07bb3f6338",
+    "eval/corpus/dev/employment-01.gold.json": "9ea9eb58f5c14fc95aaa1dfc989fcfa93c9d2cc7cacb568da4324d90919b777d",
+    "eval/corpus/dev/employment-01.txt": "1a0488ebac05f9ec7226eea6994e1c08913518f4c7df44a319e089679df60ebf",
+    "eval/corpus/dev/employment-02.gold.json": "0d0440085e2b2c61a62fb7e882a1d1fd2195a0676af6bc0e3d67d7aa975b7fe2",
+    "eval/corpus/dev/employment-02.txt": "300c807221f3597c522f01c2ebc552684adb83aa17984f5b74f649a6911336e4",
+    "eval/corpus/dev/employment-03.gold.json": "afb5e68ee9ad1a6a4c097c7618dc6e643c77f2c6b5c9f17f7eec970517f11dc1",
+    "eval/corpus/dev/employment-03.txt": "44fe1066a31522fabb5bc5cfa7ea491bad6ee77a3ff999ce5d8c7e927fe225f3",
+    "eval/corpus/dev/insurance-01.gold.json": "a64ea21b07035dd34d776b65c1fa0dcb30601d0b466f55b0599b98ced01fab50",
+    "eval/corpus/dev/insurance-01.txt": "18388ab5f7a57784c72f0ba7a4dee7f371dc00ff2e8cde698ea60a7f9119af91",
+    "eval/corpus/dev/insurance-02.gold.json": "67f1174b5001edc911b7a8bd98afa999f356d744f3aa628c4477ad790caf2788",
+    "eval/corpus/dev/insurance-02.txt": "b0f893d4b405f4b92fff58e47bb262045b85c577a1bb1e931d4ad3e73cb796fd",
+    "eval/corpus/dev/loan-01.gold.json": "a9fae75ca74e5f79a4de697b4d40a83faf9d5d5cddebd1ff035acabb976e86da",
+    "eval/corpus/dev/loan-01.txt": "3c7d4aec82881ddaf133de5f8801fa9c4656c730f158bd22a4997b8f6dc6993e",
+    "eval/corpus/dev/loan-02.gold.json": "00f870897e4eae267c76a7d39ee827ae4edf03dfe8aef54cc6b4999e186be6d3",
+    "eval/corpus/dev/loan-02.txt": "183ba87815787da850dce2c0fb49a0cb8e1ae426574196397216cd31cae887ed",
+    "eval/corpus/dev/nda-01.gold.json": "5f5362be4095d151ba7cfac998c082a70cc6d65666bbfa99f6edad5eb23eda98",
+    "eval/corpus/dev/nda-01.txt": "132db76f1a17a55328508b7619861dc5cee5edc7f38c39b6195e47e7fc9b9c26",
+    "eval/corpus/dev/nda-02.gold.json": "f646a13f9ae8f497b26560241ed3324dded67c3b44d04f4bb63770f5db7a3404",
+    "eval/corpus/dev/nda-02.txt": "cfdf6f42a2ab32d248e2c93f86fd7d4a5c229379d3c166d1e7c0dedb7996cbd5",
+    "eval/corpus/dev/rental-01.gold.json": "6a28c66dd626b4ee5240038f035a9a1a08bea21ec19e9c143b7405097715f90a",
+    "eval/corpus/dev/rental-01.txt": "f87331c520a52f935f4c966040c1e082d2b2ad225efa2cd069b9d75c800780e5",
+    "eval/corpus/dev/rental-02.gold.json": "2105674cddd7ade90cc1ac99ce43920b14a7367ae44e9492eac3e19454c39480",
+    "eval/corpus/dev/rental-02.txt": "0e271728afa54d4f86edd7e415ba97bd6063d214fb587fb285e798f0be61abda",
+    "eval/corpus/dev/rental-03.gold.json": "1c5d0c94a7807ebf4c254706622999f5abbe41a4e05e873c00e6ad875282809f",
+    "eval/corpus/dev/rental-03.txt": "e34f08e05667023b630438666ecfc3e90751d26f8c24c21a35a60ece0fcd6366",
+    "eval/corpus/dev/tos-01.gold.json": "f571916dc8fc65e3b5949666320841ec5db0a9745b54e505f3554a6341903852",
+    "eval/corpus/dev/tos-01.txt": "4a9b5dff19fcbadcd7a6067fc84fcb9c8cd8ff355766cdfdaa094d544f917293",
+    "eval/corpus/dev/tos-02.gold.json": "ce2c8a1e0d8691163dfd9f6c76deee960765bd03b1a7ab088963cdc7ffae5d43",
+    "eval/corpus/dev/tos-02.txt": "7c2483f68c367a95dba23a7f9dc41f6a4c56ea83af833ae4449c451cb5b51965",
+    "eval/corpus/dev/vendor-01.gold.json": "efa1e055c683cb520d0baa8ba0432ac7b4a430c0b38d977710fb72301de63c25",
+    "eval/corpus/dev/vendor-01.txt": "c866d0c3a22a1d3b042b295e91ef1d9e8773cc685e7d9c06c879b60762a15127",
+    "eval/corpus/dev/vendor-02.gold.json": "0ec0bf497dd881d0356a769d1150b5bd05a70e56d0677ac84b136e99cfefa1c0",
+    "eval/corpus/dev/vendor-02.txt": "df3174c4965a412fb5bb43c71311b463ae4c66f029feff7323ece1bc251cd909",
+    "eval/corpus/heldout/card_emi-03.gold.json": "9bcf5e2f6dea6f629547990cf6ef81ebb9d31441edc50e3c9624730ffb7c3125",
+    "eval/corpus/heldout/card_emi-03.txt": "ddec845ded7c67d6927f204a4396218fe314be1c1e453d442edc544c173d1645",
+    "eval/corpus/heldout/card_emi-04.gold.json": "0510229827859a4a45459b42283568a9e7f6074caa2beaf14ba8af5c3d9fd31b",
+    "eval/corpus/heldout/card_emi-04.txt": "f407eb1088a10c7708254932a3659a68ee0642e47804f7df2f2b307c40d9d769",
+    "eval/corpus/heldout/employment-04.gold.json": "0c90d02365c6d3cc632c7376a3eae5c033281cf6ed66b077ea11ae4d8d0f7cf7",
+    "eval/corpus/heldout/employment-04.txt": "fa6abde7497b06e2206f193933cf5c4ed8d57b33d461f106eb90604aeb3671f1",
+    "eval/corpus/heldout/employment-05.gold.json": "ffa383183bd9ab945da08e1163b33dcd185c8bae95d7c73c6ae7479d524e543a",
+    "eval/corpus/heldout/employment-05.txt": "a9b53fbe1fdcf68302a7d621da5aac25a52ab0fa516fdc50e4d809c608aa66e8",
+    "eval/corpus/heldout/insurance-03.gold.json": "fd57fb3d6f1d5dd2131f2afbc8c8efa4679b4135ac2b89bef45732ff83e1991b",
+    "eval/corpus/heldout/insurance-03.txt": "a1589d2812d89d50074f75703f98684b3ba76d4eb030a5cc3ef5ed5a342d0124",
+    "eval/corpus/heldout/insurance-04.gold.json": "434dc0336f3f1520be10def65d9ae4cab2008cd32a002a5a41fe9f47cd56df29",
+    "eval/corpus/heldout/insurance-04.txt": "e17b2bf4a14ae15c00615b46202be2f253cb16409c1ec0c77ca866ab648545c8",
+    "eval/corpus/heldout/loan-03.gold.json": "9da6eb25765a8b826f8fa6c0091b924f3b2da0f8e7402953bc4b8b70c3cbbb0b",
+    "eval/corpus/heldout/loan-03.txt": "998f5244adcdbc9b8d1990eed22183d279ffe60c1cf01651c2eaca31d4f23b89",
+    "eval/corpus/heldout/loan-04.gold.json": "8ac0f03811e9f26c020d3c860e042af4f7949c30c7c71c3f56587eacc9ba6d30",
+    "eval/corpus/heldout/loan-04.txt": "6a155c68fe1a5a4f22bc1f46f6b48de7c6c3099e3d05dea966f140767a4c9623",
+    "eval/corpus/heldout/nda-03.gold.json": "4e7c8b6a95dce9f459246fd0891af75d4ef9e8ea1da5a32c8522f59776cbf242",
+    "eval/corpus/heldout/nda-03.txt": "eb338cc45bd5713a9f5c01b5a3a1644144d362313169509d910bb3886ab40977",
+    "eval/corpus/heldout/nda-04.gold.json": "520d7e00ce5e527a2d8f012d6a5ba15340e11df8c5b3e46ef4aa82be353bb6b9",
+    "eval/corpus/heldout/nda-04.txt": "cf0e472a0652e8b2bb12c0c3763667c94690c2baf38358cb4ded8b4a5df4536a",
+    "eval/corpus/heldout/rental-04.gold.json": "54959f97ac2f1bea4047634dd754af3273c5f68e156f6536e7ae1bc8fd55e84d",
+    "eval/corpus/heldout/rental-04.txt": "0cd52b5c187238aae64a8b803d881bfe3a428a3b3b3bfbfa6e8bd3740744ed70",
+    "eval/corpus/heldout/rental-05.gold.json": "b0e1147c413b727fae51cf419da88865d8648343cac136a28826d027f2e7bdb1",
+    "eval/corpus/heldout/rental-05.txt": "2240354ae1aed77807908ad3d7e88f7c8a6d5e622385073196225df131a5a4b5",
+    "eval/corpus/heldout/tos-03.gold.json": "7f1413a8d216d5b053e9b5450bc2cc22628a604c537c6813edd9fc4c161f6a0e",
+    "eval/corpus/heldout/tos-03.txt": "4bb8b19508d98a29ea9850d3a862358e393c3f03b2671d9de18b955f99024dda",
+    "eval/corpus/heldout/tos-04.gold.json": "eb815768877155933fe619a1e43552f121c501d5987afe456e84139c7017644d",
+    "eval/corpus/heldout/tos-04.txt": "1355606e70990b5ce18009f50d1186f28304d45bc22dbee4b3958d71f02ccfe9",
+    "eval/corpus/heldout/vendor-03.gold.json": "4bcf964d8e084073748efdc8346765e3901e6f0edf4ace30ffc3fcf9f0674d14",
+    "eval/corpus/heldout/vendor-03.txt": "16b89f167e80dde892266ac54ec98b2d9fa7e39989cab867452f6273d85c908f",
+    "eval/corpus/heldout/vendor-04.gold.json": "e19bc38ac301457c9418d0e1e76fc4c42ab1dcfc1813612bb398153eb46fe1e1",
+    "eval/corpus/heldout/vendor-04.txt": "50414eb29c7aa0687639eedb0905799d05d6725ae72f9f5e1264450f7b99a427",
+    "eval/corpus/split.json": "d8f2f65459357421fd24041c057d973d2e95f2a9d87d8e2ec7e92ca9d37f6496"
+  }
+}

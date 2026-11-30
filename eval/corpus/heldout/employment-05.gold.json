@@ -1,0 +1,208 @@
+{
+  "id": "employment-05",
+  "type": "employment",
+  "split": "heldout",
+  "items": {
+    "ctc_amount": {
+      "present": true,
+      "spans": [
+        {
+          "start": 209,
+          "end": 257
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "notice_period": {
+      "present": true,
+      "spans": [
+        {
+          "start": 261,
+          "end": 350
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "non_compete": {
+      "present": true,
+      "spans": [
+        {
+          "start": 354,
+          "end": 438
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "relocation_clawback": {
+      "present": true,
+      "spans": [
+        {
+          "start": 442,
+          "end": 567
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "ip_assignment": {
+      "present": true,
+      "spans": [
+        {
+          "start": 571,
+          "end": 663
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "arbitration_jurisdiction": {
+      "present": true,
+      "spans": [
+        {
+          "start": 667,
+          "end": 707
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "non_solicit": {
+      "present": true,
+      "spans": [
+        {
+          "start": 791,
+          "end": 876
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "annexure"
+    },
+    "term_and_start": {
+      "present": false
+    },
+    "joining_bonus_clawback": {
+      "present": false
+    },
+    "probation": {
+      "present": false
+    },
+    "termination": {
+      "present": false
+    }
+  },
+  "numbers": {
+    "ctc_annual": 90000000,
+    "notice_duration": 1,
+    "noncompete_months": 12,
+    "relocation_amount": 4000000,
+    "relocation_clawback_months": 12,
+    "nonsolicit_months": 12
+  },
+  "cost": [
+    {
+      "calculator": "employment.notice_buyout",
+      "terms": [
+        "in lieu of notice"
+      ],
+      "expect": {
+        "status": "ok",
+        "valuePaise": 7500000
+      }
+    },
+    {
+      "calculator": "employment.clawback_exposure",
+      "user": {
+        "month": 3
+      },
+      "expect": {
+        "status": "ok",
+        "valuePaise": 4000000
+      }
+    }
+  ],
+  "pii": [
+    {
+      "type": "NAME",
+      "start": 35,
+      "end": 50,
+      "value": "Rohit Chaudhary",
+      "form": "honorific",
+      "expectedMiss": false
+    },
+    {
+      "type": "AADHAAR",
+      "start": 60,
+      "end": 72,
+      "value": "234567890124",
+      "form": "unspaced",
+      "expectedMiss": false
+    },
+    {
+      "type": "EMAIL",
+      "start": 80,
+      "end": 107,
+      "value": "rohit.chaudhary@example.com",
+      "form": "plain",
+      "expectedMiss": false
+    },
+    {
+      "type": "UPI",
+      "start": 116,
+      "end": 130,
+      "value": "rohit.c@zippay",
+      "form": "labelled-unknown",
+      "expectedMiss": false
+    },
+    {
+      "type": "IFSC",
+      "start": 147,
+      "end": 158,
+      "value": "zkbl0005566",
+      "form": "lowercase",
+      "expectedMiss": false
+    },
+    {
+      "type": "DOB",
+      "start": 189,
+      "end": 205,
+      "value": "14 February 1991",
+      "form": "unlabelled",
+      "expectedMiss": true
+    }
+  ],
+  "protected": [
+    {
+      "kind": "money",
+      "start": 233,
+      "end": 246
+    },
+    {
+      "kind": "duration",
+      "start": 285,
+      "end": 292
+    },
+    {
+      "kind": "duration",
+      "start": 358,
+      "end": 367
+    },
+    {
+      "kind": "money",
+      "start": 489,
+      "end": 498
+    },
+    {
+      "kind": "duration",
+      "start": 521,
+      "end": 530
+    },
+    {
+      "kind": "duration",
+      "start": 850,
+      "end": 859
+    }
+  ]
+}

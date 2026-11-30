@@ -1,0 +1,192 @@
+{
+  "id": "loan-02",
+  "type": "loan",
+  "split": "dev",
+  "items": {
+    "loan_terms": {
+      "present": true,
+      "spans": [
+        {
+          "start": 276,
+          "end": 380
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "processing_fee": {
+      "present": true,
+      "spans": [
+        {
+          "start": 385,
+          "end": 480
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "prepayment_foreclosure": {
+      "present": true,
+      "spans": [
+        {
+          "start": 485,
+          "end": 600
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "late_fee": {
+      "present": true,
+      "spans": [
+        {
+          "start": 605,
+          "end": 714
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "penal_interest": {
+      "present": true,
+      "spans": [
+        {
+          "start": 719,
+          "end": 827
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "bundled_insurance": {
+      "present": true,
+      "spans": [
+        {
+          "start": 968,
+          "end": 1070
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "annexure"
+    },
+    "apr_effective_rate": {
+      "present": false
+    },
+    "auto_debit": {
+      "present": false
+    },
+    "kfs_provided": {
+      "present": false
+    }
+  },
+  "numbers": {
+    "principal": 30000000,
+    "tenure_months": 24,
+    "emi_amount": 1400000,
+    "processing_fee_amount": 450000,
+    "insurance_premium_amount": 900000
+  },
+  "cost": [
+    {
+      "calculator": "credit.effective_rate",
+      "expect": {
+        "status": "ok",
+        "valuePct": 16.9911
+      }
+    },
+    {
+      "calculator": "credit.prepayment_cost",
+      "user": {
+        "month": 6
+      },
+      "expect": {
+        "status": "cannot_compute"
+      }
+    }
+  ],
+  "pii": [
+    {
+      "type": "NAME",
+      "start": 70,
+      "end": 83,
+      "value": "Rukmini Reddy",
+      "form": "honorific",
+      "expectedMiss": false
+    },
+    {
+      "type": "ID_NUMBER",
+      "start": 97,
+      "end": 105,
+      "value": "P7712045",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "DOB",
+      "start": 121,
+      "end": 131,
+      "value": "22/07/1988",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "PAN",
+      "start": 137,
+      "end": 147,
+      "value": "bvkpr2290n",
+      "form": "lowercase",
+      "expectedMiss": false
+    },
+    {
+      "type": "PHONE",
+      "start": 155,
+      "end": 165,
+      "value": "9440167823",
+      "form": "labelled10",
+      "expectedMiss": false
+    },
+    {
+      "type": "ADDRESS",
+      "start": 178,
+      "end": 229,
+      "value": "Plot 8, Road No. 3, Jubilee Hills, Hyderabad 500033",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "UPI",
+      "start": 252,
+      "end": 271,
+      "value": "rukmini.reddy@oksbi",
+      "form": "known-handle",
+      "expectedMiss": false
+    }
+  ],
+  "protected": [
+    {
+      "kind": "date",
+      "start": 25,
+      "end": 40
+    },
+    {
+      "kind": "money",
+      "start": 298,
+      "end": 309
+    },
+    {
+      "kind": "money",
+      "start": 370,
+      "end": 379
+    },
+    {
+      "kind": "money",
+      "start": 437,
+      "end": 445
+    },
+    {
+      "kind": "money",
+      "start": 1029,
+      "end": 1037
+    }
+  ]
+}

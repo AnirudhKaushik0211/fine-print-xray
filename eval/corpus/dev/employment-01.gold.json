@@ -1,0 +1,237 @@
+{
+  "id": "employment-01",
+  "type": "employment",
+  "split": "dev",
+  "items": {
+    "term_and_start": {
+      "present": true,
+      "spans": [
+        {
+          "start": 369,
+          "end": 428
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "ctc_amount": {
+      "present": true,
+      "spans": [
+        {
+          "start": 433,
+          "end": 500
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "joining_bonus_clawback": {
+      "present": true,
+      "spans": [
+        {
+          "start": 505,
+          "end": 638
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "notice_period": {
+      "present": true,
+      "spans": [
+        {
+          "start": 643,
+          "end": 749
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "non_compete": {
+      "present": true,
+      "spans": [
+        {
+          "start": 754,
+          "end": 857
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "ip_assignment": {
+      "present": true,
+      "spans": [
+        {
+          "start": 862,
+          "end": 1017
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "termination": {
+      "present": true,
+      "spans": [
+        {
+          "start": 1022,
+          "end": 1122
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "arbitration_jurisdiction": {
+      "present": true,
+      "spans": [
+        {
+          "start": 1127,
+          "end": 1243
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "non_solicit": {
+      "present": false
+    },
+    "relocation_clawback": {
+      "present": false
+    },
+    "probation": {
+      "present": false
+    }
+  },
+  "numbers": {
+    "start_date": "2026-07-01",
+    "ctc_annual": 144000000,
+    "notice_duration": 2,
+    "noncompete_months": 12,
+    "joining_bonus_amount": 20000000,
+    "joining_bonus_clawback_months": 12
+  },
+  "cost": [
+    {
+      "calculator": "employment.notice_buyout",
+      "terms": [
+        "in lieu of notice"
+      ],
+      "expect": {
+        "status": "ok",
+        "valuePaise": 24000000
+      }
+    },
+    {
+      "calculator": "employment.clawback_exposure",
+      "user": {
+        "month": 6
+      },
+      "expect": {
+        "status": "ok",
+        "valuePaise": 20000000
+      }
+    }
+  ],
+  "pii": [
+    {
+      "type": "GSTIN",
+      "start": 106,
+      "end": 121,
+      "value": "27ABCPE1234F1ZB",
+      "form": "plain",
+      "expectedMiss": false
+    },
+    {
+      "type": "NAME",
+      "start": 137,
+      "end": 148,
+      "value": "Divya Menon",
+      "form": "label",
+      "expectedMiss": false
+    },
+    {
+      "type": "ID_NUMBER",
+      "start": 162,
+      "end": 172,
+      "value": "EMP-204815",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "PAN",
+      "start": 199,
+      "end": 209,
+      "value": "CKLPM7732Q",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "PHONE",
+      "start": 219,
+      "end": 233,
+      "value": "+91 9012345678",
+      "form": "plus91",
+      "expectedMiss": false
+    },
+    {
+      "type": "EMAIL",
+      "start": 241,
+      "end": 264,
+      "value": "divya.menon@example.com",
+      "form": "plain",
+      "expectedMiss": false
+    },
+    {
+      "type": "DOB",
+      "start": 280,
+      "end": 290,
+      "value": "03/11/1995",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "ADDRESS",
+      "start": 315,
+      "end": 364,
+      "value": "41 Palm Grove Road, Indiranagar, Bengaluru 560038",
+      "form": "labelled-pin",
+      "expectedMiss": false
+    }
+  ],
+  "protected": [
+    {
+      "kind": "date",
+      "start": 38,
+      "end": 50
+    },
+    {
+      "kind": "date",
+      "start": 398,
+      "end": 409
+    },
+    {
+      "kind": "money",
+      "start": 452,
+      "end": 464
+    },
+    {
+      "kind": "money",
+      "start": 541,
+      "end": 552
+    },
+    {
+      "kind": "duration",
+      "start": 575,
+      "end": 584
+    },
+    {
+      "kind": "duration",
+      "start": 689,
+      "end": 697
+    },
+    {
+      "kind": "duration",
+      "start": 758,
+      "end": 767
+    }
+  ]
+}

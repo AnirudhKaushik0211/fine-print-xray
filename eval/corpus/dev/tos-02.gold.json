@@ -1,0 +1,131 @@
+{
+  "id": "tos-02",
+  "type": "tos",
+  "split": "dev",
+  "items": {
+    "auto_renewal": {
+      "present": true,
+      "spans": [
+        {
+          "start": 199,
+          "end": 448
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "data_sharing": {
+      "present": true,
+      "spans": [
+        {
+          "start": 453,
+          "end": 579
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "unilateral_changes": {
+      "present": true,
+      "spans": [
+        {
+          "start": 584,
+          "end": 688
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "liability_cap": {
+      "present": true,
+      "spans": [
+        {
+          "start": 693,
+          "end": 794
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "arbitration_jurisdiction": {
+      "present": true,
+      "spans": [
+        {
+          "start": 915,
+          "end": 1068
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "annexure"
+    },
+    "term_and_start": {
+      "present": false
+    },
+    "cancellation_refund": {
+      "present": false
+    }
+  },
+  "numbers": {},
+  "cost": [
+    {
+      "calculator": "renewal.exposure",
+      "expect": {
+        "status": "cannot_compute"
+      }
+    }
+  ],
+  "pii": [
+    {
+      "type": "NAME",
+      "start": 44,
+      "end": 57,
+      "value": "Gaurav Saxena",
+      "form": "honorific",
+      "expectedMiss": false
+    },
+    {
+      "type": "EMAIL",
+      "start": 72,
+      "end": 97,
+      "value": "gaurav.saxena@example.net",
+      "form": "plain",
+      "expectedMiss": false
+    },
+    {
+      "type": "UPI",
+      "start": 119,
+      "end": 140,
+      "value": "gaurav.saxena@okicici",
+      "form": "known-handle",
+      "expectedMiss": false
+    },
+    {
+      "type": "ID_NUMBER",
+      "start": 154,
+      "end": 167,
+      "value": "FT-55-20-9981",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "PHONE",
+      "start": 184,
+      "end": 194,
+      "value": "9453012876",
+      "form": "labelled10",
+      "expectedMiss": false
+    }
+  ],
+  "protected": [
+    {
+      "kind": "money",
+      "start": 318,
+      "end": 324
+    },
+    {
+      "kind": "money",
+      "start": 338,
+      "end": 346
+    }
+  ]
+}

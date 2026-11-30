@@ -1,0 +1,203 @@
+{
+  "id": "loan-03",
+  "type": "loan",
+  "split": "heldout",
+  "items": {
+    "loan_terms": {
+      "present": true,
+      "spans": [
+        {
+          "start": 283,
+          "end": 383
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "apr_effective_rate": {
+      "present": true,
+      "spans": [
+        {
+          "start": 387,
+          "end": 446
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "processing_fee": {
+      "present": true,
+      "spans": [
+        {
+          "start": 450,
+          "end": 505
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "prepayment_foreclosure": {
+      "present": true,
+      "spans": [
+        {
+          "start": 509,
+          "end": 569
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "late_fee": {
+      "present": true,
+      "spans": [
+        {
+          "start": 573,
+          "end": 658
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "kfs_provided": {
+      "present": true,
+      "spans": [
+        {
+          "start": 662,
+          "end": 724
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "penal_interest": {
+      "present": false
+    },
+    "bundled_insurance": {
+      "present": false
+    },
+    "auto_debit": {
+      "present": false
+    }
+  },
+  "numbers": {
+    "principal": 100000000,
+    "tenure_months": 60,
+    "emi_amount": 2174200,
+    "stated_rate_pct": 11,
+    "processing_fee_amount": 750000,
+    "prepayment_pct": 2,
+    "late_fee_amount": 75000
+  },
+  "cost": [
+    {
+      "calculator": "credit.effective_rate",
+      "expect": {
+        "status": "ok",
+        "valuePct": 11.9349
+      }
+    }
+  ],
+  "pii": [
+    {
+      "type": "NAME",
+      "start": 79,
+      "end": 93,
+      "value": "Harish Nambiar",
+      "form": "label",
+      "expectedMiss": false
+    },
+    {
+      "type": "PHONE",
+      "start": 102,
+      "end": 117,
+      "value": "+91 98470 12345",
+      "form": "plus91",
+      "expectedMiss": false
+    },
+    {
+      "type": "PAN",
+      "start": 123,
+      "end": 133,
+      "value": "aqmpn3317b",
+      "form": "lowercase",
+      "expectedMiss": false
+    },
+    {
+      "type": "AADHAAR",
+      "start": 143,
+      "end": 157,
+      "value": "3456 7890 1238",
+      "form": "spaced",
+      "expectedMiss": false
+    },
+    {
+      "type": "ADDRESS",
+      "start": 170,
+      "end": 205,
+      "value": "Villa 7, Palm Meadows, Kochi 682030",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "ID_NUMBER",
+      "start": 223,
+      "end": 235,
+      "value": "TL-884201-KC",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "BANK_ACCOUNT",
+      "start": 248,
+      "end": 262,
+      "value": "14440100056789",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "IFSC",
+      "start": 268,
+      "end": 279,
+      "value": "ZKBL0001440",
+      "form": "canonical-labelled",
+      "expectedMiss": false
+    }
+  ],
+  "protected": [
+    {
+      "kind": "date",
+      "start": 53,
+      "end": 68
+    },
+    {
+      "kind": "money",
+      "start": 312,
+      "end": 323
+    },
+    {
+      "kind": "money",
+      "start": 373,
+      "end": 382
+    },
+    {
+      "kind": "percent",
+      "start": 408,
+      "end": 411
+    },
+    {
+      "kind": "money",
+      "start": 470,
+      "end": 478
+    },
+    {
+      "kind": "percent",
+      "start": 541,
+      "end": 543
+    },
+    {
+      "kind": "money",
+      "start": 651,
+      "end": 657
+    }
+  ]
+}

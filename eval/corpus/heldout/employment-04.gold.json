@@ -1,0 +1,213 @@
+{
+  "id": "employment-04",
+  "type": "employment",
+  "split": "heldout",
+  "items": {
+    "term_and_start": {
+      "present": true,
+      "spans": [
+        {
+          "start": 242,
+          "end": 292
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "ctc_amount": {
+      "present": true,
+      "spans": [
+        {
+          "start": 296,
+          "end": 342
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "joining_bonus_clawback": {
+      "present": true,
+      "spans": [
+        {
+          "start": 346,
+          "end": 477
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "notice_period": {
+      "present": true,
+      "spans": [
+        {
+          "start": 481,
+          "end": 544
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "probation": {
+      "present": true,
+      "spans": [
+        {
+          "start": 548,
+          "end": 647
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "non_solicit": {
+      "present": true,
+      "spans": [
+        {
+          "start": 651,
+          "end": 737
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "termination": {
+      "present": true,
+      "spans": [
+        {
+          "start": 741,
+          "end": 796
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "non_compete": {
+      "present": false
+    },
+    "relocation_clawback": {
+      "present": false
+    },
+    "ip_assignment": {
+      "present": false
+    },
+    "arbitration_jurisdiction": {
+      "present": false
+    }
+  },
+  "numbers": {
+    "start_date": "2027-01-15",
+    "ctc_annual": 180000000,
+    "joining_bonus_amount": 15000000,
+    "joining_bonus_clawback_months": 18,
+    "notice_duration": 3,
+    "probation_months": 4,
+    "nonsolicit_months": 12
+  },
+  "cost": [
+    {
+      "calculator": "employment.notice_buyout",
+      "expect": {
+        "status": "cannot_compute"
+      }
+    },
+    {
+      "calculator": "employment.clawback_exposure",
+      "user": {
+        "month": 10
+      },
+      "expect": {
+        "status": "ok",
+        "valuePaise": 15000000
+      }
+    }
+  ],
+  "pii": [
+    {
+      "type": "NAME",
+      "start": 59,
+      "end": 77,
+      "value": "Meenakshi Sundaram",
+      "form": "label",
+      "expectedMiss": false
+    },
+    {
+      "type": "ID_NUMBER",
+      "start": 86,
+      "end": 94,
+      "value": "AX-77310",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "DOB",
+      "start": 110,
+      "end": 120,
+      "value": "09/12/1993",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "PAN",
+      "start": 126,
+      "end": 136,
+      "value": "BVNPS6609K",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "PHONE",
+      "start": 144,
+      "end": 154,
+      "value": "8056123499",
+      "form": "labelled10",
+      "expectedMiss": false
+    },
+    {
+      "type": "ADDRESS",
+      "start": 159,
+      "end": 210,
+      "value": "3rd Floor, Vasanth Towers, T. Nagar, Chennai 600017",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "BANK_ACCOUNT",
+      "start": 226,
+      "end": 238,
+      "value": "620045001234",
+      "form": "bare",
+      "expectedMiss": true
+    }
+  ],
+  "protected": [
+    {
+      "kind": "date",
+      "start": 29,
+      "end": 43
+    },
+    {
+      "kind": "date",
+      "start": 276,
+      "end": 291
+    },
+    {
+      "kind": "money",
+      "start": 330,
+      "end": 341
+    },
+    {
+      "kind": "money",
+      "start": 365,
+      "end": 376
+    },
+    {
+      "kind": "duration",
+      "start": 439,
+      "end": 448
+    },
+    {
+      "kind": "duration",
+      "start": 528,
+      "end": 535
+    }
+  ]
+}

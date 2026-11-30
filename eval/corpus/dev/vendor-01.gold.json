@@ -1,0 +1,263 @@
+{
+  "id": "vendor-01",
+  "type": "vendor",
+  "split": "dev",
+  "items": {
+    "term_and_start": {
+      "present": true,
+      "spans": [
+        {
+          "start": 389,
+          "end": 456
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "auto_renewal": {
+      "present": true,
+      "spans": [
+        {
+          "start": 461,
+          "end": 587
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "scope_deliverables": {
+      "present": true,
+      "spans": [
+        {
+          "start": 592,
+          "end": 710
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "milestones_timelines": {
+      "present": true,
+      "spans": [
+        {
+          "start": 715,
+          "end": 806
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "payment_schedule": {
+      "present": true,
+      "spans": [
+        {
+          "start": 811,
+          "end": 896
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "change_requests": {
+      "present": true,
+      "spans": [
+        {
+          "start": 901,
+          "end": 1013
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "ip_deliverables": {
+      "present": true,
+      "spans": [
+        {
+          "start": 1018,
+          "end": 1118
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "termination_kill_fee": {
+      "present": true,
+      "spans": [
+        {
+          "start": 1123,
+          "end": 1234
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "liability_cap": {
+      "present": true,
+      "spans": [
+        {
+          "start": 1239,
+          "end": 1322
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "confidentiality": {
+      "present": true,
+      "spans": [
+        {
+          "start": 1328,
+          "end": 1393
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "arbitration_jurisdiction": {
+      "present": true,
+      "spans": [
+        {
+          "start": 1399,
+          "end": 1507
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "acceptance_criteria": {
+      "present": false
+    },
+    "late_payment": {
+      "present": false
+    },
+    "exclusions": {
+      "present": false
+    }
+  },
+  "numbers": {
+    "start_date": "2026-08-01",
+    "term_months": 6,
+    "contract_value": 85000000,
+    "payment_days": 30,
+    "kill_fee_pct": 25,
+    "liability_cap_amount": 85000000,
+    "renewal_period_months": 6,
+    "notice_window": 30
+  },
+  "cost": [],
+  "pii": [
+    {
+      "type": "NAME",
+      "start": 151,
+      "end": 163,
+      "value": "Dev Malhotra",
+      "form": "honorific",
+      "expectedMiss": false
+    },
+    {
+      "type": "GSTIN",
+      "start": 197,
+      "end": 212,
+      "value": "07ABCPL1234F1Z6",
+      "form": "plain",
+      "expectedMiss": false
+    },
+    {
+      "type": "PAN",
+      "start": 229,
+      "end": 239,
+      "value": "CSTPM3345J",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "PHONE",
+      "start": 258,
+      "end": 273,
+      "value": "+91 98100 77661",
+      "form": "plus91",
+      "expectedMiss": false
+    },
+    {
+      "type": "EMAIL",
+      "start": 292,
+      "end": 316,
+      "value": "dev.malhotra@example.com",
+      "form": "plain",
+      "expectedMiss": false
+    },
+    {
+      "type": "BANK_ACCOUNT",
+      "start": 350,
+      "end": 365,
+      "value": "917020045612345",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "IFSC",
+      "start": 373,
+      "end": 384,
+      "value": "ZKBL0000417",
+      "form": "canonical-labelled",
+      "expectedMiss": false
+    }
+  ],
+  "protected": [
+    {
+      "kind": "date",
+      "start": 62,
+      "end": 74
+    },
+    {
+      "kind": "date",
+      "start": 417,
+      "end": 430
+    },
+    {
+      "kind": "duration",
+      "start": 447,
+      "end": 455
+    },
+    {
+      "kind": "duration",
+      "start": 508,
+      "end": 516
+    },
+    {
+      "kind": "duration",
+      "start": 543,
+      "end": 550
+    },
+    {
+      "kind": "date",
+      "start": 789,
+      "end": 805
+    },
+    {
+      "kind": "money",
+      "start": 824,
+      "end": 835
+    },
+    {
+      "kind": "duration",
+      "start": 877,
+      "end": 884
+    },
+    {
+      "kind": "duration",
+      "start": 1168,
+      "end": 1175
+    },
+    {
+      "kind": "percent",
+      "start": 1211,
+      "end": 1214
+    },
+    {
+      "kind": "money",
+      "start": 1310,
+      "end": 1321
+    }
+  ]
+}

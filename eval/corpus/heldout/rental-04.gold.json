@@ -1,0 +1,274 @@
+{
+  "id": "rental-04",
+  "type": "rental",
+  "split": "heldout",
+  "items": {
+    "term_and_start": {
+      "present": true,
+      "spans": [
+        {
+          "start": 418,
+          "end": 483
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "rent_amount": {
+      "present": true,
+      "spans": [
+        {
+          "start": 487,
+          "end": 540
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "security_deposit": {
+      "present": true,
+      "spans": [
+        {
+          "start": 544,
+          "end": 610
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "lock_in": {
+      "present": true,
+      "spans": [
+        {
+          "start": 614,
+          "end": 685
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "notice_period": {
+      "present": true,
+      "spans": [
+        {
+          "start": 689,
+          "end": 780
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "deposit_refund_timeline": {
+      "present": true,
+      "spans": [
+        {
+          "start": 784,
+          "end": 883
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "maintenance_charges": {
+      "present": true,
+      "spans": [
+        {
+          "start": 887,
+          "end": 990
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "late_fee": {
+      "present": true,
+      "spans": [
+        {
+          "start": 994,
+          "end": 1062
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "renewal": {
+      "present": true,
+      "spans": [
+        {
+          "start": 1066,
+          "end": 1158
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "rent_escalation": {
+      "present": false
+    },
+    "penalties_forfeiture": {
+      "present": false
+    },
+    "early_exit_cost": {
+      "present": false
+    },
+    "lessor_entry": {
+      "present": false
+    }
+  },
+  "numbers": {
+    "start_date": "2026-10-01",
+    "term_months": 30,
+    "rent_monthly": 8500000,
+    "deposit_amount": 25000000,
+    "lock_in_months": 6,
+    "notice_months": 3,
+    "refund_months": 2,
+    "maintenance_monthly": 400000,
+    "late_fee_amount": 100000
+  },
+  "cost": [
+    {
+      "calculator": "rental.early_exit",
+      "user": {
+        "month": 4
+      },
+      "terms": [
+        "penalty"
+      ],
+      "expect": {
+        "status": "cannot_compute"
+      }
+    },
+    {
+      "calculator": "rental.rent_projection",
+      "expect": {
+        "status": "cannot_compute"
+      }
+    },
+    {
+      "calculator": "rental.deposit_locked",
+      "expect": {
+        "status": "ok",
+        "valuePaise": 25000000
+      }
+    }
+  ],
+  "pii": [
+    {
+      "type": "NAME",
+      "start": 124,
+      "end": 147,
+      "value": "Balasubramanian Iyengar",
+      "form": "honorific",
+      "expectedMiss": false
+    },
+    {
+      "type": "PAN",
+      "start": 160,
+      "end": 170,
+      "value": "CGJPI5521H",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "PHONE",
+      "start": 186,
+      "end": 201,
+      "value": "+91 94440 55781",
+      "form": "plus91",
+      "expectedMiss": false
+    },
+    {
+      "type": "NAME",
+      "start": 214,
+      "end": 229,
+      "value": "Farhan Siddiqui",
+      "form": "honorific",
+      "expectedMiss": false
+    },
+    {
+      "type": "AADHAAR",
+      "start": 246,
+      "end": 260,
+      "value": "9012 3456 7892",
+      "form": "spaced",
+      "expectedMiss": false
+    },
+    {
+      "type": "EMAIL",
+      "start": 275,
+      "end": 302,
+      "value": "farhan.siddiqui@example.net",
+      "form": "plain",
+      "expectedMiss": false
+    },
+    {
+      "type": "UPI",
+      "start": 331,
+      "end": 354,
+      "value": "iyengar.rent@okhdfcbank",
+      "form": "labelled-known",
+      "expectedMiss": false
+    },
+    {
+      "type": "ADDRESS",
+      "start": 364,
+      "end": 414,
+      "value": "No. 14, Second Cross Street, Adyar, Chennai 600020",
+      "form": "labelled-pin",
+      "expectedMiss": false
+    }
+  ],
+  "protected": [
+    {
+      "kind": "date",
+      "start": 37,
+      "end": 54
+    },
+    {
+      "kind": "date",
+      "start": 440,
+      "end": 454
+    },
+    {
+      "kind": "duration",
+      "start": 473,
+      "end": 482
+    },
+    {
+      "kind": "money",
+      "start": 495,
+      "end": 504
+    },
+    {
+      "kind": "money",
+      "start": 569,
+      "end": 581
+    },
+    {
+      "kind": "duration",
+      "start": 674,
+      "end": 684
+    },
+    {
+      "kind": "duration",
+      "start": 751,
+      "end": 763
+    },
+    {
+      "kind": "duration",
+      "start": 827,
+      "end": 837
+    },
+    {
+      "kind": "money",
+      "start": 971,
+      "end": 979
+    },
+    {
+      "kind": "money",
+      "start": 1008,
+      "end": 1016
+    }
+  ]
+}

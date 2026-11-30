@@ -1,0 +1,273 @@
+{
+  "id": "rental-05",
+  "type": "rental",
+  "split": "heldout",
+  "items": {
+    "term_and_start": {
+      "present": true,
+      "spans": [
+        {
+          "start": 292,
+          "end": 352
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "rent_amount": {
+      "present": true,
+      "spans": [
+        {
+          "start": 356,
+          "end": 397
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "security_deposit": {
+      "present": true,
+      "spans": [
+        {
+          "start": 401,
+          "end": 480
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "lock_in": {
+      "present": true,
+      "spans": [
+        {
+          "start": 484,
+          "end": 523
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "early_exit_cost": {
+      "present": true,
+      "spans": [
+        {
+          "start": 527,
+          "end": 646
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "penalties_forfeiture": {
+      "present": true,
+      "spans": [
+        {
+          "start": 527,
+          "end": 646
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "rent_escalation": {
+      "present": true,
+      "spans": [
+        {
+          "start": 650,
+          "end": 716
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "lessor_entry": {
+      "present": true,
+      "spans": [
+        {
+          "start": 720,
+          "end": 806
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "maintenance_charges": {
+      "present": true,
+      "spans": [
+        {
+          "start": 818,
+          "end": 888
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "annexure"
+    },
+    "notice_period": {
+      "present": false
+    },
+    "deposit_refund_timeline": {
+      "present": false
+    },
+    "renewal": {
+      "present": false
+    },
+    "late_fee": {
+      "present": false
+    }
+  },
+  "numbers": {
+    "start_date": "2026-11-01",
+    "term_months": 24,
+    "rent_monthly": 5200000,
+    "deposit_multiple": 6,
+    "lock_in_months": 12,
+    "escalation_pct": 8,
+    "escalation_interval_months": 12,
+    "maintenance_monthly": 320000
+  },
+  "cost": [
+    {
+      "calculator": "rental.early_exit",
+      "user": {
+        "month": 5
+      },
+      "terms": [
+        "remaining lock-in"
+      ],
+      "expect": {
+        "status": "ok",
+        "valuePaise": 36400000
+      }
+    },
+    {
+      "calculator": "rental.rent_projection",
+      "expect": {
+        "status": "ok",
+        "valuePaise": 202575360
+      }
+    },
+    {
+      "calculator": "rental.deposit_locked",
+      "expect": {
+        "status": "ok",
+        "valuePaise": 31200000
+      }
+    }
+  ],
+  "pii": [
+    {
+      "type": "ID_NUMBER",
+      "start": 32,
+      "end": 48,
+      "value": "LL/PUN/2026/3381",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "NAME",
+      "start": 64,
+      "end": 83,
+      "value": "Kamala Venkataraman",
+      "form": "honorific",
+      "expectedMiss": false
+    },
+    {
+      "type": "NAME",
+      "start": 99,
+      "end": 115,
+      "value": "Pranav Deshpande",
+      "form": "honorific",
+      "expectedMiss": false
+    },
+    {
+      "type": "ID_NUMBER",
+      "start": 136,
+      "end": 151,
+      "value": "MH1220240012345",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "DOB",
+      "start": 160,
+      "end": 170,
+      "value": "05-08-1990",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "PHONE",
+      "start": 180,
+      "end": 190,
+      "value": "9371200456",
+      "form": "labelled10",
+      "expectedMiss": false
+    },
+    {
+      "type": "CARD",
+      "start": 215,
+      "end": 234,
+      "value": "5500 0000 0000 0004",
+      "form": "spaced",
+      "expectedMiss": false
+    },
+    {
+      "type": "ID_NUMBER",
+      "start": 248,
+      "end": 260,
+      "value": "4471-QX-0932",
+      "form": "unlabelled",
+      "expectedMiss": true
+    },
+    {
+      "type": "NAME",
+      "start": 898,
+      "end": 907,
+      "value": "Mohan Lal",
+      "form": "bare",
+      "expectedMiss": true
+    }
+  ],
+  "protected": [
+    {
+      "kind": "duration",
+      "start": 317,
+      "end": 326
+    },
+    {
+      "kind": "date",
+      "start": 336,
+      "end": 351
+    },
+    {
+      "kind": "money",
+      "start": 375,
+      "end": 386
+    },
+    {
+      "kind": "multiple",
+      "start": 420,
+      "end": 430
+    },
+    {
+      "kind": "duration",
+      "start": 513,
+      "end": 522
+    },
+    {
+      "kind": "percent",
+      "start": 683,
+      "end": 685
+    },
+    {
+      "kind": "duration",
+      "start": 706,
+      "end": 715
+    },
+    {
+      "kind": "money",
+      "start": 841,
+      "end": 849
+    }
+  ]
+}

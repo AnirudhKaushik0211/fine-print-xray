@@ -1,0 +1,215 @@
+{
+  "id": "vendor-02",
+  "type": "vendor",
+  "split": "dev",
+  "items": {
+    "scope_deliverables": {
+      "present": true,
+      "spans": [
+        {
+          "start": 313,
+          "end": 429
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "milestones_timelines": {
+      "present": true,
+      "spans": [
+        {
+          "start": 434,
+          "end": 559
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "acceptance_criteria": {
+      "present": true,
+      "spans": [
+        {
+          "start": 564,
+          "end": 674
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "payment_schedule": {
+      "present": true,
+      "spans": [
+        {
+          "start": 679,
+          "end": 817
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "late_payment": {
+      "present": true,
+      "spans": [
+        {
+          "start": 822,
+          "end": 903
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "exclusions": {
+      "present": true,
+      "spans": [
+        {
+          "start": 908,
+          "end": 997
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "confidentiality": {
+      "present": true,
+      "spans": [
+        {
+          "start": 1002,
+          "end": 1076
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "change_requests": {
+      "present": true,
+      "spans": [
+        {
+          "start": 1081,
+          "end": 1218
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "termination_kill_fee": {
+      "present": true,
+      "spans": [
+        {
+          "start": 1223,
+          "end": 1329
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "arbitration_jurisdiction": {
+      "present": true,
+      "spans": [
+        {
+          "start": 1335,
+          "end": 1397
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "term_and_start": {
+      "present": false
+    },
+    "auto_renewal": {
+      "present": false
+    },
+    "ip_deliverables": {
+      "present": false
+    },
+    "liability_cap": {
+      "present": false
+    }
+  },
+  "numbers": {
+    "late_interest_pct": 2,
+    "payment_days": 45,
+    "kill_fee_amount": 2500000
+  },
+  "cost": [],
+  "pii": [
+    {
+      "type": "NAME",
+      "start": 102,
+      "end": 116,
+      "value": "Tanvi Kulkarni",
+      "form": "honorific",
+      "expectedMiss": false
+    },
+    {
+      "type": "PHONE",
+      "start": 133,
+      "end": 143,
+      "value": "9860123400",
+      "form": "labelled10",
+      "expectedMiss": false
+    },
+    {
+      "type": "EMAIL",
+      "start": 158,
+      "end": 175,
+      "value": "tanvi@example.org",
+      "form": "plain",
+      "expectedMiss": false
+    },
+    {
+      "type": "UPI",
+      "start": 194,
+      "end": 213,
+      "value": "tanvi.studio@okaxis",
+      "form": "known-handle",
+      "expectedMiss": false
+    },
+    {
+      "type": "PAN",
+      "start": 226,
+      "end": 236,
+      "value": "bwxpk9981c",
+      "form": "lowercase",
+      "expectedMiss": false
+    },
+    {
+      "type": "AADHAAR",
+      "start": 266,
+      "end": 278,
+      "value": "890123456784",
+      "form": "unspaced",
+      "expectedMiss": false
+    },
+    {
+      "type": "BANK_ACCOUNT",
+      "start": 294,
+      "end": 308,
+      "value": "20045671234890",
+      "form": "bare",
+      "expectedMiss": true
+    }
+  ],
+  "protected": [
+    {
+      "kind": "date",
+      "start": 43,
+      "end": 59
+    },
+    {
+      "kind": "duration",
+      "start": 761,
+      "end": 768
+    },
+    {
+      "kind": "percent",
+      "start": 876,
+      "end": 878
+    },
+    {
+      "kind": "money",
+      "start": 1298,
+      "end": 1307
+    }
+  ]
+}

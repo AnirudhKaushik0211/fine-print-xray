@@ -1,0 +1,170 @@
+{
+  "id": "tos-01",
+  "type": "tos",
+  "split": "dev",
+  "items": {
+    "term_and_start": {
+      "present": true,
+      "spans": [
+        {
+          "start": 240,
+          "end": 305
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "auto_renewal": {
+      "present": true,
+      "spans": [
+        {
+          "start": 310,
+          "end": 453
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "cancellation_refund": {
+      "present": true,
+      "spans": [
+        {
+          "start": 458,
+          "end": 568
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "liability_cap": {
+      "present": true,
+      "spans": [
+        {
+          "start": 573,
+          "end": 685
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "unilateral_changes": {
+      "present": true,
+      "spans": [
+        {
+          "start": 690,
+          "end": 806
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "data_sharing": {
+      "present": false
+    },
+    "arbitration_jurisdiction": {
+      "present": false
+    }
+  },
+  "numbers": {
+    "start_date": "2026-06-10",
+    "term_months": 12,
+    "renewal_period_months": 12,
+    "notice_window": 7,
+    "renewal_fee_amount": 1198800,
+    "liability_cap_amount": 1198800,
+    "refund_window_days": 14
+  },
+  "cost": [
+    {
+      "calculator": "renewal.exposure",
+      "expect": {
+        "status": "ok",
+        "valuePaise": 1198800
+      }
+    }
+  ],
+  "pii": [
+    {
+      "type": "NAME",
+      "start": 61,
+      "end": 74,
+      "value": "Ishita Chawla",
+      "form": "honorific",
+      "expectedMiss": false
+    },
+    {
+      "type": "EMAIL",
+      "start": 93,
+      "end": 118,
+      "value": "ishita.chawla@example.com",
+      "form": "plain",
+      "expectedMiss": false
+    },
+    {
+      "type": "PHONE",
+      "start": 138,
+      "end": 153,
+      "value": "+91 70123 98765",
+      "form": "plus91",
+      "expectedMiss": false
+    },
+    {
+      "type": "CARD",
+      "start": 168,
+      "end": 184,
+      "value": "4012888888881881",
+      "form": "unspaced",
+      "expectedMiss": false
+    },
+    {
+      "type": "ADDRESS",
+      "start": 202,
+      "end": 235,
+      "value": "66 Residency Road, Kolkata 700019",
+      "form": "labelled-pin",
+      "expectedMiss": false
+    }
+  ],
+  "protected": [
+    {
+      "kind": "date",
+      "start": 268,
+      "end": 280
+    },
+    {
+      "kind": "duration",
+      "start": 295,
+      "end": 304
+    },
+    {
+      "kind": "duration",
+      "start": 363,
+      "end": 372
+    },
+    {
+      "kind": "money",
+      "start": 376,
+      "end": 385
+    },
+    {
+      "kind": "duration",
+      "start": 422,
+      "end": 428
+    },
+    {
+      "kind": "duration",
+      "start": 480,
+      "end": 487
+    },
+    {
+      "kind": "duration",
+      "start": 658,
+      "end": 667
+    },
+    {
+      "kind": "money",
+      "start": 675,
+      "end": 684
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+SOFTWARE IMPLEMENTATION AGREEMENT
+Dated 20 May 2027 between Maple Logistics Limited (the Client) and Ms. Ritu Banerji trading as Delta Works (the Vendor).
+Vendor PAN: AFQPB6205G
+Vendor GSTIN: 19ABCPD1234F1Z9
+Vendor mobile: 9830567890
+Bank: Account Number 1234567890123, IFSC: ZKBL0002277
+1. The agreement commences on 1 June 2027 for a period of 9 months.
+2. It renews automatically for further periods of 3 months unless either party gives 45 days notice.
+3. The scope of work is described in the statement of work, and the deliverables are the order module and the dashboard.
+4. The dashboard goes live two months after kickoff and the order module a month later.
+5. The fees are Rs 12,50,000/- payable in instalments; each invoice is due within 30 days.
+6. Additional work is handled as a change request priced and approved in writing.
+7. Ownership of the deliverables passes to the Client when paid in full.
+8. If the Client terminates for convenience it shall pay a kill fee of 20% of the balance fees.
+9. Total liability of the Vendor shall not exceed Rs 12,50,000/-.
+10. Neither side will reveal the other's trade secrets or business data to outsiders.
+11. The seat of arbitration is Kolkata and the courts at Kolkata alone shall have jurisdiction.
+
+General provisions
+This document records the complete understanding between the parties on its subject. Any later change must be written and signed by every party. Each party keeps one signed original.
+
+Both sides have gone through every page, and the pages carry their initials. Section titles are used only for ease of reading. A reference to a person covers that person's legal heirs and approved successors.

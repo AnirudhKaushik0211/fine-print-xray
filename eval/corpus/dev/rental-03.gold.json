@@ -1,0 +1,281 @@
+{
+  "id": "rental-03",
+  "type": "rental",
+  "split": "dev",
+  "items": {
+    "term_and_start": {
+      "present": true,
+      "spans": [
+        {
+          "start": 325,
+          "end": 375
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "rent_amount": {
+      "present": true,
+      "spans": [
+        {
+          "start": 380,
+          "end": 449
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "security_deposit": {
+      "present": true,
+      "spans": [
+        {
+          "start": 541,
+          "end": 631
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "deposit_refund_timeline": {
+      "present": true,
+      "spans": [
+        {
+          "start": 636,
+          "end": 740
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "rent_escalation": {
+      "present": true,
+      "spans": [
+        {
+          "start": 745,
+          "end": 801
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "notice_period": {
+      "present": true,
+      "spans": [
+        {
+          "start": 806,
+          "end": 886
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "early_exit_cost": {
+      "present": true,
+      "spans": [
+        {
+          "start": 891,
+          "end": 1004
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "late_fee": {
+      "present": true,
+      "spans": [
+        {
+          "start": 1009,
+          "end": 1070
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "maintenance_charges": {
+      "present": true,
+      "spans": [
+        {
+          "start": 1245,
+          "end": 1326
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "annexure"
+    },
+    "lock_in": {
+      "present": false
+    },
+    "penalties_forfeiture": {
+      "present": false
+    },
+    "renewal": {
+      "present": false
+    },
+    "lessor_entry": {
+      "present": false
+    }
+  },
+  "numbers": {
+    "start_date": "2026-05-02",
+    "term_months": 36,
+    "rent_monthly": 4200000,
+    "notice_months": 1,
+    "escalation_pct": 7.5,
+    "escalation_interval_months": 11,
+    "refund_months": 2,
+    "exit_penalty_multiple": 2,
+    "maintenance_monthly": 350000,
+    "late_fee_pct": 2
+  },
+  "cost": [
+    {
+      "calculator": "rental.deposit_locked",
+      "expect": {
+        "status": "cannot_compute"
+      }
+    },
+    {
+      "calculator": "rental.early_exit",
+      "user": {
+        "month": 8
+      },
+      "terms": [
+        "penalty"
+      ],
+      "expect": {
+        "status": "cannot_compute"
+      }
+    }
+  ],
+  "pii": [
+    {
+      "type": "NAME",
+      "start": 83,
+      "end": 98,
+      "value": "Vikram Deshmukh",
+      "form": "honorific",
+      "expectedMiss": false
+    },
+    {
+      "type": "NAME",
+      "start": 114,
+      "end": 127,
+      "value": "Farida Sheikh",
+      "form": "honorific",
+      "expectedMiss": false
+    },
+    {
+      "type": "AADHAAR",
+      "start": 143,
+      "end": 155,
+      "value": "456789012341",
+      "form": "unspaced",
+      "expectedMiss": false
+    },
+    {
+      "type": "EMAIL",
+      "start": 163,
+      "end": 188,
+      "value": "farida.sheikh@example.org",
+      "form": "plain",
+      "expectedMiss": false
+    },
+    {
+      "type": "UPI",
+      "start": 197,
+      "end": 211,
+      "value": "farida.s@zxpay",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "BANK_ACCOUNT",
+      "start": 228,
+      "end": 242,
+      "value": "31020987654321",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "IFSC",
+      "start": 250,
+      "end": 261,
+      "value": "zkbl0007788",
+      "form": "lowercase",
+      "expectedMiss": false
+    },
+    {
+      "type": "ADDRESS",
+      "start": 275,
+      "end": 320,
+      "value": "7, Gulmohar Lane, Andheri East, Mumbai 400069",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "ADDRESS",
+      "start": 1350,
+      "end": 1390,
+      "value": "near the old mill, Sector 5, Lower Parel",
+      "form": "unlabelled",
+      "expectedMiss": true
+    }
+  ],
+  "protected": [
+    {
+      "kind": "date",
+      "start": 46,
+      "end": 56
+    },
+    {
+      "kind": "duration",
+      "start": 351,
+      "end": 358
+    },
+    {
+      "kind": "date",
+      "start": 364,
+      "end": 374
+    },
+    {
+      "kind": "money",
+      "start": 428,
+      "end": 437
+    },
+    {
+      "kind": "duration",
+      "start": 683,
+      "end": 691
+    },
+    {
+      "kind": "percent",
+      "start": 766,
+      "end": 770
+    },
+    {
+      "kind": "duration",
+      "start": 791,
+      "end": 800
+    },
+    {
+      "kind": "duration",
+      "start": 860,
+      "end": 867
+    },
+    {
+      "kind": "multiple",
+      "start": 966,
+      "end": 974
+    },
+    {
+      "kind": "percent",
+      "start": 1056,
+      "end": 1058
+    },
+    {
+      "kind": "money",
+      "start": 1277,
+      "end": 1285
+    }
+  ]
+}

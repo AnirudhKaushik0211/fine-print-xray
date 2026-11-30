@@ -1,0 +1,176 @@
+{
+  "id": "card_emi-04",
+  "type": "card_emi",
+  "split": "heldout",
+  "items": {
+    "emi_terms": {
+      "present": true,
+      "spans": [
+        {
+          "start": 195,
+          "end": 283
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "stated_interest_rate": {
+      "present": true,
+      "spans": [
+        {
+          "start": 287,
+          "end": 383
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "processing_fee": {
+      "present": true,
+      "spans": [
+        {
+          "start": 387,
+          "end": 466
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "late_fee": {
+      "present": true,
+      "spans": [
+        {
+          "start": 470,
+          "end": 542
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "auto_debit": {
+      "present": true,
+      "spans": [
+        {
+          "start": 546,
+          "end": 612
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "annual_fee": {
+      "present": true,
+      "spans": [
+        {
+          "start": 616,
+          "end": 672
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "foreclosure_charges": {
+      "present": false
+    },
+    "penal_interest": {
+      "present": false
+    },
+    "bundled_insurance": {
+      "present": false
+    }
+  },
+  "numbers": {
+    "principal": 4800000,
+    "tenure_months": 6,
+    "emi_amount": 800000,
+    "stated_rate_pct": 0,
+    "processing_fee_amount": 19900,
+    "fee_gst_pct": 18,
+    "annual_fee_amount": 100000
+  },
+  "cost": [
+    {
+      "calculator": "credit.effective_rate",
+      "expect": {
+        "status": "ok",
+        "valuePct": 1.6966
+      }
+    }
+  ],
+  "pii": [
+    {
+      "type": "NAME",
+      "start": 58,
+      "end": 72,
+      "value": "Dinesh Kothari",
+      "form": "label",
+      "expectedMiss": false
+    },
+    {
+      "type": "PHONE",
+      "start": 80,
+      "end": 90,
+      "value": "9898012345",
+      "form": "labelled10",
+      "expectedMiss": false
+    },
+    {
+      "type": "ID_NUMBER",
+      "start": 104,
+      "end": 114,
+      "value": "NC-4412-AH",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "ADDRESS",
+      "start": 131,
+      "end": 179,
+      "value": "opposite the post office, Navrangpura, Ahmedabad",
+      "form": "unlabelled",
+      "expectedMiss": true
+    }
+  ],
+  "protected": [
+    {
+      "kind": "date",
+      "start": 35,
+      "end": 47
+    },
+    {
+      "kind": "money",
+      "start": 218,
+      "end": 227
+    },
+    {
+      "kind": "money",
+      "start": 274,
+      "end": 282
+    },
+    {
+      "kind": "percent",
+      "start": 373,
+      "end": 375
+    },
+    {
+      "kind": "money",
+      "start": 407,
+      "end": 413
+    },
+    {
+      "kind": "percent",
+      "start": 426,
+      "end": 429
+    },
+    {
+      "kind": "money",
+      "start": 498,
+      "end": 504
+    },
+    {
+      "kind": "money",
+      "start": 663,
+      "end": 671
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "id": "nda-02",
+  "type": "nda",
+  "split": "dev",
+  "items": {
+    "term_and_start": {
+      "present": true,
+      "spans": [
+        {
+          "start": 194,
+          "end": 256
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "confidentiality_term": {
+      "present": true,
+      "spans": [
+        {
+          "start": 261,
+          "end": 350
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "liability_cap": {
+      "present": true,
+      "spans": [
+        {
+          "start": 355,
+          "end": 496
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "arbitration_jurisdiction": {
+      "present": true,
+      "spans": [
+        {
+          "start": 501,
+          "end": 638
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "unilateral_changes": {
+      "present": true,
+      "spans": [
+        {
+          "start": 717,
+          "end": 810
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "annexure"
+    },
+    "auto_renewal": {
+      "present": false
+    },
+    "data_sharing": {
+      "present": false
+    },
+    "non_solicit": {
+      "present": false
+    }
+  },
+  "numbers": {
+    "liability_cap_amount": 10000000
+  },
+  "cost": [
+    {
+      "calculator": "renewal.exposure",
+      "expect": {
+        "status": "cannot_compute"
+      }
+    }
+  ],
+  "pii": [
+    {
+      "type": "NAME",
+      "start": 57,
+      "end": 71,
+      "value": "Siddharth Rane",
+      "form": "honorific",
+      "expectedMiss": false
+    },
+    {
+      "type": "ID_NUMBER",
+      "start": 103,
+      "end": 111,
+      "value": "Z3345671",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "UPI",
+      "start": 117,
+      "end": 130,
+      "value": "sid.rane@vpay",
+      "form": "unknown-handle",
+      "expectedMiss": false
+    },
+    {
+      "type": "PHONE",
+      "start": 139,
+      "end": 149,
+      "value": "9921300456",
+      "form": "labelled10",
+      "expectedMiss": false
+    },
+    {
+      "type": "ADDRESS",
+      "start": 159,
+      "end": 189,
+      "value": "5 Kothrud Meadows, Pune 411038",
+      "form": "labelled",
+      "expectedMiss": false
+    }
+  ],
+  "protected": [
+    {
+      "kind": "date",
+      "start": 38,
+      "end": 49
+    },
+    {
+      "kind": "money",
+      "start": 417,
+      "end": 428
+    }
+  ]
+}

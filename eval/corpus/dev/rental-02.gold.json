@@ -1,0 +1,262 @@
+{
+  "id": "rental-02",
+  "type": "rental",
+  "split": "dev",
+  "items": {
+    "term_and_start": {
+      "present": true,
+      "spans": [
+        {
+          "start": 340,
+          "end": 401
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "rent_amount": {
+      "present": true,
+      "spans": [
+        {
+          "start": 406,
+          "end": 540
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "security_deposit": {
+      "present": true,
+      "spans": [
+        {
+          "start": 609,
+          "end": 723
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "lock_in": {
+      "present": true,
+      "spans": [
+        {
+          "start": 728,
+          "end": 834
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "notice_period": {
+      "present": true,
+      "spans": [
+        {
+          "start": 839,
+          "end": 945
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "early_exit_cost": {
+      "present": true,
+      "spans": [
+        {
+          "start": 950,
+          "end": 1073
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "penalties_forfeiture": {
+      "present": true,
+      "spans": [
+        {
+          "start": 950,
+          "end": 1073
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "rent_escalation": {
+      "present": true,
+      "spans": [
+        {
+          "start": 1078,
+          "end": 1148
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "late_fee": {
+      "present": true,
+      "spans": [
+        {
+          "start": 1153,
+          "end": 1235
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "deposit_refund_timeline": {
+      "present": false
+    },
+    "maintenance_charges": {
+      "present": false
+    },
+    "renewal": {
+      "present": false
+    },
+    "lessor_entry": {
+      "present": false
+    }
+  },
+  "numbers": {
+    "deposit_multiple": 3,
+    "lock_in_months": 12,
+    "notice_months": 3,
+    "escalation_pct": 10,
+    "escalation_interval_months": 12
+  },
+  "cost": [
+    {
+      "calculator": "rental.deposit_locked",
+      "expect": {
+        "status": "cannot_compute"
+      }
+    },
+    {
+      "calculator": "rental.rent_projection",
+      "expect": {
+        "status": "cannot_compute"
+      }
+    }
+  ],
+  "pii": [
+    {
+      "type": "NAME",
+      "start": 102,
+      "end": 119,
+      "value": "Meera Subramanian",
+      "form": "honorific",
+      "expectedMiss": false
+    },
+    {
+      "type": "PHONE",
+      "start": 127,
+      "end": 142,
+      "value": "+91 98450 22178",
+      "form": "plus91",
+      "expectedMiss": false
+    },
+    {
+      "type": "PAN",
+      "start": 148,
+      "end": 158,
+      "value": "brzps4417k",
+      "form": "lowercase",
+      "expectedMiss": false
+    },
+    {
+      "type": "UPI",
+      "start": 183,
+      "end": 205,
+      "value": "meera.subra@okhdfcbank",
+      "form": "known-handle",
+      "expectedMiss": false
+    },
+    {
+      "type": "NAME",
+      "start": 214,
+      "end": 231,
+      "value": "Karthik Venkatesh",
+      "form": "label",
+      "expectedMiss": false
+    },
+    {
+      "type": "ID_NUMBER",
+      "start": 245,
+      "end": 253,
+      "value": "K8841276",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "DOB",
+      "start": 269,
+      "end": 279,
+      "value": "12/09/1992",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "DOB",
+      "start": 300,
+      "end": 317,
+      "value": "12 September 1992",
+      "form": "unlabelled",
+      "expectedMiss": true
+    }
+  ],
+  "protected": [
+    {
+      "kind": "date",
+      "start": 26,
+      "end": 38
+    },
+    {
+      "kind": "date",
+      "start": 362,
+      "end": 374
+    },
+    {
+      "kind": "duration",
+      "start": 391,
+      "end": 400
+    },
+    {
+      "kind": "money",
+      "start": 426,
+      "end": 436
+    },
+    {
+      "kind": "money",
+      "start": 519,
+      "end": 529
+    },
+    {
+      "kind": "duration",
+      "start": 670,
+      "end": 678
+    },
+    {
+      "kind": "duration",
+      "start": 771,
+      "end": 780
+    },
+    {
+      "kind": "duration",
+      "start": 913,
+      "end": 921
+    },
+    {
+      "kind": "duration",
+      "start": 1084,
+      "end": 1093
+    },
+    {
+      "kind": "percent",
+      "start": 1114,
+      "end": 1124
+    },
+    {
+      "kind": "money",
+      "start": 1222,
+      "end": 1228
+    }
+  ]
+}

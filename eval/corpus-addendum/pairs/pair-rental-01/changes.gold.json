@@ -1,0 +1,112 @@
+{
+  "pair": "pair-rental-01",
+  "type": "rental",
+  "split": "dev",
+  "side": "tenant",
+  "changes": [
+    {
+      "id": "pair-rental-01:c1",
+      "kind": "changed",
+      "label": "unfavourable",
+      "decidable": true,
+      "a": {
+        "start": 323,
+        "end": 382
+      },
+      "b": {
+        "start": 287,
+        "end": 346
+      }
+    },
+    {
+      "id": "pair-rental-01:c2",
+      "kind": "changed",
+      "label": "unfavourable",
+      "decidable": true,
+      "a": {
+        "start": 191,
+        "end": 221
+      },
+      "b": {
+        "start": 191,
+        "end": 221
+      }
+    },
+    {
+      "id": "pair-rental-01:c3",
+      "kind": "changed",
+      "label": "favourable",
+      "decidable": true,
+      "a": {
+        "start": 225,
+        "end": 283
+      },
+      "b": {
+        "start": 225,
+        "end": 283
+      }
+    },
+    {
+      "id": "pair-rental-01:c4",
+      "kind": "removed",
+      "label": "unfavourable",
+      "decidable": false,
+      "a": {
+        "start": 386,
+        "end": 454
+      }
+    },
+    {
+      "id": "pair-rental-01:c5",
+      "kind": "added",
+      "label": "unfavourable",
+      "decidable": true,
+      "b": {
+        "start": 350,
+        "end": 423
+      }
+    },
+    {
+      "id": "pair-rental-01:c6",
+      "kind": "cosmetic",
+      "label": "neutral",
+      "decidable": false,
+      "a": {
+        "start": 458,
+        "end": 499
+      },
+      "b": {
+        "start": 427,
+        "end": 467
+      }
+    },
+    {
+      "id": "pair-rental-01:c7",
+      "kind": "cosmetic",
+      "label": "neutral",
+      "decidable": false,
+      "a": {
+        "start": 503,
+        "end": 540
+      },
+      "b": {
+        "start": 471,
+        "end": 508
+      }
+    },
+    {
+      "id": "pair-rental-01:c8",
+      "kind": "moved",
+      "label": "neutral",
+      "decidable": false,
+      "a": {
+        "start": 287,
+        "end": 319
+      },
+      "b": {
+        "start": 567,
+        "end": 599
+      }
+    }
+  ]
+}

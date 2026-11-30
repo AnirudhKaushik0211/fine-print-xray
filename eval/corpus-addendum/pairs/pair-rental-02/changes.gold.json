@@ -1,0 +1,126 @@
+{
+  "pair": "pair-rental-02",
+  "type": "rental",
+  "split": "heldout",
+  "side": "tenant",
+  "changes": [
+    {
+      "id": "pair-rental-02:c1",
+      "kind": "changed",
+      "label": "unfavourable",
+      "decidable": true,
+      "a": {
+        "start": 168,
+        "end": 229
+      },
+      "b": {
+        "start": 168,
+        "end": 231
+      }
+    },
+    {
+      "id": "pair-rental-02:c2",
+      "kind": "changed",
+      "label": "unfavourable",
+      "decidable": true,
+      "a": {
+        "start": 233,
+        "end": 280
+      },
+      "b": {
+        "start": 235,
+        "end": 282
+      }
+    },
+    {
+      "id": "pair-rental-02:c3",
+      "kind": "changed",
+      "label": "unfavourable",
+      "decidable": true,
+      "a": {
+        "start": 284,
+        "end": 359
+      },
+      "b": {
+        "start": 286,
+        "end": 361
+      }
+    },
+    {
+      "id": "pair-rental-02:c4",
+      "kind": "changed",
+      "label": "favourable",
+      "decidable": true,
+      "a": {
+        "start": 363,
+        "end": 394
+      },
+      "b": {
+        "start": 365,
+        "end": 396
+      }
+    },
+    {
+      "id": "pair-rental-02:c5",
+      "kind": "removed",
+      "label": "unfavourable",
+      "decidable": false,
+      "a": {
+        "start": 398,
+        "end": 451
+      }
+    },
+    {
+      "id": "pair-rental-02:c6",
+      "kind": "added",
+      "label": "favourable",
+      "decidable": false,
+      "b": {
+        "start": 437,
+        "end": 507
+      }
+    },
+    {
+      "id": "pair-rental-02:c7",
+      "kind": "cosmetic",
+      "label": "neutral",
+      "decidable": false,
+      "a": {
+        "start": 523,
+        "end": 560
+      },
+      "b": {
+        "start": 511,
+        "end": 547
+      }
+    },
+    {
+      "id": "pair-rental-02:c8",
+      "kind": "cosmetic",
+      "label": "neutral",
+      "decidable": false,
+      "a": {
+        "start": 564,
+        "end": 603
+      },
+      "b": {
+        "start": 551,
+        "end": 590
+      }
+    },
+    {
+      "id": "pair-rental-02:c9",
+      "kind": "changed",
+      "label": "unfavourable",
+      "decidable": false,
+      "a": {
+        "start": 455,
+        "end": 519
+      },
+      "b": {
+        "start": 400,
+        "end": 433
+      }
+    }
+  ]
+}

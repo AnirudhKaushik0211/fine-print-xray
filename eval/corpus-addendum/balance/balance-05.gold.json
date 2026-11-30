@@ -1,0 +1,107 @@
+{
+  "id": "balance-05",
+  "type": "vendor",
+  "split": "heldout",
+  "parties": {
+    "roles": [
+      "vendor",
+      "client"
+    ],
+    "mutual": false,
+    "yourSide": "vendor",
+    "counts": {
+      "vendor": {
+        "obligations": 3,
+        "penalties": 1,
+        "discretions": 1
+      },
+      "client": {
+        "obligations": 3,
+        "penalties": 1,
+        "discretions": 1
+      }
+    },
+    "unattributed": [],
+    "indemnity": [
+      {
+        "start": 570,
+        "end": 653,
+        "by": "vendor",
+        "for": "client"
+      },
+      {
+        "start": 657,
+        "end": 760,
+        "by": "client",
+        "for": "vendor"
+      }
+    ],
+    "liabilityCap": [],
+    "spans": {
+      "obligations": {
+        "vendor": [
+          {
+            "start": 172,
+            "end": 244
+          },
+          {
+            "start": 305,
+            "end": 377
+          },
+          {
+            "start": 570,
+            "end": 653
+          }
+        ],
+        "client": [
+          {
+            "start": 248,
+            "end": 301
+          },
+          {
+            "start": 381,
+            "end": 447
+          },
+          {
+            "start": 657,
+            "end": 760
+          }
+        ]
+      },
+      "penalties": {
+        "vendor": [
+          {
+            "start": 305,
+            "end": 377
+          }
+        ],
+        "client": [
+          {
+            "start": 381,
+            "end": 447
+          }
+        ]
+      },
+      "discretions": {
+        "vendor": [
+          {
+            "start": 509,
+            "end": 566
+          }
+        ],
+        "client": [
+          {
+            "start": 451,
+            "end": 505
+          }
+        ]
+      }
+    }
+  },
+  "countingRule": "Per clause. A penalty clause and an indemnity clause also count as an obligation of the same role; \"both\" counts for both roles.",
+  "expectTilt": {
+    "against": 2,
+    "forYou": 2,
+    "result": "balanced"
+  }
+}

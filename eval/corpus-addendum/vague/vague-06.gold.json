@@ -1,0 +1,54 @@
+{
+  "id": "vague-06",
+  "type": "insurance",
+  "split": "heldout",
+  "parties": {
+    "roles": [
+      "insured",
+      "insurer"
+    ]
+  },
+  "vague": [
+    {
+      "start": 220,
+      "end": 246,
+      "value": "at its absolute discretion",
+      "clauseStart": 188,
+      "clauseEnd": 247,
+      "patternId": "sole_discretion",
+      "kind": "discretion",
+      "favours": "insurer"
+    },
+    {
+      "start": 283,
+      "end": 293,
+      "value": "reasonable",
+      "clauseStart": 251,
+      "clauseEnd": 299,
+      "patternId": "reasonable",
+      "kind": "undefined_standard",
+      "favours": null
+    },
+    {
+      "start": 330,
+      "end": 349,
+      "value": "wherever applicable",
+      "clauseStart": 303,
+      "clauseEnd": 350,
+      "patternId": "as_applicable",
+      "kind": "open_ended",
+      "favours": null
+    },
+    {
+      "start": 372,
+      "end": 385,
+      "value": "other charges",
+      "clauseStart": 354,
+      "clauseEnd": 412,
+      "patternId": "other_charges",
+      "kind": "open_ended",
+      "favours": null
+    }
+  ],
+  "expectedFlagCount": 4
+}

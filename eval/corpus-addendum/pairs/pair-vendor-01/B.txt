@@ -1,0 +1,12 @@
+SERVICES AGREEMENT
+Between Zephyr Labs LLP (the Vendor) and Anita Choudhury (the Client), both invented.
+1. The Vendor shall build the reporting dashboard described in the project sheet.
+2. Each invoice is payable within 30 days of receipt.
+3. If the Client ends the agreement early, a kill fee of 10% of the unpaid fees is payable.
+4. The total liability of the Vendor is limited to Rs 10,00,000.
+5. Overdue invoices carry interest of 2% per month.
+6. The Vendor shall send a weekly status note
+7. Both parties shall keep the other INFORMATION confidential.
+8. The Client may, at its sole discretion, reject any deliverable.
+9. Disputes go to arbitration in Bengaluru.
+10. The Vendor shall hand over the source files on final payment.

@@ -1,0 +1,41 @@
+{
+  "id": "buried-03",
+  "type": "tos",
+  "split": "heldout",
+  "parties": {
+    "roles": [
+      "user",
+      "provider"
+    ]
+  },
+  "buried": [
+    {
+      "item": "liability_cap",
+      "region": "body",
+      "start": 187,
+      "end": 264,
+      "buried": false
+    },
+    {
+      "item": "cancellation_refund",
+      "region": "body",
+      "start": 268,
+      "end": 310,
+      "buried": false
+    },
+    {
+      "item": "auto_renewal",
+      "region": "appendix",
+      "start": 323,
+      "end": 411,
+      "buried": true
+    },
+    {
+      "item": "data_sharing",
+      "region": "appendix",
+      "start": 412,
+      "end": 483,
+      "buried": true
+    }
+  ]
+}

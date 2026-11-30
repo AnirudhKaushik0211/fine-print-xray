@@ -1,0 +1,36 @@
+{
+  "id": "deadline-04",
+  "type": "insurance",
+  "split": "dev",
+  "deadline": {
+    "expect": {
+      "status": "ok",
+      "endDate": "2027-03-31",
+      "cancelBy": "2027-03-01",
+      "autoRenew": true,
+      "renewsForMonths": 12,
+      "endDateSource": "stated_expiry"
+    },
+    "inputsEvidence": {
+      "expiry": {
+        "start": 51,
+        "end": 64,
+        "value": "31 March 2027"
+      },
+      "renewal": {
+        "start": 106,
+        "end": 115,
+        "value": "12 months"
+      },
+      "notice_window": {
+        "start": 164,
+        "end": 171,
+        "value": "30 days"
+      }
+    },
+    "noticeWindow": {
+      "n": 30,
+      "unit": "days"
+    }
+  }
+}

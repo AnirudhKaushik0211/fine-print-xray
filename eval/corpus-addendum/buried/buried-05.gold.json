@@ -1,0 +1,41 @@
+{
+  "id": "buried-05",
+  "type": "insurance",
+  "split": "dev",
+  "parties": {
+    "roles": [
+      "insured",
+      "insurer"
+    ]
+  },
+  "buried": [
+    {
+      "item": "sum_insured",
+      "region": "body",
+      "start": 186,
+      "end": 226,
+      "buried": false
+    },
+    {
+      "item": "exclusions",
+      "region": "body",
+      "start": 230,
+      "end": 264,
+      "buried": false
+    },
+    {
+      "item": "sub_limits",
+      "region": "schedule",
+      "start": 287,
+      "end": 327,
+      "buried": true
+    },
+    {
+      "item": "co_pay",
+      "region": "schedule",
+      "start": 328,
+      "end": 389,
+      "buried": true
+    }
+  ]
+}

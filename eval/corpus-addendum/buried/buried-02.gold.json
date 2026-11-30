@@ -1,0 +1,41 @@
+{
+  "id": "buried-02",
+  "type": "rental",
+  "split": "dev",
+  "parties": {
+    "roles": [
+      "tenant",
+      "landlord"
+    ]
+  },
+  "buried": [
+    {
+      "item": "rent_amount",
+      "region": "body",
+      "start": 159,
+      "end": 222,
+      "buried": false
+    },
+    {
+      "item": "security_deposit",
+      "region": "body",
+      "start": 226,
+      "end": 278,
+      "buried": false
+    },
+    {
+      "item": "lock_in",
+      "region": "annexure",
+      "start": 332,
+      "end": 410,
+      "buried": true
+    },
+    {
+      "item": "penalties_forfeiture",
+      "region": "footnote",
+      "start": 414,
+      "end": 478,
+      "buried": true
+    }
+  ]
+}

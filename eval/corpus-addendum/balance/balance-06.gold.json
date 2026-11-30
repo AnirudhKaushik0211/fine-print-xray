@@ -1,0 +1,89 @@
+{
+  "id": "balance-06",
+  "type": "nda",
+  "split": "heldout",
+  "parties": {
+    "roles": [
+      "receiving",
+      "disclosing"
+    ],
+    "mutual": true,
+    "yourSide": "receiving",
+    "counts": {
+      "receiving": {
+        "obligations": 3,
+        "penalties": 1,
+        "discretions": 0
+      },
+      "disclosing": {
+        "obligations": 2,
+        "penalties": 0,
+        "discretions": 1
+      }
+    },
+    "unattributed": [],
+    "indemnity": [],
+    "liabilityCap": [
+      {
+        "start": 516,
+        "end": 577,
+        "limits": [
+          "receiving",
+          "disclosing"
+        ]
+      }
+    ],
+    "spans": {
+      "obligations": {
+        "receiving": [
+          {
+            "start": 240,
+            "end": 291
+          },
+          {
+            "start": 295,
+            "end": 360
+          },
+          {
+            "start": 364,
+            "end": 434
+          }
+        ],
+        "disclosing": [
+          {
+            "start": 240,
+            "end": 291
+          },
+          {
+            "start": 295,
+            "end": 360
+          }
+        ]
+      },
+      "penalties": {
+        "receiving": [
+          {
+            "start": 364,
+            "end": 434
+          }
+        ],
+        "disclosing": []
+      },
+      "discretions": {
+        "receiving": [],
+        "disclosing": [
+          {
+            "start": 438,
+            "end": 512
+          }
+        ]
+      }
+    }
+  },
+  "countingRule": "Per clause. A penalty clause and an indemnity clause also count as an obligation of the same role; \"both\" counts for both roles.",
+  "expectTilt": {
+    "against": 2,
+    "forYou": 0,
+    "result": "balanced"
+  }
+}

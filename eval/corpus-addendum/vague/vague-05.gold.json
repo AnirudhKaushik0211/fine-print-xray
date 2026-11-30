@@ -1,0 +1,64 @@
+{
+  "id": "vague-05",
+  "type": "vendor",
+  "split": "heldout",
+  "parties": {
+    "roles": [
+      "vendor",
+      "client"
+    ]
+  },
+  "vague": [
+    {
+      "start": 180,
+      "end": 196,
+      "value": "may, at any time",
+      "clauseStart": 169,
+      "clauseEnd": 221,
+      "patternId": "may_at_any_time",
+      "kind": "discretion",
+      "favours": "client"
+    },
+    {
+      "start": 249,
+      "end": 259,
+      "value": "reasonable",
+      "clauseStart": 225,
+      "clauseEnd": 285,
+      "patternId": "reasonable",
+      "kind": "undefined_standard",
+      "favours": null
+    },
+    {
+      "start": 323,
+      "end": 339,
+      "value": "as determined by",
+      "clauseStart": 289,
+      "clauseEnd": 351,
+      "patternId": "as_determined_by",
+      "kind": "discretion",
+      "favours": "client"
+    },
+    {
+      "start": 364,
+      "end": 393,
+      "value": "including, but not limited to",
+      "clauseStart": 355,
+      "clauseEnd": 426,
+      "patternId": "including_not_limited",
+      "kind": "open_ended",
+      "favours": null
+    },
+    {
+      "start": 456,
+      "end": 469,
+      "value": "substantially",
+      "clauseStart": 430,
+      "clauseEnd": 502,
+      "patternId": "substantially",
+      "kind": "undefined_standard",
+      "favours": null
+    }
+  ],
+  "expectedFlagCount": 5
+}

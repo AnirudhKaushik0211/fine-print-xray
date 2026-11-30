@@ -1,0 +1,13 @@
+{
+  "id": "vague-08",
+  "type": "rental",
+  "split": "heldout",
+  "parties": {
+    "roles": [
+      "tenant",
+      "landlord"
+    ]
+  },
+  "vague": [],
+  "expectedFlagCount": 0
+}

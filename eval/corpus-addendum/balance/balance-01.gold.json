@@ -1,0 +1,107 @@
+{
+  "id": "balance-01",
+  "type": "rental",
+  "split": "dev",
+  "parties": {
+    "roles": [
+      "tenant",
+      "landlord"
+    ],
+    "mutual": false,
+    "yourSide": "tenant",
+    "counts": {
+      "tenant": {
+        "obligations": 6,
+        "penalties": 2,
+        "discretions": 0
+      },
+      "landlord": {
+        "obligations": 1,
+        "penalties": 0,
+        "discretions": 3
+      }
+    },
+    "unattributed": [],
+    "indemnity": [
+      {
+        "start": 773,
+        "end": 876,
+        "by": "tenant",
+        "for": "landlord"
+      }
+    ],
+    "liabilityCap": [],
+    "spans": {
+      "obligations": {
+        "tenant": [
+          {
+            "start": 174,
+            "end": 235
+          },
+          {
+            "start": 239,
+            "end": 284
+          },
+          {
+            "start": 288,
+            "end": 349
+          },
+          {
+            "start": 353,
+            "end": 427
+          },
+          {
+            "start": 431,
+            "end": 492
+          },
+          {
+            "start": 773,
+            "end": 876
+          }
+        ],
+        "landlord": [
+          {
+            "start": 707,
+            "end": 768
+          }
+        ]
+      },
+      "penalties": {
+        "tenant": [
+          {
+            "start": 353,
+            "end": 427
+          },
+          {
+            "start": 431,
+            "end": 492
+          }
+        ],
+        "landlord": []
+      },
+      "discretions": {
+        "tenant": [],
+        "landlord": [
+          {
+            "start": 496,
+            "end": 567
+          },
+          {
+            "start": 571,
+            "end": 633
+          },
+          {
+            "start": 637,
+            "end": 703
+          }
+        ]
+      }
+    }
+  },
+  "countingRule": "Per clause. A penalty clause and an indemnity clause also count as an obligation of the same role; \"both\" counts for both roles.",
+  "expectTilt": {
+    "against": 5,
+    "forYou": 0,
+    "result": "against_user"
+  }
+}

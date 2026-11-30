@@ -1,0 +1,74 @@
+{
+  "id": "vague-03",
+  "type": "loan",
+  "split": "dev",
+  "parties": {
+    "roles": [
+      "borrower",
+      "lender"
+    ]
+  },
+  "vague": [
+    {
+      "start": 188,
+      "end": 212,
+      "value": "other applicable charges",
+      "clauseStart": 166,
+      "clauseEnd": 228,
+      "patternId": "other_charges",
+      "kind": "open_ended",
+      "favours": null
+    },
+    {
+      "start": 261,
+      "end": 277,
+      "value": "as determined by",
+      "clauseStart": 232,
+      "clauseEnd": 307,
+      "patternId": "as_determined_by",
+      "kind": "discretion",
+      "favours": "lender"
+    },
+    {
+      "start": 289,
+      "end": 306,
+      "value": "from time to time",
+      "clauseStart": 232,
+      "clauseEnd": 307,
+      "patternId": "from_time_to_time",
+      "kind": "open_ended",
+      "favours": null
+    },
+    {
+      "start": 354,
+      "end": 364,
+      "value": "reasonable",
+      "clauseStart": 311,
+      "clauseEnd": 383,
+      "patternId": "reasonable",
+      "kind": "undefined_standard",
+      "favours": null
+    },
+    {
+      "start": 407,
+      "end": 426,
+      "value": "wherever applicable",
+      "clauseStart": 387,
+      "clauseEnd": 427,
+      "patternId": "as_applicable",
+      "kind": "open_ended",
+      "favours": null
+    },
+    {
+      "start": 462,
+      "end": 484,
+      "value": "at its sole discretion",
+      "clauseStart": 431,
+      "clauseEnd": 485,
+      "patternId": "sole_discretion",
+      "kind": "discretion",
+      "favours": "lender"
+    }
+  ],
+  "expectedFlagCount": 6
+}

@@ -1,0 +1,12 @@
+{
+  "id": "deadline-08",
+  "type": "rental",
+  "split": "dev",
+  "deadline": {
+    "expect": {
+      "status": "cannot_compute",
+      "missing": "start_date_or_expiry"
+    },
+    "inputsEvidence": {}
+  }
+}

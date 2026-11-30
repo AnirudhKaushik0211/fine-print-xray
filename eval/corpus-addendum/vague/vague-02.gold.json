@@ -1,0 +1,64 @@
+{
+  "id": "vague-02",
+  "type": "employment",
+  "split": "dev",
+  "parties": {
+    "roles": [
+      "employee",
+      "employer"
+    ]
+  },
+  "vague": [
+    {
+      "start": 192,
+      "end": 208,
+      "value": "may, at any time",
+      "clauseStart": 180,
+      "clauseEnd": 240,
+      "patternId": "may_at_any_time",
+      "kind": "discretion",
+      "favours": "employer"
+    },
+    {
+      "start": 277,
+      "end": 306,
+      "value": "including, but not limited to",
+      "clauseStart": 244,
+      "clauseEnd": 343,
+      "patternId": "including_not_limited",
+      "kind": "open_ended",
+      "favours": null
+    },
+    {
+      "start": 384,
+      "end": 399,
+      "value": "as it deems fit",
+      "clauseStart": 347,
+      "clauseEnd": 400,
+      "patternId": "deems_fit",
+      "kind": "discretion",
+      "favours": "employer"
+    },
+    {
+      "start": 449,
+      "end": 462,
+      "value": "substantially",
+      "clauseStart": 404,
+      "clauseEnd": 497,
+      "patternId": "substantially",
+      "kind": "undefined_standard",
+      "favours": null
+    },
+    {
+      "start": 536,
+      "end": 553,
+      "value": "from time to time",
+      "clauseStart": 501,
+      "clauseEnd": 554,
+      "patternId": "from_time_to_time",
+      "kind": "open_ended",
+      "favours": null
+    }
+  ],
+  "expectedFlagCount": 5
+}

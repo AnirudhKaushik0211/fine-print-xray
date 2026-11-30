@@ -1,0 +1,12 @@
+{
+  "id": "deadline-10",
+  "type": "vendor",
+  "split": "heldout",
+  "deadline": {
+    "expect": {
+      "status": "cannot_compute",
+      "missing": "window_longer_than_term"
+    },
+    "inputsEvidence": {}
+  }
+}

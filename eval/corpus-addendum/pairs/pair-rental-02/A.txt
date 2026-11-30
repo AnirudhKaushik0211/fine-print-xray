@@ -1,0 +1,12 @@
+RENTAL AGREEMENT
+Between Charu Naik (the Landlord) and Jatin Oberoi (the Tenant), both invented for this test.
+1. The flat is let for residential use for 11 months.
+2. A late fee of Rs 500 is payable for each day rent is delayed.
+3. The rent increases by 5% after every 12 months.
+4. The Landlord shall refund the deposit within 30 days of the Tenant leaving.
+5. The lock-in period is 6 months.
+6. Society maintenance charges are paid by the Landlord.
+7. Pets are allowed with the prior written consent of the Landlord.
+8. The Tenant shall not sublet the flat.
+9. Keys shall be returned on the last day.
+10. The monthly rent is Rs 40,000.

@@ -1,0 +1,41 @@
+{
+  "id": "buried-04",
+  "type": "employment",
+  "split": "heldout",
+  "parties": {
+    "roles": [
+      "employee",
+      "employer"
+    ]
+  },
+  "buried": [
+    {
+      "item": "ctc_amount",
+      "region": "body",
+      "start": 178,
+      "end": 210,
+      "buried": false
+    },
+    {
+      "item": "notice_period",
+      "region": "body",
+      "start": 214,
+      "end": 276,
+      "buried": false
+    },
+    {
+      "item": "non_compete",
+      "region": "annexure",
+      "start": 337,
+      "end": 413,
+      "buried": true
+    },
+    {
+      "item": "ip_assignment",
+      "region": "footnote",
+      "start": 419,
+      "end": 485,
+      "buried": true
+    }
+  ]
+}

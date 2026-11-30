@@ -1,0 +1,41 @@
+{
+  "id": "deadline-02",
+  "type": "rental",
+  "split": "dev",
+  "deadline": {
+    "expect": {
+      "status": "ok",
+      "endDate": "2027-05-14",
+      "cancelBy": "2027-03-14",
+      "autoRenew": true,
+      "renewsForMonths": 11,
+      "endDateSource": "start_plus_term"
+    },
+    "inputsEvidence": {
+      "start_date": {
+        "start": 56,
+        "end": 68,
+        "value": "15 June 2026"
+      },
+      "term": {
+        "start": 83,
+        "end": 92,
+        "value": "11 months"
+      },
+      "renewal": {
+        "start": 131,
+        "end": 140,
+        "value": "11 months"
+      },
+      "notice_window": {
+        "start": 177,
+        "end": 185,
+        "value": "2 months"
+      }
+    },
+    "noticeWindow": {
+      "n": 2,
+      "unit": "months"
+    }
+  }
+}

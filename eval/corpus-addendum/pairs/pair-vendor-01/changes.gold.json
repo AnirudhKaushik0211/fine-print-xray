@@ -1,0 +1,126 @@
+{
+  "pair": "pair-vendor-01",
+  "type": "vendor",
+  "split": "dev",
+  "side": "vendor",
+  "changes": [
+    {
+      "id": "pair-vendor-01:c1",
+      "kind": "changed",
+      "label": "favourable",
+      "decidable": true,
+      "a": {
+        "start": 190,
+        "end": 240
+      },
+      "b": {
+        "start": 190,
+        "end": 240
+      }
+    },
+    {
+      "id": "pair-vendor-01:c2",
+      "kind": "changed",
+      "label": "unfavourable",
+      "decidable": true,
+      "a": {
+        "start": 244,
+        "end": 332
+      },
+      "b": {
+        "start": 244,
+        "end": 332
+      }
+    },
+    {
+      "id": "pair-vendor-01:c3",
+      "kind": "changed",
+      "label": "unfavourable",
+      "decidable": true,
+      "a": {
+        "start": 336,
+        "end": 396
+      },
+      "b": {
+        "start": 336,
+        "end": 397
+      }
+    },
+    {
+      "id": "pair-vendor-01:c4",
+      "kind": "added",
+      "label": "unfavourable",
+      "decidable": true,
+      "b": {
+        "start": 562,
+        "end": 625
+      }
+    },
+    {
+      "id": "pair-vendor-01:c5",
+      "kind": "removed",
+      "label": "unfavourable",
+      "decidable": false,
+      "a": {
+        "start": 400,
+        "end": 479
+      }
+    },
+    {
+      "id": "pair-vendor-01:c6",
+      "kind": "changed",
+      "label": "favourable",
+      "decidable": true,
+      "a": {
+        "start": 483,
+        "end": 533
+      },
+      "b": {
+        "start": 401,
+        "end": 449
+      }
+    },
+    {
+      "id": "pair-vendor-01:c7",
+      "kind": "cosmetic",
+      "label": "neutral",
+      "decidable": false,
+      "a": {
+        "start": 537,
+        "end": 580
+      },
+      "b": {
+        "start": 453,
+        "end": 495
+      }
+    },
+    {
+      "id": "pair-vendor-01:c8",
+      "kind": "cosmetic",
+      "label": "neutral",
+      "decidable": false,
+      "a": {
+        "start": 584,
+        "end": 643
+      },
+      "b": {
+        "start": 499,
+        "end": 558
+      }
+    },
+    {
+      "id": "pair-vendor-01:c9",
+      "kind": "moved",
+      "label": "neutral",
+      "decidable": false,
+      "a": {
+        "start": 647,
+        "end": 708
+      },
+      "b": {
+        "start": 674,
+        "end": 735
+      }
+    }
+  ]
+}

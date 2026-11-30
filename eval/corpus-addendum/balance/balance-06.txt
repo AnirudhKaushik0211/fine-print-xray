@@ -1,0 +1,7 @@
+MUTUAL CONFIDENTIALITY AGREEMENT
+Between Alpine Robotics Private Limited (hereinafter referred to as the "Disclosing Party") and Tara Sethi (hereinafter referred to as the "Receiving Party"). Either may disclose; the names are invented.
+1. Each party shall keep the other information secret.
+2. The parties must use the information only for the stated purpose.
+3. The Receiving Party shall pay damages for any unauthorised disclosure.
+4. The Disclosing Party reserves the right to demand return of its documents.
+5. The total liability of each party is limited to Rs 10,00,000.

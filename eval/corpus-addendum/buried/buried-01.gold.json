@@ -1,0 +1,41 @@
+{
+  "id": "buried-01",
+  "type": "loan",
+  "split": "dev",
+  "parties": {
+    "roles": [
+      "borrower",
+      "lender"
+    ]
+  },
+  "buried": [
+    {
+      "item": "loan_terms",
+      "region": "body",
+      "start": 179,
+      "end": 270,
+      "buried": false
+    },
+    {
+      "item": "processing_fee",
+      "region": "body",
+      "start": 274,
+      "end": 340,
+      "buried": false
+    },
+    {
+      "item": "penal_interest",
+      "region": "schedule",
+      "start": 413,
+      "end": 475,
+      "buried": true
+    },
+    {
+      "item": "prepayment_foreclosure",
+      "region": "schedule",
+      "start": 476,
+      "end": 570,
+      "buried": true
+    }
+  ]
+}

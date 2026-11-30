@@ -1,0 +1,108 @@
+{
+  "pair": "pair-nda-01",
+  "type": "nda",
+  "split": "dev",
+  "side": "receiving",
+  "changes": [
+    {
+      "id": "pair-nda-01:c1",
+      "kind": "changed",
+      "label": "unfavourable",
+      "decidable": true,
+      "a": {
+        "start": 203,
+        "end": 269
+      },
+      "b": {
+        "start": 203,
+        "end": 269
+      }
+    },
+    {
+      "id": "pair-nda-01:c2",
+      "kind": "added",
+      "label": "unfavourable",
+      "decidable": true,
+      "b": {
+        "start": 439,
+        "end": 547
+      }
+    },
+    {
+      "id": "pair-nda-01:c3",
+      "kind": "removed",
+      "label": "unfavourable",
+      "decidable": false,
+      "a": {
+        "start": 273,
+        "end": 354
+      }
+    },
+    {
+      "id": "pair-nda-01:c4",
+      "kind": "added",
+      "label": "unfavourable",
+      "decidable": true,
+      "b": {
+        "start": 551,
+        "end": 664
+      }
+    },
+    {
+      "id": "pair-nda-01:c5",
+      "kind": "changed",
+      "label": "neutral",
+      "decidable": false,
+      "a": {
+        "start": 358,
+        "end": 404
+      },
+      "b": {
+        "start": 273,
+        "end": 321
+      }
+    },
+    {
+      "id": "pair-nda-01:c6",
+      "kind": "cosmetic",
+      "label": "neutral",
+      "decidable": false,
+      "a": {
+        "start": 408,
+        "end": 463
+      },
+      "b": {
+        "start": 325,
+        "end": 379
+      }
+    },
+    {
+      "id": "pair-nda-01:c7",
+      "kind": "cosmetic",
+      "label": "neutral",
+      "decidable": false,
+      "a": {
+        "start": 467,
+        "end": 519
+      },
+      "b": {
+        "start": 383,
+        "end": 435
+      }
+    },
+    {
+      "id": "pair-nda-01:c8",
+      "kind": "moved",
+      "label": "neutral",
+      "decidable": false,
+      "a": {
+        "start": 523,
+        "end": 595
+      },
+      "b": {
+        "start": 739,
+        "end": 811
+      }
+    }
+  ]
+}

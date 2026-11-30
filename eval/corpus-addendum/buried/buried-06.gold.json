@@ -1,0 +1,34 @@
+{
+  "id": "buried-06",
+  "type": "vendor",
+  "split": "heldout",
+  "parties": {
+    "roles": [
+      "vendor",
+      "client"
+    ]
+  },
+  "buried": [
+    {
+      "item": "scope_deliverables",
+      "region": "body",
+      "start": 172,
+      "end": 246,
+      "buried": false
+    },
+    {
+      "item": "payment_schedule",
+      "region": "body",
+      "start": 289,
+      "end": 353,
+      "buried": false
+    },
+    {
+      "item": "termination_kill_fee",
+      "region": "appendix",
+      "start": 415,
+      "end": 503,
+      "buried": true
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "vague-01",
+  "type": "rental",
+  "split": "dev",
+  "parties": {
+    "roles": [
+      "tenant",
+      "landlord"
+    ]
+  },
+  "vague": [
+    {
+      "start": 190,
+      "end": 212,
+      "value": "at its sole discretion",
+      "clauseStart": 172,
+      "clauseEnd": 245,
+      "patternId": "sole_discretion",
+      "kind": "discretion",
+      "favours": "landlord"
+    },
+    {
+      "start": 270,
+      "end": 283,
+      "value": "other charges",
+      "clauseStart": 249,
+      "clauseEnd": 311,
+      "patternId": "other_charges",
+      "kind": "open_ended",
+      "favours": null
+    },
+    {
+      "start": 343,
+      "end": 353,
+      "value": "reasonable",
+      "clauseStart": 315,
+      "clauseEnd": 378,
+      "patternId": "reasonable",
+      "kind": "undefined_standard",
+      "favours": null
+    },
+    {
+      "start": 410,
+      "end": 426,
+      "value": "as determined by",
+      "clauseStart": 382,
+      "clauseEnd": 440,
+      "patternId": "as_determined_by",
+      "kind": "discretion",
+      "favours": "landlord"
+    }
+  ],
+  "expectedFlagCount": 4
+}

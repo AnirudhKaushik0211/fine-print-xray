@@ -1,0 +1,64 @@
+{
+  "id": "vague-04",
+  "type": "tos",
+  "split": "dev",
+  "parties": {
+    "roles": [
+      "user",
+      "provider"
+    ]
+  },
+  "vague": [
+    {
+      "start": 229,
+      "end": 245,
+      "value": "as it thinks fit",
+      "clauseStart": 195,
+      "clauseEnd": 246,
+      "patternId": "deems_fit",
+      "kind": "discretion",
+      "favours": "provider"
+    },
+    {
+      "start": 284,
+      "end": 297,
+      "value": "substantially",
+      "clauseStart": 250,
+      "clauseEnd": 334,
+      "patternId": "substantially",
+      "kind": "undefined_standard",
+      "favours": null
+    },
+    {
+      "start": 363,
+      "end": 373,
+      "value": "reasonable",
+      "clauseStart": 338,
+      "clauseEnd": 404,
+      "patternId": "reasonable",
+      "kind": "undefined_standard",
+      "favours": null
+    },
+    {
+      "start": 448,
+      "end": 465,
+      "value": "from time to time",
+      "clauseStart": 408,
+      "clauseEnd": 466,
+      "patternId": "from_time_to_time",
+      "kind": "open_ended",
+      "favours": null
+    },
+    {
+      "start": 497,
+      "end": 525,
+      "value": "including but not limited to",
+      "clauseStart": 470,
+      "clauseEnd": 530,
+      "patternId": "including_not_limited",
+      "kind": "open_ended",
+      "favours": null
+    }
+  ],
+  "expectedFlagCount": 5
+}

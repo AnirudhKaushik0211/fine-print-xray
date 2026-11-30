@@ -1,0 +1,8 @@
+SERVICE CONDITIONS
+Between Lumen Apps Private Limited (hereinafter referred to as the "Provider") and the person using the app (hereinafter referred to as the "User"). The names are invented.
+1. The Provider may suspend accounts as it thinks fit.
+2. The service will be provided with substantially the features shown on the plan page.
+3. The User must follow all reasonable instructions shown in the app.
+4. The Provider may amend these conditions from time to time.
+5. Charges may include taxes, including but not limited to GST.
+6. The User is responsible for keeping the password secret.

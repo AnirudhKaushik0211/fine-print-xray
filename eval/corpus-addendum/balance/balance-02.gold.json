@@ -1,0 +1,97 @@
+{
+  "id": "balance-02",
+  "type": "employment",
+  "split": "dev",
+  "parties": {
+    "roles": [
+      "employee",
+      "employer"
+    ],
+    "mutual": false,
+    "yourSide": "employee",
+    "counts": {
+      "employee": {
+        "obligations": 3,
+        "penalties": 1,
+        "discretions": 1
+      },
+      "employer": {
+        "obligations": 1,
+        "penalties": 0,
+        "discretions": 3
+      }
+    },
+    "unattributed": [],
+    "indemnity": [],
+    "liabilityCap": [
+      {
+        "start": 693,
+        "end": 783,
+        "limits": [
+          "employer"
+        ]
+      }
+    ],
+    "spans": {
+      "obligations": {
+        "employee": [
+          {
+            "start": 181,
+            "end": 232
+          },
+          {
+            "start": 236,
+            "end": 281
+          },
+          {
+            "start": 285,
+            "end": 373
+          }
+        ],
+        "employer": [
+          {
+            "start": 622,
+            "end": 689
+          }
+        ]
+      },
+      "penalties": {
+        "employee": [
+          {
+            "start": 285,
+            "end": 373
+          }
+        ],
+        "employer": []
+      },
+      "discretions": {
+        "employee": [
+          {
+            "start": 554,
+            "end": 618
+          }
+        ],
+        "employer": [
+          {
+            "start": 377,
+            "end": 436
+          },
+          {
+            "start": 440,
+            "end": 497
+          },
+          {
+            "start": 501,
+            "end": 550
+          }
+        ]
+      }
+    }
+  },
+  "countingRule": "Per clause. A penalty clause and an indemnity clause also count as an obligation of the same role; \"both\" counts for both roles.",
+  "expectTilt": {
+    "against": 4,
+    "forYou": 1,
+    "result": "against_user"
+  }
+}

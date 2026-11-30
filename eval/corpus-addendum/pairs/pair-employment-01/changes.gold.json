@@ -1,0 +1,122 @@
+{
+  "pair": "pair-employment-01",
+  "type": "employment",
+  "split": "dev",
+  "side": "employee",
+  "changes": [
+    {
+      "id": "pair-employment-01:c1",
+      "kind": "changed",
+      "label": "unfavourable",
+      "decidable": true,
+      "a": {
+        "start": 257,
+        "end": 318
+      },
+      "b": {
+        "start": 257,
+        "end": 319
+      }
+    },
+    {
+      "id": "pair-employment-01:c2",
+      "kind": "changed",
+      "label": "favourable",
+      "decidable": true,
+      "a": {
+        "start": 185,
+        "end": 216
+      },
+      "b": {
+        "start": 185,
+        "end": 216
+      }
+    },
+    {
+      "id": "pair-employment-01:c3",
+      "kind": "changed",
+      "label": "favourable",
+      "decidable": true,
+      "a": {
+        "start": 220,
+        "end": 253
+      },
+      "b": {
+        "start": 220,
+        "end": 253
+      }
+    },
+    {
+      "id": "pair-employment-01:c4",
+      "kind": "added",
+      "label": "unfavourable",
+      "decidable": true,
+      "b": {
+        "start": 478,
+        "end": 577
+      }
+    },
+    {
+      "id": "pair-employment-01:c5",
+      "kind": "removed",
+      "label": "unfavourable",
+      "decidable": false,
+      "a": {
+        "start": 322,
+        "end": 410
+      }
+    },
+    {
+      "id": "pair-employment-01:c6",
+      "kind": "changed",
+      "label": "neutral",
+      "decidable": false,
+      "a": {
+        "start": 414,
+        "end": 467
+      },
+      "b": {
+        "start": 323,
+        "end": 372
+      }
+    },
+    {
+      "id": "pair-employment-01:c7",
+      "kind": "cosmetic",
+      "label": "neutral",
+      "decidable": false,
+      "a": {
+        "start": 471,
+        "end": 509
+      },
+      "b": {
+        "start": 376,
+        "end": 413
+      }
+    },
+    {
+      "id": "pair-employment-01:c8",
+      "kind": "cosmetic",
+      "label": "neutral",
+      "decidable": false,
+      "a": {
+        "start": 513,
+        "end": 570
+      },
+      "b": {
+        "start": 417,
+        "end": 474
+      }
+    },
+    {
+      "id": "pair-employment-01:c9",
+      "kind": "added",
+      "label": "unfavourable",
+      "decidable": true,
+      "b": {
+        "start": 581,
+        "end": 636
+      }
+    }
+  ]
+}

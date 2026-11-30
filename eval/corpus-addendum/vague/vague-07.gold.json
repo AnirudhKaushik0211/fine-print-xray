@@ -1,0 +1,13 @@
+{
+  "id": "vague-07",
+  "type": "nda",
+  "split": "dev",
+  "parties": {
+    "roles": [
+      "receiving",
+      "disclosing"
+    ]
+  },
+  "vague": [],
+  "expectedFlagCount": 0
+}

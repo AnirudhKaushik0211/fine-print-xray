@@ -1,0 +1,92 @@
+{
+  "id": "balance-03",
+  "type": "loan",
+  "split": "dev",
+  "parties": {
+    "roles": [
+      "borrower",
+      "lender"
+    ],
+    "mutual": false,
+    "yourSide": "borrower",
+    "counts": {
+      "borrower": {
+        "obligations": 2,
+        "penalties": 1,
+        "discretions": 1
+      },
+      "lender": {
+        "obligations": 2,
+        "penalties": 1,
+        "discretions": 1
+      }
+    },
+    "unattributed": [
+      {
+        "start": 554,
+        "end": 610,
+        "category": "obligation"
+      }
+    ],
+    "indemnity": [],
+    "liabilityCap": [],
+    "spans": {
+      "obligations": {
+        "borrower": [
+          {
+            "start": 166,
+            "end": 226
+          },
+          {
+            "start": 283,
+            "end": 354
+          }
+        ],
+        "lender": [
+          {
+            "start": 230,
+            "end": 279
+          },
+          {
+            "start": 358,
+            "end": 424
+          }
+        ]
+      },
+      "penalties": {
+        "borrower": [
+          {
+            "start": 283,
+            "end": 354
+          }
+        ],
+        "lender": [
+          {
+            "start": 358,
+            "end": 424
+          }
+        ]
+      },
+      "discretions": {
+        "borrower": [
+          {
+            "start": 497,
+            "end": 550
+          }
+        ],
+        "lender": [
+          {
+            "start": 428,
+            "end": 493
+          }
+        ]
+      }
+    }
+  },
+  "countingRule": "Per clause. A penalty clause and an indemnity clause also count as an obligation of the same role; \"both\" counts for both roles.",
+  "expectTilt": {
+    "against": 2,
+    "forYou": 2,
+    "result": "balanced"
+  }
+}

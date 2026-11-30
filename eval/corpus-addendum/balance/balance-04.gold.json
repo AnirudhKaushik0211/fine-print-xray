@@ -1,0 +1,110 @@
+{
+  "id": "balance-04",
+  "type": "tos",
+  "split": "heldout",
+  "parties": {
+    "roles": [
+      "user",
+      "provider"
+    ],
+    "mutual": false,
+    "yourSide": "user",
+    "counts": {
+      "user": {
+        "obligations": 5,
+        "penalties": 2,
+        "discretions": 0
+      },
+      "provider": {
+        "obligations": 0,
+        "penalties": 0,
+        "discretions": 4
+      }
+    },
+    "unattributed": [],
+    "indemnity": [
+      {
+        "start": 657,
+        "end": 761,
+        "by": "user",
+        "for": "provider"
+      }
+    ],
+    "liabilityCap": [
+      {
+        "start": 766,
+        "end": 825,
+        "limits": [
+          "provider"
+        ]
+      }
+    ],
+    "spans": {
+      "obligations": {
+        "user": [
+          {
+            "start": 192,
+            "end": 242
+          },
+          {
+            "start": 246,
+            "end": 296
+          },
+          {
+            "start": 300,
+            "end": 370
+          },
+          {
+            "start": 374,
+            "end": 432
+          },
+          {
+            "start": 657,
+            "end": 761
+          }
+        ],
+        "provider": []
+      },
+      "penalties": {
+        "user": [
+          {
+            "start": 300,
+            "end": 370
+          },
+          {
+            "start": 374,
+            "end": 432
+          }
+        ],
+        "provider": []
+      },
+      "discretions": {
+        "user": [],
+        "provider": [
+          {
+            "start": 436,
+            "end": 487
+          },
+          {
+            "start": 491,
+            "end": 546
+          },
+          {
+            "start": 550,
+            "end": 597
+          },
+          {
+            "start": 601,
+            "end": 653
+          }
+        ]
+      }
+    }
+  },
+  "countingRule": "Per clause. A penalty clause and an indemnity clause also count as an obligation of the same role; \"both\" counts for both roles.",
+  "expectTilt": {
+    "against": 6,
+    "forYou": 0,
+    "result": "against_user"
+  }
+}

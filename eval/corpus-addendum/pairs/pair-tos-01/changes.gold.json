@@ -1,0 +1,108 @@
+{
+  "pair": "pair-tos-01",
+  "type": "tos",
+  "split": "heldout",
+  "side": "user",
+  "changes": [
+    {
+      "id": "pair-tos-01:c1",
+      "kind": "added",
+      "label": "unfavourable",
+      "decidable": false,
+      "b": {
+        "start": 393,
+        "end": 482
+      }
+    },
+    {
+      "id": "pair-tos-01:c2",
+      "kind": "changed",
+      "label": "unfavourable",
+      "decidable": true,
+      "a": {
+        "start": 199,
+        "end": 259
+      },
+      "b": {
+        "start": 199,
+        "end": 258
+      }
+    },
+    {
+      "id": "pair-tos-01:c3",
+      "kind": "changed",
+      "label": "unfavourable",
+      "decidable": true,
+      "a": {
+        "start": 263,
+        "end": 313
+      },
+      "b": {
+        "start": 262,
+        "end": 312
+      }
+    },
+    {
+      "id": "pair-tos-01:c4",
+      "kind": "removed",
+      "label": "unfavourable",
+      "decidable": false,
+      "a": {
+        "start": 317,
+        "end": 371
+      }
+    },
+    {
+      "id": "pair-tos-01:c5",
+      "kind": "added",
+      "label": "unfavourable",
+      "decidable": true,
+      "b": {
+        "start": 486,
+        "end": 550
+      }
+    },
+    {
+      "id": "pair-tos-01:c6",
+      "kind": "cosmetic",
+      "label": "neutral",
+      "decidable": false,
+      "a": {
+        "start": 375,
+        "end": 412
+      },
+      "b": {
+        "start": 316,
+        "end": 352
+      }
+    },
+    {
+      "id": "pair-tos-01:c7",
+      "kind": "cosmetic",
+      "label": "neutral",
+      "decidable": false,
+      "a": {
+        "start": 416,
+        "end": 449
+      },
+      "b": {
+        "start": 356,
+        "end": 389
+      }
+    },
+    {
+      "id": "pair-tos-01:c8",
+      "kind": "moved",
+      "label": "neutral",
+      "decidable": false,
+      "a": {
+        "start": 453,
+        "end": 498
+      },
+      "b": {
+        "start": 603,
+        "end": 648
+      }
+    }
+  ]
+}

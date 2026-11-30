@@ -1,0 +1,41 @@
+{
+  "id": "deadline-01",
+  "type": "tos",
+  "split": "dev",
+  "deadline": {
+    "expect": {
+      "status": "ok",
+      "endDate": "2027-02-28",
+      "cancelBy": "2027-01-29",
+      "autoRenew": true,
+      "renewsForMonths": 12,
+      "endDateSource": "start_plus_term"
+    },
+    "inputsEvidence": {
+      "start_date": {
+        "start": 117,
+        "end": 129,
+        "value": "1 March 2026"
+      },
+      "term": {
+        "start": 143,
+        "end": 152,
+        "value": "12 months"
+      },
+      "renewal": {
+        "start": 218,
+        "end": 227,
+        "value": "12 months"
+      },
+      "notice_window": {
+        "start": 267,
+        "end": 274,
+        "value": "30 days"
+      }
+    },
+    "noticeWindow": {
+      "n": 30,
+      "unit": "days"
+    }
+  }
+}

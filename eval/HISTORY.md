@@ -26,3 +26,6 @@ Iteration 4: notice_window number spec unit months -> days in nda, tos, vendor c
 Iteration 4b: rerun of iteration 4 (first call produced no output).
 - doc type: W_RULES 0.5, ACCEPT_BLENDED 0.4, ACCEPT_RULES_ONLY 0.05, MARGIN_RATIO 1.1; dev type accuracy blended 17/18, rules-only 17/18 (tuned on this data, not evidence)
 - model: T 0.675, M 0.06; F0.5 0.796 (precision 0.893 over 28 model findings, recall 0.556 over 45 rules-missed instances); tuned on this data, not evidence
+
+## 2026-12-01 addendum compare alignment (feat-A2, dev pairs only)
+- Shingle size in js/analysis/compare.js: word bigrams when the shorter clause of a pair has fewer than 10 words (design text says 6), trigrams otherwise, so a changed number in a short clause still aligns. ALIGN_T unchanged (0.45 blended, 0.35 lexical). Checked on dev pairs pair-rental-01, pair-employment-01, pair-vendor-01, pair-nda-01 only; tuned on this data, not evidence. Not a measurement of G21 to G21c.

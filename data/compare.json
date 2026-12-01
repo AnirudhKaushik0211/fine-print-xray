@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "_note": "Compare-mode label rules (design 21.10). numbers: key -> better direction for the FIRST role of the type (the consumer side, see roles.json); the other role gets the opposite. riskOnly: checklist riskOnly item -> role it burdens. mustState: checklist item -> role it benefits. Only the named role is decided by those two maps; for the other role the change reads 'changed - review'.",
+  "align": {
+    "blended": 0.45,
+    "lexical": 0.35,
+    "maxClauses": 600,
+    "maxDiffTokens": 400
+  },
+  "types": {
+    "rental": {
+      "labels": {
+        "rent_monthly": "Monthly rent",
+        "lock_in_months": "Lock-in",
+        "notice_months": "Notice period",
+        "deposit_amount": "Security deposit",
+        "deposit_multiple": "Security deposit (months of rent)",
+        "refund_months": "Deposit refund time",
+        "maintenance_monthly": "Maintenance charge",
+        "escalation_pct": "Rent increase",
+        "escalation_interval_months": "Time between rent increases",
+        "exit_penalty_amount": "Early exit charge",
+        "exit_penalty_multiple": "Early exit charge (months of rent)",
+        "late_fee_amount": "Late fee",
+        "late_fee_pct": "Late fee"
+      },
+      "numbers": {
+        "rent_monthly": "lower",
+        "lock_in_months": "lower",
+        "notice_months": "lower",
+        "deposit_amount": "lower",
+        "deposit_multiple": "lower",
+        "refund_months": "lower",
+        "maintenance_monthly": "lower",
+        "escalation_pct": "lower",
+        "escalation_interval_months": "higher",
+        "exit_penalty_amount": "lower",
+        "exit_penalty_multiple": "lower",
+        "late_fee_amount": "lower",
+        "late_fee_pct": "lower"
+      },
+      "riskOnly": {},
+      "mustState": {
+        "deposit_refund_timeline": "tenant"
+      }
+    },
+    "employment": {
+      "labels": {
+        "ctc_annual": "Annual pay (CTC)",
+        "notice_duration": "Notice period",
+        "noncompete_months": "Non-compete",
+        "nonsolicit_months": "Non-solicitation",
+        "joining_bonus_amount": "Joining bonus",
+        "joining_bonus_clawback_months": "Joining bonus clawback",
+        "relocation_amount": "Relocation support",
+        "relocation_clawback_months": "Relocation clawback",
+        "probation_months": "Probation"
+      },
+      "numbers": {
+        "ctc_annual": "higher",
+        "notice_duration": "lower",
+        "noncompete_months": "lower",
+        "nonsolicit_months": "lower",
+        "joining_bonus_amount": "higher",
+        "joining_bonus_clawback_months": "lower",
+        "relocation_amount": "higher",
+        "relocation_clawback_months": "lower",
+        "probation_months": "lower"
+      },
+      "riskOnly": {
+        "non_compete": "employee",
+        "non_solicit": "employee",
+        "joining_bonus_clawback": "employee",
+        "relocation_clawback": "employee"
+      },
+      "mustState": {}
+    },
+    "loan": {
+      "labels": {
+        "emi_amount": "EMI",
+        "stated_rate_pct": "Interest rate",
+        "processing_fee_amount": "Processing fee",
+        "processing_fee_pct": "Processing fee",
+        "prepayment_pct": "Prepayment charge",
+        "late_fee_amount": "Late fee",
+        "late_fee_pct": "Late fee",
+        "penal_rate_pct": "Penal interest",
+        "insurance_premium_amount": "Bundled insurance premium",
+        "annual_fee_amount": "Annual fee"
+      },
+      "numbers": {
+        "emi_amount": "lower",
+        "stated_rate_pct": "lower",
+        "processing_fee_amount": "lower",
+        "processing_fee_pct": "lower",
+        "prepayment_pct": "lower",
+        "late_fee_amount": "lower",
+        "late_fee_pct": "lower",
+        "penal_rate_pct": "lower",
+        "insurance_premium_amount": "lower",
+        "annual_fee_amount": "lower"
+      },
+      "riskOnly": {
+        "bundled_insurance": "borrower"
+      },
+      "mustState": {
+        "kfs_provided": "borrower"
+      }
+    },
+    "card_emi": {
+      "labels": {
+        "emi_amount": "EMI",
+        "stated_rate_pct": "Interest rate",
+        "processing_fee_amount": "Processing fee",
+        "processing_fee_pct": "Processing fee",
+        "prepayment_pct": "Prepayment charge",
+        "late_fee_amount": "Late fee",
+        "late_fee_pct": "Late fee",
+        "penal_rate_pct": "Penal interest",
+        "insurance_premium_amount": "Bundled insurance premium",
+        "annual_fee_amount": "Annual fee"
+      },
+      "numbers": {
+        "emi_amount": "lower",
+        "stated_rate_pct": "lower",
+        "processing_fee_amount": "lower",
+        "processing_fee_pct": "lower",
+        "prepayment_pct": "lower",
+        "late_fee_amount": "lower",
+        "late_fee_pct": "lower",
+        "penal_rate_pct": "lower",
+        "insurance_premium_amount": "lower",
+        "annual_fee_amount": "lower"
+      },
+      "riskOnly": {
+        "bundled_insurance": "borrower"
+      },
+      "mustState": {}
+    },
+    "insurance": {
+      "labels": {
+        "sum_insured_amount": "Sum insured",
+        "waiting_months": "Waiting period",
+        "copay_pct": "Co-payment",
+        "sublimit_amount": "Sub-limit",
+        "claim_deadline_days": "Claim deadline"
+      },
+      "numbers": {
+        "sum_insured_amount": "higher",
+        "waiting_months": "lower",
+        "copay_pct": "lower",
+        "sublimit_amount": "higher",
+        "claim_deadline_days": "higher"
+      },
+      "riskOnly": {},
+      "mustState": {}
+    },
+    "nda": {
+      "labels": {
+        "confidentiality_months": "Confidentiality period",
+        "nonsolicit_months": "Non-solicitation",
+        "renewal_fee_amount": "Renewal fee"
+      },
+      "numbers": {
+        "confidentiality_months": "lower",
+        "nonsolicit_months": "lower",
+        "renewal_fee_amount": "lower"
+      },
+      "riskOnly": {
+        "non_solicit": "receiving"
+      },
+      "mustState": {}
+    },
+    "tos": {
+      "labels": {
+        "refund_window_days": "Refund window",
+        "renewal_fee_amount": "Renewal fee",
+        "liability_cap_amount": "Liability cap"
+      },
+      "numbers": {
+        "refund_window_days": "higher",
+        "renewal_fee_amount": "lower",
+        "liability_cap_amount": "higher"
+      },
+      "riskOnly": {},
+      "mustState": {
+        "cancellation_refund": "user"
+      }
+    },
+    "vendor": {
+      "labels": {
+        "contract_value": "Contract value",
+        "payment_days": "Payment due",
+        "late_interest_pct": "Late payment interest",
+        "kill_fee_pct": "Kill fee",
+        "kill_fee_amount": "Kill fee",
+        "liability_cap_amount": "Liability cap",
+        "renewal_fee_amount": "Renewal fee"
+      },
+      "numbers": {
+        "contract_value": "higher",
+        "payment_days": "lower",
+        "late_interest_pct": "higher",
+        "kill_fee_pct": "higher",
+        "kill_fee_amount": "higher",
+        "liability_cap_amount": "lower",
+        "renewal_fee_amount": "higher"
+      },
+      "riskOnly": {},
+      "mustState": {}
+    }
+  }
+}

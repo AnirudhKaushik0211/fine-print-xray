@@ -1,13 +1,189 @@
 {
   "schemaVersion": 1,
   "types": {
-    "rental": [{"id":"tenant","label":"Tenant","patterns":["tenant","lessee","licensee","occupant","you"]},{"id":"landlord","label":"Landlord","patterns":["landlord","lessor","licensor","owner"]}],
-    "employment": [{"id":"employee","label":"Employee","patterns":["employee","candidate","you"]},{"id":"employer","label":"Employer","patterns":["company","employer","organi[sz]ation"]}],
-    "loan": [{"id":"borrower","label":"Borrower","patterns":["borrower","customer","you"]},{"id":"lender","label":"Lender","patterns":["lender","bank","we","us","company"]}],
-    "card_emi": [{"id":"borrower","label":"Cardholder","patterns":["cardholder","borrower","customer","you"]},{"id":"lender","label":"Lender","patterns":["lender","bank","issuer","we","us","company"]}],
-    "insurance": [{"id":"insured","label":"Policyholder","patterns":["insured","policyholder","policy holder","you"]},{"id":"insurer","label":"Insurer","patterns":["insurer","company","we","us"]}],
-    "nda": [{"id":"receiving","label":"Receiving party","patterns":["receiving party","recipient"]},{"id":"disclosing","label":"Disclosing party","patterns":["disclosing party","discloser"]}],
-    "tos": [{"id":"user","label":"User","patterns":["user","customer","subscriber","you"]},{"id":"provider","label":"Provider","patterns":["provider","service provider","company","we","us"]}],
-    "vendor": [{"id":"vendor","label":"Vendor","patterns":["vendor","service provider","consultant","contractor","freelancer"]},{"id":"client","label":"Client","patterns":["client","customer","company"]}]
+    "rental": [
+      {
+        "id": "tenant",
+        "label": "Tenant",
+        "patterns": [
+          "tenant",
+          "lessee",
+          "licensee",
+          "occupant",
+          "you"
+        ]
+      },
+      {
+        "id": "landlord",
+        "label": "Landlord",
+        "patterns": [
+          "landlord",
+          "lessor",
+          "licensor",
+          "owner"
+        ]
+      }
+    ],
+    "employment": [
+      {
+        "id": "employee",
+        "label": "Employee",
+        "patterns": [
+          "employee",
+          "candidate",
+          "you"
+        ]
+      },
+      {
+        "id": "employer",
+        "label": "Employer",
+        "patterns": [
+          "company",
+          "employer",
+          "organi[sz]ation"
+        ]
+      }
+    ],
+    "loan": [
+      {
+        "id": "borrower",
+        "label": "Borrower",
+        "patterns": [
+          "borrower",
+          "customer",
+          "you"
+        ]
+      },
+      {
+        "id": "lender",
+        "label": "Lender",
+        "patterns": [
+          "lender",
+          "bank",
+          "we",
+          "us",
+          "company"
+        ]
+      }
+    ],
+    "card_emi": [
+      {
+        "id": "borrower",
+        "label": "Cardholder",
+        "patterns": [
+          "cardholder",
+          "borrower",
+          "customer",
+          "you"
+        ]
+      },
+      {
+        "id": "lender",
+        "label": "Lender",
+        "patterns": [
+          "lender",
+          "bank",
+          "issuer",
+          "we",
+          "us",
+          "company"
+        ]
+      }
+    ],
+    "insurance": [
+      {
+        "id": "insured",
+        "label": "Policyholder",
+        "patterns": [
+          "insured",
+          "policyholder",
+          "policy holder",
+          "you"
+        ]
+      },
+      {
+        "id": "insurer",
+        "label": "Insurer",
+        "patterns": [
+          "insurer",
+          "company",
+          "we",
+          "us"
+        ]
+      }
+    ],
+    "nda": [
+      {
+        "id": "receiving",
+        "label": "Receiving party",
+        "patterns": [
+          "receiving party",
+          "recipient"
+        ]
+      },
+      {
+        "id": "disclosing",
+        "label": "Disclosing party",
+        "patterns": [
+          "disclosing party",
+          "discloser"
+        ]
+      }
+    ],
+    "tos": [
+      {
+        "id": "user",
+        "label": "User",
+        "patterns": [
+          "user",
+          "customer",
+          "subscriber",
+          "you"
+        ]
+      },
+      {
+        "id": "provider",
+        "label": "Provider",
+        "patterns": [
+          "provider",
+          "service provider",
+          "company",
+          "we",
+          "us"
+        ]
+      }
+    ],
+    "vendor": [
+      {
+        "id": "vendor",
+        "label": "Vendor",
+        "patterns": [
+          "vendor",
+          "service provider",
+          "consultant",
+          "contractor",
+          "freelancer"
+        ]
+      },
+      {
+        "id": "client",
+        "label": "Client",
+        "patterns": [
+          "client",
+          "customer",
+          "company"
+        ]
+      }
+    ]
+  },
+  "families": {
+    "_note": "Regex sources (flags i) for the balance meter (design 21.9). obligation, penalty, discretion, indemnity and liabilityCap are matched per clause. both marks wording that covers every party.",
+    "obligation": "\\b(?:shall|must|agrees?\\s+to|undertakes?\\s+to|is\\s+required\\s+to|are\\s+required\\s+to|will\\s+(?:pay|provide|deliver|maintain|keep))\\b",
+    "penalty": "\\b(?:shall|will)\\s+(?:pay|bear|be\\s+liable\\s+(?:to|for))\\b[^.]{0,60}\\b(?:penalty|penalties|charges?|damages|interest|fees?)\\b|\\bforfeit\\w*|\\bliquidated\\s+damages\\b",
+    "discretion": "\\breserves?\\s+the\\s+right\\b|\\bmay,?\\s+(?:at\\s+any\\s+time|without\\s+(?:prior\\s+)?notice)\\b|\\b(?:sole|absolute)\\s+discretion\\b|\\bat\\s+(?:its|their|his|her)\\s+(?:own\\s+)?discretion\\b|\\bentitled\\s+to\\s+(?:terminate|change|modify|revise|suspend|vary|amend)\\b|\\bas\\s+(?:it|they)\\s+deems?\\s+fit\\b",
+    "indemnity": "\\bindemnif\\w*|\\bindemnity\\b|\\bhold\\s+harmless\\b",
+    "liabilityCap": "\\b(?:aggregate|total|maximum)\\s+liability\\b[^.]{0,80}\\b(?:shall\\s+not\\s+exceed|limited\\s+to)\\b|\\bin\\s+no\\s+event\\s+shall\\b[^.]{0,60}\\bbe\\s+liable\\b",
+    "both": "\\b(?:each|both|either)\\s+(?:of\\s+the\\s+)?part(?:y|ies)\\b|\\bthe\\s+parties\\b",
+    "definition": "\\((?:\\s*(?:hereinafter|hereafter)\\s+(?:referred\\s+to\\s+as|called)\\s+)?(?:the\\s+)?[\"'\\u201C]?([A-Za-z]+(?:\\s+[A-Za-z]+)?)[\"'\\u201D]?\\s*\\)"
   }
 }

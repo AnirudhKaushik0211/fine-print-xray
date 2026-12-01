@@ -76,3 +76,13 @@ button.term { background: none; border: none; border-bottom: 1px dotted var(--ac
 ol.questions li { margin: 4px 0; }
 @media (max-width: 860px) { .panes { grid-template-columns: minmax(0, 1fr); } #doc-view { max-height: 45vh; } }
 @media print { .top, .foot, button, .pane + .pane { display: none; } }
+
+/* Balance and compare (addendum Tier 3 part A) */
+.balance-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px; }
+.meter-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 4px 0; }
+.meter-row meter { width: 140px; }
+.compare-panes { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 8px; margin-top: 8px; }
+.compare-pane { border: 1px solid var(--line); padding: 6px 10px; }
+.compare-text { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 420px; overflow: auto; }
+.compare-text mark { background: #fff3b0; color: inherit; }
+.diff ins, .diff del { text-decoration: none; font-weight: bold; }

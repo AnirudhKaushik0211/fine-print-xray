@@ -1,7 +1,7 @@
 # Extension points for the results view
 
 The results view is built so later features add UI without restructuring `index.html`, `app.js` or the core views.
-Addendum Tier 1 (js/ui/addendum.js) registers `costs-deadlines` (true cost, renewal deadline with .ics, distant-forum check with the local Your city input), `vague-wording` (vague wording, IP and confidentiality overreach, terms explained) and `questions`. The other mounts stay empty and invisible until something registers. A Tier 1 feature is hidden only if its unit tests fail at validation; the list is `HIDDEN` in js/ui/addendum.js (empty in this build).
+Addendum Tier 1 (js/ui/addendum.js) registers `costs-deadlines` (true cost, renewal deadline with .ics, distant-forum check with the local Your city input), `vague-wording` (vague wording, IP and confidentiality overreach, terms explained) and `questions`. Addendum Tier 3 part A registers alance (js/ui/view-balance.js: meters, Your side, indemnity and liability-cap flags) and compare (js/ui/view-compare.js: version B input, changes, both redacted panes). The other mounts stay empty and invisible until something registers. A Tier 1 feature is hidden only if its unit tests fail at validation; the list is `HIDDEN` in js/ui/addendum.js (empty in this build).
 
 ## Mount points
 
@@ -35,6 +35,7 @@ redaction changes. The mount is emptied before each call.
 - `redactedDoc`: `{ text, segments, counts, typeCounts }`, the redacted text R and counts. No original text.
 - `result`: the pipeline result (findings, missing, costs, summary, docType, checklist, model).
 - `docType`, `hasModel`, `showOriginal`.
+- `compare`: services for the Changes tab (`data`, `embedder`, `seedKeys`), null before a document is loaded.
 - `quoteOf(span)`: the quote for a span, redacted unless the user switched on "Show original".
 
 ## Rules for renderers

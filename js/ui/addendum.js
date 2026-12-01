@@ -6,10 +6,11 @@
   var FPX = root.FPX = root.FPX || {};
   // Tier hide rule (design 24): a feature is listed here only if its unit tests fail at validation. Empty means every feature is shown.
   var HIDDEN = {};
-  var data = { glossary: null, vague: null, roles: null, places: null, overreach: null };
+  var data = { glossary: null, vague: null, roles: null, places: null, overreach: null, compare: null };
   var city = '';
+  var side = '';
   var rerender = null;
-  var cache = { res: null, city: null, out: null };
+  var cache = { res: null, city: null, side: null, cmp: null, out: null };
   var tipSeq = 0;
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -27,7 +28,8 @@
     return Promise.all([
       one('glossary', 'data/glossary.json', function (j) { return FPX.glossary.compile(j); }),
       one('vague', 'data/vague.json', function (j) { return FPX.vague.validate(j); }),
-      one('roles', 'data/roles.json', function (j) { return j; }),
+      one('roles', 'data/roles.json', function (j) { return FPX.roles.validate(j); }),
+      one('compare', 'data/compare.json', function (j) { return FPX.compare.validate(j); }),
       one('places', 'data/places.json', function (j) { return FPX.jurisdiction.compile(j); }),
       one('overreach', 'data/overreach.json', function (j) { return FPX.overreach.validate(j); })
     ]);
@@ -40,16 +42,24 @@
     if (rerender) rerender();
     return r;
   }
+  function getSide() { return side; }
+  function setSide(v) { side = typeof v === 'string' ? v : ''; if (rerender) rerender(); }
+  function getData() { return data; }
   function setRerender(fn) { rerender = fn; }
   // env: { layout, toOriginal, today }. Returns a copy of the result with an `addendum` object; cached per result and city.
   function attach(result, env) {
     if (!result) return result;
-    if (cache.res === result && cache.city === city && cache.out) return cache.out;
-    var e = Object.assign({}, env || {}, { city: city, hidden: HIDDEN });
+    var cmpVersion = FPX.compareUi ? FPX.compareUi.version() : 0;
+    if (cache.res === result && cache.city === city && cache.side === side && cache.cmp === cmpVersion && cache.out) return cache.out;
+    var e = Object.assign({}, env || {}, { city: city, yourSide: side, hidden: HIDDEN });
     var a;
     try { a = FPX.addendum.compute(result, data, e); } catch (err) { warn('ADDENDUM_FAILED', 'compute'); a = null; }
+    if (a && FPX.compareUi && !HIDDEN.compare) {
+      var lines = FPX.compareUi.exportLines();
+      if (lines.length) a.sections = (a.sections || []).concat([{ title: 'Changes between versions', lines: lines }]);
+    }
     var out = a ? Object.assign({}, result, { addendum: a }) : result;
-    cache = { res: result, city: city, out: out };
+    cache = { res: result, city: city, side: side, cmp: cmpVersion, out: out };
     return out;
   }
   // ---------- jargon tooltips ----------
@@ -282,7 +292,7 @@
     FPX.tabs.registerExtension('vague-wording', { label: 'Wording and terms', render: renderWording });
     FPX.tabs.registerExtension('questions', { label: 'Questions to ask', render: renderQuestions });
   }
-  FPX.addendumUi = { loadData: loadData, attach: attach, getCity: getCity, setCity: setCity, setRerender: setRerender, decorateQuote: decorateQuote,
+  FPX.addendumUi = { loadData: loadData, attach: attach, getCity: getCity, setCity: setCity, getSide: getSide, setSide: setSide, getData: getData, setRerender: setRerender, decorateQuote: decorateQuote,
     locationText: locationText, registerAll: registerAll, HIDDEN: HIDDEN, termWidget: termWidget };
   registerAll();
 })(typeof self !== 'undefined' ? self : this);

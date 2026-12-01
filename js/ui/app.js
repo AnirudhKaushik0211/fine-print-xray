@@ -168,6 +168,7 @@
     state.user = keepUser;
     if (embedder) embedder.clear();
     cachedSel = null;
+    if (FPX.compareUi) FPX.compareUi.reset();
     $('paste-box').value = '';
     $('show-original').checked = false;
     show($('input-area'), true);
@@ -278,7 +279,8 @@
       if (s.active) originals.push({ value: v, type: s.type, placeholder: s.placeholder });
       else kept.push(v);
     });
-    return { originals: originals, keptValues: kept, city: FPX.addendumUi ? FPX.addendumUi.getCity() : '' };
+    var b = FPX.compareUi ? FPX.compareUi.getOriginals() : { originals: [], keptValues: [] };
+    return { originals: originals.concat(b.originals), keptValues: kept.concat(b.keptValues), city: FPX.addendumUi ? FPX.addendumUi.getCity() : '' };
   }
 
   // ---------- render ----------
@@ -306,7 +308,8 @@
   function ctxFor() {
     var r = state.view || state.result;
     return { redactedDoc: state.doc, result: r, docType: r && r.docType, showOriginal: state.showOriginal, quoteOf: quoteOf, checkText: checkText,
-      hasModel: !!(r && r.model && r.model.used) };
+      hasModel: !!(r && r.model && r.model.used),
+      compare: state.set ? { data: data, embedder: embedder, seedKeys: state.set.keyToPlaceholder } : null };
   }
   function renderResults() {
     if (!state.result) return;

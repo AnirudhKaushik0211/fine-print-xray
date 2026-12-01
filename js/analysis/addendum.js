@@ -6,10 +6,10 @@
   var deps = isNode ? {
     glossary: require('./glossary.js'), vague: require('./vague.js'), location: require('./location.js'), truecost: require('./truecost.js'),
     deadline: require('./deadline.js'), questions: require('./questions.js'), overreach: require('./overreach.js'), jurisdiction: require('./jurisdiction.js'),
-    dates: require('../core/dates.js')
+    dates: require('../core/dates.js'), balance: require('./balance.js')
   } : {
     glossary: root.FPX.glossary, vague: root.FPX.vague, location: root.FPX.location, truecost: root.FPX.truecost, deadline: root.FPX.deadline,
-    questions: root.FPX.questions, overreach: root.FPX.overreach, jurisdiction: root.FPX.jurisdiction, dates: root.FPX.dates
+    questions: root.FPX.questions, overreach: root.FPX.overreach, jurisdiction: root.FPX.jurisdiction, dates: root.FPX.dates, balance: root.FPX.balance
   };
   var api = factory(deps);
   if (isNode) module.exports = api;
@@ -29,7 +29,7 @@
   function compute(res, data, env) {
     var e = env || {};
     var hidden = e.hidden || {};
-    var out = { marks: [], terms: [], vague: [], overreach: [], locations: {}, buriedLine: null, trueCost: null, deadline: null, jurisdiction: null, questions: null, sections: [] };
+    var out = { marks: [], terms: [], vague: [], overreach: [], locations: {}, buriedLine: null, trueCost: null, deadline: null, jurisdiction: null, questions: null, balance: null, sections: [] };
     if (!res || res.needsTypePick || !res.text) return out;
     var no = clauseNo(res);
     if (!hidden.glossary && data.glossary) {
@@ -67,6 +67,7 @@
       });
     }
     if (!hidden.jurisdiction && data.places) out.jurisdiction = guard('jurisdiction', function () { return deps.jurisdiction.analyse(res, data.places, e.city || ''); });
+    if (!hidden.balance && data.roles && deps.balance) out.balance = guard('balance', function () { return deps.balance.analyse(res, data.roles, { yourSide: e.yourSide }); });
     if (!hidden.questions) {
       out.questions = guard('questions', function () {
         return deps.questions.build(res, { vague: out.vague, overreach: out.overreach, deadline: out.deadline, jurisdiction: out.jurisdiction });
@@ -104,6 +105,7 @@
     });
     add('Where it was hiding', buried);
     if (a.jurisdiction && a.jurisdiction.items.length) add('Jurisdiction', a.jurisdiction.items.map(function (x) { return x.exportText; }));
+    if (a.balance && a.balance.status === 'ok') add('Balance of obligations', deps.balance.exportLines(a.balance));
     add('Terms explained', a.terms.map(function (t) { return t.term + ': ' + t.meaning; }));
     return out;
   }

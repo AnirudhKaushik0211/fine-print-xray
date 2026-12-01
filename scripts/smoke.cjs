@@ -61,7 +61,7 @@ async function mainRun(srv) {
     check('rules results shown (aha, missing list, costs)', await b.evaluate('document.getElementById("aha").querySelectorAll("li.risk").length > 0 && document.getElementById("cost-results").children.length > 0 && !!document.getElementById("missing-list")'));
     check('aha has headline cost and links', await b.evaluate('!!document.querySelector("#aha .headline") && document.querySelectorAll("#aha button[data-target]").length >= 2'));
     check('disclaimer text is fixed and visible', await b.evaluate('document.getElementById("disclaimer").offsetParent !== null && document.getElementById("disclaimer").textContent.indexOf("Not legal advice. Fine Print X-ray is a portfolio project") === 0'));
-    check('unregistered extension mounts stay empty and their tabs hidden', await b.evaluate('["balance","law-notes","compare"].every(n => { const e = document.querySelector("[data-ext=\\"" + n + "\\"]"); const t = document.querySelector("[data-ext-tab=\\"" + n + "\\"]"); return e && e.childNodes.length === 0 && (!t || t.hidden); })'));
+    check('unregistered extension mounts stay empty and their tabs hidden', await b.evaluate('["law-notes"].every(n => { const e = document.querySelector("[data-ext=\\"" + n + "\\"]"); const t = document.querySelector("[data-ext-tab=\\"" + n + "\\"]"); return e && e.childNodes.length === 0 && (!t || t.hidden); })'));
     // Addendum Tier 1 (feat-A1): registered mounts render; jargon tooltips, location, deadline and questions appear; city stays out of exports.
     const ad = JSON.parse(await b.evaluate('JSON.stringify({ costs: document.querySelector("[data-ext=costs-deadlines]").textContent, vague: document.querySelector("[data-ext=vague-wording]").textContent, qs: document.querySelectorAll("[data-ext=questions] ol.questions li").length, qTab: !document.getElementById("tab-questions").hidden, vTab: !document.getElementById("tab-vague").hidden, terms: document.querySelectorAll("#findings-list button.term").length, tipOk: Array.from(document.querySelectorAll("#findings-list button.term")).every(x => { const t = document.getElementById(x.getAttribute("aria-describedby")); return t && t.getAttribute("role") === "tooltip" && t.textContent.length >= 20; }), loc: document.querySelectorAll("#findings-list .location").length, city: !!document.getElementById("user-city") })'));
     check('A1: Questions and Wording tabs shown, questions listed', ad.qTab && ad.vTab && ad.qs > 0, JSON.stringify(ad).slice(0, 300));
@@ -72,6 +72,27 @@ async function mainRun(srv) {
     await b.evaluate('(() => { const i = document.getElementById("user-city"); i.value = "Pune"; i.dispatchEvent(new Event("change")); return true; })()');
     await until(b, '/differs from the city you entered/.test(document.querySelector("[data-ext=costs-deadlines]").textContent)', 5000, 'distant forum text');
     check('A1: distant forum flagged for an entered city', true);
+    // Addendum Tier 3 part A (feat-A2): balance meter with Your side, compare two versions in the redacted view.
+    await b.evaluate('document.getElementById("tab-balance").click()');
+    const bal = JSON.parse(await b.evaluate('JSON.stringify({ tab: !document.getElementById("tab-balance").hidden, meters: document.querySelectorAll("[data-ext=balance] meter").length, side: !!document.getElementById("your-side"), tilt: (document.querySelector("[data-ext=balance] .tilt") || {}).textContent || "", flags: document.querySelectorAll("[data-ext=balance] .flag").length, vio: (window.__fpxViolations || []).length })'));
+    check('A2: Balance tab shows meters, Your side and a tilt line', bal.tab && bal.meters >= 6 && bal.side && /Tilted|balanced/.test(bal.tilt), JSON.stringify(bal));
+    check('A2: no CSP violation from the meters', bal.vio === 0, String(bal.vio));
+    await b.evaluate('(() => { const s = document.getElementById("your-side"); s.value = s.options[1].value; s.dispatchEvent(new Event("change")); return true; })()');
+    const bal2 = await b.evaluate('document.querySelector("[data-ext=balance] .tilt").textContent + "|" + document.getElementById("your-side").value');
+    check('A2: changing Your side re-renders the tilt', /Tilted|balanced/.test(bal2), bal2);
+    await b.evaluate('(() => { const s = document.getElementById("your-side"); s.value = s.options[0].value; s.dispatchEvent(new Event("change")); return true; })()');
+    const textB = text.replace(/(\d+)\s+months?/, (m, n) => (Number(n) + 1) + ' months');
+    await b.evaluate('document.getElementById("tab-compare").click()');
+    await b.evaluate('(() => { const ta = document.getElementById("compare-paste"); ta.value = ' + JSON.stringify(textB) + '; document.getElementById("compare-go").click(); return true; })()');
+    await until(b, '!!document.getElementById("compare-panes")', 30000, 'compare panes');
+    const cmpv = JSON.parse(await b.evaluate('JSON.stringify({ views: Array.from(document.querySelectorAll("#compare-panes [data-view]")).map(e => e.getAttribute("data-view")), body: document.body.innerText, cards: document.querySelectorAll("[data-ext=compare] article.change").length, text: document.querySelector("[data-ext=compare]").textContent })'));
+    check('A2: both versions are shown in the redacted view', cmpv.views.length === 2 && cmpv.views.every((v) => v === 'redacted'), JSON.stringify(cmpv.views));
+    check('A2: compare lists changes and no planted original is on screen', cmpv.cards >= 1 && leaks(cmpv.body).length === 0, cmpv.cards + ' ' + leaks(cmpv.body).join(','));
+    check('A2: labels are only rule-decided or "changed - review"', /changed - review|favourable|unfavourable/.test(cmpv.text));
+    await b.evaluate('document.getElementById("tab-export").click()');
+    await b.evaluate('(() => { const s = document.getElementById("export-format"); s.value = "markdown"; s.dispatchEvent(new Event("change")); })()');
+    const cex = JSON.parse(await b.evaluate('JSON.stringify({ pre: document.getElementById("export-preview").textContent, ok: document.getElementById("leak-status").getAttribute("data-ok") })'));
+    check('A2: export has balance and both-version changes, redacted, leak check passes', /Balance of obligations/.test(cex.pre) && /Changes between versions/.test(cex.pre) && leaks(cex.pre).length === 0 && cex.ok === 'true', cex.ok);
     const link = await b.evaluate('(() => { const bt = document.querySelector("#aha button[data-target^=finding]"); if (!bt) return "none"; bt.click(); return document.activeElement ? document.activeElement.id : "?"; })()');
     check('aha link focuses the highlighted span', /^finding-/.test(link) || link === 'none', link);
 

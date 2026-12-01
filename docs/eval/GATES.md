@@ -1,4 +1,4 @@
-# Fine Print X-ray: pre-registered evaluation gates
+﻿# Fine Print X-ray: pre-registered evaluation gates
 
 Version 1.0. Written and committed BEFORE any measurement, any corpus authoring and any tuning run. Source: design.md revision 4, sections 16.1 to 16.6 (core gates only). Convention follows listing-mismatch (docs/SPEC.md): a frozen region, gate ids, PASS/FAIL/INCONCLUSIVE verdicts, amendments recorded outside the frozen region.
 
@@ -73,4 +73,44 @@ Rationale: G2 and G3 sit where a useful tool would sit, not where a pass is guar
 
 ## 6. Verdict table (filled after the single held-out run)
 
-Empty at commit time. No measurement has been taken.
+Source: eval/results/heldout-both-browser-2026-12-01T04-58-21-913Z.json, one invocation of `node eval/run.cjs --split heldout --i-understand-single-run` on 2026-12-01, browser runtime (headless Edge, WASM, the pre-registered shipping runtime), rules and model modes, 16 documents, model SHA-256 afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1. Frozen parameters: T 0.675, M 0.06, W_RULES 0.5, ACCEPT_BLENDED 0.4, ACCEPT_RULES_ONLY 0.05, MARGIN_RATIO 1.1 (data/model-params.json, committed in 6ff7165). The run did not crash and was not repeated. Held-out has about 108 gold-present instances and 16 documents, so the intervals are wide. Nothing was changed after seeing these numbers.
+
+| Id | Verdict | Measured value (Wilson 95 percent interval where a proportion) | Threshold |
+|---|---|---|---|
+| G1 | PASS | 143/143 and 122/122 checked items grounded | 100 percent (by construction; any failure is a bug) |
+| G2 | FAIL | 0.602 [0.508, 0.689] (65/108) | at least 0.80 |
+| G3 | PASS | 0.930 [0.846, 0.970] (66/71) | at least 0.85 |
+| G4 | FAIL | 0.875 [0.785, 0.931] (70/80) | at least 0.90 |
+| G5 | PASS | 0.639 [0.545, 0.723] (69/108) | at least 0.50 |
+| G6 | FAIL | lift -0.037 (need >= 0.1); model recall on rules-missed 0.051 [0.014, 0.169] (2/39) (need >= 0.25) Lift is below 0.10: the honest conclusion is that rules suffice. | at least +0.10, and at least 0.25 on the rules-missed subset |
+| G7 | FAIL | 0.667 [0.208, 0.939] (2/3) | at least 0.75 |
+| G8 | FAIL | 0.818 [0.656, 0.914] (27/33) | at least 0.85 |
+| G9 | FAIL | 0.540 [0.404, 0.670] (27/50) | at least 0.85 |
+| G10 | FAIL | 0.813 [0.570, 0.934] (13/16) | at least 0.90 |
+| G10b | PASS | 0.813 [0.570, 0.934] (13/16) | at least 0.80 |
+| G11a | PASS | recall 1.000 [0.932, 1.000] (53/53); leaks 0 | recall = 1.00 and exactly 0 leaks |
+| G11b | FAIL | NAME 1.000 [0.845, 1.000] (21/21); ADDRESS 0.750 [0.301, 0.954] (3/4); DOB 1.000 [0.439, 1.000] (3/3); ID_NUMBER 1.000 [0.701, 1.000] (9/9); honorific/labelled NAME leaks 0 of 21 | at least 0.90 per type; zero leaks for honorific/labelled NAME |
+| G11c | REPORT ONLY | 7 planted known-miss values: 2 redacted, 0 leaked | report only, no threshold |
+| G12 | PASS | 0 of 96 protected spans redacted; non-PII false positives 0.19 per document | exactly 0 protected spans redacted; non-PII false positives at most 2 per document on average |
+| G13 | FAIL | 0.556 [0.453, 0.654] (50/90); extra numbers 1 | at least 0.95 |
+| G14 | FAIL | 0.462 [0.232, 0.709] (6/13) | 100 percent |
+| G15 | FAIL | 0.857 [0.487, 0.974] (6/7) | 100 percent |
+| G16 | NOT MEASURED | static check was not run in this step | pass |
+| G17 | NOT MEASURED | static check was not run in this step | pass |
+| G19 | PASS | static check passed | all pass |
+
+Notes on the table:
+
+- G6 FAIL. Model mode found fewer instances than rules-only alone (lift -0.037) and recovered 2 of the 39 instances the rules missed. On held-out data the conclusion is that rules suffice; the model did not help. On dev the same parameters gave lift +0.185, which was tuned on this data and is not evidence.
+- G2, G3, G7, G8, G9, G10: model-mode claims are not supported except G3 (precision 0.930). G7 rests on only 3 model-sourced findings (2 correct), so its interval is [0.208, 0.939]. G9 shows many false "Not stated" reports (27 of 50 correct). G10 equals G10b (13/16 each); the 3 held-out documents with a wrong or unsure type also affect missing-clause results.
+- G4 FAIL: rules-mode precision 0.875 against 0.90.
+- G11b FAIL: ADDRESS recall 3/4 (0.750) is below 0.90 on a denominator of 4. NAME, DOB and ID_NUMBER pass; no honorific or labelled NAME leaked.
+- G11a PASS and G12 PASS: 53 of 53 gated structured identifiers redacted, 0 leaks, 0 of 96 protected spans redacted. G11a/G11b/G12 also held on dev. G1 held on every run of both splits.
+- G13, G14, G15 FAIL: number extraction 50/90 and cost exact match 6/13 on held-out; one cannot-compute case returned a value (6/7). These are deterministic stages, so each miss is a defect to fix in a later change, not a threshold to move.
+- G16 and G17 NOT MEASURED in this step (they belong to the smoke test, not the eval corpus). Reduced claim: no claim is made here that exports are placeholder-only across all formats or that no document text reaches browser storage, beyond the G11a export leak count above (0 leaks in Markdown, HTML and summary text for planted structured identifiers).
+- G19 PASS: npm test, 200 of 200 pass when run with --test-concurrency=1. In the default parallel run, test/checklist.test.cjs can fail its 20 ms adversarial regex budget under load; this is a timing flake, not a logic failure.
+- Addendum corpus (eval/corpus-addendum/) was not measured in this step.
+
+### Dev results (tuned on this data, not evidence)
+
+Source: eval/results/dev-both-browser-2026-11-30T16-21-59-933Z.json, same frozen parameters. G2 0.838, G3 0.904, G4 0.908, G5 0.654, G6 lift 0.185 (rules-missed recall 0.556), G7 0.893, G8 0.912, G9 0.756 (FAIL), G10 0.944, G10b 0.944, G11a 1.000 with 0 leaks, G11b all types 1.000, G12 0 of 126 and 0.06 false positives per document, G13 0.716 (FAIL), G14 0.636 (FAIL), G15 0.933 (FAIL). The drop from dev to held-out on G2, G6 and G10 shows the tuning fitted the dev documents.

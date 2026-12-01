@@ -102,6 +102,8 @@
     this.regions.push({ exportStart: start, exportEnd: this.s.length, rStart: rStart, rEnd: rStart + piece.length });
   };
 
+  // Authored addendum sections (questions, deadline, true cost, vague wording, location, jurisdiction, terms). Plain lines, escaped on output.
+  function addendumSections(res) { return res && res.addendum && Array.isArray(res.addendum.sections) ? res.addendum.sections : []; }
   function buildMarkdown(doc, res) {
     var o = new Out(escapeText);
     var cell = function (t) { return escapeText(t).replace(/\|/g, '\\|').replace(/\r?\n/g, ' '); };
@@ -157,6 +159,11 @@
         if (c.steps && c.steps.length) o.raw('\nNotes:\n');
         (c.steps || []).forEach(function (s) { o.raw('- ').text(s).raw('\n'); });
       } else o.raw('Cannot compute: ').text(c.reason || 'not enough information').raw('\n');
+      o.raw('\n');
+    });
+    addendumSections(res).forEach(function (s) {
+      o.raw('## ').text(s.title).raw('\n\n');
+      s.lines.forEach(function (l) { o.raw('- ').text(l).raw('\n'); });
       o.raw('\n');
     });
     o.raw('## Method\n\n').text(modelNote(res)).raw('\n\n---\n').text(FOOTER).raw('\n');
@@ -223,6 +230,11 @@
         }
       } else o.raw('<p>Cannot compute: ').text(c.reason || 'not enough information').raw('</p>\n');
     });
+    addendumSections(res).forEach(function (s) {
+      o.raw('<h2>').text(s.title).raw('</h2>\n<ul>\n');
+      s.lines.forEach(function (l) { o.raw('<li>').text(l).raw('</li>\n'); });
+      o.raw('</ul>\n');
+    });
     o.raw('<h2>Method</h2>\n<p>').text(modelNote(res)).raw('</p>\n<footer>').text(FOOTER).raw('</footer>\n</body>\n</html>\n');
     return { text: o.s, regions: o.regions };
   }
@@ -245,6 +257,13 @@
     if (out.length > SUMMARY_MAX) out = assemble(1, 0);
     if (out.length > SUMMARY_MAX) out = assemble(1, 110);
     if (out.length > SUMMARY_MAX) out = assemble(1, 60);
+    // The top three questions go in when they fit under the length cap.
+    var qs = res.addendum && res.addendum.questions ? res.addendum.questions.all.slice(0, 3) : [];
+    for (var n = qs.length; n > 0; n--) {
+      var extra = 'Questions to ask: ' + qs.slice(0, n).map(function (q, i) { return (i + 1) + '. ' + q.text; }).join(' ');
+      var withQ = out.replace('Personal details removed.', extra + '\nPersonal details removed.');
+      if (withQ.length <= SUMMARY_MAX) { out = withQ; break; }
+    }
     return { text: out, regions: [] };
   }
 

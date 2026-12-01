@@ -1,7 +1,7 @@
 # Extension points for the results view
 
 The results view is built so later features add UI without restructuring `index.html`, `app.js` or the core views.
-Nothing in this folder implements those features; the mounts below are empty and invisible until something registers.
+Addendum Tier 1 (js/ui/addendum.js) registers `costs-deadlines` (true cost, renewal deadline with .ics, distant-forum check with the local Your city input), `vague-wording` (vague wording, IP and confidentiality overreach, terms explained) and `questions`. The other mounts stay empty and invisible until something registers. A Tier 1 feature is hidden only if its unit tests fail at validation; the list is `HIDDEN` in js/ui/addendum.js (empty in this build).
 
 ## Mount points
 

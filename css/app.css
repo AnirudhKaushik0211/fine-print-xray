@@ -65,5 +65,14 @@ blockquote.quote { margin: 4px 0; padding: 6px 10px; border-left: 4px solid #5b5
 #render-frame { width: 100%; height: 360px; border: 1px solid var(--line); }
 .print-frame { position: fixed; left: -9999px; top: 0; width: 800px; height: 600px; border: 0; }
 [data-ext]:empty { display: none; }
+.addendum-section { border-top: 1px solid var(--line); margin: 12px 0; padding-top: 6px; }
+.addendum-section h4, .addendum-section h5 { margin: 6px 0; }
+.term-wrap { position: relative; display: inline-block; }
+button.term { background: none; border: none; border-bottom: 1px dotted var(--accent); padding: 0; margin: 0; font: inherit; color: inherit; cursor: help; }
+.tip { display: none; position: absolute; left: 0; top: 100%; z-index: 5; width: 260px; max-width: 70vw; padding: 6px 8px; background: #fff; color: var(--ink); border: 1px solid var(--accent); font-size: 13px; white-space: normal; }
+.term-wrap:hover .tip, .term-wrap:focus-within .tip { display: block; }
+.tip[data-dismissed="true"] { display: none !important; }
+.location { font-size: 13px; }
+ol.questions li { margin: 4px 0; }
 @media (max-width: 860px) { .panes { grid-template-columns: minmax(0, 1fr); } #doc-view { max-height: 45vh; } }
 @media print { .top, .foot, button, .pane + .pane { display: none; } }

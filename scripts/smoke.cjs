@@ -61,7 +61,17 @@ async function mainRun(srv) {
     check('rules results shown (aha, missing list, costs)', await b.evaluate('document.getElementById("aha").querySelectorAll("li.risk").length > 0 && document.getElementById("cost-results").children.length > 0 && !!document.getElementById("missing-list")'));
     check('aha has headline cost and links', await b.evaluate('!!document.querySelector("#aha .headline") && document.querySelectorAll("#aha button[data-target]").length >= 2'));
     check('disclaimer text is fixed and visible', await b.evaluate('document.getElementById("disclaimer").offsetParent !== null && document.getElementById("disclaimer").textContent.indexOf("Not legal advice. Fine Print X-ray is a portfolio project") === 0'));
-    check('extension mounts exist and are empty by default', await b.evaluate('["costs-deadlines","balance","vague-wording","questions","law-notes","compare"].every(n => { const e = document.querySelector("[data-ext=\\"" + n + "\\"]"); return e && e.childNodes.length === 0; })'));
+    check('unregistered extension mounts stay empty and their tabs hidden', await b.evaluate('["balance","law-notes","compare"].every(n => { const e = document.querySelector("[data-ext=\\"" + n + "\\"]"); const t = document.querySelector("[data-ext-tab=\\"" + n + "\\"]"); return e && e.childNodes.length === 0 && (!t || t.hidden); })'));
+    // Addendum Tier 1 (feat-A1): registered mounts render; jargon tooltips, location, deadline and questions appear; city stays out of exports.
+    const ad = JSON.parse(await b.evaluate('JSON.stringify({ costs: document.querySelector("[data-ext=costs-deadlines]").textContent, vague: document.querySelector("[data-ext=vague-wording]").textContent, qs: document.querySelectorAll("[data-ext=questions] ol.questions li").length, qTab: !document.getElementById("tab-questions").hidden, vTab: !document.getElementById("tab-vague").hidden, terms: document.querySelectorAll("#findings-list button.term").length, tipOk: Array.from(document.querySelectorAll("#findings-list button.term")).every(x => { const t = document.getElementById(x.getAttribute("aria-describedby")); return t && t.getAttribute("role") === "tooltip" && t.textContent.length >= 20; }), loc: document.querySelectorAll("#findings-list .location").length, city: !!document.getElementById("user-city") })'));
+    check('A1: Questions and Wording tabs shown, questions listed', ad.qTab && ad.vTab && ad.qs > 0, JSON.stringify(ad).slice(0, 300));
+    check('A1: Costs tab has the true-cost card and the deadline section', /Headline vs true cost/.test(ad.costs) && /Renewal and notice deadline/.test(ad.costs), ad.costs.slice(0, 300));
+    check('A1: jargon terms in quotes are buttons with a tooltip', ad.terms > 0 && ad.tipOk, String(ad.terms));
+    check('A1: findings show where they are', ad.loc > 0, String(ad.loc));
+    check('A1: Your city input present; Terms explained listed', ad.city && /Terms explained/.test(ad.vague));
+    await b.evaluate('(() => { const i = document.getElementById("user-city"); i.value = "Pune"; i.dispatchEvent(new Event("change")); return true; })()');
+    await until(b, '/differs from the city you entered/.test(document.querySelector("[data-ext=costs-deadlines]").textContent)', 5000, 'distant forum text');
+    check('A1: distant forum flagged for an entered city', true);
     const link = await b.evaluate('(() => { const bt = document.querySelector("#aha button[data-target^=finding]"); if (!bt) return "none"; bt.click(); return document.activeElement ? document.activeElement.id : "?"; })()');
     check('aha link focuses the highlighted span', /^finding-/.test(link) || link === 'none', link);
 
@@ -90,6 +100,8 @@ async function mainRun(srv) {
       check('export ' + fmt + ': leak check passes and Download is enabled', ex.ok === 'true' && ex.dl, ex.status.slice(0, 200));
       if (fmt !== 'summary') check('export ' + fmt + ': contains placeholders', /\[NAME_\d+\]/.test(ex.pre));
       if (fmt === 'summary') check('short summary is at most 1200 characters', ex.pre.length <= 1200, String(ex.pre.length));
+      if (fmt !== 'summary') check('A1: export ' + fmt + ' has questions and no entered city', /Questions to ask before signing/.test(ex.pre) && !/Pune/.test(ex.pre));
+      else check('A1: summary has no entered city', !/Pune/.test(ex.pre));
     }
     const domLeaks = await b.evaluate('document.body.innerText');
     check('export DOM has no planted originals', leaks(domLeaks).length === 0, leaks(domLeaks).join(','));

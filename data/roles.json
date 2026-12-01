@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "types": {
+    "rental": [{"id":"tenant","label":"Tenant","patterns":["tenant","lessee","licensee","occupant","you"]},{"id":"landlord","label":"Landlord","patterns":["landlord","lessor","licensor","owner"]}],
+    "employment": [{"id":"employee","label":"Employee","patterns":["employee","candidate","you"]},{"id":"employer","label":"Employer","patterns":["company","employer","organi[sz]ation"]}],
+    "loan": [{"id":"borrower","label":"Borrower","patterns":["borrower","customer","you"]},{"id":"lender","label":"Lender","patterns":["lender","bank","we","us","company"]}],
+    "card_emi": [{"id":"borrower","label":"Cardholder","patterns":["cardholder","borrower","customer","you"]},{"id":"lender","label":"Lender","patterns":["lender","bank","issuer","we","us","company"]}],
+    "insurance": [{"id":"insured","label":"Policyholder","patterns":["insured","policyholder","policy holder","you"]},{"id":"insurer","label":"Insurer","patterns":["insurer","company","we","us"]}],
+    "nda": [{"id":"receiving","label":"Receiving party","patterns":["receiving party","recipient"]},{"id":"disclosing","label":"Disclosing party","patterns":["disclosing party","discloser"]}],
+    "tos": [{"id":"user","label":"User","patterns":["user","customer","subscriber","you"]},{"id":"provider","label":"Provider","patterns":["provider","service provider","company","we","us"]}],
+    "vendor": [{"id":"vendor","label":"Vendor","patterns":["vendor","service provider","consultant","contractor","freelancer"]},{"id":"client","label":"Client","patterns":["client","customer","company"]}]
+  }
+}

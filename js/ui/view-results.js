@@ -40,6 +40,7 @@
     });
     if (!sum.top.length) node.appendChild(el('p', null, 'No risks could be listed for this input.'));
     node.appendChild(ol);
+    if (result.addendum && result.addendum.buriedLine) node.appendChild(el('p', 'flag buried', result.addendum.buriedLine));
     var hl = el('div', 'headline');
     hl.appendChild(el('strong', null, 'Headline cost: '));
     hl.appendChild(document.createTextNode(R.headlineText(sum.headline)));
@@ -80,7 +81,10 @@
         box.appendChild(meta);
         var q = el('blockquote', 'quote', ctx.quoteOf(f.span));
         q.setAttribute('data-finding-id', f.id);
+        if (ctx.decorateQuote) ctx.decorateQuote(q, f.span, q.textContent);
         box.appendChild(q);
+        var where = ctx.locationText ? ctx.locationText(f) : null;
+        if (where) box.appendChild(el('p', 'muted location', 'Where it is: ' + where));
         (it.flags || []).filter(function (x) { return f.flags.indexOf(x.id) >= 0; }).forEach(function (x) { box.appendChild(el('p', 'flag', 'Watch out: ' + x.text)); });
         art.appendChild(box);
       });

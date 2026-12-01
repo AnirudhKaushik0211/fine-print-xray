@@ -22,7 +22,7 @@
 
   function freshState() {
     return { phase: 'idle', original: null, set: null, doc: null, result: null, stage1: null, runId: 0, user: {}, showOriginal: false,
-      typeOverride: null, undo: [], markFor: {} };
+      typeOverride: null, undo: [], markFor: {}, layout: null, view: null };
   }
   function warn(code) { if (typeof console !== 'undefined' && console.warn) console.warn('[fpx]', code); }
   function setPhase(p) { state.phase = p; document.body.setAttribute('data-state', p); }
@@ -120,6 +120,7 @@
     state = freshState();
     state.user = keepUser;
     state.original = ing.text;
+    state.layout = ing.layout || null;
     state.set = set;
     state.doc = FPX.redaction.applyRedactions(set);
     $('paste-box').value = '';
@@ -277,7 +278,7 @@
       if (s.active) originals.push({ value: v, type: s.type, placeholder: s.placeholder });
       else kept.push(v);
     });
-    return { originals: originals, keptValues: kept };
+    return { originals: originals, keptValues: kept, city: FPX.addendumUi ? FPX.addendumUi.getCity() : '' };
   }
 
   // ---------- render ----------
@@ -287,13 +288,30 @@
       showOriginal: state.showOriginal, original: state.original });
     state.markFor = out.markFor;
   }
+  // Result plus the addendum data (jargon marks, locations, deadline, questions ...), recomputed per result and per city; never touches the original text.
+  function viewOf(result) {
+    if (!result || !FPX.addendumUi) return result;
+    return FPX.addendumUi.attach(result, { layout: state.layout, today: todayParts(), toOriginal: function (a, b) { return FPX.redaction.toOriginal(state.doc, a, b); } });
+  }
+  function todayParts() { var d = new Date(); return { y: d.getFullYear(), m: d.getMonth() + 1, d: d.getDate() }; }
+  function checkText(t) {
+    var o = getOriginals();
+    return FPX.leakcheck.check({ text: t, regions: [], originals: o.originals, keptValues: o.keptValues, city: FPX.addendumUi ? FPX.addendumUi.getCity() : '' }).ok;
+  }
+  function findingHooks() {
+    var v = state.view;
+    return { quoteOf: quoteOf, decorateQuote: function (n, span, shown) { if (FPX.addendumUi) FPX.addendumUi.decorateQuote(n, span, shown, v); },
+      locationText: function (f) { return FPX.addendumUi ? FPX.addendumUi.locationText(f, v) : null; } };
+  }
   function ctxFor() {
-    return { redactedDoc: state.doc, result: state.result, docType: state.result && state.result.docType, showOriginal: state.showOriginal, quoteOf: quoteOf,
-      hasModel: !!(state.result && state.result.model && state.result.model.used) };
+    var r = state.view || state.result;
+    return { redactedDoc: state.doc, result: r, docType: r && r.docType, showOriginal: state.showOriginal, quoteOf: quoteOf, checkText: checkText,
+      hasModel: !!(r && r.model && r.model.used) };
   }
   function renderResults() {
-    var res = state.result;
-    if (!res) return;
+    if (!state.result) return;
+    var res = viewOf(state.result);
+    state.view = res;
     show($('analysis-note'), false);
     renderDoc();
     FPX.viewResults.renderAha($('aha'), res);
@@ -301,7 +319,7 @@
     $('results').setAttribute('data-stage', String(res.stage));
     $('results').setAttribute('data-evidence', res.evidence);
     $('results').setAttribute('data-doctype', res.docType ? res.docType.type : '');
-    FPX.viewResults.renderFindings($('findings-list'), res, { quoteOf: quoteOf });
+    FPX.viewResults.renderFindings($('findings-list'), res, findingHooks());
     FPX.viewResults.renderMissing($('missing-list'), res, { quoteOf: quoteOf });
     FPX.viewResults.renderCosts($('cost-results'), res);
     var insurance = res.docType && res.docType.type === 'insurance';
@@ -374,7 +392,7 @@
   function initExport() {
     exportView = FPX.viewExport.create({ format: $('export-format'), preview: $('export-preview'), status: $('leak-status'), hits: $('leak-hits'),
       download: $('export-download'), copy: $('export-copy'), print: $('export-print'), render: $('export-render'), msg: $('export-msg'), frame: $('render-frame') },
-    { getDoc: function () { return state && state.doc; }, getResult: function () { return state && state.result && !state.result.needsTypePick ? state.result : null; },
+    { getDoc: function () { return state && state.doc; }, getResult: function () { return state && state.result && !state.result.needsTypePick ? viewOf(state.result) : null; },
       getOriginals: getOriginals, redactThis: redactThis });
   }
 
@@ -386,6 +404,7 @@
     if (root.pdfjsLib && root.pdfjsLib.GlobalWorkerOptions) root.pdfjsLib.GlobalWorkerOptions.workerSrc = 'vendor/pdfjs/pdf.worker.min.js';
     FPX.tabs.init($('tablist'));
     initExport();
+    if (FPX.addendumUi) FPX.addendumUi.setRerender(function () { if (state && state.result) renderResults(); });
     $('paste-box').addEventListener('paste', function () { setTimeout(function () { var v = $('paste-box').value; if (v.trim()) loadText(v); }, 0); });
     $('redact-btn').addEventListener('click', function () { var v = $('paste-box').value; if (!v.trim()) { showInputError(new FPX.errors.FpxError('EMPTY')); return; } loadText(v); });
     $('file-input').addEventListener('change', function (e) { var f = e.target.files && e.target.files[0]; e.target.value = ''; loadFile(f); });
@@ -402,7 +421,7 @@
       if (!state || !state.doc) return;
       state.showOriginal = e.target.checked;
       renderDoc();
-      if (state.result) { FPX.viewResults.renderFindings($('findings-list'), state.result, { quoteOf: quoteOf }); FPX.viewResults.renderMissing($('missing-list'), state.result, { quoteOf: quoteOf }); FPX.tabs.renderExtensions(ctxFor()); }
+      if (state.result) { FPX.viewResults.renderFindings($('findings-list'), state.view || state.result, findingHooks()); FPX.viewResults.renderMissing($('missing-list'), state.result, { quoteOf: quoteOf }); FPX.tabs.renderExtensions(ctxFor()); }
     });
     $('type-select').addEventListener('change', function (e) { if (e.target.value) { state.typeOverride = e.target.value; analyse(); } });
     $('model-retry').addEventListener('click', function () { if (rawEmbedder) rawEmbedder.retry(); });
@@ -426,6 +445,7 @@
     $('scenario-month').addEventListener('change', scenario);
     $('scenario-claim').addEventListener('change', scenario);
     root.addEventListener('pagehide', function () { if (state) { state.original = null; state.set = null; state.doc = null; state.result = null; state.stage1 = null; } });
+    if (FPX.addendumUi) FPX.addendumUi.loadData(fetchJson).then(function () { if (state && state.result) renderResults(); });
     loadData().then(function () { document.body.setAttribute('data-ready', 'true'); }, function () { showInputError({ message: 'The checklists could not be loaded. Serve this folder over http.' }); });
     updateModelUi();
   }

@@ -25,7 +25,7 @@
     }
     function runCheck(name) {
       var o = api.getOriginals();
-      var r = FPX.leakcheck.check({ text: built[name].text, regions: built[name].regions, originals: o.originals, keptValues: o.keptValues });
+      var r = FPX.leakcheck.check({ text: built[name].text, regions: built[name].regions, originals: o.originals, keptValues: o.keptValues, city: o.city });
       checks[name] = r;
       return r;
     }

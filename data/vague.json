@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "markers": [
+    {"id":"sole_discretion","label":"at its sole discretion","pattern":"\\b(?:at|in)\\s+(?:the|its|their|his|her|our|your)\\s+(?:sole|absolute|own)(?:\\s+and\\s+(?:sole|absolute))?\\s+discretion\\b|\\bsole\\s+discretion\\b","flags":"i","kind":"discretion","note":"One side decides alone.","question":"Could you please explain when the {role} would use this discretion, and whether I can ask for a fixed rule or a notice period instead?"},
+    {"id":"as_determined_by","label":"as determined by","pattern":"\\bas\\s+(?:may\\s+be\\s+)?(?:determined|decided|deemed\\s+fit)\\s+by\\b","flags":"i","kind":"discretion","note":"Someone else decides, and the document does not say how.","question":"Could you please say by what test this will be determined, and whether I can see the decision in writing?"},
+    {"id":"deems_fit","label":"as it deems fit","pattern":"\\bas\\s+(?:it|they|he|she|we)\\s+(?:deems?|thinks?)\\s+fit\\b","flags":"i","kind":"discretion","note":"One side decides without a stated standard.","question":"Could you please define what standard applies when the {role} decides this?"},
+    {"id":"may_at_any_time","label":"may at any time","pattern":"\\bmay,?\\s+at\\s+any\\s+time\\b","flags":"i","kind":"discretion","note":"A right that can be used at any moment, with no notice stated.","question":"Could you please add a notice period before the {role} can do this?"},
+    {"id":"from_time_to_time","label":"from time to time","pattern":"\\bfrom\\s+time\\s+to\\s+time\\b","flags":"i","kind":"open_ended","note":"No fixed schedule or limit.","question":"Could you please state how often this can happen and with what notice?"},
+    {"id":"including_not_limited","label":"including but not limited to","pattern":"\\bincluding,?\\s+but\\s+not\\s+limited\\s+to\\b","flags":"i","kind":"open_ended","note":"The list that follows is not complete.","question":"Could you please list everything this covers, or confirm that the list is complete?"},
+    {"id":"reasonable","label":"reasonable","pattern":"\\breasonabl[ey]\\b","flags":"i","kind":"undefined_standard","note":"No measurable standard is given.","question":"Could you please put a number or a clear test in place of the word reasonable?"},
+    {"id":"substantially","label":"substantially","pattern":"\\bsubstantially\\b","flags":"i","kind":"undefined_standard","note":"No measurable standard is given.","question":"Could you please say what counts as substantially here, with a number if possible?"},
+    {"id":"as_applicable","label":"as applicable","pattern":"\\b(?:as|wherever)\\s+applicable\\b","flags":"i","kind":"open_ended","note":"What applies is left open.","question":"Could you please state exactly which items apply?"},
+    {"id":"other_charges","label":"other charges","pattern":"\\bother\\s+(?:applicable\\s+)?(?:charges|fees|costs)\\b","flags":"i","kind":"open_ended","note":"Extra charges are possible and are not named.","question":"Could you please list every other charge that could apply, with amounts?"}
+  ]
+}

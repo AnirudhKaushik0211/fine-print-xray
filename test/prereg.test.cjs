@@ -109,7 +109,9 @@ test('preflight fails when a result file exists before the gates or a held-out r
 test('real repo: gates.json lists every GATES.md gate verbatim and matches the corpus hashes', () => {
   const gates = JSON.parse(fs.readFileSync(path.join(REPO, 'eval', 'gates.json'), 'utf8'));
   const md = fs.readFileSync(path.join(REPO, 'docs', 'eval', 'GATES.md'), 'utf8').replace(/\r\n/g, '\n');
-  const rows = md.split('\n').map((l) => /^\| (G\d+[a-c]?) \| (.*) \| (.*) \| (.*) \|$/.exec(l)).filter(Boolean);
+  // gates.json pre-registers the gate table of the frozen region; the verdict table (section 6) and amendments sit outside it.
+  const frozen = md.slice(md.indexOf('<!-- FROZEN:BEGIN -->'), md.indexOf('<!-- FROZEN:END -->'));
+  const rows = frozen.split('\n').map((l) => /^\| (G\d+[a-c]?) \| (.*) \| (.*) \| (.*) \|$/.exec(l)).filter(Boolean);
   assert.equal(rows.length, gates.gates.length);
   rows.forEach((m, i) => {
     assert.equal(gates.gates[i].id, m[1]);

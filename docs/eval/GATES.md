@@ -1,4 +1,4 @@
-﻿# Fine Print X-ray: pre-registered evaluation gates
+# Fine Print X-ray: pre-registered evaluation gates
 
 Version 1.0. Written and committed BEFORE any measurement, any corpus authoring and any tuning run. Source: design.md revision 4, sections 16.1 to 16.6 (core gates only). Convention follows listing-mismatch (docs/SPEC.md): a frozen region, gate ids, PASS/FAIL/INCONCLUSIVE verdicts, amendments recorded outside the frozen region.
 

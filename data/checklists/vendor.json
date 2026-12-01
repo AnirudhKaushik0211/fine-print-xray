@@ -99,7 +99,7 @@
           "kind": "duration",
           "pick": "first",
           "required": false,
-          "unit": "months",
+          "unit": "days",
           "near": "notice|prior|before"
         },
         {
@@ -150,7 +150,9 @@
         "The vendor will provide the services and deliverables described in the attached statement of work.",
         "The scope of work covers only the tasks that are listed in the schedule.",
         "Deliverables include the items named below and nothing else unless agreed in writing.",
-        "The services to be performed are set out in the project description."
+        "The services to be performed are set out in the project description.",
+        "The studio will produce the work described in the attached brief, including the films or files listed.",
+        "The vendor delivers the specific outputs named in the brief, and the quantity of each is stated."
       ],
       "text": {
         "found": "The document describes the scope and deliverables.",
@@ -183,7 +185,9 @@
         "Work will be delivered in stages, each due on the date shown in the project plan.",
         "The vendor shall complete each milestone within the number of days stated.",
         "The final delivery date is fixed in the schedule and delays must be reported at once.",
-        "Timelines for the project are set by the milestones listed below."
+        "Timelines for the project are set by the milestones listed below.",
+        "A first draft is shown a few weeks after the start, and final files follow after the client comments.",
+        "Dates for each stage are fixed, and the final delivery follows a set number of weeks after feedback."
       ],
       "text": {
         "found": "Milestones or timelines are stated.",
@@ -216,7 +220,9 @@
         "The client has a set number of days to review the work and either accept it or report defects.",
         "Work is deemed accepted if no written objection is raised within the review period.",
         "Acceptance depends on the deliverables meeting the criteria written in the specification.",
-        "Payment for a stage is due once the stage has been formally accepted."
+        "Payment for a stage is due once the stage has been formally accepted.",
+        "Work is treated as approved if the client does not send comments within a few working days of each delivery.",
+        "The client reviews each delivery and silence after the review window counts as approval."
       ],
       "flags": [
         {
@@ -305,7 +311,9 @@
         "Overdue invoices attract interest at the rate stated until the amount is paid.",
         "A charge is added to any payment that is not made by its due date.",
         "Late payment will lead to a penalty on the outstanding invoice.",
-        "Interest accrues on unpaid sums from the day after they fall due."
+        "Interest accrues on unpaid sums from the day after they fall due.",
+        "Sums left unpaid after the due date carry interest at a monthly rate until paid.",
+        "Unpaid invoices accrue a percentage charge every month after the due date."
       ],
       "numbers": [
         {
@@ -347,7 +355,9 @@
         "Any change to the scope must be agreed in writing and may change the fee and the schedule.",
         "Extra work requested by the client is charged separately at the agreed rate.",
         "A change order is needed before the vendor starts work that is outside the original scope.",
-        "Variations to the project are priced and approved before they are carried out."
+        "Variations to the project are priced and approved before they are carried out.",
+        "If the client asks for work beyond the brief, the vendor quotes for it and starts only after written approval.",
+        "Additional work outside the original brief is quoted and carried out only after the client agrees in writing."
       ],
       "text": {
         "found": "The document sets a process for changes.",
@@ -374,7 +384,9 @@
         "The following items are not included in the fee and would be charged separately.",
         "Anything not listed in the scope is out of scope and needs a separate agreement.",
         "Third-party costs and travel expenses are excluded from the price.",
-        "The service does not include hosting, licences or ongoing support unless stated."
+        "The service does not include hosting, licences or ongoing support unless stated.",
+        "Music licences, travel and paid models are not part of this engagement and cost extra.",
+        "Items that are not part of the engagement, such as licences and travel, are charged separately."
       ],
       "text": {
         "found": "The document lists exclusions.",
@@ -551,7 +563,9 @@
         "Each side will keep the other's confidential information secret and use it only for this purpose.",
         "The recipient shall not disclose proprietary information to any third party.",
         "Confidential material must be protected with the same care as one's own secrets.",
-        "These duties of secrecy continue after the agreement ends."
+        "These duties of secrecy continue after the agreement ends.",
+        "The studio will not speak about the client unreleased campaign or materials to anyone.",
+        "Neither party will share the private business information of the other with outsiders."
       ],
       "text": {
         "found": "The document sets confidentiality duties.",

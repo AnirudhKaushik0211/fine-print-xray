@@ -71,7 +71,9 @@
         "The tenant is bound to stay for a minimum period of 11 months from the start date.",
         "No termination is permitted before the completion of the initial term.",
         "If the occupant leaves before the minimum stay ends, rent for the balance period is payable.",
-        "The licensee commits to occupy the premises for at least one year."
+        "The licensee commits to occupy the premises for at least one year.",
+        "The occupant promises to stay for the first twelve months and neither side may leave before that.",
+        "For an initial fixed stay, the arrangement cannot be ended by either party."
       ],
       "numbers": [
         {
@@ -134,7 +136,9 @@
         "Either party may end the arrangement by giving two months written notice to the other.",
         "The tenant must give advance notice before vacating the premises.",
         "A notice of thirty days is required from the side that wants to terminate.",
-        "Termination takes effect only after the notice period has run out."
+        "Termination takes effect only after the notice period has run out.",
+        "After the initial stay, whoever wants to end the arrangement must warn the other side in writing some months ahead.",
+        "A written warning of the stated length must be given before either side can end the stay."
       ],
       "numbers": [
         {
@@ -188,7 +192,9 @@
         "The rent will rise by a fixed percentage at the end of every year of occupation.",
         "After each completed year the monthly licence fee shall be enhanced.",
         "An annual increase applies to the rent from the second year onwards.",
-        "Rent is revised upward at the stated interval during the term."
+        "Rent is revised upward at the stated interval during the term.",
+        "Every year the rent goes up by a stated percentage over the previous year rent.",
+        "The monthly fee is raised by a set percent after each block of months."
       ],
       "numbers": [
         {
@@ -259,7 +265,9 @@
         "The tenant has paid an interest-free refundable security deposit at the time of signing.",
         "A deposit equal to several months of rent is held by the landlord as security.",
         "The licensee shall deposit an amount as security for dues and damages.",
-        "The refundable advance is kept with the owner until the premises are handed back."
+        "The refundable advance is kept with the owner until the premises are handed back.",
+        "A refundable sum equal to a few months of rent is kept by the owner as a safeguard for the premises.",
+        "The occupant leaves a returnable amount with the landlord to cover unpaid dues and damage."
       ],
       "numbers": [
         {
@@ -313,7 +321,9 @@
         "The deposit will be returned within a stated number of days after the premises are handed over.",
         "Refund of the security amount is made once dues and damages have been adjusted.",
         "The owner shall repay the advance on vacation of the flat, less any deductions.",
-        "Return of the deposit happens after inspection and settlement of all outstanding bills."
+        "Return of the deposit happens after inspection and settlement of all outstanding bills.",
+        "The owner pays back the held sum within a stated number of months after the occupant hands over vacant possession.",
+        "The safeguard amount is returned some weeks after the premises are vacated, after deductions."
       ],
       "numbers": [
         {
@@ -422,7 +432,9 @@
         "If the tenant defaults, the amount of the deposit may be forfeited by the owner.",
         "A penalty is payable for any breach of the conditions of this agreement.",
         "Violation of the terms leads to deduction of damages from the deposit.",
-        "The licensor may recover compensation from the licensee for breach of the terms."
+        "The licensor may recover compensation from the licensee for breach of the terms.",
+        "On leaving early the owner may keep the deposit and recover further sums from the occupant.",
+        "Breach of any condition lets the owner keep the safeguard amount and charge extra for damage."
       ],
       "flags": [
         {
@@ -498,7 +510,9 @@
         "If the tenant leaves before the lock-in ends, rent for the balance of that period becomes payable.",
         "Early surrender of the premises attracts a charge as set out in this clause.",
         "Vacating ahead of time makes the licensee liable to pay compensation to the owner.",
-        "The occupant who exits during the minimum stay must pay the agreed exit charge."
+        "The occupant who exits during the minimum stay must pay the agreed exit charge.",
+        "If the occupant walks out early, the owner keeps the sum held and can claim rent for the rest of the stay.",
+        "Leaving before the committed stay is over makes the occupant pay a stated amount to the owner."
       ],
       "numbers": [
         {
@@ -683,7 +697,9 @@
         "A late payment fee applies if any instalment is not paid by its due date.",
         "Delayed payments attract a charge for each day or month of delay.",
         "If the amount is paid after the due date, a penalty fee will be added to the bill.",
-        "The borrower will pay a fixed charge on every overdue instalment."
+        "The borrower will pay a fixed charge on every overdue instalment.",
+        "Rent that arrives after the due day carries an extra charge for each day of lateness.",
+        "A daily charge is added when the monthly payment is received after the due day."
       ],
       "numbers": [
         {

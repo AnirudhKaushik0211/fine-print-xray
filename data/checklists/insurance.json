@@ -27,7 +27,9 @@
         "The maximum amount we will pay in a policy year is the sum insured shown in the schedule.",
         "Cover is limited to the sum insured chosen at the time of purchase.",
         "The insured amount is the upper limit of the insurer's liability for all claims.",
-        "Your coverage amount is stated in the policy schedule."
+        "Your coverage amount is stated in the policy schedule.",
+        "The insurer pays hospital bills up to an overall amount for each year of cover.",
+        "The most the policy will ever pay in one year is the amount written in the schedule."
       ],
       "numbers": [
         {
@@ -63,7 +65,9 @@
         "The policy does not pay for losses arising from the causes listed in this section.",
         "Claims related to the conditions named below are not covered.",
         "The insurer will not be liable for any expense that falls under the exclusions.",
-        "Pre-existing conditions and certain treatments are excluded from cover."
+        "Pre-existing conditions and certain treatments are excluded from cover.",
+        "The insurer will not pay for injury caused by war, hazardous sports, or purely cosmetic treatment.",
+        "Treatment for the listed causes is outside cover and the insurer will not pay for it."
       ],
       "flags": [
         {
@@ -103,7 +107,9 @@
         "Claims for certain illnesses are accepted only after the stated waiting period has passed.",
         "Cover for specified conditions starts after an initial period from the policy start date.",
         "No claim is payable for the named treatments during the first months of the policy.",
-        "A waiting period applies before pre-existing conditions are covered."
+        "A waiting period applies before pre-existing conditions are covered.",
+        "Illnesses that existed before the policy began are paid for only after a stated number of months of continuous cover.",
+        "For specified ailments, cover starts only after the waiting months have passed."
       ],
       "numbers": [
         {
@@ -246,7 +252,9 @@
         "You must inform the insurer of a claim within a stated number of days of the event.",
         "Documents for the claim have to be submitted before the deadline given in this clause.",
         "Late intimation of a claim may lead to its rejection.",
-        "Written notice of loss must reach the company within the time shown in the schedule."
+        "Written notice of loss must reach the company within the time shown in the schedule.",
+        "The insured must tell the insurer about a hospital stay within a few days of admission.",
+        "Information about a claim must reach the insurer no later than the stated number of days."
       ],
       "numbers": [
         {

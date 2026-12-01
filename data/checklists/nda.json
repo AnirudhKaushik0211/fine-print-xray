@@ -27,7 +27,9 @@
         "This agreement starts on the date written above and continues for the stated term.",
         "The arrangement takes effect from the commencement date and runs for a fixed period.",
         "The contract is valid for a period of twelve months from the date it is signed.",
-        "The term begins on the effective date and ends on the date given in the schedule."
+        "The term begins on the effective date and ends on the date given in the schedule.",
+        "The agreement starts running from the moment the first information is disclosed.",
+        "This undertaking takes effect on the date of the first disclosure."
       ],
       "numbers": [
         {
@@ -76,7 +78,9 @@
         "The duty to keep information secret continues for a stated number of years after the agreement ends.",
         "Confidentiality obligations survive termination for the period given in this clause.",
         "The recipient must protect the information for as long as it remains confidential.",
-        "These secrecy duties last for the stated period from the date of disclosure."
+        "These secrecy duties last for the stated period from the date of disclosure.",
+        "The recipient must keep all shared material secret and this duty continues without any end date.",
+        "Secrecy obligations carry on indefinitely and do not lapse after the agreement ends."
       ],
       "numbers": [
         {
@@ -149,7 +153,7 @@
           "kind": "duration",
           "pick": "first",
           "required": false,
-          "unit": "months",
+          "unit": "days",
           "near": "notice|prior|before"
         },
         {
@@ -206,7 +210,9 @@
         "We may share your personal information with our partners and affiliates for their own purposes.",
         "Your data can be disclosed to third parties, including advertisers, without further consent.",
         "Information you provide may be transferred to group companies and service providers.",
-        "We reserve the right to pass your details to selected third parties for marketing."
+        "We reserve the right to pass your details to selected third parties for marketing.",
+        "Either party may pass the other information to its group companies and partners for its own business.",
+        "Shared information can be given to affiliates and trusted partners whenever the recipient finds it useful."
       ],
       "flags": [
         {
@@ -252,7 +258,9 @@
         "Our total liability under this agreement is limited to the fees you paid in the last twelve months.",
         "Neither party will be liable for indirect or consequential loss of any kind.",
         "The provider shall not be liable for any damages beyond the amount paid for the service.",
-        "In no event will the aggregate liability of the company exceed the stated amount."
+        "In no event will the aggregate liability of the company exceed the stated amount.",
+        "The total exposure of the recipient for any claim is restricted to a fixed amount, while the discloser has none.",
+        "One party liability is capped at a stated sum and the other party liability is excluded."
       ],
       "numbers": [
         {
@@ -307,7 +315,9 @@
         "We may change these terms at any time and your continued use means you accept the new terms.",
         "The company reserves the right to amend fees and conditions from time to time without prior notice.",
         "We can update this agreement at our discretion and will post the changes on our website.",
-        "The provider may alter the charges or features of the service whenever it considers necessary."
+        "The provider may alter the charges or features of the service whenever it considers necessary.",
+        "One party may alter any clause of this undertaking whenever it likes by sending an email.",
+        "The terms can be modified by one side at its own choice without the approval of the other side."
       ],
       "flags": [
         {
@@ -356,7 +366,9 @@
         "Any dispute will be settled by arbitration and the courts of one named city alone will have jurisdiction.",
         "Disputes arising from this agreement go to a sole arbitrator and not to a court of general choice.",
         "This agreement is governed by the laws of India and the stated courts have exclusive jurisdiction.",
-        "The seat of arbitration is the city named in the schedule and its decision binds both sides."
+        "The seat of arbitration is the city named in the schedule and its decision binds both sides.",
+        "A dispute is decided by a sole arbitrator chosen by one party, sitting in one city whose courts alone have power.",
+        "All disagreements go to arbitration in a single named city and only its courts may hear them."
       ],
       "text": {
         "found": "Disputes are handled by arbitration or in the courts of a named place.",
@@ -384,7 +396,9 @@
         "You will not solicit or hire the other side's employees or customers during and after the term.",
         "For a period after leaving, you may not entice colleagues or clients to join another business.",
         "Neither party shall approach the other's staff or clients for employment or business.",
-        "A non-solicitation promise applies for the stated period after this agreement ends."
+        "A non-solicitation promise applies for the stated period after this agreement ends.",
+        "For a fixed time after the term, neither party shall try to hire the other side employees.",
+        "Neither side will recruit the other side staff during the agreement and for a period afterwards."
       ],
       "numbers": [
         {

@@ -1,11 +1,24 @@
 {
-  "T": 0.6,
-  "M": 0.03,
-  "W_RULES": 0.6,
+  "T": 0.675,
+  "M": 0.06,
+  "W_RULES": 0.5,
   "EMB_FLOOR": 0.15,
   "EMB_SPAN": 0.5,
-  "ACCEPT_BLENDED": 0.3,
-  "ACCEPT_RULES_ONLY": 0.12,
-  "MARGIN_RATIO": 1.25,
-  "tuned": false
+  "ACCEPT_BLENDED": 0.4,
+  "ACCEPT_RULES_ONLY": 0.05,
+  "MARGIN_RATIO": 1.1,
+  "tuned": true,
+  "tunedOn": "dev",
+  "tunedAt": "2026-11-30",
+  "runtime": "browser",
+  "modelSha256": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1",
+  "devResult": {
+    "note": "tuned on this data, not evidence",
+    "typeAccuracyBlended": "17/18",
+    "typeAccuracyRulesOnly": "17/18",
+    "f05ModelFindings": 0.7961783439490446,
+    "modelPrecision": 0.8928571428571429,
+    "modelRecallOnRulesMissed": 0.5555555555555556,
+    "modelFindings": 28
+  }
 }

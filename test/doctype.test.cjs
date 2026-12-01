@@ -13,12 +13,12 @@ test('gibberish and near-ties are unsure', () => {
   assert.equal(d.type, 'unsure');
   assert.equal(d.ranked.length, 8);
 });
-test('rules-only and blended modes use separate acceptance constants', () => {
+test('rules-only and blended modes use separate acceptance constants (initial constants, not the tuned file)', () => {
   const scores = { rental: 0.2, loan: 0.05 };
-  assert.equal(D.decide(scores, 'rules-only', params).type, 'rental');
-  assert.equal(D.decide(scores, 'blended', params).type, 'unsure');
-  assert.equal(D.decide({ rental: 0.4, loan: 0.35 }, 'blended', params).type, 'unsure');
-  assert.equal(D.decide({ rental: 0.4, loan: 0.1 }, 'blended', params).type, 'rental');
+  assert.equal(D.decide(scores, 'rules-only', D.DEFAULTS).type, 'rental');
+  assert.equal(D.decide(scores, 'blended', D.DEFAULTS).type, 'unsure');
+  assert.equal(D.decide({ rental: 0.4, loan: 0.35 }, 'blended', D.DEFAULTS).type, 'unsure');
+  assert.equal(D.decide({ rental: 0.4, loan: 0.1 }, 'blended', D.DEFAULTS).type, 'rental');
 });
 test('confidence label comes from the margin', () => {
   assert.equal(D.decide({ a: 0.6, b: 0.2 }, 'blended', params).confidence, 'high');

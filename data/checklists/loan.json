@@ -36,7 +36,9 @@
         "The amount financed is repayable in equal monthly instalments over the stated tenure.",
         "You will repay the loan through a fixed EMI every month until the end of the tenure.",
         "The principal sanctioned and the number of instalments are set out in the schedule.",
-        "The purchase is converted into easy monthly instalments of an equal amount."
+        "The purchase is converted into easy monthly instalments of an equal amount.",
+        "The lender gives a stated amount to the customer, to be returned in equal monthly sums over a fixed number of months.",
+        "The customer repays the amount borrowed in equal monthly payments, as set out in the schedule."
       ],
       "numbers": [
         {
@@ -149,7 +151,9 @@
         "A one-time processing fee is deducted from the amount before it is paid out to you.",
         "The lender charges an upfront administrative fee plus applicable taxes.",
         "Documentation charges are payable at the time of sanction.",
-        "A fee of a stated percentage of the amount is collected for processing the application."
+        "A fee of a stated percentage of the amount is collected for processing the application.",
+        "A one-time charge for handling the application is taken out of the amount paid to the customer.",
+        "The lender deducts an upfront fee for processing before releasing the money."
       ],
       "numbers": [
         {
@@ -199,7 +203,9 @@
         "If you close the loan before the tenure ends, a charge on the outstanding principal applies.",
         "Foreclosure of the account attracts a fee calculated as a percentage of the balance.",
         "Prepayment is permitted after a minimum number of instalments on payment of a charge.",
-        "Early closure of the credit facility is subject to the charges in the schedule."
+        "Early closure of the credit facility is subject to the charges in the schedule.",
+        "The customer may close the loan before the last due date, subject to a charge the lender decides.",
+        "Paying off the whole balance early is allowed on terms stated by the lender."
       ],
       "numbers": [
         {
@@ -252,7 +258,9 @@
         "A late payment fee applies if any instalment is not paid by its due date.",
         "Delayed payments attract a charge for each day or month of delay.",
         "If the amount is paid after the due date, a penalty fee will be added to the bill.",
-        "The borrower will pay a fixed charge on every overdue instalment."
+        "The borrower will pay a fixed charge on every overdue instalment.",
+        "If a monthly payment arrives after its due date, an additional charge for lateness is added to the dues.",
+        "A fixed extra charge is levied for each late monthly payment."
       ],
       "numbers": [
         {
@@ -295,7 +303,9 @@
         "Additional interest is charged on overdue amounts from the due date until they are paid.",
         "A higher rate applies to any amount that remains unpaid after its due date.",
         "Penal charges are levied on defaults in addition to the normal interest.",
-        "Interest on delayed payments is charged at a rate above the contractual rate."
+        "Interest on delayed payments is charged at a rate above the contractual rate.",
+        "Money left unpaid past the due date earns interest at a higher penal rate until cleared.",
+        "A default rate above the regular rate is charged on all overdue sums."
       ],
       "numbers": [
         {
@@ -332,7 +342,9 @@
         "An insurance premium is added to the loan and paid from the amount sanctioned.",
         "Credit life cover is bundled with this credit and its premium is financed.",
         "The borrower must take the insurance policy offered along with this facility.",
-        "A protection plan premium is collected together with the first instalment."
+        "A protection plan premium is collected together with the first instalment.",
+        "The customer must take an insurance cover along with the loan, and the premium is financed.",
+        "Insurance premium is added to the principal and interest is charged on it."
       ],
       "numbers": [
         {

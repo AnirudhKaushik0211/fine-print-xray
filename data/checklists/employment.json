@@ -128,7 +128,9 @@
         "Either side may end the employment by giving the other written notice of the stated length.",
         "You must serve a notice period before your last working day.",
         "The company may relieve you early by paying salary for the unserved part of the notice.",
-        "Resignation takes effect only after the notice period has been completed."
+        "Resignation takes effect only after the notice period has been completed.",
+        "Resignation needs advance warning of the stated length, and the employer must give equal warning to dismiss.",
+        "Both the employee and the firm must give a stated period of warning before parting ways."
       ],
       "numbers": [
         {
@@ -232,7 +234,9 @@
         "You will not solicit or hire the other side's employees or customers during and after the term.",
         "For a period after leaving, you may not entice colleagues or clients to join another business.",
         "Neither party shall approach the other's staff or clients for employment or business.",
-        "A non-solicitation promise applies for the stated period after this agreement ends."
+        "A non-solicitation promise applies for the stated period after this agreement ends.",
+        "After leaving, the employee will not approach the firm clients or tempt its colleagues away for a fixed time.",
+        "For a fixed time after exit, the former employee shall not lure the firm customers or staff."
       ],
       "numbers": [
         {
@@ -337,7 +341,9 @@
         "Relocation expenses paid by the company are repayable if you resign within the stated time.",
         "You must refund the relocation allowance when you leave before the minimum period.",
         "The cost of moving you is recoverable if your employment ends early.",
-        "Relocation support is conditional on staying for the minimum service period."
+        "Relocation support is conditional on staying for the minimum service period.",
+        "Moving costs paid by the firm must be returned in full if the employee quits within the stated period.",
+        "A relocation payment is repayable by the employee if they leave before a fixed length of service."
       ],
       "numbers": [
         {
@@ -386,7 +392,9 @@
         "You will be on probation for an initial period after which your role is reviewed.",
         "Confirmation of employment follows a satisfactory review at the end of the probation.",
         "During the probationary months either side may end employment on shorter notice.",
-        "Your service is not confirmed until the company writes to you after the trial period."
+        "Your service is not confirmed until the company writes to you after the trial period.",
+        "The opening months of service are a trial phase, and permanent status follows only on written confirmation.",
+        "A new joiner is on trial for a fixed time before the company decides whether to keep the position."
       ],
       "numbers": [
         {
@@ -429,7 +437,9 @@
         "Everything you create in the course of your job belongs to the company.",
         "You assign to the employer all rights in inventions and work made during employment.",
         "Intellectual property developed by you for the company is the company's property.",
-        "Ownership of your work product passes to the organisation as soon as it is created."
+        "Ownership of your work product passes to the organisation as soon as it is created.",
+        "Work, code, designs and inventions produced by the employee are assigned to the employer.",
+        "Rights in anything the staff member makes for the firm pass to the firm from the moment it exists."
       ],
       "text": {
         "found": "Work you create is assigned to the employer.",
@@ -462,7 +472,9 @@
         "The company may end your employment at once in cases of serious misconduct.",
         "Employment can be terminated without notice for breach of policy.",
         "Either side may terminate for cause by written notice stating the reasons.",
-        "Summary dismissal applies where the employee acts against the interests of the company."
+        "Summary dismissal applies where the employee acts against the interests of the company.",
+        "The firm may dismiss an employee immediately for dishonesty or serious wrongdoing, without notice.",
+        "Employment ends at once if the employee commits fraud or grave misconduct."
       ],
       "flags": [
         {

@@ -36,7 +36,9 @@
         "The amount financed is repayable in equal monthly instalments over the stated tenure.",
         "You will repay the loan through a fixed EMI every month until the end of the tenure.",
         "The principal sanctioned and the number of instalments are set out in the schedule.",
-        "The purchase is converted into easy monthly instalments of an equal amount."
+        "The purchase is converted into easy monthly instalments of an equal amount.",
+        "A bill is split into a stated number of monthly parts, each added to the card statement.",
+        "The purchase amount is converted to equal monthly payments over the chosen number of months."
       ],
       "numbers": [
         {

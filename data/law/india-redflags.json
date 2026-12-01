@@ -1,0 +1,159 @@
+{
+    "version":  1,
+    "note":  "Curated Indian-law notes. Only entries verified against a primary source (design.md 21.11, checked 2026-11-30). Every entry needs sourceUrl and checkedOn. The Model Tenancy Act, 2021 is deliberately not included (secondary source only; applies only where a state has adopted it). Not legal advice.",
+    "entries":  [
+                    {
+                        "id":  "ica_s27_restraint",
+                        "title":  "Restriction on working for others after you leave",
+                        "appliesTo":  [
+                                          "employment",
+                                          "vendor"
+                                      ],
+                        "trigger":  {
+                                        "itemsFound":  [
+                                                           "non_compete"
+                                                       ],
+                                        "patterns":  [
+                                                         "\\b(shall not|will not|agrees not to)\\b[^.]{0,80}\\b(compet(e|ing|itor)|engage in|provide services to)\\b[^.]{0,80}\\b(for a period|during|after|following)\\b"
+                                                     ]
+                                    },
+                        "instrument":  "Indian Contract Act, 1872",
+                        "provision":  "Section 27 (agreement in restraint of trade)",
+                        "issuer":  "Parliament of India",
+                        "issuedOn":  "1872",
+                        "sourceUrl":  "https://www.indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf",
+                        "archiveUrl":  "http://web.archive.org/web/20260505040539/https://www.indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf",
+                        "checkedOn":  "2026-11-30",
+                        "excerpt":  "Every agreement by which any one is restrained from exercising a lawful profession, trade or business of any kind, is to that extent void.",
+                        "note":  "A restriction on working for others after you leave may conflict with Section 27 of the Indian Contract Act, 1872",
+                        "caveat":  "Check with a lawyer.",
+                        "question":  "Could you please explain why this restriction on working elsewhere is needed, and whether it can be limited to the period of the engagement?"
+                    },
+                    {
+                        "id":  "ica_s74_penalty",
+                        "title":  "Fixed penalty or forfeiture for breach",
+                        "appliesTo":  [
+                                          "rental",
+                                          "employment",
+                                          "vendor"
+                                      ],
+                        "trigger":  {
+                                        "itemsFound":  [
+                                                           "penalties_forfeiture",
+                                                           "early_exit_cost",
+                                                           "joining_bonus_clawback",
+                                                           "termination_kill_fee"
+                                                       ],
+                                        "requireAnyOf":  {
+                                                             "numberKeys":  [
+                                                                                "exit_penalty_amount",
+                                                                                "exit_penalty_multiple",
+                                                                                "joining_bonus_amount",
+                                                                                "kill_fee_pct",
+                                                                                "kill_fee_amount"
+                                                                            ],
+                                                             "facts":  {
+                                                                           "forfeitDeposit":  true
+                                                                       }
+                                                         }
+                                    },
+                        "instrument":  "Indian Contract Act, 1872",
+                        "provision":  "Section 74 (compensation for breach of contract where penalty stipulated for)",
+                        "issuer":  "Parliament of India",
+                        "issuedOn":  "1872",
+                        "sourceUrl":  "https://www.indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf",
+                        "archiveUrl":  "http://web.archive.org/web/20260505040539/https://www.indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf",
+                        "checkedOn":  "2026-11-30",
+                        "excerpt":  "the party complaining of the breach is entitled, whether or not actual damage or loss is proved to have been caused thereby, to receive from the party who has broken the contract reasonable compensation not exceeding the amount so named",
+                        "note":  "A fixed penalty or forfeiture may conflict with Section 74 of the Indian Contract Act, 1872, which allows reasonable compensation not exceeding the amount named",
+                        "caveat":  "Check with a lawyer.",
+                        "question":  "Could you please explain how this amount was worked out, and whether it is meant to be a fair estimate of the loss?"
+                    },
+                    {
+                        "id":  "cpa_2019_s2_46_unfair_contract",
+                        "title":  "Terms that may be unfair to a consumer",
+                        "appliesTo":  [
+                                          "loan",
+                                          "card_emi",
+                                          "insurance",
+                                          "tos"
+                                      ],
+                        "trigger":  {
+                                        "itemsFound":  [
+                                                           "unilateral_changes"
+                                                       ],
+                                        "patterns":  [
+                                                         "\\bterminate\\b[^.]{0,60}\\b(at any time|without (assigning |giving )?(any )?(reason|cause|notice))",
+                                                         "\\b(prepayment|pre-payment|foreclosure|pre-closure)\\b[^.]{0,60}\\b(not (be )?(permitted|allowed)|prohibited|shall not be (permitted|allowed))"
+                                                     ]
+                                    },
+                        "instrument":  "Consumer Protection Act, 2019",
+                        "provision":  "Section 2(46) (\"unfair contract\")",
+                        "issuer":  "Parliament of India",
+                        "issuedOn":  "2019",
+                        "sourceUrl":  "https://www.indiacode.nic.in/bitstream/123456789/15256/1/a2019-35.pdf",
+                        "archiveUrl":  "http://web.archive.org/web/20231108030127/https://www.indiacode.nic.in/bitstream/123456789/15256/1/a2019-35.pdf",
+                        "checkedOn":  "2026-11-30",
+                        "excerpt":  "\"unfair contract\" means a contract between a manufacturer or trader or service provider on one hand, and a consumer on the other, having such terms which cause significant change in the rights of such consumer",
+                        "note":  "This term may conflict with the \"unfair contract\" provisions of Section 2(46) of the Consumer Protection Act, 2019",
+                        "caveat":  "Check with a lawyer.",
+                        "question":  "Could you please explain why this term is needed, and whether it can be changed to give me notice or a way to exit?"
+                    },
+                    {
+                        "id":  "rbi_kfs_2024",
+                        "title":  "Charge not shown in a Key Facts Statement",
+                        "appliesTo":  [
+                                          "loan"
+                                      ],
+                        "trigger":  {
+                                        "itemsFound":  [
+                                                           "processing_fee",
+                                                           "late_fee",
+                                                           "penal_interest",
+                                                           "bundled_insurance"
+                                                       ],
+                                        "itemsMissing":  [
+                                                             "kfs_provided"
+                                                         ],
+                                        "excludePatterns":  [
+                                                                "\\bas (per|disclosed in|stated in|mentioned in|set out in) the (KFS|Key Facts? Statement)\\b"
+                                                            ]
+                                    },
+                        "instrument":  "RBI circular \"Key Facts Statement (KFS) for Loans \u0026 Advances\", RBI/2024-25/18, DOR.STR.REC.13/13.03.00/2024-25",
+                        "provision":  "Paragraph 8 and paragraph 11 (new retail and MSME term loans sanctioned on or after 1 October 2024; credit card receivables exempted under paragraph 10)",
+                        "issuer":  "Reserve Bank of India",
+                        "issuedOn":  "2024-04-15",
+                        "sourceUrl":  "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12663\u0026Mode=0",
+                        "checkedOn":  "2026-11-30",
+                        "excerpt":  "Any fees, charges, etc. which are not mentioned in the KFS, cannot be charged by the REs to the borrower at any stage during the term of the loan, without explicit consent of the borrower.",
+                        "note":  "If this charge is not in your Key Facts Statement, it may conflict with the RBI Key Facts Statement circular of 15 April 2024 (for retail and MSME term loans from regulated lenders sanctioned on or after 1 October 2024)",
+                        "caveat":  "Check with a lawyer.",
+                        "question":  "Could you please share the Key Facts Statement and confirm that this charge appears in it?"
+                    },
+                    {
+                        "id":  "rbi_penal_charges_2023",
+                        "title":  "Penalty charged as extra interest",
+                        "appliesTo":  [
+                                          "loan"
+                                      ],
+                        "trigger":  {
+                                        "patterns":  [
+                                                         "\\b(penal|additional|default)\\s+interest\\b[^.]{0,100}\\b\\d+(\\.\\d+)?\\s*(%|per\\s*cent|percent)"
+                                                     ],
+                                        "excludePatterns":  [
+                                                                "\\bpenal charges?\\b"
+                                                            ]
+                                    },
+                        "instrument":  "RBI circular \"Fair Lending Practice - Penal Charges in Loan Accounts\", RBI/2023-24/53, DoR.MCS.REC.28/01.01.001/2023-24",
+                        "provision":  "Paragraph 3(i); effective 1 January 2024 (paragraph 3(viii))",
+                        "issuer":  "Reserve Bank of India",
+                        "issuedOn":  "2023-08-18",
+                        "sourceUrl":  "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12527\u0026Mode=0",
+                        "checkedOn":  "2026-11-30",
+                        "excerpt":  "Penalty, if charged, for non-compliance of material terms and conditions of loan contract by the borrower shall be treated as \u0027penal charges\u0027 and shall not be levied in the form of \u0027penal interest\u0027 that is added to the rate of interest charged on the advances.",
+                        "note":  "Charging a penalty as extra interest may conflict with the RBI penal charges circular of 18 August 2023 (regulated lenders)",
+                        "caveat":  "Check with a lawyer.",
+                        "question":  "Could you please confirm whether this is a penal charge or extra interest, and how it is applied to my account?"
+                    }
+                ]
+}

@@ -6,7 +6,7 @@
   var FPX = root.FPX = root.FPX || {};
   // Tier hide rule (design 24): a feature is listed here only if its unit tests fail at validation. Empty means every feature is shown.
   var HIDDEN = {};
-  var data = { glossary: null, vague: null, roles: null, places: null, overreach: null, compare: null };
+  var data = { glossary: null, vague: null, roles: null, places: null, overreach: null, compare: null, law: null };
   var city = '';
   var side = '';
   var rerender = null;
@@ -31,7 +31,8 @@
       one('roles', 'data/roles.json', function (j) { return FPX.roles.validate(j); }),
       one('compare', 'data/compare.json', function (j) { return FPX.compare.validate(j); }),
       one('places', 'data/places.json', function (j) { return FPX.jurisdiction.compile(j); }),
-      one('overreach', 'data/overreach.json', function (j) { return FPX.overreach.validate(j); })
+      one('overreach', 'data/overreach.json', function (j) { return FPX.overreach.validate(j); }),
+      one('law', 'data/law/india-redflags.json', function (j) { return FPX.law.validate(j); })
     ]);
   }
   function getCity() { return city; }

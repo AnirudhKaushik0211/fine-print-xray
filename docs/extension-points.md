@@ -1,7 +1,7 @@
 # Extension points for the results view
 
 The results view is built so later features add UI without restructuring `index.html`, `app.js` or the core views.
-Addendum Tier 1 (js/ui/addendum.js) registers `costs-deadlines` (true cost, renewal deadline with .ics, distant-forum check with the local Your city input), `vague-wording` (vague wording, IP and confidentiality overreach, terms explained) and `questions`. Addendum Tier 3 part A registers alance (js/ui/view-balance.js: meters, Your side, indemnity and liability-cap flags) and compare (js/ui/view-compare.js: version B input, changes, both redacted panes). The other mounts stay empty and invisible until something registers. A Tier 1 feature is hidden only if its unit tests fail at validation; the list is `HIDDEN` in js/ui/addendum.js (empty in this build).
+Addendum Tier 1 (js/ui/addendum.js) registers `costs-deadlines` (true cost, renewal deadline with .ics, distant-forum check with the local Your city input), `vague-wording` (vague wording, IP and confidentiality overreach, terms explained) and `questions`. Addendum Tier 3 part A registers alance (js/ui/view-balance.js: meters, Your side, indemnity and liability-cap flags) and compare (js/ui/view-compare.js: version B input, changes, both redacted panes). Addendum Tier 3 part B registers law-notes (js/ui/view-law.js: Indian-law notes with citation, source quote, source link and date checked; data in data/law/india-redflags.json, logic in js/analysis/law.js). The other mounts stay empty and invisible until something registers. A Tier 1 feature is hidden only if its unit tests fail at validation; the list is `HIDDEN` in js/ui/addendum.js (empty in this build; a hidden `law` key removes the notes from the tab and the export).
 
 ## Mount points
 

@@ -15,7 +15,8 @@
     "selfscan": "node scripts/selfscan.cjs",
     "eval:dev": "node eval/run.cjs --split dev",
     "eval:heldout": "node eval/run.cjs --split heldout",
-    "tune": "node eval/tune.cjs"
+    "tune": "node eval/tune.cjs",
+    "eval:addendum:dev": "node eval/run-addendum.cjs --split dev"
   },
   "devDependencies": {
     "@huggingface/transformers": "3.8.1",

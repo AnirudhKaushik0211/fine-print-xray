@@ -1,0 +1,2574 @@
+{
+  "generatedAt": "2026-12-01T11:02:03.452Z",
+  "splitSel": "all",
+  "mode": "rules-only (no embedding model); node; real redaction + pipeline + addendum modules + report builders",
+  "manifest": {
+    "files": 85,
+    "ok": true
+  },
+  "today": {
+    "y": 2026,
+    "m": 12,
+    "d": 1
+  },
+  "rows": {
+    "deadline": [
+      {
+        "id": "deadline-01",
+        "split": "dev",
+        "computable": true,
+        "ok": true,
+        "detail": "end 2027-02-28 cancel-by 2027-01-29 (gold 2027-02-28 / 2027-01-29)",
+        "type": "tos",
+        "goldType": "tos"
+      },
+      {
+        "id": "deadline-02",
+        "split": "dev",
+        "computable": true,
+        "ok": true,
+        "detail": "end 2027-05-14 cancel-by 2027-03-14 (gold 2027-05-14 / 2027-03-14)",
+        "type": "rental",
+        "goldType": "rental"
+      },
+      {
+        "id": "deadline-03",
+        "split": "dev",
+        "computable": true,
+        "ok": true,
+        "detail": "end 2027-02-27 cancel-by 2027-01-13 (gold 2027-02-27 / 2027-01-13)",
+        "type": "vendor",
+        "goldType": "vendor"
+      },
+      {
+        "id": "deadline-04",
+        "split": "dev",
+        "computable": true,
+        "ok": true,
+        "detail": "end 2027-03-31 cancel-by 2027-03-01 (gold 2027-03-31 / 2027-03-01)",
+        "type": "insurance",
+        "goldType": "insurance"
+      },
+      {
+        "id": "deadline-05",
+        "split": "heldout",
+        "computable": true,
+        "ok": true,
+        "detail": "end 2027-12-31 cancel-by 2027-11-01 (gold 2027-12-31 / 2027-11-01)",
+        "type": "unsure",
+        "goldType": "nda"
+      },
+      {
+        "id": "deadline-06",
+        "split": "heldout",
+        "computable": true,
+        "ok": true,
+        "detail": "end 2029-02-27 cancel-by 2029-02-13 (gold 2029-02-27 / 2029-02-13)",
+        "type": "tos",
+        "goldType": "tos"
+      },
+      {
+        "id": "deadline-07",
+        "split": "heldout",
+        "computable": true,
+        "ok": true,
+        "detail": "end 2028-03-31 cancel-by 2027-12-31 (gold 2028-03-31 / 2027-12-31)",
+        "type": "unsure",
+        "goldType": "vendor"
+      },
+      {
+        "id": "deadline-08",
+        "split": "dev",
+        "computable": false,
+        "ok": true,
+        "detail": "status cannot_compute missing start_date_or_expiry (gold start_date_or_expiry)",
+        "type": "rental",
+        "goldType": "rental"
+      },
+      {
+        "id": "deadline-09",
+        "split": "dev",
+        "computable": false,
+        "ok": true,
+        "detail": "status cannot_compute missing notice_window (gold notice_window)",
+        "type": "unsure",
+        "goldType": "tos"
+      },
+      {
+        "id": "deadline-10",
+        "split": "heldout",
+        "computable": false,
+        "ok": true,
+        "detail": "status cannot_compute missing window_longer_than_term (gold window_longer_than_term)",
+        "type": "vendor",
+        "goldType": "vendor"
+      },
+      {
+        "id": "deadline-11",
+        "split": "heldout",
+        "computable": false,
+        "ok": true,
+        "detail": "status cannot_compute missing term (gold term)",
+        "type": "unsure",
+        "goldType": "nda"
+      }
+    ],
+    "vague": [
+      {
+        "id": "vague-01",
+        "split": "dev",
+        "goldN": 4,
+        "recallK": 4,
+        "flagN": 4,
+        "precK": 4,
+        "favN": 2,
+        "favOk": 2,
+        "favMiss": [],
+        "noMarker": false,
+        "type": "rental",
+        "goldType": "rental"
+      },
+      {
+        "id": "vague-02",
+        "split": "dev",
+        "goldN": 5,
+        "recallK": 5,
+        "flagN": 5,
+        "precK": 5,
+        "favN": 2,
+        "favOk": 2,
+        "favMiss": [],
+        "noMarker": false,
+        "type": "employment",
+        "goldType": "employment"
+      },
+      {
+        "id": "vague-03",
+        "split": "dev",
+        "goldN": 6,
+        "recallK": 6,
+        "flagN": 6,
+        "precK": 6,
+        "favN": 2,
+        "favOk": 2,
+        "favMiss": [],
+        "noMarker": false,
+        "type": "loan",
+        "goldType": "loan"
+      },
+      {
+        "id": "vague-04",
+        "split": "dev",
+        "goldN": 5,
+        "recallK": 5,
+        "flagN": 5,
+        "precK": 5,
+        "favN": 1,
+        "favOk": 1,
+        "favMiss": [],
+        "noMarker": false,
+        "type": "tos",
+        "goldType": "tos"
+      },
+      {
+        "id": "vague-05",
+        "split": "heldout",
+        "goldN": 5,
+        "recallK": 5,
+        "flagN": 5,
+        "precK": 5,
+        "favN": 2,
+        "favOk": 2,
+        "favMiss": [],
+        "noMarker": false,
+        "type": "vendor",
+        "goldType": "vendor"
+      },
+      {
+        "id": "vague-06",
+        "split": "heldout",
+        "goldN": 4,
+        "recallK": 4,
+        "flagN": 4,
+        "precK": 4,
+        "favN": 1,
+        "favOk": 1,
+        "favMiss": [],
+        "noMarker": false,
+        "type": "insurance",
+        "goldType": "insurance"
+      },
+      {
+        "id": "vague-07",
+        "split": "dev",
+        "goldN": 0,
+        "recallK": 0,
+        "flagN": 0,
+        "precK": 0,
+        "favN": 0,
+        "favOk": 0,
+        "favMiss": [],
+        "noMarker": true,
+        "type": "nda",
+        "goldType": "nda"
+      },
+      {
+        "id": "vague-08",
+        "split": "heldout",
+        "goldN": 0,
+        "recallK": 0,
+        "flagN": 0,
+        "precK": 0,
+        "favN": 0,
+        "favOk": 0,
+        "favMiss": [],
+        "noMarker": true,
+        "type": "rental",
+        "goldType": "rental"
+      }
+    ],
+    "buried": [
+      {
+        "id": "buried-01",
+        "split": "dev",
+        "items": [
+          {
+            "item": "loan_terms",
+            "gold": "body",
+            "got": "body",
+            "ok": true
+          },
+          {
+            "item": "processing_fee",
+            "gold": "body",
+            "got": "body",
+            "ok": true
+          },
+          {
+            "item": "penal_interest",
+            "gold": "schedule",
+            "got": "schedule",
+            "ok": true
+          },
+          {
+            "item": "prepayment_foreclosure",
+            "gold": "schedule",
+            "got": "schedule",
+            "ok": true
+          }
+        ],
+        "decoys": [],
+        "type": "loan",
+        "goldType": "loan"
+      },
+      {
+        "id": "buried-02",
+        "split": "dev",
+        "items": [
+          {
+            "item": "rent_amount",
+            "gold": "body",
+            "got": "body",
+            "ok": true
+          },
+          {
+            "item": "security_deposit",
+            "gold": "body",
+            "got": "body",
+            "ok": true
+          },
+          {
+            "item": "lock_in",
+            "gold": "annexure",
+            "got": "annexure",
+            "ok": true
+          },
+          {
+            "item": "penalties_forfeiture",
+            "gold": "footnote",
+            "got": "footnote",
+            "ok": true
+          }
+        ],
+        "decoys": [],
+        "type": "rental",
+        "goldType": "rental"
+      },
+      {
+        "id": "buried-03",
+        "split": "heldout",
+        "items": [
+          {
+            "item": "liability_cap",
+            "gold": "body",
+            "got": "body",
+            "ok": true
+          },
+          {
+            "item": "cancellation_refund",
+            "gold": "body",
+            "got": "body",
+            "ok": true
+          },
+          {
+            "item": "auto_renewal",
+            "gold": "appendix",
+            "got": "appendix",
+            "ok": true
+          },
+          {
+            "item": "data_sharing",
+            "gold": "appendix",
+            "got": "appendix",
+            "ok": true
+          }
+        ],
+        "decoys": [],
+        "type": "tos",
+        "goldType": "tos"
+      },
+      {
+        "id": "buried-04",
+        "split": "heldout",
+        "items": [
+          {
+            "item": "ctc_amount",
+            "gold": "body",
+            "got": "body",
+            "ok": true
+          },
+          {
+            "item": "notice_period",
+            "gold": "body",
+            "got": "body",
+            "ok": true
+          },
+          {
+            "item": "non_compete",
+            "gold": "annexure",
+            "got": "annexure",
+            "ok": true
+          },
+          {
+            "item": "ip_assignment",
+            "gold": "footnote",
+            "got": "footnote",
+            "ok": true
+          }
+        ],
+        "decoys": [],
+        "type": "employment",
+        "goldType": "employment"
+      },
+      {
+        "id": "buried-05",
+        "split": "dev",
+        "items": [
+          {
+            "item": "sum_insured",
+            "gold": "body",
+            "got": "body",
+            "ok": true
+          },
+          {
+            "item": "exclusions",
+            "gold": "body",
+            "got": "body",
+            "ok": true
+          },
+          {
+            "item": "sub_limits",
+            "gold": "schedule",
+            "got": "schedule",
+            "ok": true
+          },
+          {
+            "item": "co_pay",
+            "gold": "schedule",
+            "got": "schedule",
+            "ok": true
+          }
+        ],
+        "decoys": [],
+        "type": "insurance",
+        "goldType": "insurance"
+      },
+      {
+        "id": "buried-06",
+        "split": "heldout",
+        "items": [
+          {
+            "item": "scope_deliverables",
+            "gold": "body",
+            "got": "body",
+            "ok": true
+          },
+          {
+            "item": "payment_schedule",
+            "gold": "body",
+            "got": "body",
+            "ok": true
+          },
+          {
+            "item": "termination_kill_fee",
+            "gold": "appendix",
+            "got": "appendix",
+            "ok": true
+          }
+        ],
+        "decoys": [
+          {
+            "line": "Schedule of payments sha",
+            "got": "body",
+            "ok": true
+          },
+          {
+            "line": "Annex the documents the ",
+            "got": "body",
+            "ok": true
+          }
+        ],
+        "type": "vendor",
+        "goldType": "vendor"
+      }
+    ],
+    "balance": [
+      {
+        "id": "balance-01",
+        "split": "dev",
+        "identified": true,
+        "cells": [
+          {
+            "role": "tenant",
+            "cat": "obligations",
+            "gold": 6,
+            "got": 6,
+            "ok": true
+          },
+          {
+            "role": "tenant",
+            "cat": "penalties",
+            "gold": 2,
+            "got": 2,
+            "ok": true
+          },
+          {
+            "role": "tenant",
+            "cat": "discretions",
+            "gold": 0,
+            "got": 0,
+            "ok": true
+          },
+          {
+            "role": "landlord",
+            "cat": "obligations",
+            "gold": 1,
+            "got": 1,
+            "ok": true
+          },
+          {
+            "role": "landlord",
+            "cat": "penalties",
+            "gold": 0,
+            "got": 0,
+            "ok": true
+          },
+          {
+            "role": "landlord",
+            "cat": "discretions",
+            "gold": 3,
+            "got": 3,
+            "ok": true
+          }
+        ],
+        "tilt": "against_user",
+        "goldTilt": "against_user",
+        "tiltOk": true,
+        "inversion": false,
+        "type": "rental",
+        "goldType": "rental"
+      },
+      {
+        "id": "balance-02",
+        "split": "dev",
+        "identified": true,
+        "cells": [
+          {
+            "role": "employee",
+            "cat": "obligations",
+            "gold": 3,
+            "got": 3,
+            "ok": true
+          },
+          {
+            "role": "employee",
+            "cat": "penalties",
+            "gold": 1,
+            "got": 1,
+            "ok": true
+          },
+          {
+            "role": "employee",
+            "cat": "discretions",
+            "gold": 1,
+            "got": 1,
+            "ok": true
+          },
+          {
+            "role": "employer",
+            "cat": "obligations",
+            "gold": 1,
+            "got": 1,
+            "ok": true
+          },
+          {
+            "role": "employer",
+            "cat": "penalties",
+            "gold": 0,
+            "got": 0,
+            "ok": true
+          },
+          {
+            "role": "employer",
+            "cat": "discretions",
+            "gold": 3,
+            "got": 3,
+            "ok": true
+          }
+        ],
+        "tilt": "against_user",
+        "goldTilt": "against_user",
+        "tiltOk": true,
+        "inversion": false,
+        "type": "employment",
+        "goldType": "employment"
+      },
+      {
+        "id": "balance-03",
+        "split": "dev",
+        "identified": true,
+        "cells": [
+          {
+            "role": "borrower",
+            "cat": "obligations",
+            "gold": 2,
+            "got": 2,
+            "ok": true
+          },
+          {
+            "role": "borrower",
+            "cat": "penalties",
+            "gold": 1,
+            "got": 1,
+            "ok": true
+          },
+          {
+            "role": "borrower",
+            "cat": "discretions",
+            "gold": 1,
+            "got": 1,
+            "ok": true
+          },
+          {
+            "role": "lender",
+            "cat": "obligations",
+            "gold": 2,
+            "got": 2,
+            "ok": true
+          },
+          {
+            "role": "lender",
+            "cat": "penalties",
+            "gold": 1,
+            "got": 1,
+            "ok": true
+          },
+          {
+            "role": "lender",
+            "cat": "discretions",
+            "gold": 1,
+            "got": 1,
+            "ok": true
+          }
+        ],
+        "tilt": "balanced",
+        "goldTilt": "balanced",
+        "tiltOk": true,
+        "inversion": false,
+        "type": "loan",
+        "goldType": "loan"
+      },
+      {
+        "id": "balance-04",
+        "split": "heldout",
+        "identified": false,
+        "cells": [
+          {
+            "role": "user",
+            "cat": "obligations",
+            "gold": 5,
+            "got": null,
+            "ok": false
+          },
+          {
+            "role": "user",
+            "cat": "penalties",
+            "gold": 2,
+            "got": null,
+            "ok": false
+          },
+          {
+            "role": "user",
+            "cat": "discretions",
+            "gold": 0,
+            "got": null,
+            "ok": false
+          },
+          {
+            "role": "provider",
+            "cat": "obligations",
+            "gold": 0,
+            "got": null,
+            "ok": false
+          },
+          {
+            "role": "provider",
+            "cat": "penalties",
+            "gold": 0,
+            "got": null,
+            "ok": false
+          },
+          {
+            "role": "provider",
+            "cat": "discretions",
+            "gold": 4,
+            "got": null,
+            "ok": false
+          }
+        ],
+        "tilt": "cannot_compute",
+        "goldTilt": "against_user",
+        "tiltOk": false,
+        "inversion": false,
+        "type": "unsure",
+        "goldType": "tos"
+      },
+      {
+        "id": "balance-05",
+        "split": "heldout",
+        "identified": true,
+        "cells": [
+          {
+            "role": "vendor",
+            "cat": "obligations",
+            "gold": 3,
+            "got": 3,
+            "ok": true
+          },
+          {
+            "role": "vendor",
+            "cat": "penalties",
+            "gold": 1,
+            "got": 1,
+            "ok": true
+          },
+          {
+            "role": "vendor",
+            "cat": "discretions",
+            "gold": 1,
+            "got": 1,
+            "ok": true
+          },
+          {
+            "role": "client",
+            "cat": "obligations",
+            "gold": 3,
+            "got": 3,
+            "ok": true
+          },
+          {
+            "role": "client",
+            "cat": "penalties",
+            "gold": 1,
+            "got": 1,
+            "ok": true
+          },
+          {
+            "role": "client",
+            "cat": "discretions",
+            "gold": 1,
+            "got": 1,
+            "ok": true
+          }
+        ],
+        "tilt": "balanced",
+        "goldTilt": "balanced",
+        "tiltOk": true,
+        "inversion": false,
+        "type": "vendor",
+        "goldType": "vendor"
+      },
+      {
+        "id": "balance-06",
+        "split": "heldout",
+        "identified": true,
+        "cells": [
+          {
+            "role": "receiving",
+            "cat": "obligations",
+            "gold": 3,
+            "got": 3,
+            "ok": true
+          },
+          {
+            "role": "receiving",
+            "cat": "penalties",
+            "gold": 1,
+            "got": 1,
+            "ok": true
+          },
+          {
+            "role": "receiving",
+            "cat": "discretions",
+            "gold": 0,
+            "got": 0,
+            "ok": true
+          },
+          {
+            "role": "disclosing",
+            "cat": "obligations",
+            "gold": 2,
+            "got": 2,
+            "ok": true
+          },
+          {
+            "role": "disclosing",
+            "cat": "penalties",
+            "gold": 0,
+            "got": 0,
+            "ok": true
+          },
+          {
+            "role": "disclosing",
+            "cat": "discretions",
+            "gold": 1,
+            "got": 1,
+            "ok": true
+          }
+        ],
+        "tilt": "balanced",
+        "goldTilt": "balanced",
+        "tiltOk": true,
+        "inversion": false,
+        "type": "nda",
+        "goldType": "nda"
+      }
+    ],
+    "compare": [
+      {
+        "id": "pair-employment-01",
+        "split": "dev",
+        "status": "ok",
+        "mode": "rules-only",
+        "goldType": "employment",
+        "type": "employment",
+        "reason": null,
+        "gold": [
+          {
+            "id": "pair-employment-01:c1",
+            "kind": "changed",
+            "cosmetic": false,
+            "decidable": true,
+            "label": "unfavourable",
+            "matched": true,
+            "outLabel": "unfavourable",
+            "outKind": "changed"
+          },
+          {
+            "id": "pair-employment-01:c2",
+            "kind": "changed",
+            "cosmetic": false,
+            "decidable": true,
+            "label": "favourable",
+            "matched": true,
+            "outLabel": "changed - review",
+            "outKind": "changed"
+          },
+          {
+            "id": "pair-employment-01:c3",
+            "kind": "changed",
+            "cosmetic": false,
+            "decidable": true,
+            "label": "favourable",
+            "matched": true,
+            "outLabel": "favourable",
+            "outKind": "changed"
+          },
+          {
+            "id": "pair-employment-01:c4",
+            "kind": "added",
+            "cosmetic": false,
+            "decidable": true,
+            "label": "unfavourable",
+            "matched": true,
+            "outLabel": "unfavourable",
+            "outKind": "added"
+          },
+          {
+            "id": "pair-employment-01:c5",
+            "kind": "removed",
+            "cosmetic": false,
+            "decidable": false,
+            "label": "unfavourable",
+            "matched": true,
+            "outLabel": "changed - review",
+            "outKind": "removed"
+          },
+          {
+            "id": "pair-employment-01:c6",
+            "kind": "changed",
+            "cosmetic": false,
+            "decidable": false,
+            "label": "neutral",
+            "matched": true,
+            "outLabel": "changed - review",
+            "outKind": "changed"
+          },
+          {
+            "id": "pair-employment-01:c7",
+            "kind": "cosmetic",
+            "cosmetic": true,
+            "decidable": false,
+            "label": "neutral",
+            "matched": true,
+            "outLabel": "neutral",
+            "outKind": "cosmetic"
+          },
+          {
+            "id": "pair-employment-01:c8",
+            "kind": "cosmetic",
+            "cosmetic": true,
+            "decidable": false,
+            "label": "neutral",
+            "matched": true,
+            "outLabel": "neutral",
+            "outKind": "cosmetic"
+          },
+          {
+            "id": "pair-employment-01:c9",
+            "kind": "added",
+            "cosmetic": false,
+            "decidable": true,
+            "label": "unfavourable",
+            "matched": true,
+            "outLabel": "unfavourable",
+            "outKind": "added"
+          }
+        ],
+        "out": [
+          {
+            "id": "chg-1",
+            "kind": "changed",
+            "label": "changed - review",
+            "tp": true,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": false
+          },
+          {
+            "id": "chg-2",
+            "kind": "changed",
+            "label": "favourable",
+            "tp": true,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": false
+          },
+          {
+            "id": "chg-3",
+            "kind": "changed",
+            "label": "unfavourable",
+            "tp": true,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": false
+          },
+          {
+            "id": "chg-4",
+            "kind": "removed",
+            "label": "changed - review",
+            "tp": true,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": false
+          },
+          {
+            "id": "chg-5",
+            "kind": "changed",
+            "label": "changed - review",
+            "tp": true,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": false
+          },
+          {
+            "id": "chg-6",
+            "kind": "cosmetic",
+            "label": "neutral",
+            "tp": false,
+            "onlyCosmeticGold": true,
+            "cosmeticOut": true
+          },
+          {
+            "id": "chg-7",
+            "kind": "added",
+            "label": "unfavourable",
+            "tp": true,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": false
+          },
+          {
+            "id": "chg-8",
+            "kind": "cosmetic",
+            "label": "neutral",
+            "tp": false,
+            "onlyCosmeticGold": true,
+            "cosmeticOut": true
+          },
+          {
+            "id": "chg-9",
+            "kind": "added",
+            "label": "unfavourable",
+            "tp": true,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": false
+          },
+          {
+            "id": "chg-10",
+            "kind": "cosmetic",
+            "label": "neutral",
+            "tp": false,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": true
+          }
+        ],
+        "cosmetic": {
+          "gold": 2
+        }
+      },
+      {
+        "id": "pair-loan-01",
+        "split": "heldout",
+        "status": "ok",
+        "mode": "rules-only",
+        "goldType": "loan",
+        "type": "loan",
+        "reason": null,
+        "gold": [
+          {
+            "id": "pair-loan-01:c1",
+            "kind": "changed",
+            "cosmetic": false,
+            "decidable": true,
+            "label": "unfavourable",
+            "matched": true,
+            "outLabel": "unfavourable",
+            "outKind": "changed"
+          },
+          {
+            "id": "pair-loan-01:c2",
+            "kind": "changed",
+            "cosmetic": false,
+            "decidable": true,
+            "label": "favourable",
+            "matched": true,
+            "outLabel": "favourable",
+            "outKind": "changed"
+          },
+          {
+            "id": "pair-loan-01:c3",
+            "kind": "changed",
+            "cosmetic": false,
+            "decidable": true,
+            "label": "favourable",
+            "matched": true,
+            "outLabel": "favourable",
+            "outKind": "changed"
+          },
+          {
+            "id": "pair-loan-01:c4",
+            "kind": "removed",
+            "cosmetic": false,
+            "decidable": true,
+            "label": "unfavourable",
+            "matched": true,
+            "outLabel": "unfavourable",
+            "outKind": "removed"
+          },
+          {
+            "id": "pair-loan-01:c5",
+            "kind": "added",
+            "cosmetic": false,
+            "decidable": true,
+            "label": "unfavourable",
+            "matched": true,
+            "outLabel": "changed - review",
+            "outKind": "added"
+          },
+          {
+            "id": "pair-loan-01:c6",
+            "kind": "changed",
+            "cosmetic": false,
+            "decidable": true,
+            "label": "unfavourable",
+            "matched": true,
+            "outLabel": "unfavourable",
+            "outKind": "changed"
+          },
+          {
+            "id": "pair-loan-01:c7",
+            "kind": "cosmetic",
+            "cosmetic": true,
+            "decidable": false,
+            "label": "neutral",
+            "matched": true,
+            "outLabel": "neutral",
+            "outKind": "cosmetic"
+          },
+          {
+            "id": "pair-loan-01:c8",
+            "kind": "cosmetic",
+            "cosmetic": true,
+            "decidable": false,
+            "label": "neutral",
+            "matched": true,
+            "outLabel": "neutral",
+            "outKind": "cosmetic"
+          },
+          {
+            "id": "pair-loan-01:c9",
+            "kind": "moved",
+            "cosmetic": false,
+            "decidable": false,
+            "label": "neutral",
+            "matched": true,
+            "outLabel": "neutral",
+            "outKind": "moved"
+          }
+        ],
+        "out": [
+          {
+            "id": "chg-1",
+            "kind": "changed",
+            "label": "unfavourable",
+            "tp": true,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": false
+          },
+          {
+            "id": "chg-2",
+            "kind": "changed",
+            "label": "favourable",
+            "tp": true,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": false
+          },
+          {
+            "id": "chg-3",
+            "kind": "changed",
+            "label": "favourable",
+            "tp": true,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": false
+          },
+          {
+            "id": "chg-4",
+            "kind": "removed",
+            "label": "unfavourable",
+            "tp": true,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": false
+          },
+          {
+            "id": "chg-5",
+            "kind": "changed",
+            "label": "unfavourable",
+            "tp": true,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": false
+          },
+          {
+            "id": "chg-6",
+            "kind": "added",
+            "label": "changed - review",
+            "tp": true,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": false
+          },
+          {
+            "id": "chg-7",
+            "kind": "cosmetic",
+            "label": "neutral",
+            "tp": false,
+            "onlyCosmeticGold": true,
+            "cosmeticOut": true
+          },
+          {
+            "id": "chg-8",
+            "kind": "cosmetic",
+            "label": "neutral",
+            "tp": false,
+            "onlyCosmeticGold": true,
+            "cosmeticOut": true
+          },
+          {
+            "id": "chg-9",
+            "kind": "moved",
+            "label": "neutral",
+            "tp": true,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": false
+          },
+          {
+            "id": "chg-10",
+            "kind": "cosmetic",
+            "label": "neutral",
+            "tp": false,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": true
+          }
+        ],
+        "cosmetic": {
+          "gold": 2
+        }
+      },
+      {
+        "id": "pair-nda-01",
+        "split": "dev",
+        "status": "ok",
+        "mode": "rules-only",
+        "goldType": "nda",
+        "type": "nda",
+        "reason": null,
+        "gold": [
+          {
+            "id": "pair-nda-01:c1",
+            "kind": "changed",
+            "cosmetic": false,
+            "decidable": true,
+            "label": "unfavourable",
+            "matched": true,
+            "outLabel": "changed - review",
+            "outKind": "changed"
+          },
+          {
+            "id": "pair-nda-01:c2",
+            "kind": "added",
+            "cosmetic": false,
+            "decidable": true,
+            "label": "unfavourable",
+            "matched": true,
+            "outLabel": "changed - review",
+            "outKind": "added"
+          },
+          {
+            "id": "pair-nda-01:c3",
+            "kind": "removed",
+            "cosmetic": false,
+            "decidable": false,
+            "label": "unfavourable",
+            "matched": true,
+            "outLabel": "changed - review",
+            "outKind": "removed"
+          },
+          {
+            "id": "pair-nda-01:c4",
+            "kind": "added",
+            "cosmetic": false,
+            "decidable": true,
+            "label": "unfavourable",
+            "matched": true,
+            "outLabel": "unfavourable",
+            "outKind": "added"
+          },
+          {
+            "id": "pair-nda-01:c5",
+            "kind": "changed",
+            "cosmetic": false,
+            "decidable": false,
+            "label": "neutral",
+            "matched": true,
+            "outLabel": "changed - review",
+            "outKind": "changed"
+          },
+          {
+            "id": "pair-nda-01:c6",
+            "kind": "cosmetic",
+            "cosmetic": true,
+            "decidable": false,
+            "label": "neutral",
+            "matched": true,
+            "outLabel": "neutral",
+            "outKind": "cosmetic"
+          },
+          {
+            "id": "pair-nda-01:c7",
+            "kind": "cosmetic",
+            "cosmetic": true,
+            "decidable": false,
+            "label": "neutral",
+            "matched": true,
+            "outLabel": "neutral",
+            "outKind": "cosmetic"
+          },
+          {
+            "id": "pair-nda-01:c8",
+            "kind": "moved",
+            "cosmetic": false,
+            "decidable": false,
+            "label": "neutral",
+            "matched": true,
+            "outLabel": "neutral",
+            "outKind": "moved"
+          }
+        ],
+        "out": [
+          {
+            "id": "chg-1",
+            "kind": "changed",
+            "label": "changed - review",
+            "tp": true,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": false
+          },
+          {
+            "id": "chg-2",
+            "kind": "removed",
+            "label": "changed - review",
+            "tp": true,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": false
+          },
+          {
+            "id": "chg-3",
+            "kind": "changed",
+            "label": "changed - review",
+            "tp": true,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": false
+          },
+          {
+            "id": "chg-4",
+            "kind": "cosmetic",
+            "label": "neutral",
+            "tp": false,
+            "onlyCosmeticGold": true,
+            "cosmeticOut": true
+          },
+          {
+            "id": "chg-5",
+            "kind": "added",
+            "label": "changed - review",
+            "tp": true,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": false
+          },
+          {
+            "id": "chg-6",
+            "kind": "cosmetic",
+            "label": "neutral",
+            "tp": false,
+            "onlyCosmeticGold": true,
+            "cosmeticOut": true
+          },
+          {
+            "id": "chg-7",
+            "kind": "added",
+            "label": "unfavourable",
+            "tp": true,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": false
+          },
+          {
+            "id": "chg-8",
+            "kind": "moved",
+            "label": "neutral",
+            "tp": true,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": false
+          }
+        ],
+        "cosmetic": {
+          "gold": 2
+        }
+      },
+      {
+        "id": "pair-rental-01",
+        "split": "dev",
+        "status": "ok",
+        "mode": "rules-only",
+        "goldType": "rental",
+        "type": "rental",
+        "reason": null,
+        "gold": [
+          {
+            "id": "pair-rental-01:c1",
+            "kind": "changed",
+            "cosmetic": false,
+            "decidable": true,
+            "label": "unfavourable",
+            "matched": true,
+            "outLabel": "unfavourable",
+            "outKind": "changed"
+          },
+          {
+            "id": "pair-rental-01:c2",
+            "kind": "changed",
+            "cosmetic": false,
+            "decidable": true,
+            "label": "unfavourable",
+            "matched": true,
+            "outLabel": "unfavourable",
+            "outKind": "changed"
+          },
+          {
+            "id": "pair-rental-01:c3",
+            "kind": "changed",
+            "cosmetic": false,
+            "decidable": true,
+            "label": "favourable",
+            "matched": true,
+            "outLabel": "favourable",
+            "outKind": "changed"
+          },
+          {
+            "id": "pair-rental-01:c4",
+            "kind": "removed",
+            "cosmetic": false,
+            "decidable": false,
+            "label": "unfavourable",
+            "matched": true,
+            "outLabel": "changed - review",
+            "outKind": "removed"
+          },
+          {
+            "id": "pair-rental-01:c5",
+            "kind": "added",
+            "cosmetic": false,
+            "decidable": true,
+            "label": "unfavourable",
+            "matched": true,
+            "outLabel": "unfavourable",
+            "outKind": "added"
+          },
+          {
+            "id": "pair-rental-01:c6",
+            "kind": "cosmetic",
+            "cosmetic": true,
+            "decidable": false,
+            "label": "neutral",
+            "matched": true,
+            "outLabel": "neutral",
+            "outKind": "cosmetic"
+          },
+          {
+            "id": "pair-rental-01:c7",
+            "kind": "cosmetic",
+            "cosmetic": true,
+            "decidable": false,
+            "label": "neutral",
+            "matched": true,
+            "outLabel": "neutral",
+            "outKind": "cosmetic"
+          },
+          {
+            "id": "pair-rental-01:c8",
+            "kind": "moved",
+            "cosmetic": false,
+            "decidable": false,
+            "label": "neutral",
+            "matched": true,
+            "outLabel": "neutral",
+            "outKind": "moved"
+          }
+        ],
+        "out": [
+          {
+            "id": "chg-1",
+            "kind": "changed",
+            "label": "unfavourable",
+            "tp": true,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": false
+          },
+          {
+            "id": "chg-2",
+            "kind": "changed",
+            "label": "favourable",
+            "tp": true,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": false
+          },
+          {
+            "id": "chg-3",
+            "kind": "moved",
+            "label": "neutral",
+            "tp": true,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": false
+          },
+          {
+            "id": "chg-4",
+            "kind": "changed",
+            "label": "unfavourable",
+            "tp": true,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": false
+          },
+          {
+            "id": "chg-5",
+            "kind": "added",
+            "label": "unfavourable",
+            "tp": true,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": false
+          },
+          {
+            "id": "chg-6",
+            "kind": "removed",
+            "label": "changed - review",
+            "tp": true,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": false
+          },
+          {
+            "id": "chg-7",
+            "kind": "cosmetic",
+            "label": "neutral",
+            "tp": false,
+            "onlyCosmeticGold": true,
+            "cosmeticOut": true
+          },
+          {
+            "id": "chg-8",
+            "kind": "cosmetic",
+            "label": "neutral",
+            "tp": false,
+            "onlyCosmeticGold": true,
+            "cosmeticOut": true
+          },
+          {
+            "id": "chg-9",
+            "kind": "cosmetic",
+            "label": "neutral",
+            "tp": false,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": true
+          }
+        ],
+        "cosmetic": {
+          "gold": 2
+        }
+      },
+      {
+        "id": "pair-rental-02",
+        "split": "heldout",
+        "status": "ok",
+        "mode": "rules-only",
+        "goldType": "rental",
+        "type": "rental",
+        "reason": null,
+        "gold": [
+          {
+            "id": "pair-rental-02:c1",
+            "kind": "changed",
+            "cosmetic": false,
+            "decidable": true,
+            "label": "unfavourable",
+            "matched": true,
+            "outLabel": "unfavourable",
+            "outKind": "changed"
+          },
+          {
+            "id": "pair-rental-02:c2",
+            "kind": "changed",
+            "cosmetic": false,
+            "decidable": true,
+            "label": "unfavourable",
+            "matched": true,
+            "outLabel": "unfavourable",
+            "outKind": "changed"
+          },
+          {
+            "id": "pair-rental-02:c3",
+            "kind": "changed",
+            "cosmetic": false,
+            "decidable": true,
+            "label": "unfavourable",
+            "matched": true,
+            "outLabel": "unfavourable",
+            "outKind": "changed"
+          },
+          {
+            "id": "pair-rental-02:c4",
+            "kind": "changed",
+            "cosmetic": false,
+            "decidable": true,
+            "label": "favourable",
+            "matched": true,
+            "outLabel": "favourable",
+            "outKind": "changed"
+          },
+          {
+            "id": "pair-rental-02:c5",
+            "kind": "removed",
+            "cosmetic": false,
+            "decidable": false,
+            "label": "unfavourable",
+            "matched": true,
+            "outLabel": "changed - review",
+            "outKind": "removed"
+          },
+          {
+            "id": "pair-rental-02:c6",
+            "kind": "added",
+            "cosmetic": false,
+            "decidable": false,
+            "label": "favourable",
+            "matched": true,
+            "outLabel": "changed - review",
+            "outKind": "added"
+          },
+          {
+            "id": "pair-rental-02:c7",
+            "kind": "cosmetic",
+            "cosmetic": true,
+            "decidable": false,
+            "label": "neutral",
+            "matched": true,
+            "outLabel": "neutral",
+            "outKind": "cosmetic"
+          },
+          {
+            "id": "pair-rental-02:c8",
+            "kind": "cosmetic",
+            "cosmetic": true,
+            "decidable": false,
+            "label": "neutral",
+            "matched": true,
+            "outLabel": "neutral",
+            "outKind": "cosmetic"
+          },
+          {
+            "id": "pair-rental-02:c9",
+            "kind": "changed",
+            "cosmetic": false,
+            "decidable": false,
+            "label": "unfavourable",
+            "matched": true,
+            "outLabel": "changed - review",
+            "outKind": "removed"
+          }
+        ],
+        "out": [
+          {
+            "id": "chg-1",
+            "kind": "changed",
+            "label": "unfavourable",
+            "tp": true,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": false
+          },
+          {
+            "id": "chg-2",
+            "kind": "changed",
+            "label": "unfavourable",
+            "tp": true,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": false
+          },
+          {
+            "id": "chg-3",
+            "kind": "changed",
+            "label": "unfavourable",
+            "tp": true,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": false
+          },
+          {
+            "id": "chg-4",
+            "kind": "changed",
+            "label": "favourable",
+            "tp": true,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": false
+          },
+          {
+            "id": "chg-5",
+            "kind": "removed",
+            "label": "changed - review",
+            "tp": true,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": false
+          },
+          {
+            "id": "chg-6",
+            "kind": "added",
+            "label": "changed - review",
+            "tp": true,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": false
+          },
+          {
+            "id": "chg-7",
+            "kind": "removed",
+            "label": "changed - review",
+            "tp": true,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": false
+          },
+          {
+            "id": "chg-8",
+            "kind": "added",
+            "label": "changed - review",
+            "tp": true,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": false
+          },
+          {
+            "id": "chg-9",
+            "kind": "cosmetic",
+            "label": "neutral",
+            "tp": false,
+            "onlyCosmeticGold": true,
+            "cosmeticOut": true
+          },
+          {
+            "id": "chg-10",
+            "kind": "cosmetic",
+            "label": "neutral",
+            "tp": false,
+            "onlyCosmeticGold": true,
+            "cosmeticOut": true
+          }
+        ],
+        "cosmetic": {
+          "gold": 2
+        }
+      },
+      {
+        "id": "pair-tos-01",
+        "split": "heldout",
+        "status": "ok",
+        "mode": "rules-only",
+        "goldType": "tos",
+        "type": "tos",
+        "reason": null,
+        "gold": [
+          {
+            "id": "pair-tos-01:c1",
+            "kind": "added",
+            "cosmetic": false,
+            "decidable": false,
+            "label": "unfavourable",
+            "matched": true,
+            "outLabel": "changed - review",
+            "outKind": "added"
+          },
+          {
+            "id": "pair-tos-01:c2",
+            "kind": "changed",
+            "cosmetic": false,
+            "decidable": true,
+            "label": "unfavourable",
+            "matched": true,
+            "outLabel": "unfavourable",
+            "outKind": "changed"
+          },
+          {
+            "id": "pair-tos-01:c3",
+            "kind": "changed",
+            "cosmetic": false,
+            "decidable": true,
+            "label": "unfavourable",
+            "matched": true,
+            "outLabel": "unfavourable",
+            "outKind": "changed"
+          },
+          {
+            "id": "pair-tos-01:c4",
+            "kind": "removed",
+            "cosmetic": false,
+            "decidable": false,
+            "label": "unfavourable",
+            "matched": true,
+            "outLabel": "changed - review",
+            "outKind": "removed"
+          },
+          {
+            "id": "pair-tos-01:c5",
+            "kind": "added",
+            "cosmetic": false,
+            "decidable": true,
+            "label": "unfavourable",
+            "matched": true,
+            "outLabel": "changed - review",
+            "outKind": "added"
+          },
+          {
+            "id": "pair-tos-01:c6",
+            "kind": "cosmetic",
+            "cosmetic": true,
+            "decidable": false,
+            "label": "neutral",
+            "matched": true,
+            "outLabel": "neutral",
+            "outKind": "cosmetic"
+          },
+          {
+            "id": "pair-tos-01:c7",
+            "kind": "cosmetic",
+            "cosmetic": true,
+            "decidable": false,
+            "label": "neutral",
+            "matched": true,
+            "outLabel": "neutral",
+            "outKind": "cosmetic"
+          },
+          {
+            "id": "pair-tos-01:c8",
+            "kind": "moved",
+            "cosmetic": false,
+            "decidable": false,
+            "label": "neutral",
+            "matched": true,
+            "outLabel": "neutral",
+            "outKind": "moved"
+          }
+        ],
+        "out": [
+          {
+            "id": "chg-1",
+            "kind": "changed",
+            "label": "unfavourable",
+            "tp": true,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": false
+          },
+          {
+            "id": "chg-2",
+            "kind": "changed",
+            "label": "unfavourable",
+            "tp": true,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": false
+          },
+          {
+            "id": "chg-3",
+            "kind": "removed",
+            "label": "changed - review",
+            "tp": true,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": false
+          },
+          {
+            "id": "chg-4",
+            "kind": "cosmetic",
+            "label": "neutral",
+            "tp": false,
+            "onlyCosmeticGold": true,
+            "cosmeticOut": true
+          },
+          {
+            "id": "chg-5",
+            "kind": "added",
+            "label": "changed - review",
+            "tp": true,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": false
+          },
+          {
+            "id": "chg-6",
+            "kind": "cosmetic",
+            "label": "neutral",
+            "tp": false,
+            "onlyCosmeticGold": true,
+            "cosmeticOut": true
+          },
+          {
+            "id": "chg-7",
+            "kind": "added",
+            "label": "changed - review",
+            "tp": true,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": false
+          },
+          {
+            "id": "chg-8",
+            "kind": "moved",
+            "label": "neutral",
+            "tp": true,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": false
+          }
+        ],
+        "cosmetic": {
+          "gold": 2
+        }
+      },
+      {
+        "id": "pair-vendor-01",
+        "split": "dev",
+        "status": "ok",
+        "mode": "rules-only",
+        "goldType": "vendor",
+        "type": "vendor",
+        "reason": null,
+        "gold": [
+          {
+            "id": "pair-vendor-01:c1",
+            "kind": "changed",
+            "cosmetic": false,
+            "decidable": true,
+            "label": "favourable",
+            "matched": true,
+            "outLabel": "favourable",
+            "outKind": "changed"
+          },
+          {
+            "id": "pair-vendor-01:c2",
+            "kind": "changed",
+            "cosmetic": false,
+            "decidable": true,
+            "label": "unfavourable",
+            "matched": true,
+            "outLabel": "unfavourable",
+            "outKind": "changed"
+          },
+          {
+            "id": "pair-vendor-01:c3",
+            "kind": "changed",
+            "cosmetic": false,
+            "decidable": true,
+            "label": "unfavourable",
+            "matched": true,
+            "outLabel": "unfavourable",
+            "outKind": "changed"
+          },
+          {
+            "id": "pair-vendor-01:c4",
+            "kind": "added",
+            "cosmetic": false,
+            "decidable": true,
+            "label": "unfavourable",
+            "matched": true,
+            "outLabel": "unfavourable",
+            "outKind": "added"
+          },
+          {
+            "id": "pair-vendor-01:c5",
+            "kind": "removed",
+            "cosmetic": false,
+            "decidable": false,
+            "label": "unfavourable",
+            "matched": true,
+            "outLabel": "changed - review",
+            "outKind": "removed"
+          },
+          {
+            "id": "pair-vendor-01:c6",
+            "kind": "changed",
+            "cosmetic": false,
+            "decidable": true,
+            "label": "favourable",
+            "matched": true,
+            "outLabel": "favourable",
+            "outKind": "changed"
+          },
+          {
+            "id": "pair-vendor-01:c7",
+            "kind": "cosmetic",
+            "cosmetic": true,
+            "decidable": false,
+            "label": "neutral",
+            "matched": true,
+            "outLabel": "neutral",
+            "outKind": "cosmetic"
+          },
+          {
+            "id": "pair-vendor-01:c8",
+            "kind": "cosmetic",
+            "cosmetic": true,
+            "decidable": false,
+            "label": "neutral",
+            "matched": true,
+            "outLabel": "neutral",
+            "outKind": "cosmetic"
+          },
+          {
+            "id": "pair-vendor-01:c9",
+            "kind": "moved",
+            "cosmetic": false,
+            "decidable": false,
+            "label": "neutral",
+            "matched": true,
+            "outLabel": "neutral",
+            "outKind": "moved"
+          }
+        ],
+        "out": [
+          {
+            "id": "chg-1",
+            "kind": "changed",
+            "label": "favourable",
+            "tp": true,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": false
+          },
+          {
+            "id": "chg-2",
+            "kind": "changed",
+            "label": "unfavourable",
+            "tp": true,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": false
+          },
+          {
+            "id": "chg-3",
+            "kind": "changed",
+            "label": "unfavourable",
+            "tp": true,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": false
+          },
+          {
+            "id": "chg-4",
+            "kind": "removed",
+            "label": "changed - review",
+            "tp": true,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": false
+          },
+          {
+            "id": "chg-5",
+            "kind": "changed",
+            "label": "favourable",
+            "tp": true,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": false
+          },
+          {
+            "id": "chg-6",
+            "kind": "cosmetic",
+            "label": "neutral",
+            "tp": false,
+            "onlyCosmeticGold": true,
+            "cosmeticOut": true
+          },
+          {
+            "id": "chg-7",
+            "kind": "cosmetic",
+            "label": "neutral",
+            "tp": false,
+            "onlyCosmeticGold": true,
+            "cosmeticOut": true
+          },
+          {
+            "id": "chg-8",
+            "kind": "added",
+            "label": "unfavourable",
+            "tp": true,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": false
+          },
+          {
+            "id": "chg-9",
+            "kind": "moved",
+            "label": "neutral",
+            "tp": true,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": false
+          },
+          {
+            "id": "chg-10",
+            "kind": "cosmetic",
+            "label": "neutral",
+            "tp": false,
+            "onlyCosmeticGold": false,
+            "cosmeticOut": true
+          }
+        ],
+        "cosmetic": {
+          "gold": 2
+        }
+      }
+    ]
+  },
+  "agg": {
+    "all": {
+      "G20": {
+        "k": 7,
+        "n": 7,
+        "fails": []
+      },
+      "G20b": {
+        "k": 4,
+        "n": 4,
+        "fails": []
+      },
+      "G23": {
+        "recall": [
+          29,
+          29
+        ],
+        "precision": [
+          29,
+          29
+        ],
+        "noMarker": [
+          {
+            "id": "vague-07",
+            "flags": 0
+          },
+          {
+            "id": "vague-08",
+            "flags": 0
+          }
+        ],
+        "perDoc": [
+          {
+            "id": "vague-01",
+            "goldN": 4,
+            "recallK": 4,
+            "flagN": 4,
+            "precK": 4,
+            "type": "rental",
+            "goldType": "rental"
+          },
+          {
+            "id": "vague-02",
+            "goldN": 5,
+            "recallK": 5,
+            "flagN": 5,
+            "precK": 5,
+            "type": "employment",
+            "goldType": "employment"
+          },
+          {
+            "id": "vague-03",
+            "goldN": 6,
+            "recallK": 6,
+            "flagN": 6,
+            "precK": 6,
+            "type": "loan",
+            "goldType": "loan"
+          },
+          {
+            "id": "vague-04",
+            "goldN": 5,
+            "recallK": 5,
+            "flagN": 5,
+            "precK": 5,
+            "type": "tos",
+            "goldType": "tos"
+          },
+          {
+            "id": "vague-05",
+            "goldN": 5,
+            "recallK": 5,
+            "flagN": 5,
+            "precK": 5,
+            "type": "vendor",
+            "goldType": "vendor"
+          },
+          {
+            "id": "vague-06",
+            "goldN": 4,
+            "recallK": 4,
+            "flagN": 4,
+            "precK": 4,
+            "type": "insurance",
+            "goldType": "insurance"
+          },
+          {
+            "id": "vague-07",
+            "goldN": 0,
+            "recallK": 0,
+            "flagN": 0,
+            "precK": 0,
+            "type": "nda",
+            "goldType": "nda"
+          },
+          {
+            "id": "vague-08",
+            "goldN": 0,
+            "recallK": 0,
+            "flagN": 0,
+            "precK": 0,
+            "type": "rental",
+            "goldType": "rental"
+          }
+        ]
+      },
+      "G23b": {
+        "k": 10,
+        "n": 10,
+        "misses": []
+      },
+      "G24": {
+        "k": 23,
+        "n": 23,
+        "misses": [],
+        "decoyK": 2,
+        "decoyN": 2,
+        "decoyMisses": []
+      },
+      "G25": {
+        "idK": 5,
+        "idN": 6,
+        "cellK": 30,
+        "cellN": 36,
+        "cellMisses": [
+          "balance-04 user.obligations: gold 5, got null",
+          "balance-04 user.penalties: gold 2, got null",
+          "balance-04 user.discretions: gold 0, got null",
+          "balance-04 provider.obligations: gold 0, got null",
+          "balance-04 provider.penalties: gold 0, got null",
+          "balance-04 provider.discretions: gold 4, got null"
+        ],
+        "idMisses": [
+          "balance-04"
+        ]
+      },
+      "G25b": {
+        "k": 5,
+        "n": 6,
+        "inversions": [],
+        "misses": [
+          "balance-04: gold against_user, got cannot_compute"
+        ]
+      },
+      "G21": {
+        "k": 46,
+        "n": 46,
+        "misses": [],
+        "refused": []
+      },
+      "G21b": {
+        "k": 47,
+        "n": 47,
+        "fps": [],
+        "excluded": 18
+      },
+      "G21c": {
+        "decK": 25,
+        "decN": 30,
+        "undK": 11,
+        "undN": 16,
+        "decMisses": [
+          "pair-employment-01 pair-employment-01:c2: gold favourable, got changed - review",
+          "pair-loan-01 pair-loan-01:c5: gold unfavourable, got changed - review",
+          "pair-nda-01 pair-nda-01:c1: gold unfavourable, got changed - review",
+          "pair-nda-01 pair-nda-01:c2: gold unfavourable, got changed - review",
+          "pair-tos-01 pair-tos-01:c5: gold unfavourable, got changed - review"
+        ],
+        "undMisses": [
+          "pair-loan-01 pair-loan-01:c9 (moved): got neutral",
+          "pair-nda-01 pair-nda-01:c8 (moved): got neutral",
+          "pair-rental-01 pair-rental-01:c8 (moved): got neutral",
+          "pair-tos-01 pair-tos-01:c8 (moved): got neutral",
+          "pair-vendor-01 pair-vendor-01:c9 (moved): got neutral"
+        ],
+        "literalK": 11,
+        "literalN": 30
+      }
+    },
+    "dev": {
+      "G20": {
+        "k": 4,
+        "n": 4,
+        "fails": []
+      },
+      "G20b": {
+        "k": 2,
+        "n": 2,
+        "fails": []
+      },
+      "G23": {
+        "recall": [
+          20,
+          20
+        ],
+        "precision": [
+          20,
+          20
+        ],
+        "noMarker": [
+          {
+            "id": "vague-07",
+            "flags": 0
+          }
+        ],
+        "perDoc": [
+          {
+            "id": "vague-01",
+            "goldN": 4,
+            "recallK": 4,
+            "flagN": 4,
+            "precK": 4,
+            "type": "rental",
+            "goldType": "rental"
+          },
+          {
+            "id": "vague-02",
+            "goldN": 5,
+            "recallK": 5,
+            "flagN": 5,
+            "precK": 5,
+            "type": "employment",
+            "goldType": "employment"
+          },
+          {
+            "id": "vague-03",
+            "goldN": 6,
+            "recallK": 6,
+            "flagN": 6,
+            "precK": 6,
+            "type": "loan",
+            "goldType": "loan"
+          },
+          {
+            "id": "vague-04",
+            "goldN": 5,
+            "recallK": 5,
+            "flagN": 5,
+            "precK": 5,
+            "type": "tos",
+            "goldType": "tos"
+          },
+          {
+            "id": "vague-07",
+            "goldN": 0,
+            "recallK": 0,
+            "flagN": 0,
+            "precK": 0,
+            "type": "nda",
+            "goldType": "nda"
+          }
+        ]
+      },
+      "G23b": {
+        "k": 7,
+        "n": 7,
+        "misses": []
+      },
+      "G24": {
+        "k": 12,
+        "n": 12,
+        "misses": [],
+        "decoyK": 0,
+        "decoyN": 0,
+        "decoyMisses": []
+      },
+      "G25": {
+        "idK": 3,
+        "idN": 3,
+        "cellK": 18,
+        "cellN": 18,
+        "cellMisses": [],
+        "idMisses": []
+      },
+      "G25b": {
+        "k": 3,
+        "n": 3,
+        "inversions": [],
+        "misses": []
+      },
+      "G21": {
+        "k": 26,
+        "n": 26,
+        "misses": [],
+        "refused": []
+      },
+      "G21b": {
+        "k": 26,
+        "n": 26,
+        "fps": [],
+        "excluded": 11
+      },
+      "G21c": {
+        "decK": 14,
+        "decN": 17,
+        "undK": 6,
+        "undN": 9,
+        "decMisses": [
+          "pair-employment-01 pair-employment-01:c2: gold favourable, got changed - review",
+          "pair-nda-01 pair-nda-01:c1: gold unfavourable, got changed - review",
+          "pair-nda-01 pair-nda-01:c2: gold unfavourable, got changed - review"
+        ],
+        "undMisses": [
+          "pair-nda-01 pair-nda-01:c8 (moved): got neutral",
+          "pair-rental-01 pair-rental-01:c8 (moved): got neutral",
+          "pair-vendor-01 pair-vendor-01:c9 (moved): got neutral"
+        ],
+        "literalK": 6,
+        "literalN": 17
+      }
+    },
+    "heldout": {
+      "G20": {
+        "k": 3,
+        "n": 3,
+        "fails": []
+      },
+      "G20b": {
+        "k": 2,
+        "n": 2,
+        "fails": []
+      },
+      "G23": {
+        "recall": [
+          9,
+          9
+        ],
+        "precision": [
+          9,
+          9
+        ],
+        "noMarker": [
+          {
+            "id": "vague-08",
+            "flags": 0
+          }
+        ],
+        "perDoc": [
+          {
+            "id": "vague-05",
+            "goldN": 5,
+            "recallK": 5,
+            "flagN": 5,
+            "precK": 5,
+            "type": "vendor",
+            "goldType": "vendor"
+          },
+          {
+            "id": "vague-06",
+            "goldN": 4,
+            "recallK": 4,
+            "flagN": 4,
+            "precK": 4,
+            "type": "insurance",
+            "goldType": "insurance"
+          },
+          {
+            "id": "vague-08",
+            "goldN": 0,
+            "recallK": 0,
+            "flagN": 0,
+            "precK": 0,
+            "type": "rental",
+            "goldType": "rental"
+          }
+        ]
+      },
+      "G23b": {
+        "k": 3,
+        "n": 3,
+        "misses": []
+      },
+      "G24": {
+        "k": 11,
+        "n": 11,
+        "misses": [],
+        "decoyK": 2,
+        "decoyN": 2,
+        "decoyMisses": []
+      },
+      "G25": {
+        "idK": 2,
+        "idN": 3,
+        "cellK": 12,
+        "cellN": 18,
+        "cellMisses": [
+          "balance-04 user.obligations: gold 5, got null",
+          "balance-04 user.penalties: gold 2, got null",
+          "balance-04 user.discretions: gold 0, got null",
+          "balance-04 provider.obligations: gold 0, got null",
+          "balance-04 provider.penalties: gold 0, got null",
+          "balance-04 provider.discretions: gold 4, got null"
+        ],
+        "idMisses": [
+          "balance-04"
+        ]
+      },
+      "G25b": {
+        "k": 2,
+        "n": 3,
+        "inversions": [],
+        "misses": [
+          "balance-04: gold against_user, got cannot_compute"
+        ]
+      },
+      "G21": {
+        "k": 20,
+        "n": 20,
+        "misses": [],
+        "refused": []
+      },
+      "G21b": {
+        "k": 21,
+        "n": 21,
+        "fps": [],
+        "excluded": 7
+      },
+      "G21c": {
+        "decK": 11,
+        "decN": 13,
+        "undK": 5,
+        "undN": 7,
+        "decMisses": [
+          "pair-loan-01 pair-loan-01:c5: gold unfavourable, got changed - review",
+          "pair-tos-01 pair-tos-01:c5: gold unfavourable, got changed - review"
+        ],
+        "undMisses": [
+          "pair-loan-01 pair-loan-01:c9 (moved): got neutral",
+          "pair-tos-01 pair-tos-01:c8 (moved): got neutral"
+        ],
+        "literalK": 5,
+        "literalN": 13
+      }
+    }
+  },
+  "extras": {
+    "law": {
+      "entries": 5,
+      "uncited": 0,
+      "problems": [],
+      "unit": {
+        "pass": 11,
+        "fail": 0,
+        "tests": 11
+      }
+    },
+    "unit": {
+      "pass": 94,
+      "fail": 0,
+      "tests": 94,
+      "files": 8,
+      "error": false
+    },
+    "q": {
+      "city": "Chennai",
+      "q": {
+        "docs": 38,
+        "bad": [],
+        "exportBad": []
+      },
+      "leak": {
+        "docs": 38,
+        "exports": 166,
+        "plantedLeaks": [],
+        "plantedNotRedacted": [],
+        "cityLeaks": [],
+        "detectorHits": 0,
+        "detectorDocs": [],
+        "modules": [
+          "balance",
+          "compare",
+          "deadline",
+          "jurisdiction",
+          "law",
+          "locations",
+          "questions",
+          "terms",
+          "trueCost",
+          "vague"
+        ]
+      }
+    }
+  },
+  "doctypeMiss": [
+    "deadline-05: detected unsure, gold nda",
+    "deadline-07: detected unsure, gold vendor",
+    "deadline-09: detected unsure, gold tos",
+    "deadline-11: detected unsure, gold nda",
+    "balance-04: detected unsure, gold tos"
+  ],
+  "verdicts": {
+    "G20": {
+      "verdict": "PASS",
+      "value": "held-out 1.000 [0.439, 1.000] (3/3); dev 1.000 [0.510, 1.000] (4/4)",
+      "threshold": "100 percent (held-out and dev)"
+    },
+    "G20b": {
+      "verdict": "PASS",
+      "value": "held-out 1.000 [0.342, 1.000] (2/2); dev 1.000 [0.342, 1.000] (2/2)",
+      "threshold": "100 percent (held-out and dev)"
+    },
+    "G21": {
+      "verdict": "PASS",
+      "value": "1.000 [0.839, 1.000] (20/20)",
+      "threshold": "at least 0.90"
+    },
+    "G21b": {
+      "verdict": "PASS",
+      "value": "1.000 [0.845, 1.000] (21/21)",
+      "threshold": "at least 0.85"
+    },
+    "G21c": {
+      "verdict": "FAIL",
+      "value": "decidable labels 0.846 [0.578, 0.957] (11/13); undecidable (non-cosmetic) read \"changed - review\" 5/7; literal count incl. cosmetic 5/13",
+      "threshold": "at least 0.90, and 100 percent of undecidable changes labelled \"changed - review\""
+    },
+    "G22": {
+      "verdict": "PASS",
+      "value": "5 entries, 0 uncited; law.test.cjs 11 pass, 0 fail",
+      "threshold": "exactly 0 uncited entries"
+    },
+    "G23": {
+      "verdict": "PASS",
+      "value": "recall 1.000 [0.701, 1.000] (9/9); precision 1.000 [0.701, 1.000] (9/9); no-marker flags vague-07=0, vague-08=0",
+      "threshold": "recall at least 0.85, precision at least 0.85, exactly 0 flags on both no-marker documents"
+    },
+    "G23b": {
+      "verdict": "PASS",
+      "value": "1.000 [0.439, 1.000] (3/3)",
+      "threshold": "at least 0.80"
+    },
+    "G24": {
+      "verdict": "PASS",
+      "value": "1.000 [0.741, 1.000] (11/11); decoys 2/2",
+      "threshold": "at least 0.90, and both decoys correct"
+    },
+    "G25": {
+      "verdict": "FAIL",
+      "value": "identified 0.667 [0.208, 0.939] (2/3); cells 0.667 [0.437, 0.837] (12/18)",
+      "threshold": "identified at least 0.90, cells at least 0.80"
+    },
+    "G25b": {
+      "verdict": "FAIL",
+      "value": "0.667 [0.208, 0.939] (2/3); inversions 0",
+      "threshold": "at least 0.80 and exactly 0 inversions"
+    },
+    "G26": {
+      "verdict": "NOT MEASURED",
+      "value": "the frozen corpus has no gold test city and no gold distant/not-distant decision for any document",
+      "threshold": "100 percent"
+    },
+    "G27": {
+      "verdict": "PASS",
+      "value": "38 documents; id problems 0; export gaps 0",
+      "threshold": "100 percent, every run"
+    },
+    "G28": {
+      "verdict": "NOT MEASURED",
+      "value": "the frozen corpus has no gold `law` lists, so fired entry ids cannot be scored; law triggers are covered by unit tests only",
+      "threshold": "precision at least 0.90 and recall at least 0.80"
+    },
+    "G29": {
+      "verdict": "PASS",
+      "value": "38 documents, 166 export texts (markdown, html, summary, copied questions, .ics); planted-identifier leaks 0; entered-city appearances 0",
+      "threshold": "exactly 0 leaks and city never exported, every run"
+    },
+    "G30": {
+      "verdict": "PASS",
+      "value": "94 pass, 0 fail over 8 files",
+      "threshold": "all pass"
+    }
+  }
+}

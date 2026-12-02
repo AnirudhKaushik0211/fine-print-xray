@@ -37,25 +37,43 @@
     return normalise(out);
   }
   function key(t) { return deps.text.fnv1a(t) + ':' + t.length; }
-  // Wraps an Embedder with a cache so identical texts are embedded once per document.
+  // Wraps an Embedder with a cache so identical texts are embedded once per document. Texts already requested by a call that has not
+  // finished share that call's result, so concurrent callers (stage 2 of A, version B, compare) do not queue the same batches twice.
   function cachedEmbedder(inner) {
     var cache = new Map();
+    var inflight = new Map();
+    var gen = 0;
     return {
       get status() { return inner.status; },
       get reason() { return inner.reason; },
       cacheSize: function () { return cache.size; },
-      clear: function () { cache.clear(); },
+      clear: function () { cache.clear(); inflight.clear(); gen++; },
       embed: function (texts) {
         var missing = [];
-        var seen = {};
+        var need = new Map();   // key -> Promise of the vector, for texts not in the cache
         texts.forEach(function (t) {
           var k = key(t);
-          if (!cache.has(k) && !seen[k]) { seen[k] = true; missing.push(t); }
+          if (need.has(k)) return;
+          if (cache.has(k)) need.set(k, cache.get(k));
+          else if (inflight.has(k)) need.set(k, inflight.get(k)); else { missing.push(t); need.set(k, null); }
         });
-        var p = missing.length ? inner.embed(missing) : Promise.resolve([]);
-        return p.then(function (vecs) {
-          missing.forEach(function (t, i) { cache.set(key(t), vecs[i]); });
-          return texts.map(function (t) { return cache.get(key(t)); });
+        if (missing.length) {
+          var myGen = gen;
+          var batch = inner.embed(missing);
+          missing.forEach(function (t, i) {
+            var k = key(t);
+            var one = batch.then(function (vecs) { if (gen === myGen) cache.set(k, vecs[i]); return vecs[i]; });
+            var done = function () { if (gen === myGen && inflight.get(k) === one) inflight.delete(k); };
+            one.then(done, done);
+            inflight.set(k, one);
+            need.set(k, one);
+          });
+        }
+        var keys = Array.from(need.keys());
+        return Promise.all(keys.map(function (k) { return need.get(k); })).then(function (vs) {
+          var got = new Map();
+          keys.forEach(function (k, i) { got.set(k, vs[i]); });
+          return texts.map(function (t) { return got.get(key(t)); });
         });
       }
     };

@@ -194,6 +194,10 @@ The embedding model (vendored all-MiniLM-L6-v2, run in the browser, no key and n
 
 On dev data the same parameters gave large lifts (+0.254 for run 2), which shows the tuning fitted the dev documents. The honest conclusion is that rules suffice: the app works without the model, the rules-only mode is the fallback the gates were designed around, and turning the model on does not make results more complete on unseen documents. Full tables: docs/eval/GATES.md, sections 6 and 7.
 
+## Real-contract benchmark
+
+One pre-registered run on public real contracts (CUAD, ContractNLI) and terms of service (CLAUDETTE): 8 of 9 pass marks met, the model-lift mark (EXT-4) failed with lift +0.056. Recall 0.74 to 0.79, CUAD precision 0.78. Datasets are not in the repo. Details, licences and misses: [docs/eval/REAL-CONTRACT-BENCHMARK.md](docs/eval/REAL-CONTRACT-BENCHMARK.md).
+
 ## Privacy
 
 - Your document is never sent anywhere. The page has no upload endpoint and no server component.

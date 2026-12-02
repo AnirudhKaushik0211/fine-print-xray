@@ -1,0 +1,2177 @@
+{
+ "meta": {
+  "startedAt": "2026-12-02T09:37:13.670Z",
+  "node": "v24.19.0",
+  "toolCommit": "0b74a2d",
+  "head": "2f08e12a4d4ddbe404e0a7a8c7d0ad156e51cb85",
+  "protocolCommit": "2f08e12",
+  "model": {
+   "id": "Xenova/all-MiniLM-L6-v2",
+   "sha256": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1"
+  },
+  "sampleSha256": "afeae01d661f01aa66aba425ebc5c5ca96920dacf97a8afbee0fb08172b9c95f",
+  "seed": 20261202,
+  "params": {
+   "T": 0.625,
+   "M": 0.03,
+   "W_RULES": 0.4,
+   "EMB_FLOOR": 0.15,
+   "EMB_SPAN": 0.5,
+   "ACCEPT_BLENDED": 0.4,
+   "ACCEPT_RULES_ONLY": 0.125,
+   "MARGIN_RATIO": 1.1,
+   "tuned": true,
+   "tunedOn": "dev",
+   "tunedAt": "2026-12-02",
+   "runtime": "browser",
+   "modelSha256": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1",
+   "devResult": {
+    "note": "tuned on this data, not evidence",
+    "typeAccuracyBlended": "18/18",
+    "typeAccuracyRulesOnly": "18/18",
+    "f05ModelFindings": 0.9226190476190477,
+    "modelPrecision": 0.96875,
+    "modelRecallOnRulesMissed": 0.775,
+    "modelFindings": 32
+   },
+   "Z": 2,
+   "U": 0.65
+  },
+  "weakMappings": {
+   "cuad": [
+    "arbitration_jurisdiction",
+    "termination_kill_fee"
+   ],
+   "contractnli": [
+    "confidentiality_term",
+    "data_sharing"
+   ],
+   "claudette": []
+  },
+  "maps": {
+   "cuad": {
+    "vendor": {
+     "term_and_start": [
+      "Effective Date",
+      "Expiration Date"
+     ],
+     "auto_renewal": [
+      "Renewal Term",
+      "Notice Period To Terminate Renewal"
+     ],
+     "liability_cap": [
+      "Cap On Liability"
+     ],
+     "arbitration_jurisdiction": [
+      "Governing Law"
+     ],
+     "termination_kill_fee": [
+      "Termination For Convenience"
+     ],
+     "ip_deliverables": [
+      "Ip Ownership Assignment"
+     ]
+    },
+    "employment": {
+     "non_compete": [
+      "Non-Compete"
+     ],
+     "non_solicit": [
+      "No-Solicit Of Customers",
+      "No-Solicit Of Employees"
+     ]
+    }
+   },
+   "contractnli": {
+    "non_solicit": "nda-18",
+    "confidentiality_term": "nda-19",
+    "data_sharing": "nda-7"
+   },
+   "claudette": {
+    "arbitration_jurisdiction": [
+     "Labels_A",
+     "Labels_J"
+    ],
+    "unilateral_changes": [
+     "Labels_CH"
+    ],
+    "liability_cap": [
+     "Labels_LTD"
+    ]
+   }
+  },
+  "runtimeInfo": {
+   "browser": "Edg/158.0.4370.45",
+   "label": "browser WASM (shipping runtime)"
+  },
+  "finishedAt": "2026-12-02T10:31:06.309Z"
+ },
+ "datasets": {
+  "cuad": {
+   "rules": {
+    "units": 400,
+    "goldPresent": 179,
+    "detections": 161,
+    "truePositive": 131,
+    "recall": {
+     "k": 131,
+     "n": 179,
+     "p": 0.7318435754189944,
+     "lo": 0.6625764320108786,
+     "hi": 0.791368753658883
+    },
+    "precision": {
+     "k": 131,
+     "n": 161,
+     "p": 0.8136645962732919,
+     "lo": 0.746466326393184,
+     "hi": 0.8662436112974979
+    },
+    "localisation": {
+     "k": 78,
+     "n": 131,
+     "p": 0.5954198473282443,
+     "lo": 0.5098149203115493,
+     "hi": 0.6755879981039808
+    }
+   },
+   "model": {
+    "units": 400,
+    "goldPresent": 179,
+    "detections": 182,
+    "truePositive": 142,
+    "recall": {
+     "k": 142,
+     "n": 179,
+     "p": 0.7932960893854749,
+     "lo": 0.7281162044785227,
+     "hi": 0.8461518014892483
+    },
+    "precision": {
+     "k": 142,
+     "n": 182,
+     "p": 0.7802197802197802,
+     "lo": 0.7146103670886468,
+     "hi": 0.8342445580395039
+    },
+    "localisation": {
+     "k": 87,
+     "n": 142,
+     "p": 0.6126760563380281,
+     "lo": 0.5305918654443266,
+     "hi": 0.6888244805348068
+    }
+   }
+  },
+  "contractnli": {
+   "rules": {
+    "units": 60,
+    "goldPresent": 27,
+    "detections": 18,
+    "truePositive": 17,
+    "recall": {
+     "k": 17,
+     "n": 27,
+     "p": 0.6296296296296297,
+     "lo": 0.44229234270537493,
+     "hi": 0.7846748713600142
+    },
+    "precision": {
+     "k": 17,
+     "n": 18,
+     "p": 0.9444444444444444,
+     "lo": 0.7424269900391908,
+     "hi": 0.990124809131223
+    },
+    "localisation": {
+     "k": 12,
+     "n": 17,
+     "p": 0.7058823529411765,
+     "lo": 0.46866889751771845,
+     "hi": 0.8672001047373057
+    }
+   },
+   "model": {
+    "units": 60,
+    "goldPresent": 27,
+    "detections": 23,
+    "truePositive": 20,
+    "recall": {
+     "k": 20,
+     "n": 27,
+     "p": 0.7407407407407407,
+     "lo": 0.5532142853130517,
+     "hi": 0.8682962550940991
+    },
+    "precision": {
+     "k": 20,
+     "n": 23,
+     "p": 0.8695652173913043,
+     "lo": 0.6787251755146014,
+     "hi": 0.9546234094181704
+    },
+    "localisation": {
+     "k": 13,
+     "n": 20,
+     "p": 0.65,
+     "lo": 0.4328542750684442,
+     "hi": 0.818808176876017
+    }
+   }
+  },
+  "claudette": {
+   "rules": {
+    "units": 141,
+    "goldPresent": 135,
+    "detections": 103,
+    "truePositive": 102,
+    "recall": {
+     "k": 102,
+     "n": 135,
+     "p": 0.7555555555555555,
+     "lo": 0.6766515322005879,
+     "hi": 0.8203181809957585
+    },
+    "precision": {
+     "k": 102,
+     "n": 103,
+     "p": 0.9902912621359223,
+     "lo": 0.9470418076123008,
+     "hi": 0.9982841085399108
+    },
+    "localisation": {
+     "k": 95,
+     "n": 102,
+     "p": 0.9313725490196079,
+     "lo": 0.8650704489534455,
+     "hi": 0.9663617793068844
+    }
+   },
+   "model": {
+    "units": 141,
+    "goldPresent": 135,
+    "detections": 108,
+    "truePositive": 107,
+    "recall": {
+     "k": 107,
+     "n": 135,
+     "p": 0.7925925925925926,
+     "lo": 0.7165717613791781,
+     "hi": 0.8524225479325812
+    },
+    "precision": {
+     "k": 107,
+     "n": 108,
+     "p": 0.9907407407407407,
+     "lo": 0.9494065442747008,
+     "hi": 0.9983636391641979
+    },
+    "localisation": {
+     "k": 98,
+     "n": 107,
+     "p": 0.9158878504672897,
+     "lo": 0.8478305973558186,
+     "hi": 0.9551180546942525
+    }
+   }
+  }
+ },
+ "items": {
+  "cuad": {
+   "vendor:term_and_start": {
+    "weak": false,
+    "rules": {
+     "units": 50,
+     "goldPresent": 44,
+     "detections": 44,
+     "truePositive": 42,
+     "recall": {
+      "k": 42,
+      "n": 44,
+      "p": 0.9545454545454546,
+      "lo": 0.8486500144514563,
+      "hi": 0.9874448901635516
+     },
+     "precision": {
+      "k": 42,
+      "n": 44,
+      "p": 0.9545454545454546,
+      "lo": 0.8486500144514563,
+      "hi": 0.9874448901635516
+     },
+     "localisation": {
+      "k": 28,
+      "n": 42,
+      "p": 0.6666666666666666,
+      "lo": 0.5155250725648456,
+      "hi": 0.7898753300761839
+     }
+    },
+    "model": {
+     "units": 50,
+     "goldPresent": 44,
+     "detections": 46,
+     "truePositive": 44,
+     "recall": {
+      "k": 44,
+      "n": 44,
+      "p": 1,
+      "lo": 0.9197043950765086,
+      "hi": 0.9999999999999999
+     },
+     "precision": {
+      "k": 44,
+      "n": 46,
+      "p": 0.9565217391304348,
+      "lo": 0.8546774086050316,
+      "hi": 0.9879945545096221
+     },
+     "localisation": {
+      "k": 29,
+      "n": 44,
+      "p": 0.6590909090909091,
+      "lo": 0.5113914110064497,
+      "hi": 0.7812418056088031
+     }
+    }
+   },
+   "vendor:auto_renewal": {
+    "weak": false,
+    "rules": {
+     "units": 50,
+     "goldPresent": 16,
+     "detections": 11,
+     "truePositive": 11,
+     "recall": {
+      "k": 11,
+      "n": 16,
+      "p": 0.6875,
+      "lo": 0.4440435565274821,
+      "hi": 0.858353562348491
+     },
+     "precision": {
+      "k": 11,
+      "n": 11,
+      "p": 1,
+      "lo": 0.7411670300055737,
+      "hi": 1
+     },
+     "localisation": {
+      "k": 11,
+      "n": 11,
+      "p": 1,
+      "lo": 0.7411670300055737,
+      "hi": 1
+     }
+    },
+    "model": {
+     "units": 50,
+     "goldPresent": 16,
+     "detections": 17,
+     "truePositive": 13,
+     "recall": {
+      "k": 13,
+      "n": 16,
+      "p": 0.8125,
+      "lo": 0.5699111883245088,
+      "hi": 0.9340840098021131
+     },
+     "precision": {
+      "k": 13,
+      "n": 17,
+      "p": 0.7647058823529411,
+      "lo": 0.5273820168822574,
+      "hi": 0.9044495574456308
+     },
+     "localisation": {
+      "k": 13,
+      "n": 13,
+      "p": 1,
+      "lo": 0.7719046248681998,
+      "hi": 1
+     }
+    }
+   },
+   "vendor:liability_cap": {
+    "weak": false,
+    "rules": {
+     "units": 50,
+     "goldPresent": 28,
+     "detections": 22,
+     "truePositive": 18,
+     "recall": {
+      "k": 18,
+      "n": 28,
+      "p": 0.6428571428571429,
+      "lo": 0.45830306373230584,
+      "hi": 0.792941705856417
+     },
+     "precision": {
+      "k": 18,
+      "n": 22,
+      "p": 0.8181818181818182,
+      "lo": 0.6148339238492879,
+      "hi": 0.9269311546747105
+     },
+     "localisation": {
+      "k": 10,
+      "n": 18,
+      "p": 0.5555555555555556,
+      "lo": 0.3371641549342691,
+      "hi": 0.7544048199620327
+     }
+    },
+    "model": {
+     "units": 50,
+     "goldPresent": 28,
+     "detections": 29,
+     "truePositive": 25,
+     "recall": {
+      "k": 25,
+      "n": 28,
+      "p": 0.8928571428571429,
+      "lo": 0.7280414829086315,
+      "hi": 0.962881633460356
+     },
+     "precision": {
+      "k": 25,
+      "n": 29,
+      "p": 0.8620689655172413,
+      "lo": 0.6944100612340133,
+      "hi": 0.9450256007414052
+     },
+     "localisation": {
+      "k": 16,
+      "n": 25,
+      "p": 0.64,
+      "lo": 0.44518497600865714,
+      "hi": 0.7975211932184335
+     }
+    }
+   },
+   "vendor:arbitration_jurisdiction": {
+    "weak": true,
+    "rules": {
+     "units": 50,
+     "goldPresent": 46,
+     "detections": 34,
+     "truePositive": 33,
+     "recall": {
+      "k": 33,
+      "n": 46,
+      "p": 0.717391304347826,
+      "lo": 0.5745143865162271,
+      "hi": 0.8267579768717032
+     },
+     "precision": {
+      "k": 33,
+      "n": 34,
+      "p": 0.9705882352941176,
+      "lo": 0.8508442656612141,
+      "hi": 0.9947890937814032
+     },
+     "localisation": {
+      "k": 16,
+      "n": 33,
+      "p": 0.48484848484848486,
+      "lo": 0.3250404199632815,
+      "hi": 0.6478162466735632
+     }
+    },
+    "model": {
+     "units": 50,
+     "goldPresent": 46,
+     "detections": 34,
+     "truePositive": 33,
+     "recall": {
+      "k": 33,
+      "n": 46,
+      "p": 0.717391304347826,
+      "lo": 0.5745143865162271,
+      "hi": 0.8267579768717032
+     },
+     "precision": {
+      "k": 33,
+      "n": 34,
+      "p": 0.9705882352941176,
+      "lo": 0.8508442656612141,
+      "hi": 0.9947890937814032
+     },
+     "localisation": {
+      "k": 16,
+      "n": 33,
+      "p": 0.48484848484848486,
+      "lo": 0.3250404199632815,
+      "hi": 0.6478162466735632
+     }
+    }
+   },
+   "vendor:termination_kill_fee": {
+    "weak": true,
+    "rules": {
+     "units": 50,
+     "goldPresent": 18,
+     "detections": 36,
+     "truePositive": 16,
+     "recall": {
+      "k": 16,
+      "n": 18,
+      "p": 0.8888888888888888,
+      "lo": 0.6720023466389031,
+      "hi": 0.9689804776352089
+     },
+     "precision": {
+      "k": 16,
+      "n": 36,
+      "p": 0.4444444444444444,
+      "lo": 0.2954126863754566,
+      "hi": 0.6041893836210855
+     },
+     "localisation": {
+      "k": 9,
+      "n": 16,
+      "p": 0.5625,
+      "lo": 0.3317855624393811,
+      "hi": 0.7690134771859434
+     }
+    },
+    "model": {
+     "units": 50,
+     "goldPresent": 18,
+     "detections": 36,
+     "truePositive": 16,
+     "recall": {
+      "k": 16,
+      "n": 18,
+      "p": 0.8888888888888888,
+      "lo": 0.6720023466389031,
+      "hi": 0.9689804776352089
+     },
+     "precision": {
+      "k": 16,
+      "n": 36,
+      "p": 0.4444444444444444,
+      "lo": 0.2954126863754566,
+      "hi": 0.6041893836210855
+     },
+     "localisation": {
+      "k": 9,
+      "n": 16,
+      "p": 0.5625,
+      "lo": 0.3317855624393811,
+      "hi": 0.7690134771859434
+     }
+    }
+   },
+   "vendor:ip_deliverables": {
+    "weak": false,
+    "rules": {
+     "units": 50,
+     "goldPresent": 11,
+     "detections": 8,
+     "truePositive": 6,
+     "recall": {
+      "k": 6,
+      "n": 11,
+      "p": 0.5454545454545454,
+      "lo": 0.2800915357859759,
+      "hi": 0.7872872851236217
+     },
+     "precision": {
+      "k": 6,
+      "n": 8,
+      "p": 0.75,
+      "lo": 0.40927542792725174,
+      "hi": 0.9285207879020445
+     },
+     "localisation": {
+      "k": 2,
+      "n": 6,
+      "p": 0.3333333333333333,
+      "lo": 0.09677141021353453,
+      "hi": 0.7000066870052566
+     }
+    },
+    "model": {
+     "units": 50,
+     "goldPresent": 11,
+     "detections": 9,
+     "truePositive": 6,
+     "recall": {
+      "k": 6,
+      "n": 11,
+      "p": 0.5454545454545454,
+      "lo": 0.2800915357859759,
+      "hi": 0.7872872851236217
+     },
+     "precision": {
+      "k": 6,
+      "n": 9,
+      "p": 0.6666666666666666,
+      "lo": 0.35420213352505864,
+      "hi": 0.8794161825659264
+     },
+     "localisation": {
+      "k": 2,
+      "n": 6,
+      "p": 0.3333333333333333,
+      "lo": 0.09677141021353453,
+      "hi": 0.7000066870052566
+     }
+    }
+   },
+   "employment:non_compete": {
+    "weak": false,
+    "rules": {
+     "units": 50,
+     "goldPresent": 9,
+     "detections": 2,
+     "truePositive": 2,
+     "recall": {
+      "k": 2,
+      "n": 9,
+      "p": 0.2222222222222222,
+      "lo": 0.06322510654056959,
+      "hi": 0.5474110333077882
+     },
+     "precision": {
+      "k": 2,
+      "n": 2,
+      "p": 1,
+      "lo": 0.3423802239546494,
+      "hi": 1
+     },
+     "localisation": {
+      "k": 0,
+      "n": 2,
+      "p": 0,
+      "lo": 0,
+      "hi": 0.6576197760453506
+     }
+    },
+    "model": {
+     "units": 50,
+     "goldPresent": 9,
+     "detections": 3,
+     "truePositive": 2,
+     "recall": {
+      "k": 2,
+      "n": 9,
+      "p": 0.2222222222222222,
+      "lo": 0.06322510654056959,
+      "hi": 0.5474110333077882
+     },
+     "precision": {
+      "k": 2,
+      "n": 3,
+      "p": 0.6666666666666666,
+      "lo": 0.2076595988078242,
+      "hi": 0.9385080559790691
+     },
+     "localisation": {
+      "k": 0,
+      "n": 2,
+      "p": 0,
+      "lo": 0,
+      "hi": 0.6576197760453506
+     }
+    }
+   },
+   "employment:non_solicit": {
+    "weak": false,
+    "rules": {
+     "units": 50,
+     "goldPresent": 7,
+     "detections": 4,
+     "truePositive": 3,
+     "recall": {
+      "k": 3,
+      "n": 7,
+      "p": 0.42857142857142855,
+      "lo": 0.15821985399244537,
+      "hi": 0.7495416372469643
+     },
+     "precision": {
+      "k": 3,
+      "n": 4,
+      "p": 0.75,
+      "lo": 0.3006418400969081,
+      "hi": 0.954412739704631
+     },
+     "localisation": {
+      "k": 2,
+      "n": 3,
+      "p": 0.6666666666666666,
+      "lo": 0.2076595988078242,
+      "hi": 0.9385080559790691
+     }
+    },
+    "model": {
+     "units": 50,
+     "goldPresent": 7,
+     "detections": 8,
+     "truePositive": 3,
+     "recall": {
+      "k": 3,
+      "n": 7,
+      "p": 0.42857142857142855,
+      "lo": 0.15821985399244537,
+      "hi": 0.7495416372469643
+     },
+     "precision": {
+      "k": 3,
+      "n": 8,
+      "p": 0.375,
+      "lo": 0.13684428473912286,
+      "hi": 0.694257607346229
+     },
+     "localisation": {
+      "k": 2,
+      "n": 3,
+      "p": 0.6666666666666666,
+      "lo": 0.2076595988078242,
+      "hi": 0.9385080559790691
+     }
+    }
+   }
+  },
+  "contractnli": {
+   "nda:non_solicit": {
+    "weak": false,
+    "rules": {
+     "units": 20,
+     "goldPresent": 2,
+     "detections": 2,
+     "truePositive": 2,
+     "recall": {
+      "k": 2,
+      "n": 2,
+      "p": 1,
+      "lo": 0.3423802239546494,
+      "hi": 1
+     },
+     "precision": {
+      "k": 2,
+      "n": 2,
+      "p": 1,
+      "lo": 0.3423802239546494,
+      "hi": 1
+     },
+     "localisation": {
+      "k": 2,
+      "n": 2,
+      "p": 1,
+      "lo": 0.3423802239546494,
+      "hi": 1
+     }
+    },
+    "model": {
+     "units": 20,
+     "goldPresent": 2,
+     "detections": 3,
+     "truePositive": 2,
+     "recall": {
+      "k": 2,
+      "n": 2,
+      "p": 1,
+      "lo": 0.3423802239546494,
+      "hi": 1
+     },
+     "precision": {
+      "k": 2,
+      "n": 3,
+      "p": 0.6666666666666666,
+      "lo": 0.2076595988078242,
+      "hi": 0.9385080559790691
+     },
+     "localisation": {
+      "k": 2,
+      "n": 2,
+      "p": 1,
+      "lo": 0.3423802239546494,
+      "hi": 1
+     }
+    }
+   },
+   "nda:confidentiality_term": {
+    "weak": true,
+    "rules": {
+     "units": 20,
+     "goldPresent": 13,
+     "detections": 7,
+     "truePositive": 7,
+     "recall": {
+      "k": 7,
+      "n": 13,
+      "p": 0.5384615384615384,
+      "lo": 0.29143795558562896,
+      "hi": 0.7679393232503864
+     },
+     "precision": {
+      "k": 7,
+      "n": 7,
+      "p": 1,
+      "lo": 0.6456695613241317,
+      "hi": 1
+     },
+     "localisation": {
+      "k": 7,
+      "n": 7,
+      "p": 1,
+      "lo": 0.6456695613241317,
+      "hi": 1
+     }
+    },
+    "model": {
+     "units": 20,
+     "goldPresent": 13,
+     "detections": 9,
+     "truePositive": 9,
+     "recall": {
+      "k": 9,
+      "n": 13,
+      "p": 0.6923076923076923,
+      "lo": 0.42369342985078007,
+      "hi": 0.8731929643292967
+     },
+     "precision": {
+      "k": 9,
+      "n": 9,
+      "p": 1,
+      "lo": 0.700854948272956,
+      "hi": 1
+     },
+     "localisation": {
+      "k": 8,
+      "n": 9,
+      "p": 0.8888888888888888,
+      "lo": 0.565000291629209,
+      "hi": 0.9801091125830901
+     }
+    }
+   },
+   "nda:data_sharing": {
+    "weak": true,
+    "rules": {
+     "units": 20,
+     "goldPresent": 12,
+     "detections": 9,
+     "truePositive": 8,
+     "recall": {
+      "k": 8,
+      "n": 12,
+      "p": 0.6666666666666666,
+      "lo": 0.3906220869404939,
+      "hi": 0.86187990987514
+     },
+     "precision": {
+      "k": 8,
+      "n": 9,
+      "p": 0.8888888888888888,
+      "lo": 0.565000291629209,
+      "hi": 0.9801091125830901
+     },
+     "localisation": {
+      "k": 3,
+      "n": 8,
+      "p": 0.375,
+      "lo": 0.13684428473912286,
+      "hi": 0.694257607346229
+     }
+    },
+    "model": {
+     "units": 20,
+     "goldPresent": 12,
+     "detections": 11,
+     "truePositive": 9,
+     "recall": {
+      "k": 9,
+      "n": 12,
+      "p": 0.75,
+      "lo": 0.4676946629183366,
+      "hi": 0.9110583323051143
+     },
+     "precision": {
+      "k": 9,
+      "n": 11,
+      "p": 0.8181818181818182,
+      "lo": 0.5230194356457672,
+      "hi": 0.9486323107214162
+     },
+     "localisation": {
+      "k": 3,
+      "n": 9,
+      "p": 0.3333333333333333,
+      "lo": 0.12058381743407343,
+      "hi": 0.6457978664749412
+     }
+    }
+   }
+  },
+  "claudette": {
+   "tos:arbitration_jurisdiction": {
+    "weak": false,
+    "rules": {
+     "units": 47,
+     "goldPresent": 43,
+     "detections": 37,
+     "truePositive": 36,
+     "recall": {
+      "k": 36,
+      "n": 43,
+      "p": 0.8372093023255814,
+      "lo": 0.7002759398200749,
+      "hi": 0.9188337269708506
+     },
+     "precision": {
+      "k": 36,
+      "n": 37,
+      "p": 0.972972972972973,
+      "lo": 0.8617593000381216,
+      "hi": 0.9952130256010299
+     },
+     "localisation": {
+      "k": 31,
+      "n": 36,
+      "p": 0.8611111111111112,
+      "lo": 0.7134046947289879,
+      "hi": 0.9391818502934882
+     }
+    },
+    "model": {
+     "units": 47,
+     "goldPresent": 43,
+     "detections": 37,
+     "truePositive": 36,
+     "recall": {
+      "k": 36,
+      "n": 43,
+      "p": 0.8372093023255814,
+      "lo": 0.7002759398200749,
+      "hi": 0.9188337269708506
+     },
+     "precision": {
+      "k": 36,
+      "n": 37,
+      "p": 0.972972972972973,
+      "lo": 0.8617593000381216,
+      "hi": 0.9952130256010299
+     },
+     "localisation": {
+      "k": 31,
+      "n": 36,
+      "p": 0.8611111111111112,
+      "lo": 0.7134046947289879,
+      "hi": 0.9391818502934882
+     }
+    }
+   },
+   "tos:unilateral_changes": {
+    "weak": false,
+    "rules": {
+     "units": 47,
+     "goldPresent": 46,
+     "detections": 23,
+     "truePositive": 23,
+     "recall": {
+      "k": 23,
+      "n": 46,
+      "p": 0.5,
+      "lo": 0.3611893698165014,
+      "hi": 0.6388106301834986
+     },
+     "precision": {
+      "k": 23,
+      "n": 23,
+      "p": 1,
+      "lo": 0.8568833796149266,
+      "hi": 1
+     },
+     "localisation": {
+      "k": 23,
+      "n": 23,
+      "p": 1,
+      "lo": 0.8568833796149266,
+      "hi": 1
+     }
+    },
+    "model": {
+     "units": 47,
+     "goldPresent": 46,
+     "detections": 28,
+     "truePositive": 28,
+     "recall": {
+      "k": 28,
+      "n": 46,
+      "p": 0.6086956521739131,
+      "lo": 0.46456843120222024,
+      "hi": 0.736067750491745
+     },
+     "precision": {
+      "k": 28,
+      "n": 28,
+      "p": 1,
+      "lo": 0.8793566935605293,
+      "hi": 1
+     },
+     "localisation": {
+      "k": 26,
+      "n": 28,
+      "p": 0.9285714285714286,
+      "lo": 0.7735463727026133,
+      "hi": 0.9801879360635548
+     }
+    }
+   },
+   "tos:liability_cap": {
+    "weak": false,
+    "rules": {
+     "units": 47,
+     "goldPresent": 46,
+     "detections": 43,
+     "truePositive": 43,
+     "recall": {
+      "k": 43,
+      "n": 46,
+      "p": 0.9347826086956522,
+      "lo": 0.824972588030455,
+      "hi": 0.9775721387454057
+     },
+     "precision": {
+      "k": 43,
+      "n": 43,
+      "p": 1,
+      "lo": 0.9179901955865446,
+      "hi": 1
+     },
+     "localisation": {
+      "k": 41,
+      "n": 43,
+      "p": 0.9534883720930233,
+      "lo": 0.8454450187663708,
+      "hi": 0.9871507400214253
+     }
+    },
+    "model": {
+     "units": 47,
+     "goldPresent": 46,
+     "detections": 43,
+     "truePositive": 43,
+     "recall": {
+      "k": 43,
+      "n": 46,
+      "p": 0.9347826086956522,
+      "lo": 0.824972588030455,
+      "hi": 0.9775721387454057
+     },
+     "precision": {
+      "k": 43,
+      "n": 43,
+      "p": 1,
+      "lo": 0.9179901955865446,
+      "hi": 1
+     },
+     "localisation": {
+      "k": 41,
+      "n": 43,
+      "p": 0.9534883720930233,
+      "lo": 0.8454450187663708,
+      "hi": 0.9871507400214253
+     }
+    }
+   }
+  }
+ },
+ "weak": {
+  "cuad": {
+   "weak": {
+    "rules": {
+     "units": 100,
+     "goldPresent": 64,
+     "detections": 70,
+     "truePositive": 49,
+     "recall": {
+      "k": 49,
+      "n": 64,
+      "p": 0.765625,
+      "lo": 0.6486674231755662,
+      "hi": 0.8525010446118186
+     },
+     "precision": {
+      "k": 49,
+      "n": 70,
+      "p": 0.7,
+      "lo": 0.584556826663537,
+      "hi": 0.7946339480611533
+     },
+     "localisation": {
+      "k": 25,
+      "n": 49,
+      "p": 0.5102040816326531,
+      "lo": 0.3746756364079098,
+      "hi": 0.6442488978720089
+     }
+    },
+    "model": {
+     "units": 100,
+     "goldPresent": 64,
+     "detections": 70,
+     "truePositive": 49,
+     "recall": {
+      "k": 49,
+      "n": 64,
+      "p": 0.765625,
+      "lo": 0.6486674231755662,
+      "hi": 0.8525010446118186
+     },
+     "precision": {
+      "k": 49,
+      "n": 70,
+      "p": 0.7,
+      "lo": 0.584556826663537,
+      "hi": 0.7946339480611533
+     },
+     "localisation": {
+      "k": 25,
+      "n": 49,
+      "p": 0.5102040816326531,
+      "lo": 0.3746756364079098,
+      "hi": 0.6442488978720089
+     }
+    }
+   },
+   "notWeak": {
+    "rules": {
+     "units": 300,
+     "goldPresent": 115,
+     "detections": 91,
+     "truePositive": 82,
+     "recall": {
+      "k": 82,
+      "n": 115,
+      "p": 0.7130434782608696,
+      "lo": 0.624539828401833,
+      "hi": 0.7877741945095093
+     },
+     "precision": {
+      "k": 82,
+      "n": 91,
+      "p": 0.9010989010989011,
+      "lo": 0.8226142183359308,
+      "hi": 0.9470913604380853
+     },
+     "localisation": {
+      "k": 53,
+      "n": 82,
+      "p": 0.6463414634146342,
+      "lo": 0.5384408657581387,
+      "hi": 0.741144317354696
+     }
+    },
+    "model": {
+     "units": 300,
+     "goldPresent": 115,
+     "detections": 112,
+     "truePositive": 93,
+     "recall": {
+      "k": 93,
+      "n": 115,
+      "p": 0.808695652173913,
+      "lo": 0.7273005519406156,
+      "hi": 0.870134052686023
+     },
+     "precision": {
+      "k": 93,
+      "n": 112,
+      "p": 0.8303571428571429,
+      "lo": 0.7501831320940571,
+      "hi": 0.8886209775453822
+     },
+     "localisation": {
+      "k": 62,
+      "n": 93,
+      "p": 0.6666666666666666,
+      "lo": 0.5659346992428775,
+      "hi": 0.7541761330195569
+     }
+    }
+   }
+  },
+  "contractnli": {
+   "weak": {
+    "rules": {
+     "units": 40,
+     "goldPresent": 25,
+     "detections": 16,
+     "truePositive": 15,
+     "recall": {
+      "k": 15,
+      "n": 25,
+      "p": 0.6,
+      "lo": 0.40739457217494224,
+      "hi": 0.7659669772729795
+     },
+     "precision": {
+      "k": 15,
+      "n": 16,
+      "p": 0.9375,
+      "lo": 0.716712622018518,
+      "hi": 0.9888806553587528
+     },
+     "localisation": {
+      "k": 10,
+      "n": 15,
+      "p": 0.6666666666666666,
+      "lo": 0.4171354755711991,
+      "hi": 0.8482367565633053
+     }
+    },
+    "model": {
+     "units": 40,
+     "goldPresent": 25,
+     "detections": 20,
+     "truePositive": 18,
+     "recall": {
+      "k": 18,
+      "n": 25,
+      "p": 0.72,
+      "lo": 0.5242339465222645,
+      "hi": 0.8571614622631634
+     },
+     "precision": {
+      "k": 18,
+      "n": 20,
+      "p": 0.9,
+      "lo": 0.6989663528135878,
+      "hi": 0.9721335190383086
+     },
+     "localisation": {
+      "k": 11,
+      "n": 18,
+      "p": 0.6111111111111112,
+      "lo": 0.38619041442114627,
+      "hi": 0.7969475353714572
+     }
+    }
+   },
+   "notWeak": {
+    "rules": {
+     "units": 20,
+     "goldPresent": 2,
+     "detections": 2,
+     "truePositive": 2,
+     "recall": {
+      "k": 2,
+      "n": 2,
+      "p": 1,
+      "lo": 0.3423802239546494,
+      "hi": 1
+     },
+     "precision": {
+      "k": 2,
+      "n": 2,
+      "p": 1,
+      "lo": 0.3423802239546494,
+      "hi": 1
+     },
+     "localisation": {
+      "k": 2,
+      "n": 2,
+      "p": 1,
+      "lo": 0.3423802239546494,
+      "hi": 1
+     }
+    },
+    "model": {
+     "units": 20,
+     "goldPresent": 2,
+     "detections": 3,
+     "truePositive": 2,
+     "recall": {
+      "k": 2,
+      "n": 2,
+      "p": 1,
+      "lo": 0.3423802239546494,
+      "hi": 1
+     },
+     "precision": {
+      "k": 2,
+      "n": 3,
+      "p": 0.6666666666666666,
+      "lo": 0.2076595988078242,
+      "hi": 0.9385080559790691
+     },
+     "localisation": {
+      "k": 2,
+      "n": 2,
+      "p": 1,
+      "lo": 0.3423802239546494,
+      "hi": 1
+     }
+    }
+   }
+  },
+  "claudette": {
+   "weak": {
+    "rules": {
+     "units": 0,
+     "goldPresent": 0,
+     "detections": 0,
+     "truePositive": 0,
+     "recall": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "precision": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "localisation": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     }
+    },
+    "model": {
+     "units": 0,
+     "goldPresent": 0,
+     "detections": 0,
+     "truePositive": 0,
+     "recall": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "precision": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     },
+     "localisation": {
+      "k": 0,
+      "n": 0,
+      "p": null,
+      "lo": null,
+      "hi": null
+     }
+    }
+   },
+   "notWeak": {
+    "rules": {
+     "units": 141,
+     "goldPresent": 135,
+     "detections": 103,
+     "truePositive": 102,
+     "recall": {
+      "k": 102,
+      "n": 135,
+      "p": 0.7555555555555555,
+      "lo": 0.6766515322005879,
+      "hi": 0.8203181809957585
+     },
+     "precision": {
+      "k": 102,
+      "n": 103,
+      "p": 0.9902912621359223,
+      "lo": 0.9470418076123008,
+      "hi": 0.9982841085399108
+     },
+     "localisation": {
+      "k": 95,
+      "n": 102,
+      "p": 0.9313725490196079,
+      "lo": 0.8650704489534455,
+      "hi": 0.9663617793068844
+     }
+    },
+    "model": {
+     "units": 141,
+     "goldPresent": 135,
+     "detections": 108,
+     "truePositive": 107,
+     "recall": {
+      "k": 107,
+      "n": 135,
+      "p": 0.7925925925925926,
+      "lo": 0.7165717613791781,
+      "hi": 0.8524225479325812
+     },
+     "precision": {
+      "k": 107,
+      "n": 108,
+      "p": 0.9907407407407407,
+      "lo": 0.9494065442747008,
+      "hi": 0.9983636391641979
+     },
+     "localisation": {
+      "k": 98,
+      "n": 107,
+      "p": 0.9158878504672897,
+      "lo": 0.8478305973558186,
+      "hi": 0.9551180546942525
+     }
+    }
+   }
+  }
+ },
+ "ext": {
+  "pooled": {
+   "goldPresent": 341,
+   "rulesRecall": {
+    "k": 250,
+    "n": 341,
+    "p": 0.7331378299120235,
+    "lo": 0.683783830082488,
+    "hi": 0.7772976202622984
+   },
+   "modelRecall": {
+    "k": 269,
+    "n": 341,
+    "p": 0.7888563049853372,
+    "lo": 0.7424433806619861,
+    "hi": 0.8288336364318687
+   },
+   "lift": 0.05571847507331378,
+   "rulesMissed": 91,
+   "recovered": 19,
+   "recoveredShare": 0.2087912087912088
+  }
+ },
+ "misses": {
+  "cuad": [
+   {
+    "docId": "MOSSIMOINC_04_14_2000-EX-10.14-ENDORSEMENT AGREEMENT",
+    "itemId": "ip_deliverables",
+    "rulesDetected": false,
+    "goldExcerpts": [
+     "In the event that, prior to commencement of the Contract Period, Company has filed one or more applications for registration of any such trademark, or otherwise"
+    ]
+   },
+   {
+    "docId": "FuelcellEnergyInc_20191106_8-K_EX-10.1_11868007_EX-10.1_Development Agreement",
+    "itemId": "ip_deliverables",
+    "rulesDetected": false,
+    "goldExcerpts": [
+     "For Program Patents, if one or more employees or other representatives of FCE are determined to be inventors, then FCE will: (i) cause its employees, contractor",
+     "FCE will assign, and hereby assigns, to ExxonMobil ownership of Program Results."
+    ]
+   },
+   {
+    "docId": "FuelcellEnergyInc_20191106_8-K_EX-10.1_11868007_EX-10.1_Development Agreement",
+    "itemId": "non_compete",
+    "rulesDetected": false,
+    "goldExcerpts": [
+     "During the Term of this Agreement, FCE will not conduct any Work using Generation 1 Technology in Carbon Capture Applications or any Work using Generation 2 Tec"
+    ]
+   },
+   {
+    "docId": "SoupmanInc_20150814_8-K_EX-10.1_9230148_EX-10.1_Franchise Agreement3",
+    "itemId": "arbitration_jurisdiction",
+    "rulesDetected": false,
+    "goldExcerpts": [
+     "The Master Franchise Agreement requires application of the laws of New York."
+    ]
+   },
+   {
+    "docId": "CardlyticsInc_20180112_S-1_EX-10.16_11002987_EX-10.16_Maintenance Agreement4",
+    "itemId": "termination_kill_fee",
+    "rulesDetected": false,
+    "goldExcerpts": [
+     "Bank of America may terminate Maintenance Services for convenience at any time in accordance with the Section entitled \"Termination\" of the Agreement."
+    ]
+   },
+   {
+    "docId": "FulucaiProductionsLtd_20131223_10-Q_EX-10.9_8368347_EX-10.9_Content License Agreement",
+    "itemId": "auto_renewal",
+    "rulesDetected": false,
+    "goldExcerpts": [
+     "License Term Perpetual, unlimited runs x Other: 2 years Commencing: November 15, 2012"
+    ]
+   },
+   {
+    "docId": "VERSOTECHNOLOGIESINC_12_28_2007-EX-99.3-INTELLECTUAL PROPERTY AGREEMENT",
+    "itemId": "arbitration_jurisdiction",
+    "rulesDetected": false,
+    "goldExcerpts": [
+     "This Intellectual Property Agreement shall be construed and interpreted according to the laws of the State of Georgia, applicable contracts to be wholly perform"
+    ]
+   },
+   {
+    "docId": "INTERNATIONALFASTFOODCORP_04_04_1997-EX-99-FRANCHISE AGREEMENT",
+    "itemId": "ip_deliverables",
+    "rulesDetected": false,
+    "goldExcerpts": [
+     "and other franchisees. The Franchisee agrees to execute any additional documents which BKC may deem necessary to effect or perfect the provisions of this Paragr",
+     "The Franchisee agrees to execute any additional documents which BKC may deem necessary to effect or perfect the provisions of this Paragraph 5.12.",
+     "The Franchisee acknowledges and agrees that all such potential improvements and new features shall become the exclusive property of BKC without payment of any c"
+    ]
+   },
+   {
+    "docId": "INTERNATIONALFASTFOODCORP_04_04_1997-EX-99-FRANCHISE AGREEMENT",
+    "itemId": "non_compete",
+    "rulesDetected": false,
+    "goldExcerpts": [
+     "Neither the Principals nor the Franchisee shall directly or indirectly (through stock ownership, partnership, trust, joint venture, management contract, or othe",
+     "The Franchisee agrees, during the term of this Agreement and thereafter, not to directly or indirectly engage in the operation of any restaurant, except as lice"
+    ]
+   },
+   {
+    "docId": "INTERNATIONALFASTFOODCORP_04_04_1997-EX-99-FRANCHISE AGREEMENT",
+    "itemId": "non_solicit",
+    "rulesDetected": false,
+    "goldExcerpts": [
+     "The Franchisee will not attempt, directly or indirectly, to entice or induce any employee of BKC or of an Affiliate of BKC or of another franchisee of BKC to le"
+    ]
+   },
+   {
+    "docId": "PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_2000-EX-10.53-SPONSORSHIP AGREEMENT",
+    "itemId": "arbitration_jurisdiction",
+    "rulesDetected": false,
+    "goldExcerpts": [
+     "This Agreement shall be governed by, and construed and enforced in accordance with, the laws of the State of California and the laws of Hong Kong."
+    ]
+   },
+   {
+    "docId": "TALCOTTRESOLUTIONLIFEINSURANCECO-SEPARATEACCOUNTTWELVE_04_30_2020-EX-99.8(L)-SERVICE AGREEMENT",
+    "itemId": "arbitration_jurisdiction",
+    "rulesDetected": false,
+    "goldExcerpts": [
+     "This Agreement shall be governed by and construed in accordance with the internal laws of the State of Ohio."
+    ]
+   },
+   {
+    "docId": "HEMISPHERX - Sales, Marketing, Distribution, and Supply Agreement",
+    "itemId": "auto_renewal",
+    "rulesDetected": false,
+    "goldExcerpts": [
+     "The Term will be 3 years from Effective Date with an automatic 2 year term extensions unless otherwise advised by one of the Parties.",
+     "The Term will be 3 years from Effective Date with an automatic 2 year term extensions unless otherwise advised by one of the Parties."
+    ]
+   },
+   {
+    "docId": "SIBANNAC,INC_12_04_2017-EX-2.1-Strategic Alliance Agreement",
+    "itemId": "arbitration_jurisdiction",
+    "rulesDetected": false,
+    "goldExcerpts": [
+     "This Agreement is entered into in the State of Texas and shall be interpreted according to the laws of the State of Texas."
+    ]
+   },
+   {
+    "docId": "MIDDLEBROOKPHARMACEUTICALS,INC_03_18_2010-EX-10.1-PROMOTION AGREEMENT",
+    "itemId": "ip_deliverables",
+    "rulesDetected": false,
+    "goldExcerpts": [
+     "For good and valuable consideration, the receipt and sufficiency of which is hereby acknowledged, DD hereby sells, assigns and transfers to MBRK and MBRK shall ",
+     "In the event DD retains the service of a third party to perform any of DD's obligations hereunder DD shall, prior to commencement of any work by such third part"
+    ]
+   },
+   {
+    "docId": "ATMOSENERGYCORP_11_22_2002-EX-10.17-TRANSPORTATION SERVICE AGREEMENT",
+    "itemId": "auto_renewal",
+    "rulesDetected": false,
+    "goldExcerpts": [
+     "Thereafter, this Agreement shall be effective month to month, until terminated by Transporter or Shipper upon the following written notice to the other specifyi",
+     "Thereafter, this Agreement shall be effective month to month, until terminated by Transporter or Shipper upon the following written notice to the other specifyi"
+    ]
+   },
+   {
+    "docId": "ATMOSENERGYCORP_11_22_2002-EX-10.17-TRANSPORTATION SERVICE AGREEMENT",
+    "itemId": "arbitration_jurisdiction",
+    "rulesDetected": false,
+    "goldExcerpts": [
+     "This Agreement and the rights and duties of Transporter and Shipper hereunder shall be governed by and interpreted in accordance with the laws of the State of A"
+    ]
+   },
+   {
+    "docId": "WELLSFARGOMORTGAGEBACKEDSECURITIES2006-6TRUST_05_11_2006-EX-10.3-Yield Maintenance Agreement",
+    "itemId": "liability_cap",
+    "rulesDetected": false,
+    "goldExcerpts": [
+     "Notwithstanding any provision herein or in the ISDA Form to the contrary, the obligations of Counterparty hereunder are limited recourse obligations of Counterp"
+    ]
+   },
+   {
+    "docId": "WELLSFARGOMORTGAGEBACKEDSECURITIES2006-6TRUST_05_11_2006-EX-10.3-Yield Maintenance Agreement",
+    "itemId": "arbitration_jurisdiction",
+    "rulesDetected": false,
+    "goldExcerpts": [
+     "The parties to this Agreement hereby agree that the law of the State of New York shall govern their rights and duties in whole without regard to the conflict of"
+    ]
+   },
+   {
+    "docId": "WASTE2ENERGYHOLDINGS,INC_06_03_2010-EX-10.2-STRATEGIC ALLIANCE AGREEMENT",
+    "itemId": "non_compete",
+    "rulesDetected": false,
+    "goldExcerpts": [
+     "SHBV agrees not to engage in business dealings, discussions, or otherwise work directly with any third parties introduced to SHBV through W2E, or to exploit any",
+     "W2E agrees not to engage in business dealings, discussions, or otherwise work directly with any third parties introduced to W2E through SHBV, or to exploit any "
+    ]
+   },
+   {
+    "docId": "WORLDWIDESTRATEGIESINC_11_02_2005-EX-10-RESELLER AGREEMENT",
+    "itemId": "non_compete",
+    "rulesDetected": false,
+    "goldExcerpts": [
+     "the Territory which directly compete with the TouchStar Software or Support Services.",
+     "Reseller shall not import, promote, distribute, license, market or sell any products in"
+    ]
+   },
+   {
+    "docId": "WORLDWIDESTRATEGIESINC_11_02_2005-EX-10-RESELLER AGREEMENT",
+    "itemId": "non_solicit",
+    "rulesDetected": false,
+    "goldExcerpts": [
+     "employment to any former employee of TouchStar for a period of four (4) months after such employee leaves the employ of TouchStar.",
+     "During the Term, and for a period of one year following the termination or expiration of this Agreement, Reseller will not, directly or indirectly, make an offe",
+     "Reseller will not make an offer of"
+    ]
+   },
+   {
+    "docId": "MACROGENICSINC_08_02_2013-EX-10-COLLABORATION AGREEMENT",
+    "itemId": "non_compete",
+    "rulesDetected": false,
+    "goldExcerpts": [
+     "Green Cross shall pay to MacroGenics a royalty of *** on Net Sales of Competing Products for the Royalty Term.",
+     "During the Term, Green Cross shall not (either by itself, or with or through a Related Party or Third Party) Develop or Commercialize any (i) Product outside of"
+    ]
+   },
+   {
+    "docId": "BIOPURECORP_06_30_1999-EX-10.13-AGENCY AGREEMENT",
+    "itemId": "non_solicit",
+    "rulesDetected": false,
+    "goldExcerpts": [
+     "Except as otherwise expressly provided in the Business Plan, the Agent will at its sole expense",
+     "(e) not solicit or accept orders for the Products other than from Customers within the Territory after the Agent Launch Date; and not knowingly, or knowingly pe"
+    ]
+   },
+   {
+    "docId": "NEOMEDIATECHNOLOGIESINC_12_15_2005-EX-16.1-DISTRIBUTOR AGREEMENT",
+    "itemId": "liability_cap",
+    "rulesDetected": false,
+    "goldExcerpts": [
+     "For the avoidance of doubt, PPG SHANGHAI hereby declares and represents that PPG SHANGHAI is not responsible for any damage to the Products after they have been",
+     "Notwithstanding the provisions of any law, rule, or regulation to the contrary, on the termination of this Agreement for any cause whatsoever, DISTRIBUTOR shall",
+     "PPG SHANGHAI will not accept any claims for discrepancy in delivery beyond the 48 hours period."
+    ]
+   },
+   {
+    "docId": "MANUFACTURERSSERVICESLTD_06_05_2000-EX-10.14-OUTSOURCING AGREEMENT",
+    "itemId": "non_solicit",
+    "rulesDetected": false,
+    "goldExcerpts": [
+     "IBM agrees that, for a period of [*] years from the Effective Date of this Agreement, it will not in any way solicit for employment any Transferred Employees wi"
+    ]
+   },
+   {
+    "docId": "BONTONSTORESINC_04_20_2018-EX-99.3-AGENCY AGREEMENT",
+    "itemId": "termination_kill_fee",
+    "rulesDetected": false,
+    "goldExcerpts": [
+     "Subject to the Wind-Down Budget and payment of Expenses, Agent shall use the E-Commerce Platform in connection with the GOB Sale to fulfill customer orders made"
+    ]
+   },
+   {
+    "docId": "GAINSCOINC_01_21_2010-EX-10.41-SPONSORSHIP AGREEMENT",
+    "itemId": "liability_cap",
+    "rulesDetected": false,
+    "goldExcerpts": [
+     "Racing represents to the Sponsor that the Sponsor's aggregate obligation hereunder will not exceed the amount of the sponsorship fee set forth in Section 3 here"
+    ]
+   },
+   {
+    "docId": "GAINSCOINC_01_21_2010-EX-10.41-SPONSORSHIP AGREEMENT",
+    "itemId": "arbitration_jurisdiction",
+    "rulesDetected": false,
+    "goldExcerpts": [
+     "This Agreement shall be governed and construed in accordance with the internal laws of the State of Texas, without giving effect to principles of conflict of la"
+    ]
+   },
+   {
+    "docId": "GAINSCOINC_01_21_2010-EX-10.41-SPONSORSHIP AGREEMENT",
+    "itemId": "non_compete",
+    "rulesDetected": false,
+    "goldExcerpts": [
+     "Subject to payment by the Sponsor of the sponsorship fee provided for herein, during the term of this Agreement Racing shall cause the Racing Team to provide fo",
+     "(v) prohibiting the endorsement by Racing and any members of Racing, including the drivers, of any entities, products or services which are in direct competitio"
+    ]
+   },
+   {
+    "docId": "IMAGEWARESYSTEMSINC_12_20_1999-EX-10.22-MAINTENANCE AGREEMENT",
+    "itemId": "ip_deliverables",
+    "rulesDetected": false,
+    "goldExcerpts": [
+     "In addition, XIMAGE will provide the following as additional Customer Support Services:",
+     "(c) give title to all modifications and improvements to the PSS Software which XIMAGE generally makes available to its other customers (at no additional Charge)"
+    ]
+   },
+   {
+    "docId": "FreezeTagInc_20180411_8-K_EX-10.1_11139603_EX-10.1_Sponsorship Agreement",
+    "itemId": "arbitration_jurisdiction",
+    "rulesDetected": false,
+    "goldExcerpts": [
+     "This Agreement is subject to and shall be construed in accordance with the laws of the Commonwealth of Virginia with jurisdiction and venue in federal and Virgi"
+    ]
+   },
+   {
+    "docId": "CybergyHoldingsInc_20140520_10-Q_EX-10.27_8605784_EX-10.27_Affiliate Agreement",
+    "itemId": "arbitration_jurisdiction",
+    "rulesDetected": false,
+    "goldExcerpts": [
+     "This Agreement is accepted by Company in the State of Nevada and shall be governed by and construed in accordance with the laws thereof, which laws shall prevai"
+    ]
+   },
+   {
+    "docId": "PRIMEENERGYRESOURCESCORP_04_02_2007-EX-10.28-COMPLETION AND LIQUIDITY MAINTENANCE AGREEMENT",
+    "itemId": "arbitration_jurisdiction",
+    "rulesDetected": false,
+    "goldExcerpts": [
+     "This Agreement shad be deemed a contract made under and shall be construed in accordance with and governed by the laws ofthe State ofTexas and that actions aris"
+    ]
+   },
+   {
+    "docId": "ETELOS,INC_03_09_2004-EX-10.8-DISTRIBUTOR AGREEMENT",
+    "itemId": "non_compete",
+    "rulesDetected": false,
+    "goldExcerpts": [
+     "Distributor will not carry any competitive products without Tripath's consent, which shall not be unreasonable."
+    ]
+   },
+   {
+    "docId": "REGANHOLDINGCORP_03_31_2008-EX-10-LICENSE AND HOSTING AGREEMENT",
+    "itemId": "arbitration_jurisdiction",
+    "rulesDetected": false,
+    "goldExcerpts": [
+     "RATHER THESE RIGHTS AND OBLIGATIONS SHALL BE GOVERNED BY THE LAWS, OTHER THAN CHOICE OF LAW RULES, OF THE STATE OF GEORGIA."
+    ]
+   },
+   {
+    "docId": "PcquoteComInc_19990721_S-1A_EX-10.11_6377149_EX-10.11_Co-Branding Agreement1",
+    "itemId": "arbitration_jurisdiction",
+    "rulesDetected": false,
+    "goldExcerpts": [
+     "This Agreement shall be interpreted, construed and enforced in all respects in accordance with the laws of the State of Illinois, except with regards to its rul"
+    ]
+   }
+  ],
+  "contractnli": [
+   {
+    "docId": "59",
+    "itemId": "confidentiality_term",
+    "rulesDetected": false,
+    "goldExcerpts": [
+     "The expiration or termination of this Agreement shall not affect such of the provisions of this Agreement as expressly provide that they will operate after any "
+    ]
+   },
+   {
+    "docId": "471",
+    "itemId": "confidentiality_term",
+    "rulesDetected": false,
+    "goldExcerpts": [
+     "5. The obligations of each and every Party, and each employee and officer of each Party Under this Agreement will expire five (5) years from the termination of "
+    ]
+   },
+   {
+    "docId": "471",
+    "itemId": "data_sharing",
+    "rulesDetected": false,
+    "goldExcerpts": [
+     "3. In consideration of each and every disclosure of CONFIDENTIAL INFORMATION, the Parties agree to:",
+     "(c) make no disclosures of any CONFIDENTIAL INFORMATION to any party other than officers and employees of a Party to this IRA;",
+     "(d) limit access to CONFIDENTIAL INFORMATION to those officers and employees having a reasonable need for such INFORMATION and being boUnd by a written obligati"
+    ]
+   },
+   {
+    "docId": "18",
+    "itemId": "confidentiality_term",
+    "rulesDetected": false,
+    "goldExcerpts": [
+     "I fully understand and agree that all information relating to any client of The Business Partnership and supplied to me will be kept strictly confidential. ",
+     "I acknowledge that this Agreement shall remain in force in perpetuity. "
+    ]
+   },
+   {
+    "docId": "78",
+    "itemId": "confidentiality_term",
+    "rulesDetected": false,
+    "goldExcerpts": [
+     "Notwithstanding the return or destruction of any Confidential Information, each Party shall continue to be bound by its obligations o f confidentiality and othe"
+    ]
+   },
+   {
+    "docId": "78",
+    "itemId": "data_sharing",
+    "rulesDetected": false,
+    "goldExcerpts": [
+     "Disclosure of the Confidential Information may be made only to employees, agents or independent contractors of a Party who are directly involved in consideratio"
+    ]
+   },
+   {
+    "docId": "48",
+    "itemId": "data_sharing",
+    "rulesDetected": false,
+    "goldExcerpts": [
+     "Receiving Party shall carefully restrict access to Confidential Information to employees, contractors and third parties as is reasonably required and shall requ"
+    ]
+   }
+  ],
+  "claudette": [
+   {
+    "docId": "PokemonGo",
+    "itemId": "unilateral_changes",
+    "rulesDetected": false,
+    "goldExcerpts": {
+     "sentenceIndexes": [
+      7,
+      8,
+      89,
+      90,
+      100,
+      105
+     ]
+    }
+   },
+   {
+    "docId": "Vimeo",
+    "itemId": "unilateral_changes",
+    "rulesDetected": false,
+    "goldExcerpts": {
+     "sentenceIndexes": [
+      121
+     ]
+    }
+   },
+   {
+    "docId": "Crowdtangle",
+    "itemId": "arbitration_jurisdiction",
+    "rulesDetected": false,
+    "goldExcerpts": {
+     "sentenceIndexes": [
+      73
+     ]
+    }
+   },
+   {
+    "docId": "Moves-app",
+    "itemId": "arbitration_jurisdiction",
+    "rulesDetected": false,
+    "goldExcerpts": {
+     "sentenceIndexes": [
+      68
+     ]
+    }
+   },
+   {
+    "docId": "Moves-app",
+    "itemId": "unilateral_changes",
+    "rulesDetected": false,
+    "goldExcerpts": {
+     "sentenceIndexes": [
+      14,
+      69,
+      70
+     ]
+    }
+   },
+   {
+    "docId": "Amazon",
+    "itemId": "unilateral_changes",
+    "rulesDetected": false,
+    "goldExcerpts": {
+     "sentenceIndexes": [
+      99
+     ]
+    }
+   },
+   {
+    "docId": "Skyscanner",
+    "itemId": "unilateral_changes",
+    "rulesDetected": false,
+    "goldExcerpts": {
+     "sentenceIndexes": [
+      10
+     ]
+    }
+   },
+   {
+    "docId": "Dropbox",
+    "itemId": "unilateral_changes",
+    "rulesDetected": false,
+    "goldExcerpts": {
+     "sentenceIndexes": [
+      49,
+      50,
+      115
+     ]
+    }
+   },
+   {
+    "docId": "musically",
+    "itemId": "unilateral_changes",
+    "rulesDetected": false,
+    "goldExcerpts": {
+     "sentenceIndexes": [
+      18,
+      141,
+      285
+     ]
+    }
+   },
+   {
+    "docId": "Fitbit",
+    "itemId": "unilateral_changes",
+    "rulesDetected": false,
+    "goldExcerpts": {
+     "sentenceIndexes": [
+      85,
+      103
+     ]
+    }
+   },
+   {
+    "docId": "Spotify",
+    "itemId": "unilateral_changes",
+    "rulesDetected": false,
+    "goldExcerpts": {
+     "sentenceIndexes": [
+      40,
+      61,
+      148,
+      152,
+      196
+     ]
+    }
+   },
+   {
+    "docId": "Snap",
+    "itemId": "unilateral_changes",
+    "rulesDetected": false,
+    "goldExcerpts": {
+     "sentenceIndexes": [
+      120,
+      130,
+      131
+     ]
+    }
+   },
+   {
+    "docId": "Tinder",
+    "itemId": "unilateral_changes",
+    "rulesDetected": false,
+    "goldExcerpts": {
+     "sentenceIndexes": [
+      10,
+      12,
+      33,
+      121,
+      122
+     ]
+    }
+   },
+   {
+    "docId": "WorldOfWarcraft",
+    "itemId": "unilateral_changes",
+    "rulesDetected": false,
+    "goldExcerpts": {
+     "sentenceIndexes": [
+      52,
+      163,
+      195
+     ]
+    }
+   },
+   {
+    "docId": "Booking",
+    "itemId": "liability_cap",
+    "rulesDetected": false,
+    "goldExcerpts": {
+     "sentenceIndexes": [
+      73,
+      77,
+      93,
+      94
+     ]
+    }
+   },
+   {
+    "docId": "Facebook",
+    "itemId": "arbitration_jurisdiction",
+    "rulesDetected": false,
+    "goldExcerpts": {
+     "sentenceIndexes": [
+      86
+     ]
+    }
+   },
+   {
+    "docId": "Atlas",
+    "itemId": "arbitration_jurisdiction",
+    "rulesDetected": false,
+    "goldExcerpts": {
+     "sentenceIndexes": [
+      56
+     ]
+    }
+   },
+   {
+    "docId": "Atlas",
+    "itemId": "liability_cap",
+    "rulesDetected": false,
+    "goldExcerpts": {
+     "sentenceIndexes": [
+      27,
+      46,
+      47
+     ]
+    }
+   },
+   {
+    "docId": "Google",
+    "itemId": "arbitration_jurisdiction",
+    "rulesDetected": false,
+    "goldExcerpts": {
+     "sentenceIndexes": [
+      91
+     ]
+    }
+   },
+   {
+    "docId": "Google",
+    "itemId": "unilateral_changes",
+    "rulesDetected": false,
+    "goldExcerpts": {
+     "sentenceIndexes": [
+      60,
+      78,
+      79
+     ]
+    }
+   },
+   {
+    "docId": "YouTube",
+    "itemId": "unilateral_changes",
+    "rulesDetected": false,
+    "goldExcerpts": {
+     "sentenceIndexes": [
+      13,
+      14,
+      45
+     ]
+    }
+   },
+   {
+    "docId": "Duolingo",
+    "itemId": "unilateral_changes",
+    "rulesDetected": false,
+    "goldExcerpts": {
+     "sentenceIndexes": [
+      3,
+      10,
+      48,
+      53
+     ]
+    }
+   },
+   {
+    "docId": "Masquerade",
+    "itemId": "unilateral_changes",
+    "rulesDetected": false,
+    "goldExcerpts": {
+     "sentenceIndexes": [
+      13,
+      68
+     ]
+    }
+   },
+   {
+    "docId": "TrueCaller",
+    "itemId": "arbitration_jurisdiction",
+    "rulesDetected": false,
+    "goldExcerpts": {
+     "sentenceIndexes": [
+      97
+     ]
+    }
+   },
+   {
+    "docId": "LinkedIn",
+    "itemId": "arbitration_jurisdiction",
+    "rulesDetected": false,
+    "goldExcerpts": {
+     "sentenceIndexes": [
+      125,
+      127,
+      129
+     ]
+    }
+   },
+   {
+    "docId": "Twitter",
+    "itemId": "unilateral_changes",
+    "rulesDetected": false,
+    "goldExcerpts": {
+     "sentenceIndexes": [
+      31,
+      33,
+      35,
+      37,
+      72,
+      73,
+      74
+     ]
+    }
+   },
+   {
+    "docId": "Netflix",
+    "itemId": "unilateral_changes",
+    "rulesDetected": false,
+    "goldExcerpts": {
+     "sentenceIndexes": [
+      34,
+      44,
+      82
+     ]
+    }
+   },
+   {
+    "docId": "Microsoft",
+    "itemId": "liability_cap",
+    "rulesDetected": false,
+    "goldExcerpts": {
+     "sentenceIndexes": [
+      104,
+      213,
+      214,
+      215,
+      216,
+      361,
+      542
+     ]
+    }
+   }
+  ]
+ },
+ "modelUsedCount": 601,
+ "verdicts": {
+  "EXT-1 CUAD": "PASS",
+  "EXT-2 CUAD": "PASS",
+  "EXT-3 CUAD": "PASS",
+  "EXT-1 ContractNLI": "PASS",
+  "EXT-2 ContractNLI": "PASS",
+  "EXT-3 ContractNLI": "PASS",
+  "EXT-1 CLAUDETTE": "PASS",
+  "EXT-3 CLAUDETTE": "PASS",
+  "EXT-4": "FAIL"
+ }
+}

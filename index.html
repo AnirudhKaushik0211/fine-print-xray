@@ -65,6 +65,11 @@
     </div>
 
     <section id="doc-view" data-view="redacted" aria-label="Document view" tabindex="0" hidden></section>
+    <section id="simplify-box" aria-label="Simplify a passage" hidden>
+      <label for="simplify-on"><input id="simplify-on" type="checkbox"> Simplify a highlighted passage (experimental)</label>
+      <p id="simplify-note" class="muted">Uses your browser's built-in AI on your device. Needs a recent Chrome or Edge with that feature turned on. Only the redacted text is used. It can be wrong; always read the original.</p>
+      <div id="simplify-panel" hidden></div>
+    </section>
   </section>
 
   <section id="right-pane" class="pane" aria-label="Results">
@@ -209,6 +214,13 @@
 <script src="js/ui/view-compare.js"></script>
 <script src="js/ui/view-law.js"></script>
 <script src="js/ui/view-ask.js"></script>
+<script src="js/simplify/prompt.js"></script>
+<script src="js/simplify/retrieve.js"></script>
+<script src="js/simplify/safeguards.js"></script>
+<script src="js/simplify/engine.js"></script>
+<script src="js/simplify/builtin.js"></script>
+<script src="js/simplify/service.js"></script>
+<script src="js/ui/view-simplify.js"></script>
 <script src="js/ui/app.js"></script>
 </body>
 </html>

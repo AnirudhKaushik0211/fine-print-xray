@@ -222,12 +222,73 @@ async function blockedRun(srv) {
     check('model blocked: only 127.0.0.1 requests', bad.length === 0, bad.slice(0, 3).join(' '));
   } finally { await b.close(); }
 }
-(async () => {
+// ---- AI-D: Highlight to simplify, with a stub LanguageModel injected before the page scripts (no production fake engine exists) ----
+const LM_PRELOAD = `(function(){ if (window !== window.top) return; window.__fpxLm = { creates: 0, prompts: [], inits: [], destroyed: 0 };
+  window.LanguageModel = { availability: function(){ return Promise.resolve('available'); },
+    create: function(o){ window.__fpxLm.creates++; window.__fpxLm.inits.push(o && o.initialPrompts); return Promise.resolve({ prompt: function(p){ window.__fpxLm.prompts.push(p); var i = p.lastIndexOf('HIGHLIGHT:\\n'); return Promise.resolve(p.slice(i + 11)); }, destroy: function(){ window.__fpxLm.destroyed++; } }); } }; })();`;
+// Programmatic selection of the offsets [a, b) of the redacted view text; returns the selected string.
+const SELECT_JS = (a, b) => '(() => { const v = document.getElementById("doc-view"); const w = document.createTreeWalker(v, NodeFilter.SHOW_TEXT); let n; let tot = 0; let started = false; const r = document.createRange();' +
+  ' while ((n = w.nextNode())) { const l = n.nodeValue.length; if (!started && ' + a + ' <= tot + l) { r.setStart(n, ' + a + ' - tot); started = true; } if (started && ' + b + ' <= tot + l) { r.setEnd(n, ' + b + ' - tot); break; } tot += l; }' +
+  ' const s = getSelection(); s.removeAllRanges(); s.addRange(r); return s.toString(); })()';
+async function simplifyRun(srv) {
+  const b = await openEdge({});
+  try {
+    await b.addPreload(PRELOAD);
+    await b.addPreload(LM_PRELOAD);
+    await b.goto(srv.url + 'index.html');
+    await until(b, 'document.body.getAttribute("data-ready") === "true"', 20000, 'page ready (simplify run)');
+    check('AI-D: Simplify box is hidden before a document is loaded', await b.evaluate('document.getElementById("simplify-box").hidden === true && document.getElementById("simplify-on").checked === false'));
+    await pasteText(b, sampleText());
+    await until(b, '/^analysed_/.test(document.body.getAttribute("data-state"))', 30000, 'rules analysis (simplify run)');
+    check('AI-D: after loading, the Simplify checkbox is off and its panel is hidden', await b.evaluate('!document.getElementById("simplify-box").hidden && document.getElementById("simplify-on").checked === false && document.getElementById("simplify-panel").hidden === true'));
+    check('AI-D: the Simplify note names the built-in AI and the redacted text', await b.evaluate('/built-in AI on your device/.test(document.getElementById("simplify-note").textContent) && /Only the redacted text is used/.test(document.getElementById("simplify-note").textContent)'));
+    await b.evaluate('(() => { const c = document.getElementById("simplify-on"); c.checked = true; c.dispatchEvent(new Event("change")); return true; })()');
+    await until(b, '(() => { const g = document.getElementById("simplify-go"); return !!g && !g.disabled; })()', 8000, 'simplify button enabled');
+    const len = Number(await b.evaluate('document.getElementById("doc-view").textContent.length'));
+    const a = Math.floor(len / 3);
+    const e = a + 160;
+    const picked = await b.evaluate(SELECT_JS(a, e));
+    await until(b, 'FPX.simplifyUi.state().hasSelection', 5000, 'selection seen');
+    const offs = JSON.parse(await b.evaluate('JSON.stringify(FPX.viewDoc.selectionOffsets(document.getElementById("doc-view")))'));
+    const viewText = await b.evaluate('document.getElementById("doc-view").textContent');
+    check('AI-D: selectionOffsets on the redacted view gives offsets whose slice equals the selected text', offs && offs.start === a && offs.end === e && viewText.slice(a, e) === picked, JSON.stringify(offs));
+    await b.evaluate('document.getElementById("simplify-go").click()');
+    await until(b, '!!document.querySelector("#simplify-result .simplify-output") || !!document.querySelector("#simplify-result .simplify-msg")', 15000, 'simplify result');
+    const out = JSON.parse(await b.evaluate('JSON.stringify({ out: (document.querySelector("#simplify-result .simplify-output") || {}).textContent || null, label: (document.querySelector("#simplify-result .simplify-label") || {}).textContent || null, hl: (document.querySelector("#simplify-result .simplify-highlight") || {}).textContent || null, msg: (document.querySelector("#simplify-result .simplify-msg") || {}).textContent || null, order: Array.from(document.querySelectorAll("#simplify-result .simplify-highlight, #simplify-result .simplify-output")).map((n) => n.className), entries: document.querySelectorAll("#simplify-result .simplify-entries-box").length, lm: window.__fpxLm, vio: (window.__fpxViolations || []).length })'));
+    check('AI-D: the stub model was asked once and its session was destroyed', out.lm.creates === 1 && out.lm.prompts.length === 1 && out.lm.destroyed >= 1, JSON.stringify(out.lm).slice(0, 200));
+    check('AI-D: the output is shown with the fixed label after the highlight', out.out === picked.trim() && out.label === 'AI simplification - check against the original. Not legal advice.' && out.hl === picked.trim() && out.order[0] === 'simplify-highlight' && out.order[1] === 'simplify-output', JSON.stringify({ msg: out.msg, order: out.order }));
+    check('AI-D: the entries-used list is shown', out.entries === 1);
+    check('AI-D: nothing handed to the model contains a planted original', leaks(JSON.stringify(out.lm)).length === 0, leaks(JSON.stringify(out.lm)).join(','));
+    check('AI-D: the prompt follows the fixed markers', /^DEFINITIONS:\n/.test(out.lm.prompts[0]) && out.lm.prompts[0].indexOf('\n\nCLAUSE:\n') > 0 && out.lm.prompts[0].indexOf('\n\nHIGHLIGHT:\n') > 0 && out.lm.inits[0][0].role === 'system');
+    check('AI-D: no securitypolicyviolation from Simplify', out.vio === 0, String(out.vio));
+    await b.evaluate('(() => { const c = document.getElementById("show-original"); c.checked = true; c.dispatchEvent(new Event("change")); return true; })()');
+    const so = JSON.parse(await b.evaluate('JSON.stringify({ dis: document.getElementById("simplify-go").disabled, text: document.getElementById("simplify-go").textContent })'));
+    check('AI-D: with Show original on, Simplify is disabled with the switch text', so.dis === true && so.text === 'Switch to the redacted view to simplify', JSON.stringify(so));
+    await b.evaluate('(() => { const c = document.getElementById("show-original"); c.checked = false; c.dispatchEvent(new Event("change")); return true; })()');
+    await b.evaluate('(() => { const c = document.getElementById("simplify-on"); c.checked = false; c.dispatchEvent(new Event("change")); return true; })()');
+    check('AI-D: unticking hides and empties the panel', await b.evaluate('document.getElementById("simplify-panel").hidden === true && document.getElementById("simplify-panel").childNodes.length === 0'));
+    // Selection offsets on every sample document (design 8.4(4) d).
+    const bad = [];
+    for (const f of fs.readdirSync(path.join(ROOT, 'data', 'samples')).filter((x) => x.endsWith('.txt'))) {
+      await pasteText(b, fs.readFileSync(path.join(ROOT, 'data', 'samples', f), 'utf8'));
+      await until(b, '/^analysed_/.test(document.body.getAttribute("data-state")) && document.getElementById("doc-view").getAttribute("data-view") === "redacted"', 30000, 'analysis of ' + f);
+      const n = Number(await b.evaluate('document.getElementById("doc-view").textContent.length'));
+      const s0 = Math.floor(n / 2);
+      const str = await b.evaluate(SELECT_JS(s0, s0 + 200));
+      const o2 = JSON.parse(await b.evaluate('JSON.stringify(FPX.viewDoc.selectionOffsets(document.getElementById("doc-view")))'));
+      const full = await b.evaluate('document.getElementById("doc-view").textContent');
+      if (!(o2 && o2.start === s0 && o2.end === s0 + 200 && full.slice(o2.start, o2.end) === str)) bad.push(f);
+    }
+    check('AI-D: for every sample document the redacted-view selection offsets slice back to the selected text', bad.length === 0, bad.join(','));
+    check('AI-D: only 127.0.0.1 requests and no console errors', b.requests.filter((u) => !u.startsWith(srv.url)).length === 0 && b.errors.length === 0, b.errors.slice(0, 3).join(' | '));
+  } finally { await b.close(); }
+}(async () => {
   const srv = await start({ port: 4421 });
   let failed = false;
   try {
     await mainRun(srv);
     await blockedRun(srv);
+    await simplifyRun(srv);
   } catch (e) { console.error('smoke aborted: ' + e.message); failed = true; } finally { await srv.close(); }
   const bad = results.filter((r) => !r.ok);
   console.log('\n' + (results.length - bad.length) + ' passed, ' + bad.length + ' failed');

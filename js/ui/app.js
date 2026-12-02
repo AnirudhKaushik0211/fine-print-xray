@@ -43,6 +43,7 @@
       data.doctypes = r[0];
       data.params = r[1];
       FPX.extra.setStopWords(r[2].split(/\r?\n/));
+      FPX.simplifySafeguards.setCommonWords(r[2].split(/\r?\n/));
       r.slice(3).forEach(function (x) {
         if (!x.j) { data.disabled[x.t] = 'file missing'; return; }
         try { data.checklists[x.t] = FPX.checklist.validate(x.j, {}); } catch (e) { data.disabled[x.t] = e.message; warn('CHECKLIST_INVALID ' + x.t); }
@@ -167,6 +168,7 @@
     show($('loaded-bar'), true);
     show($('redaction-area'), true);
     show($('doc-view'), true);
+    show($('simplify-box'), true);
     text('loaded-text', 'Document loaded (' + ing.text.length.toLocaleString('en-US') + ' characters)');
     renderRedaction();
     renderDoc();
@@ -212,6 +214,8 @@
     show($('loaded-bar'), false);
     show($('redaction-area'), false);
     show($('doc-view'), false);
+    show($('simplify-box'), false);
+    FPX.simplifyUi.reset();
     FPX.viewDoc.clear($('doc-view'));
     $('doc-view').setAttribute('data-view', 'redacted');
     ['aha', 'results', 'type-picker', 'suggestion', 'analysis-note'].forEach(function (id) { show($(id), false); });
@@ -326,6 +330,8 @@
     var out = FPX.viewDoc.render($('doc-view'), { doc: state.doc, findings: res && !state.showOriginal ? res.findings : [], checklist: res ? res.checklist : null,
       showOriginal: state.showOriginal, original: state.original });
     state.markFor = out.markFor;
+    FPX.simplifyUi.setShowOriginal(state.showOriginal);
+    FPX.simplifyUi.docChanged(state.doc.text);
   }
   // Result plus the addendum data (jargon marks, locations, deadline, questions ...), recomputed per result and per city; never touches the original text.
   function viewOf(result) {
@@ -461,6 +467,22 @@
       getOriginals: getOriginals, redactThis: redactThis });
   }
 
+  // ---------- simplify ----------
+  // Highlight to simplify (js/ui/view-simplify.js): the selection is read from the redacted view only; the service gets the redacted document.
+  function initSimplify() {
+    FPX.simplifyUi.init({ els: { box: $('simplify-box'), checkbox: $('simplify-on'), panel: $('simplify-panel') }, service: FPX.simplifyService,
+      getDoc: function () { return state && state.doc; },
+      getSelection: function () {
+        if (!state || !state.doc || state.showOriginal || $('doc-view').getAttribute('data-view') !== 'redacted') return null;
+        var s = FPX.viewDoc.selectionOffsets($('doc-view'));
+        return s ? { start: s.start, end: s.end, text: String(root.getSelection()) } : null;
+      },
+      getOptions: function () {
+        var o = getOriginals();
+        var a = FPX.addendumUi ? FPX.addendumUi.getData() : null;
+        return { gloss: a && a.glossary ? a.glossary : null, originals: o.originals, keptValues: o.keptValues, city: o.city };
+      } });
+  }
   // ---------- wiring ----------
   function init() {
     FPX.netguard.guardNetwork(root);
@@ -471,6 +493,7 @@
     if (root.pdfjsLib && root.pdfjsLib.GlobalWorkerOptions) root.pdfjsLib.GlobalWorkerOptions.workerSrc = 'vendor/pdfjs/pdf.worker.min.js';
     FPX.tabs.init($('tablist'));
     initExport();
+    initSimplify();
     if (FPX.addendumUi) FPX.addendumUi.setRerender(function () { if (state && state.result) renderResults(); });
     $('paste-box').addEventListener('paste', function () { setTimeout(function () { var v = $('paste-box').value; if (v.trim()) loadText(v); }, 0); });
     $('redact-btn').addEventListener('click', function () { var v = $('paste-box').value; if (!v.trim()) { showInputError(new FPX.errors.FpxError('EMPTY')); return; } loadText(v); });

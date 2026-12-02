@@ -1,0 +1,155 @@
+{
+  "id": "vendor-06",
+  "type": "vendor",
+  "split": "heldout-v2",
+  "items": {
+    "term_and_start": {
+      "present": false
+    },
+    "auto_renewal": {
+      "present": false
+    },
+    "scope_deliverables": {
+      "present": true,
+      "spans": [
+        {
+          "start": 137,
+          "end": 229
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "milestones_timelines": {
+      "present": true,
+      "spans": [
+        {
+          "start": 233,
+          "end": 335
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "acceptance_criteria": {
+      "present": false
+    },
+    "payment_schedule": {
+      "present": true,
+      "spans": [
+        {
+          "start": 339,
+          "end": 431
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "late_payment": {
+      "present": false
+    },
+    "change_requests": {
+      "present": true,
+      "spans": [
+        {
+          "start": 435,
+          "end": 525
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "exclusions": {
+      "present": false
+    },
+    "ip_deliverables": {
+      "present": true,
+      "spans": [
+        {
+          "start": 529,
+          "end": 642
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "termination_kill_fee": {
+      "present": true,
+      "spans": [
+        {
+          "start": 646,
+          "end": 742
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "liability_cap": {
+      "present": false
+    },
+    "confidentiality": {
+      "present": true,
+      "spans": [
+        {
+          "start": 746,
+          "end": 841
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "arbitration_jurisdiction": {
+      "present": false
+    }
+  },
+  "numbers": {
+    "contract_value": 12000000
+  },
+  "cost": [],
+  "pii": [
+    {
+      "type": "NAME",
+      "start": 50,
+      "end": 64,
+      "value": "Imtiaz Qureshi",
+      "form": "honorific",
+      "expectedMiss": false
+    },
+    {
+      "type": "PHONE",
+      "start": 72,
+      "end": 82,
+      "value": "9926107843",
+      "form": "labelled10",
+      "expectedMiss": false
+    },
+    {
+      "type": "BANK_ACCOUNT",
+      "start": 100,
+      "end": 114,
+      "value": "33910045672810",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "IFSC",
+      "start": 122,
+      "end": 133,
+      "value": "ZXCV0005512",
+      "form": "canonical-labelled",
+      "expectedMiss": false
+    }
+  ],
+  "protected": [
+    {
+      "kind": "duration",
+      "start": 308,
+      "end": 316
+    },
+    {
+      "kind": "money",
+      "start": 356,
+      "end": 367
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "id": "loan-06",
+  "type": "loan",
+  "split": "heldout-v2",
+  "items": {
+    "loan_terms": {
+      "present": true,
+      "spans": [
+        {
+          "start": 202,
+          "end": 295
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "apr_effective_rate": {
+      "present": false
+    },
+    "processing_fee": {
+      "present": true,
+      "spans": [
+        {
+          "start": 305,
+          "end": 426
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "prepayment_foreclosure": {
+      "present": true,
+      "spans": [
+        {
+          "start": 510,
+          "end": 605
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "late_fee": {
+      "present": true,
+      "spans": [
+        {
+          "start": 436,
+          "end": 500
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "penal_interest": {
+      "present": false
+    },
+    "bundled_insurance": {
+      "present": true,
+      "spans": [
+        {
+          "start": 634,
+          "end": 754
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "schedule"
+    },
+    "auto_debit": {
+      "present": false
+    },
+    "kfs_provided": {
+      "present": false
+    }
+  },
+  "numbers": {
+    "principal": 25000000,
+    "tenure_months": 18,
+    "late_fee_amount": 45000,
+    "prepayment_pct": 3,
+    "insurance_premium_amount": 380000
+  },
+  "cost": [
+    {
+      "calculator": "credit.effective_rate",
+      "expect": {
+        "status": "cannot_compute"
+      }
+    },
+    {
+      "calculator": "credit.prepayment_cost",
+      "user": {
+        "month": 6
+      },
+      "expect": {
+        "status": "cannot_compute"
+      }
+    }
+  ],
+  "pii": [
+    {
+      "type": "NAME",
+      "start": 84,
+      "end": 98,
+      "value": "Garima Rathore",
+      "form": "honorific",
+      "expectedMiss": false
+    },
+    {
+      "type": "EMAIL",
+      "start": 106,
+      "end": 132,
+      "value": "garima.rathore@example.org",
+      "form": "plain",
+      "expectedMiss": false
+    },
+    {
+      "type": "CARD",
+      "start": 147,
+      "end": 166,
+      "value": "4372 8190 6512 3346",
+      "form": "spaced",
+      "expectedMiss": false
+    },
+    {
+      "type": "NAME",
+      "start": 180,
+      "end": 191,
+      "value": "Kunal Bhatt",
+      "form": "bare",
+      "expectedMiss": true
+    }
+  ],
+  "protected": [
+    {
+      "kind": "date",
+      "start": 43,
+      "end": 58
+    },
+    {
+      "kind": "money",
+      "start": 220,
+      "end": 232
+    },
+    {
+      "kind": "duration",
+      "start": 270,
+      "end": 279
+    },
+    {
+      "kind": "money",
+      "start": 493,
+      "end": 499
+    },
+    {
+      "kind": "percent",
+      "start": 580,
+      "end": 582
+    },
+    {
+      "kind": "money",
+      "start": 717,
+      "end": 725
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "id": "nda-05",
+  "type": "nda",
+  "split": "heldout-v2",
+  "items": {
+    "term_and_start": {
+      "present": true,
+      "spans": [
+        {
+          "start": 224,
+          "end": 304
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "confidentiality_term": {
+      "present": true,
+      "spans": [
+        {
+          "start": 308,
+          "end": 389
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "auto_renewal": {
+      "present": true,
+      "spans": [
+        {
+          "start": 393,
+          "end": 525
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "data_sharing": {
+      "present": false
+    },
+    "liability_cap": {
+      "present": true,
+      "spans": [
+        {
+          "start": 529,
+          "end": 616
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "unilateral_changes": {
+      "present": false
+    },
+    "arbitration_jurisdiction": {
+      "present": true,
+      "spans": [
+        {
+          "start": 711,
+          "end": 822
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "non_solicit": {
+      "present": true,
+      "spans": [
+        {
+          "start": 620,
+          "end": 707
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    }
+  },
+  "numbers": {
+    "start_date": "2026-02-15",
+    "term_months": 24,
+    "confidentiality_months": 36,
+    "renewal_period_months": 12,
+    "notice_window": 30,
+    "liability_cap_amount": 250000000,
+    "nonsolicit_months": 12
+  },
+  "cost": [
+    {
+      "calculator": "renewal.exposure",
+      "expect": {
+        "status": "cannot_compute"
+      }
+    }
+  ],
+  "pii": [
+    {
+      "type": "NAME",
+      "start": 150,
+      "end": 163,
+      "value": "Vivek Agarwal",
+      "form": "honorific",
+      "expectedMiss": false
+    },
+    {
+      "type": "EMAIL",
+      "start": 171,
+      "end": 198,
+      "value": "vivek.agarwal@example.co.in",
+      "form": "plain",
+      "expectedMiss": false
+    },
+    {
+      "type": "GSTIN",
+      "start": 205,
+      "end": 220,
+      "value": "27AACCO4410K1ZJ",
+      "form": "plain",
+      "expectedMiss": false
+    }
+  ],
+  "protected": [
+    {
+      "kind": "date",
+      "start": 41,
+      "end": 56
+    },
+    {
+      "kind": "date",
+      "start": 252,
+      "end": 268
+    },
+    {
+      "kind": "duration",
+      "start": 294,
+      "end": 303
+    },
+    {
+      "kind": "duration",
+      "start": 355,
+      "end": 362
+    },
+    {
+      "kind": "duration",
+      "start": 452,
+      "end": 461
+    },
+    {
+      "kind": "duration",
+      "start": 488,
+      "end": 495
+    },
+    {
+      "kind": "money",
+      "start": 603,
+      "end": 615
+    },
+    {
+      "kind": "duration",
+      "start": 624,
+      "end": 633
+    }
+  ]
+}

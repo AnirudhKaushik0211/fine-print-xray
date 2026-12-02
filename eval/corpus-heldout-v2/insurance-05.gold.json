@@ -1,0 +1,207 @@
+{
+  "id": "insurance-05",
+  "type": "insurance",
+  "split": "heldout-v2",
+  "items": {
+    "sum_insured": {
+      "present": true,
+      "spans": [
+        {
+          "start": 312,
+          "end": 380
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "exclusions": {
+      "present": true,
+      "spans": [
+        {
+          "start": 521,
+          "end": 634
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "waiting_period": {
+      "present": true,
+      "spans": [
+        {
+          "start": 384,
+          "end": 459
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "co_pay": {
+      "present": true,
+      "spans": [
+        {
+          "start": 463,
+          "end": 517
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "sub_limits": {
+      "present": true,
+      "spans": [
+        {
+          "start": 810,
+          "end": 850
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "annexure"
+    },
+    "claim_deadline": {
+      "present": true,
+      "spans": [
+        {
+          "start": 638,
+          "end": 704
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "renewal_terms": {
+      "present": true,
+      "spans": [
+        {
+          "start": 708,
+          "end": 788
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "term_and_start": {
+      "present": true,
+      "spans": [
+        {
+          "start": 243,
+          "end": 308
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    }
+  },
+  "numbers": {
+    "start_date": "2026-11-01",
+    "term_months": 12,
+    "sum_insured_amount": 70000000,
+    "waiting_months": 36,
+    "copay_pct": 15,
+    "sublimit_amount": 400000
+  },
+  "cost": [
+    {
+      "calculator": "insurance.copay_example",
+      "user": {
+        "claim": 100000
+      },
+      "expect": {
+        "status": "ok",
+        "valuePaise": 1500000
+      }
+    }
+  ],
+  "pii": [
+    {
+      "type": "NAME",
+      "start": 65,
+      "end": 83,
+      "value": "Sunanda Chatterjee",
+      "form": "honorific",
+      "expectedMiss": false
+    },
+    {
+      "type": "AADHAAR",
+      "start": 93,
+      "end": 107,
+      "value": "6104 5287 9304",
+      "form": "spaced",
+      "expectedMiss": false
+    },
+    {
+      "type": "ADDRESS",
+      "start": 117,
+      "end": 160,
+      "value": "18 Lake Terrace, Ballygunge, Kolkata 700029",
+      "form": "labelled-pin",
+      "expectedMiss": false
+    },
+    {
+      "type": "BANK_ACCOUNT",
+      "start": 180,
+      "end": 194,
+      "value": "50320018847261",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "IFSC",
+      "start": 202,
+      "end": 213,
+      "value": "HJKL0002291",
+      "form": "canonical-labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "ID_NUMBER",
+      "start": 225,
+      "end": 239,
+      "value": "FH-2026-118734",
+      "form": "labelled",
+      "expectedMiss": false
+    }
+  ],
+  "protected": [
+    {
+      "kind": "date",
+      "start": 265,
+      "end": 280
+    },
+    {
+      "kind": "duration",
+      "start": 298,
+      "end": 307
+    },
+    {
+      "kind": "money",
+      "start": 331,
+      "end": 342
+    },
+    {
+      "kind": "duration",
+      "start": 449,
+      "end": 458
+    },
+    {
+      "kind": "percent",
+      "start": 479,
+      "end": 482
+    },
+    {
+      "kind": "duration",
+      "start": 670,
+      "end": 678
+    },
+    {
+      "kind": "duration",
+      "start": 767,
+      "end": 774
+    },
+    {
+      "kind": "money",
+      "start": 833,
+      "end": 841
+    }
+  ]
+}

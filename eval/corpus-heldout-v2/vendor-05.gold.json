@@ -1,0 +1,235 @@
+{
+  "id": "vendor-05",
+  "type": "vendor",
+  "split": "heldout-v2",
+  "items": {
+    "term_and_start": {
+      "present": true,
+      "spans": [
+        {
+          "start": 233,
+          "end": 292
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "auto_renewal": {
+      "present": false
+    },
+    "scope_deliverables": {
+      "present": true,
+      "spans": [
+        {
+          "start": 296,
+          "end": 419
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "milestones_timelines": {
+      "present": true,
+      "spans": [
+        {
+          "start": 423,
+          "end": 506
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "acceptance_criteria": {
+      "present": true,
+      "spans": [
+        {
+          "start": 510,
+          "end": 612
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "payment_schedule": {
+      "present": true,
+      "spans": [
+        {
+          "start": 616,
+          "end": 712
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "late_payment": {
+      "present": true,
+      "spans": [
+        {
+          "start": 716,
+          "end": 763
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "change_requests": {
+      "present": true,
+      "spans": [
+        {
+          "start": 767,
+          "end": 848
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "exclusions": {
+      "present": false
+    },
+    "ip_deliverables": {
+      "present": true,
+      "spans": [
+        {
+          "start": 937,
+          "end": 1013
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "termination_kill_fee": {
+      "present": true,
+      "spans": [
+        {
+          "start": 852,
+          "end": 933
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "liability_cap": {
+      "present": true,
+      "spans": [
+        {
+          "start": 1018,
+          "end": 1104
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "confidentiality": {
+      "present": true,
+      "spans": [
+        {
+          "start": 1109,
+          "end": 1178
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "arbitration_jurisdiction": {
+      "present": true,
+      "spans": [
+        {
+          "start": 1183,
+          "end": 1235
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    }
+  },
+  "numbers": {
+    "start_date": "2026-06-01",
+    "term_months": 4,
+    "contract_value": 64000000,
+    "payment_days": 15,
+    "late_interest_pct": 1.5,
+    "kill_fee_pct": 30
+  },
+  "cost": [],
+  "pii": [
+    {
+      "type": "NAME",
+      "start": 88,
+      "end": 103,
+      "value": "Shreya Kulkarni",
+      "form": "honorific",
+      "expectedMiss": false
+    },
+    {
+      "type": "PAN",
+      "start": 138,
+      "end": 148,
+      "value": "BTKPK2290F",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "EMAIL",
+      "start": 167,
+      "end": 194,
+      "value": "shreya.k.design@example.com",
+      "form": "plain",
+      "expectedMiss": false
+    },
+    {
+      "type": "UPI",
+      "start": 214,
+      "end": 229,
+      "value": "shreyak@paynova",
+      "form": "unknown-handle",
+      "expectedMiss": false
+    }
+  ],
+  "protected": [
+    {
+      "kind": "date",
+      "start": 258,
+      "end": 269
+    },
+    {
+      "kind": "duration",
+      "start": 283,
+      "end": 291
+    },
+    {
+      "kind": "date",
+      "start": 445,
+      "end": 457
+    },
+    {
+      "kind": "date",
+      "start": 488,
+      "end": 505
+    },
+    {
+      "kind": "duration",
+      "start": 592,
+      "end": 599
+    },
+    {
+      "kind": "money",
+      "start": 633,
+      "end": 644
+    },
+    {
+      "kind": "duration",
+      "start": 688,
+      "end": 695
+    },
+    {
+      "kind": "percent",
+      "start": 748,
+      "end": 752
+    },
+    {
+      "kind": "percent",
+      "start": 898,
+      "end": 901
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "id": "insurance-06",
+  "type": "insurance",
+  "split": "heldout-v2",
+  "items": {
+    "sum_insured": {
+      "present": true,
+      "spans": [
+        {
+          "start": 149,
+          "end": 216
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "exclusions": {
+      "present": true,
+      "spans": [
+        {
+          "start": 329,
+          "end": 416
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "waiting_period": {
+      "present": true,
+      "spans": [
+        {
+          "start": 221,
+          "end": 323
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "co_pay": {
+      "present": false
+    },
+    "sub_limits": {
+      "present": true,
+      "spans": [
+        {
+          "start": 517,
+          "end": 573
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "claim_deadline": {
+      "present": true,
+      "spans": [
+        {
+          "start": 421,
+          "end": 513
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "renewal_terms": {
+      "present": false
+    },
+    "term_and_start": {
+      "present": false
+    }
+  },
+  "numbers": {
+    "sum_insured_amount": 30000000,
+    "waiting_months": 24,
+    "claim_deadline_days": 15,
+    "sublimit_amount": 2500000
+  },
+  "cost": [
+    {
+      "calculator": "insurance.copay_example",
+      "user": {
+        "claim": 100000
+      },
+      "expect": {
+        "status": "cannot_compute"
+      }
+    }
+  ],
+  "pii": [
+    {
+      "type": "NAME",
+      "start": 34,
+      "end": 47,
+      "value": "Manpreet Gill",
+      "form": "label",
+      "expectedMiss": false
+    },
+    {
+      "type": "PHONE",
+      "start": 55,
+      "end": 65,
+      "value": "9815526307",
+      "form": "labelled10",
+      "expectedMiss": false
+    },
+    {
+      "type": "PAN",
+      "start": 71,
+      "end": 81,
+      "value": "ckgpg5508r",
+      "form": "lowercase",
+      "expectedMiss": false
+    }
+  ],
+  "protected": [
+    {
+      "kind": "money",
+      "start": 206,
+      "end": 215
+    },
+    {
+      "kind": "duration",
+      "start": 283,
+      "end": 292
+    },
+    {
+      "kind": "duration",
+      "start": 490,
+      "end": 497
+    },
+    {
+      "kind": "money",
+      "start": 550,
+      "end": 559
+    }
+  ]
+}

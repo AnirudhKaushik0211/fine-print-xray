@@ -1,0 +1,222 @@
+{
+  "id": "loan-05",
+  "type": "loan",
+  "split": "heldout-v2",
+  "items": {
+    "loan_terms": {
+      "present": true,
+      "spans": [
+        {
+          "start": 193,
+          "end": 264
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "apr_effective_rate": {
+      "present": true,
+      "spans": [
+        {
+          "start": 268,
+          "end": 333
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "processing_fee": {
+      "present": true,
+      "spans": [
+        {
+          "start": 337,
+          "end": 420
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "prepayment_foreclosure": {
+      "present": true,
+      "spans": [
+        {
+          "start": 424,
+          "end": 541
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "late_fee": {
+      "present": true,
+      "spans": [
+        {
+          "start": 545,
+          "end": 622
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "penal_interest": {
+      "present": true,
+      "spans": [
+        {
+          "start": 626,
+          "end": 687
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "bundled_insurance": {
+      "present": false
+    },
+    "auto_debit": {
+      "present": true,
+      "spans": [
+        {
+          "start": 691,
+          "end": 770
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "kfs_provided": {
+      "present": true,
+      "spans": [
+        {
+          "start": 774,
+          "end": 845
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    }
+  },
+  "numbers": {
+    "principal": 40000000,
+    "tenure_months": 24,
+    "emi_amount": 1882900,
+    "stated_rate_pct": 12,
+    "processing_fee_amount": 600000,
+    "fee_gst_pct": 18,
+    "prepayment_pct": 4,
+    "late_fee_amount": 60000,
+    "penal_rate_pct": 2
+  },
+  "cost": [
+    {
+      "calculator": "credit.effective_rate",
+      "expect": {
+        "status": "ok",
+        "valuePct": 14.7126
+      }
+    },
+    {
+      "calculator": "credit.prepayment_cost",
+      "user": {
+        "month": 10
+      },
+      "expect": {
+        "status": "ok",
+        "valuePaise": 979407
+      }
+    }
+  ],
+  "pii": [
+    {
+      "type": "NAME",
+      "start": 72,
+      "end": 87,
+      "value": "Sandeep Malviya",
+      "form": "honorific",
+      "expectedMiss": false
+    },
+    {
+      "type": "PAN",
+      "start": 93,
+      "end": 103,
+      "value": "GMLPM8823K",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "PHONE",
+      "start": 112,
+      "end": 122,
+      "value": "7024593318",
+      "form": "labelled10",
+      "expectedMiss": false
+    },
+    {
+      "type": "ADDRESS",
+      "start": 132,
+      "end": 161,
+      "value": "27 Saket Nagar, Indore 452018",
+      "form": "labelled-pin",
+      "expectedMiss": false
+    },
+    {
+      "type": "ID_NUMBER",
+      "start": 179,
+      "end": 189,
+      "value": "PL55019823",
+      "form": "labelled",
+      "expectedMiss": false
+    }
+  ],
+  "protected": [
+    {
+      "kind": "date",
+      "start": 46,
+      "end": 56
+    },
+    {
+      "kind": "money",
+      "start": 212,
+      "end": 223
+    },
+    {
+      "kind": "money",
+      "start": 249,
+      "end": 258
+    },
+    {
+      "kind": "percent",
+      "start": 291,
+      "end": 294
+    },
+    {
+      "kind": "money",
+      "start": 357,
+      "end": 365
+    },
+    {
+      "kind": "percent",
+      "start": 378,
+      "end": 381
+    },
+    {
+      "kind": "duration",
+      "start": 466,
+      "end": 474
+    },
+    {
+      "kind": "percent",
+      "start": 509,
+      "end": 511
+    },
+    {
+      "kind": "money",
+      "start": 567,
+      "end": 573
+    },
+    {
+      "kind": "percent",
+      "start": 644,
+      "end": 646
+    }
+  ]
+}

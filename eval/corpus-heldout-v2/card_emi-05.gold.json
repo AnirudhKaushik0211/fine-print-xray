@@ -1,0 +1,206 @@
+{
+  "id": "card_emi-05",
+  "type": "card_emi",
+  "split": "heldout-v2",
+  "items": {
+    "emi_terms": {
+      "present": true,
+      "spans": [
+        {
+          "start": 199,
+          "end": 276
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "stated_interest_rate": {
+      "present": true,
+      "spans": [
+        {
+          "start": 280,
+          "end": 339
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "processing_fee": {
+      "present": true,
+      "spans": [
+        {
+          "start": 343,
+          "end": 428
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "foreclosure_charges": {
+      "present": true,
+      "spans": [
+        {
+          "start": 432,
+          "end": 527
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "late_fee": {
+      "present": true,
+      "spans": [
+        {
+          "start": 531,
+          "end": 622
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "penal_interest": {
+      "present": true,
+      "spans": [
+        {
+          "start": 626,
+          "end": 682
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "bundled_insurance": {
+      "present": false
+    },
+    "auto_debit": {
+      "present": false
+    },
+    "annual_fee": {
+      "present": true,
+      "spans": [
+        {
+          "start": 686,
+          "end": 752
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    }
+  },
+  "numbers": {
+    "principal": 8400000,
+    "tenure_months": 9,
+    "emi_amount": 1008000,
+    "stated_rate_pct": 15.99,
+    "processing_fee_amount": 29900,
+    "fee_gst_pct": 18,
+    "prepayment_pct": 3,
+    "late_fee_amount": 75000,
+    "penal_rate_pct": 3.75,
+    "annual_fee_amount": 99900
+  },
+  "cost": [
+    {
+      "calculator": "credit.effective_rate",
+      "expect": {
+        "status": "ok",
+        "valuePct": 21.7699
+      }
+    },
+    {
+      "calculator": "credit.prepayment_cost",
+      "user": {
+        "month": 3
+      },
+      "expect": {
+        "status": "cannot_compute"
+      }
+    }
+  ],
+  "pii": [
+    {
+      "type": "NAME",
+      "start": 85,
+      "end": 99,
+      "value": "Harish Iyengar",
+      "form": "honorific",
+      "expectedMiss": false
+    },
+    {
+      "type": "CARD",
+      "start": 113,
+      "end": 129,
+      "value": "5201478392640177",
+      "form": "unspaced",
+      "expectedMiss": false
+    },
+    {
+      "type": "PHONE",
+      "start": 149,
+      "end": 164,
+      "value": "+91 99016 47280",
+      "form": "plus91",
+      "expectedMiss": false
+    },
+    {
+      "type": "GSTIN",
+      "start": 180,
+      "end": 195,
+      "value": "29AAKCT7731M1ZK",
+      "form": "plain",
+      "expectedMiss": false
+    }
+  ],
+  "protected": [
+    {
+      "kind": "date",
+      "start": 55,
+      "end": 67
+    },
+    {
+      "kind": "money",
+      "start": 223,
+      "end": 232
+    },
+    {
+      "kind": "money",
+      "start": 261,
+      "end": 270
+    },
+    {
+      "kind": "percent",
+      "start": 300,
+      "end": 306
+    },
+    {
+      "kind": "money",
+      "start": 372,
+      "end": 378
+    },
+    {
+      "kind": "percent",
+      "start": 391,
+      "end": 394
+    },
+    {
+      "kind": "percent",
+      "start": 487,
+      "end": 489
+    },
+    {
+      "kind": "money",
+      "start": 553,
+      "end": 559
+    },
+    {
+      "kind": "percent",
+      "start": 666,
+      "end": 671
+    },
+    {
+      "kind": "money",
+      "start": 704,
+      "end": 710
+    }
+  ]
+}

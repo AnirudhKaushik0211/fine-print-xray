@@ -1,0 +1,121 @@
+{
+  "id": "nda-06",
+  "type": "nda",
+  "split": "heldout-v2",
+  "items": {
+    "term_and_start": {
+      "present": false
+    },
+    "confidentiality_term": {
+      "present": true,
+      "spans": [
+        {
+          "start": 140,
+          "end": 231
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "auto_renewal": {
+      "present": false
+    },
+    "data_sharing": {
+      "present": true,
+      "spans": [
+        {
+          "start": 235,
+          "end": 325
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "liability_cap": {
+      "present": false
+    },
+    "unilateral_changes": {
+      "present": true,
+      "spans": [
+        {
+          "start": 329,
+          "end": 411
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "arbitration_jurisdiction": {
+      "present": true,
+      "spans": [
+        {
+          "start": 415,
+          "end": 523
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "non_solicit": {
+      "present": true,
+      "spans": [
+        {
+          "start": 527,
+          "end": 620
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    }
+  },
+  "numbers": {
+    "confidentiality_months": 60,
+    "nonsolicit_months": 18
+  },
+  "cost": [
+    {
+      "calculator": "renewal.exposure",
+      "expect": {
+        "status": "cannot_compute"
+      }
+    }
+  ],
+  "pii": [
+    {
+      "type": "NAME",
+      "start": 35,
+      "end": 53,
+      "value": "Pooja Venkataraman",
+      "form": "honorific",
+      "expectedMiss": false
+    },
+    {
+      "type": "PHONE",
+      "start": 62,
+      "end": 72,
+      "value": "9845170362",
+      "form": "labelled10",
+      "expectedMiss": false
+    },
+    {
+      "type": "ADDRESS",
+      "start": 94,
+      "end": 136,
+      "value": "House 41, 5th Main, Malleswaram, Bengaluru",
+      "form": "labelled",
+      "expectedMiss": false
+    }
+  ],
+  "protected": [
+    {
+      "kind": "duration",
+      "start": 191,
+      "end": 201
+    },
+    {
+      "kind": "duration",
+      "start": 592,
+      "end": 601
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "id": "card_emi-06",
+  "type": "card_emi",
+  "split": "heldout-v2",
+  "items": {
+    "emi_terms": {
+      "present": true,
+      "spans": [
+        {
+          "start": 185,
+          "end": 278
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "stated_interest_rate": {
+      "present": true,
+      "spans": [
+        {
+          "start": 283,
+          "end": 418
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "processing_fee": {
+      "present": false
+    },
+    "foreclosure_charges": {
+      "present": false
+    },
+    "late_fee": {
+      "present": true,
+      "spans": [
+        {
+          "start": 510,
+          "end": 560
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "penal_interest": {
+      "present": false
+    },
+    "bundled_insurance": {
+      "present": true,
+      "spans": [
+        {
+          "start": 571,
+          "end": 679
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "footnote"
+    },
+    "auto_debit": {
+      "present": true,
+      "spans": [
+        {
+          "start": 423,
+          "end": 505
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "annual_fee": {
+      "present": false
+    }
+  },
+  "numbers": {
+    "principal": 6000000,
+    "tenure_months": 12,
+    "stated_rate_pct": 14,
+    "insurance_premium_amount": 180000
+  },
+  "cost": [
+    {
+      "calculator": "credit.effective_rate",
+      "expect": {
+        "status": "cannot_compute"
+      }
+    },
+    {
+      "calculator": "credit.prepayment_cost",
+      "user": {
+        "month": 4
+      },
+      "expect": {
+        "status": "cannot_compute"
+      }
+    }
+  ],
+  "pii": [
+    {
+      "type": "NAME",
+      "start": 38,
+      "end": 54,
+      "value": "Divya Narasimhan",
+      "form": "label",
+      "expectedMiss": false
+    },
+    {
+      "type": "EMAIL",
+      "start": 77,
+      "end": 95,
+      "value": "divya.n@example.in",
+      "form": "plain",
+      "expectedMiss": false
+    },
+    {
+      "type": "ID_NUMBER",
+      "start": 109,
+      "end": 121,
+      "value": "SP-7741-2290",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "ADDRESS",
+      "start": 139,
+      "end": 180,
+      "value": "9 Temple Street, Mylapore, Chennai 600004",
+      "form": "labelled-pin",
+      "expectedMiss": false
+    }
+  ],
+  "protected": [
+    {
+      "kind": "money",
+      "start": 206,
+      "end": 215
+    },
+    {
+      "kind": "percent",
+      "start": 313,
+      "end": 316
+    },
+    {
+      "kind": "money",
+      "start": 638,
+      "end": 646
+    }
+  ]
+}

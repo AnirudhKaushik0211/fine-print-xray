@@ -3,3 +3,4 @@ vendor/** -text
 test/fixtures/* -text
 eval/corpus/** -text
 eval/corpus-addendum/** -text
+eval/corpus-heldout-v2/** -text

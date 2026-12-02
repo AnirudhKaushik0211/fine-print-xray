@@ -1,0 +1,193 @@
+{
+  "id": "employment-07",
+  "type": "employment",
+  "split": "heldout-v2",
+  "items": {
+    "term_and_start": {
+      "present": true,
+      "spans": [
+        {
+          "start": 236,
+          "end": 282
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "ctc_amount": {
+      "present": false
+    },
+    "notice_period": {
+      "present": true,
+      "spans": [
+        {
+          "start": 475,
+          "end": 557
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "non_compete": {
+      "present": false
+    },
+    "non_solicit": {
+      "present": true,
+      "spans": [
+        {
+          "start": 561,
+          "end": 651
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "joining_bonus_clawback": {
+      "present": false
+    },
+    "relocation_clawback": {
+      "present": false
+    },
+    "probation": {
+      "present": true,
+      "spans": [
+        {
+          "start": 368,
+          "end": 471
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "ip_assignment": {
+      "present": true,
+      "spans": [
+        {
+          "start": 748,
+          "end": 847
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "termination": {
+      "present": true,
+      "spans": [
+        {
+          "start": 655,
+          "end": 744
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "arbitration_jurisdiction": {
+      "present": true,
+      "spans": [
+        {
+          "start": 851,
+          "end": 948
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    }
+  },
+  "numbers": {
+    "start_date": "2026-10-01",
+    "probation_months": 3,
+    "notice_duration": 1,
+    "nonsolicit_months": 12
+  },
+  "cost": [
+    {
+      "calculator": "employment.notice_buyout",
+      "expect": {
+        "status": "cannot_compute"
+      }
+    },
+    {
+      "calculator": "employment.clawback_exposure",
+      "user": {
+        "month": 6
+      },
+      "expect": {
+        "status": "cannot_compute"
+      }
+    }
+  ],
+  "pii": [
+    {
+      "type": "NAME",
+      "start": 110,
+      "end": 123,
+      "value": "Ayesha Rahman",
+      "form": "label",
+      "expectedMiss": false
+    },
+    {
+      "type": "AADHAAR",
+      "start": 132,
+      "end": 144,
+      "value": "739204618570",
+      "form": "unspaced",
+      "expectedMiss": false
+    },
+    {
+      "type": "BANK_ACCOUNT",
+      "start": 160,
+      "end": 172,
+      "value": "091820037465",
+      "form": "bare",
+      "expectedMiss": true
+    },
+    {
+      "type": "IFSC",
+      "start": 178,
+      "end": 189,
+      "value": "mnop0001842",
+      "form": "lowercase",
+      "expectedMiss": false
+    },
+    {
+      "type": "DOB",
+      "start": 195,
+      "end": 208,
+      "value": "17 March 1997",
+      "form": "unlabelled",
+      "expectedMiss": true
+    }
+  ],
+  "protected": [
+    {
+      "kind": "date",
+      "start": 85,
+      "end": 102
+    },
+    {
+      "kind": "date",
+      "start": 267,
+      "end": 281
+    },
+    {
+      "kind": "money",
+      "start": 303,
+      "end": 312
+    },
+    {
+      "kind": "duration",
+      "start": 378,
+      "end": 390
+    },
+    {
+      "kind": "duration",
+      "start": 541,
+      "end": 550
+    },
+    {
+      "kind": "duration",
+      "start": 565,
+      "end": 574
+    }
+  ]
+}

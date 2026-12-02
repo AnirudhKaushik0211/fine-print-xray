@@ -1,0 +1,318 @@
+{
+  "id": "rental-06",
+  "type": "rental",
+  "split": "heldout-v2",
+  "items": {
+    "rent_amount": {
+      "present": true,
+      "spans": [
+        {
+          "start": 446,
+          "end": 521
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "lock_in": {
+      "present": true,
+      "spans": [
+        {
+          "start": 692,
+          "end": 780
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "notice_period": {
+      "present": true,
+      "spans": [
+        {
+          "start": 886,
+          "end": 965
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "rent_escalation": {
+      "present": true,
+      "spans": [
+        {
+          "start": 969,
+          "end": 1036
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "security_deposit": {
+      "present": true,
+      "spans": [
+        {
+          "start": 525,
+          "end": 598
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "deposit_refund_timeline": {
+      "present": true,
+      "spans": [
+        {
+          "start": 602,
+          "end": 688
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "maintenance_charges": {
+      "present": true,
+      "spans": [
+        {
+          "start": 1132,
+          "end": 1219
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "annexure"
+    },
+    "penalties_forfeiture": {
+      "present": true,
+      "spans": [
+        {
+          "start": 784,
+          "end": 882
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "early_exit_cost": {
+      "present": true,
+      "spans": [
+        {
+          "start": 784,
+          "end": 882
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "renewal": {
+      "present": false
+    },
+    "term_and_start": {
+      "present": true,
+      "spans": [
+        {
+          "start": 395,
+          "end": 442
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "lessor_entry": {
+      "present": false
+    },
+    "late_fee": {
+      "present": true,
+      "spans": [
+        {
+          "start": 1040,
+          "end": 1110
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    }
+  },
+  "numbers": {
+    "start_date": "2026-04-01",
+    "term_months": 36,
+    "rent_monthly": 2600000,
+    "deposit_amount": 10400000,
+    "refund_months": 1,
+    "lock_in_months": 10,
+    "exit_penalty_amount": 5200000,
+    "notice_months": 1,
+    "escalation_pct": 6,
+    "escalation_interval_months": 12,
+    "late_fee_amount": 30000,
+    "maintenance_monthly": 220000
+  },
+  "cost": [
+    {
+      "calculator": "rental.early_exit",
+      "user": {
+        "month": 4
+      },
+      "terms": [
+        "fixed exit charge"
+      ],
+      "expect": {
+        "status": "ok",
+        "valuePaise": 5200000
+      }
+    },
+    {
+      "calculator": "rental.rent_projection",
+      "expect": {
+        "status": "ok",
+        "valuePaise": 99328320
+      }
+    },
+    {
+      "calculator": "rental.deposit_locked",
+      "expect": {
+        "status": "ok",
+        "valuePaise": 10400000
+      }
+    }
+  ],
+  "pii": [
+    {
+      "type": "NAME",
+      "start": 121,
+      "end": 137,
+      "value": "Prakash Wankhede",
+      "form": "honorific",
+      "expectedMiss": false
+    },
+    {
+      "type": "PHONE",
+      "start": 146,
+      "end": 156,
+      "value": "9370051826",
+      "form": "labelled10",
+      "expectedMiss": false
+    },
+    {
+      "type": "PAN",
+      "start": 162,
+      "end": 172,
+      "value": "DKWPW6612M",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "NAME",
+      "start": 185,
+      "end": 199,
+      "value": "Tanvi Ghorpade",
+      "form": "honorific",
+      "expectedMiss": false
+    },
+    {
+      "type": "EMAIL",
+      "start": 207,
+      "end": 233,
+      "value": "tanvi.ghorpade@example.net",
+      "form": "plain",
+      "expectedMiss": false
+    },
+    {
+      "type": "AADHAAR",
+      "start": 243,
+      "end": 257,
+      "value": "5281 6307 4195",
+      "form": "spaced",
+      "expectedMiss": false
+    },
+    {
+      "type": "ADDRESS",
+      "start": 267,
+      "end": 322,
+      "value": "Flat 503, Kalpataru Enclave, Wardha Road, Nagpur 440025",
+      "form": "labelled-pin",
+      "expectedMiss": false
+    },
+    {
+      "type": "BANK_ACCOUNT",
+      "start": 358,
+      "end": 372,
+      "value": "60231874509126",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "IFSC",
+      "start": 380,
+      "end": 391,
+      "value": "QWRT0003317",
+      "form": "canonical-labelled",
+      "expectedMiss": false
+    }
+  ],
+  "protected": [
+    {
+      "kind": "date",
+      "start": 67,
+      "end": 79
+    },
+    {
+      "kind": "date",
+      "start": 415,
+      "end": 427
+    },
+    {
+      "kind": "duration",
+      "start": 432,
+      "end": 441
+    },
+    {
+      "kind": "money",
+      "start": 485,
+      "end": 494
+    },
+    {
+      "kind": "money",
+      "start": 558,
+      "end": 569
+    },
+    {
+      "kind": "duration",
+      "start": 644,
+      "end": 651
+    },
+    {
+      "kind": "duration",
+      "start": 741,
+      "end": 750
+    },
+    {
+      "kind": "money",
+      "start": 872,
+      "end": 881
+    },
+    {
+      "kind": "duration",
+      "start": 940,
+      "end": 949
+    },
+    {
+      "kind": "percent",
+      "start": 1000,
+      "end": 1002
+    },
+    {
+      "kind": "duration",
+      "start": 1026,
+      "end": 1035
+    },
+    {
+      "kind": "money",
+      "start": 1086,
+      "end": 1092
+    },
+    {
+      "kind": "money",
+      "start": 1155,
+      "end": 1163
+    }
+  ]
+}

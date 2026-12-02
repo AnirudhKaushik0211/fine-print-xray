@@ -1,0 +1,167 @@
+{
+  "id": "tos-05",
+  "type": "tos",
+  "split": "heldout-v2",
+  "items": {
+    "term_and_start": {
+      "present": true,
+      "spans": [
+        {
+          "start": 191,
+          "end": 255
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "auto_renewal": {
+      "present": true,
+      "spans": [
+        {
+          "start": 259,
+          "end": 382
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "data_sharing": {
+      "present": true,
+      "spans": [
+        {
+          "start": 486,
+          "end": 559
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "liability_cap": {
+      "present": true,
+      "spans": [
+        {
+          "start": 668,
+          "end": 762
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "unilateral_changes": {
+      "present": true,
+      "spans": [
+        {
+          "start": 563,
+          "end": 664
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "arbitration_jurisdiction": {
+      "present": true,
+      "spans": [
+        {
+          "start": 766,
+          "end": 877
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "cancellation_refund": {
+      "present": true,
+      "spans": [
+        {
+          "start": 386,
+          "end": 482
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    }
+  },
+  "numbers": {
+    "start_date": "2026-05-05",
+    "term_months": 12,
+    "renewal_period_months": 12,
+    "renewal_fee_amount": 478800,
+    "notice_window": 10,
+    "refund_window_days": 7
+  },
+  "cost": [
+    {
+      "calculator": "renewal.exposure",
+      "expect": {
+        "status": "ok",
+        "valuePaise": 478800
+      }
+    }
+  ],
+  "pii": [
+    {
+      "type": "NAME",
+      "start": 53,
+      "end": 66,
+      "value": "Abhinav Sinha",
+      "form": "honorific",
+      "expectedMiss": false
+    },
+    {
+      "type": "EMAIL",
+      "start": 85,
+      "end": 110,
+      "value": "abhinav.sinha@example.com",
+      "form": "plain",
+      "expectedMiss": false
+    },
+    {
+      "type": "CARD",
+      "start": 125,
+      "end": 141,
+      "value": "4012880012345677",
+      "form": "unspaced",
+      "expectedMiss": false
+    },
+    {
+      "type": "ADDRESS",
+      "start": 159,
+      "end": 187,
+      "value": "52 Boring Road, Patna 800001",
+      "form": "labelled-pin",
+      "expectedMiss": false
+    }
+  ],
+  "protected": [
+    {
+      "kind": "date",
+      "start": 211,
+      "end": 221
+    },
+    {
+      "kind": "duration",
+      "start": 245,
+      "end": 254
+    },
+    {
+      "kind": "duration",
+      "start": 292,
+      "end": 301
+    },
+    {
+      "kind": "money",
+      "start": 305,
+      "end": 313
+    },
+    {
+      "kind": "duration",
+      "start": 350,
+      "end": 357
+    },
+    {
+      "kind": "duration",
+      "start": 408,
+      "end": 414
+    }
+  ]
+}

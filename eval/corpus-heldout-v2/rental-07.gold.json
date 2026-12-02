@@ -1,0 +1,248 @@
+{
+  "id": "rental-07",
+  "type": "rental",
+  "split": "heldout-v2",
+  "items": {
+    "rent_amount": {
+      "present": true,
+      "spans": [
+        {
+          "start": 359,
+          "end": 433
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "lock_in": {
+      "present": true,
+      "spans": [
+        {
+          "start": 543,
+          "end": 619
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "notice_period": {
+      "present": true,
+      "spans": [
+        {
+          "start": 737,
+          "end": 829
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "rent_escalation": {
+      "present": true,
+      "spans": [
+        {
+          "start": 834,
+          "end": 899
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "security_deposit": {
+      "present": true,
+      "spans": [
+        {
+          "start": 438,
+          "end": 538
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "deposit_refund_timeline": {
+      "present": false
+    },
+    "maintenance_charges": {
+      "present": false
+    },
+    "penalties_forfeiture": {
+      "present": true,
+      "spans": [
+        {
+          "start": 624,
+          "end": 732
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "early_exit_cost": {
+      "present": true,
+      "spans": [
+        {
+          "start": 624,
+          "end": 732
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "renewal": {
+      "present": true,
+      "spans": [
+        {
+          "start": 996,
+          "end": 1078
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "term_and_start": {
+      "present": true,
+      "spans": [
+        {
+          "start": 277,
+          "end": 354
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "lessor_entry": {
+      "present": true,
+      "spans": [
+        {
+          "start": 904,
+          "end": 991
+        }
+      ],
+      "paraphraseIntent": true,
+      "region": "body"
+    },
+    "late_fee": {
+      "present": false
+    }
+  },
+  "numbers": {
+    "start_date": "2026-08-01",
+    "term_months": 24,
+    "rent_monthly": 1850000,
+    "deposit_multiple": 4,
+    "lock_in_months": 8,
+    "notice_months": 1.5,
+    "escalation_pct": 5
+  },
+  "cost": [
+    {
+      "calculator": "rental.early_exit",
+      "user": {
+        "month": 3
+      },
+      "terms": [
+        "as the owner judges fair"
+      ],
+      "expect": {
+        "status": "cannot_compute"
+      }
+    },
+    {
+      "calculator": "rental.deposit_locked",
+      "expect": {
+        "status": "ok",
+        "valuePaise": 7400000
+      }
+    }
+  ],
+  "pii": [
+    {
+      "type": "NAME",
+      "start": 71,
+      "end": 87,
+      "value": "Joseph Kuriakose",
+      "form": "label",
+      "expectedMiss": false
+    },
+    {
+      "type": "PHONE",
+      "start": 109,
+      "end": 124,
+      "value": "+91 94470 31265",
+      "form": "plus91",
+      "expectedMiss": false
+    },
+    {
+      "type": "NAME",
+      "start": 140,
+      "end": 153,
+      "value": "Lakshmi Menon",
+      "form": "honorific",
+      "expectedMiss": false
+    },
+    {
+      "type": "UPI",
+      "start": 159,
+      "end": 173,
+      "value": "lakshmi.m@qpay",
+      "form": "labelled-unknown",
+      "expectedMiss": false
+    },
+    {
+      "type": "ID_NUMBER",
+      "start": 194,
+      "end": 209,
+      "value": "KL0720190045612",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "ADDRESS",
+      "start": 240,
+      "end": 271,
+      "value": "14 Canal View, Edappally, Kochi",
+      "form": "unlabelled",
+      "expectedMiss": true
+    }
+  ],
+  "protected": [
+    {
+      "kind": "date",
+      "start": 44,
+      "end": 56
+    },
+    {
+      "kind": "date",
+      "start": 316,
+      "end": 329
+    },
+    {
+      "kind": "duration",
+      "start": 344,
+      "end": 353
+    },
+    {
+      "kind": "money",
+      "start": 411,
+      "end": 420
+    },
+    {
+      "kind": "duration",
+      "start": 488,
+      "end": 496
+    },
+    {
+      "kind": "duration",
+      "start": 588,
+      "end": 600
+    },
+    {
+      "kind": "duration",
+      "start": 804,
+      "end": 811
+    },
+    {
+      "kind": "percent",
+      "start": 885,
+      "end": 898
+    }
+  ]
+}

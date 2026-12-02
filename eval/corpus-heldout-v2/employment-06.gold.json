@@ -1,0 +1,255 @@
+{
+  "id": "employment-06",
+  "type": "employment",
+  "split": "heldout-v2",
+  "items": {
+    "term_and_start": {
+      "present": true,
+      "spans": [
+        {
+          "start": 240,
+          "end": 299
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "ctc_amount": {
+      "present": true,
+      "spans": [
+        {
+          "start": 303,
+          "end": 380
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "notice_period": {
+      "present": true,
+      "spans": [
+        {
+          "start": 483,
+          "end": 608
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "non_compete": {
+      "present": true,
+      "spans": [
+        {
+          "start": 868,
+          "end": 954
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "non_solicit": {
+      "present": false
+    },
+    "joining_bonus_clawback": {
+      "present": true,
+      "spans": [
+        {
+          "start": 612,
+          "end": 743
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "relocation_clawback": {
+      "present": true,
+      "spans": [
+        {
+          "start": 747,
+          "end": 864
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "probation": {
+      "present": true,
+      "spans": [
+        {
+          "start": 384,
+          "end": 479
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "ip_assignment": {
+      "present": true,
+      "spans": [
+        {
+          "start": 958,
+          "end": 1055
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "termination": {
+      "present": true,
+      "spans": [
+        {
+          "start": 1059,
+          "end": 1160
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    },
+    "arbitration_jurisdiction": {
+      "present": true,
+      "spans": [
+        {
+          "start": 1165,
+          "end": 1266
+        }
+      ],
+      "paraphraseIntent": false,
+      "region": "body"
+    }
+  },
+  "numbers": {
+    "start_date": "2026-02-02",
+    "ctc_annual": 186000000,
+    "probation_months": 6,
+    "notice_duration": 3,
+    "joining_bonus_amount": 15000000,
+    "joining_bonus_clawback_months": 12,
+    "relocation_amount": 6000000,
+    "relocation_clawback_months": 6,
+    "noncompete_months": 6
+  },
+  "cost": [
+    {
+      "calculator": "employment.notice_buyout",
+      "terms": [
+        "in lieu of notice"
+      ],
+      "expect": {
+        "status": "ok",
+        "valuePaise": 46500000
+      }
+    },
+    {
+      "calculator": "employment.clawback_exposure",
+      "user": {
+        "month": 5
+      },
+      "expect": {
+        "status": "ok",
+        "valuePaise": 21000000
+      }
+    }
+  ],
+  "pii": [
+    {
+      "type": "NAME",
+      "start": 97,
+      "end": 109,
+      "value": "Rohit Sawant",
+      "form": "honorific",
+      "expectedMiss": false
+    },
+    {
+      "type": "ID_NUMBER",
+      "start": 124,
+      "end": 133,
+      "value": "BPA-20914",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "DOB",
+      "start": 149,
+      "end": 159,
+      "value": "04/11/1994",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "PAN",
+      "start": 165,
+      "end": 175,
+      "value": "FHSPS4471Q",
+      "form": "labelled",
+      "expectedMiss": false
+    },
+    {
+      "type": "PHONE",
+      "start": 183,
+      "end": 193,
+      "value": "8806142937",
+      "form": "labelled10",
+      "expectedMiss": false
+    },
+    {
+      "type": "EMAIL",
+      "start": 210,
+      "end": 236,
+      "value": "rohit.sawant94@example.com",
+      "form": "plain",
+      "expectedMiss": false
+    }
+  ],
+  "protected": [
+    {
+      "kind": "date",
+      "start": 72,
+      "end": 86
+    },
+    {
+      "kind": "date",
+      "start": 266,
+      "end": 281
+    },
+    {
+      "kind": "money",
+      "start": 334,
+      "end": 346
+    },
+    {
+      "kind": "duration",
+      "start": 413,
+      "end": 421
+    },
+    {
+      "kind": "duration",
+      "start": 523,
+      "end": 530
+    },
+    {
+      "kind": "money",
+      "start": 631,
+      "end": 642
+    },
+    {
+      "kind": "duration",
+      "start": 696,
+      "end": 705
+    },
+    {
+      "kind": "money",
+      "start": 790,
+      "end": 799
+    },
+    {
+      "kind": "duration",
+      "start": 842,
+      "end": 852
+    },
+    {
+      "kind": "duration",
+      "start": 872,
+      "end": 880
+    }
+  ]
+}

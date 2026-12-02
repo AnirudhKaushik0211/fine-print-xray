@@ -6,3 +6,6 @@
 secrets*
 node_modules/
 # note: eval/cache/ is intentionally NOT ignored
+
+# external benchmark datasets (downloaded, not redistributed; see docs/eval/EXTERNAL-BENCHMARK-PROTOCOL.md)
+eval/external/

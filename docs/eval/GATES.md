@@ -182,3 +182,6 @@ Notes on run 2:
 - G14: 10 of 11 computable costs matched; the miss is rental-07 deposit_locked (deposit written as a multiple of rent; the calculator could not compute).
 - G13 FAIL: 57 of 93 gold numbers. Many misses come from the mistyped documents, which produce no numbers at all.
 - Compared with run 1, run 2 improved G7, G11b, G13 and G14 and kept G1, G3, G5, G11a and G12, but G10b, G8, G9 and G15 are worse. The fixes made on dev did not transfer well to a new wording bank, which matches the run-1 lesson about fitting dev.
+## AMENDMENT 4 (external benchmark on real public documents, pre-registered 2026-12-02, outside the frozen region)
+Status: written and committed BEFORE any external document was run through the tool. The frozen region, section 2, sections 6 and 7, and AMENDMENTS 1 to 3 are unchanged. eval/gates.json is unchanged.
+The full protocol (datasets and licences, label-to-item mapping, sample and seed in eval/external-benchmark/SAMPLE.json, dev slice, metrics, pass marks EXT-1 to EXT-4, single-run rule) is docs/eval/EXTERNAL-BENCHMARK-PROTOCOL.md. EXT-4 reuses the G6 thresholds (lift at least +0.10, rules-missed recall at least 0.25) as a third real-world data point. The benchmark runs once and nothing is tuned on its data.

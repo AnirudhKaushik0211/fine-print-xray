@@ -118,6 +118,20 @@ async function mainRun(srv) {
       check('AI-A: the model chip does not say the classifier is unavailable', !/classifier unavailable/.test(clfState.chip), clfState.chip);
       check('AI-A: app.state() exposes only classifierHeads', clfState.keys.length === 1 && clfState.keys[0] === 'classifierHeads', clfState.keys.join(','));
       check('AI-A: no securitypolicyviolation while the model and classifier load', clfState.vio === 0, String(clfState.vio));
+      // ---- AI-C: Ask your document (Deeper scan on, model ready) ----
+      await b.evaluate('document.getElementById("tab-ask").click()');
+      const askTab = JSON.parse(await b.evaluate('JSON.stringify({ shown: !document.getElementById("tab-ask").hidden, input: !!document.getElementById("ask-input") })'));
+      check('AI-C: Ask tab is visible with the model on and has a question box', askTab.shown && askTab.input, JSON.stringify(askTab));
+      await b.evaluate('(() => { const i = document.getElementById("ask-input"); i.value = "How much notice do I have to give to cancel?"; document.getElementById("ask-go").click(); return true; })()');
+      await until(b, 'document.querySelectorAll("#panel-ask .ask-result").length > 0', 30000, 'ask results');
+      const askRes = JSON.parse(await b.evaluate('JSON.stringify({ quotes: Array.from(document.querySelectorAll("#panel-ask .ask-quote")).map((q) => q.textContent), doc: document.getElementById("doc-view").textContent, labels: Array.from(document.querySelectorAll("#panel-ask .ask-match strong")).map((x) => x.textContent), vio: (window.__fpxViolations || []).length })'));
+      check('AI-C: Ask returns 1 to 3 quoted clauses', askRes.quotes.length >= 1 && askRes.quotes.length <= 3, String(askRes.quotes.length));
+      check('AI-C: every quote is verbatim text of the redacted document', askRes.quotes.every((q) => q.length > 0 && askRes.doc.indexOf(q) >= 0), askRes.quotes.map((q) => q.slice(0, 40)).join(' | '));
+      check('AI-C: each result has a Strong, Possible or Weak label', askRes.labels.length === askRes.quotes.length && askRes.labels.every((l) => /^(Strong|Possible|Weak) match$/.test(l)), askRes.labels.join(','));
+      await b.evaluate('document.querySelector("#panel-ask .ask-result button.link").click()');
+      check('AI-C: Show in document highlights a place in the document view', await b.evaluate('document.getElementById("doc-view").querySelector(".ask-hit") !== null || (window.CSS && CSS.highlights && CSS.highlights.has("ask-hit"))'));
+      check('AI-C: no securitypolicyviolation from Ask', askRes.vio === 0, String(askRes.vio));
+      await b.evaluate('document.getElementById("tab-checklist").click()');
     }
 
     // ---- show original toggle ----

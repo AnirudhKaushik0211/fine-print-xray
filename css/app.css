@@ -86,3 +86,7 @@ ol.questions li { margin: 4px 0; }
 .compare-text { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 420px; overflow: auto; }
 .compare-text mark { background: #fff3b0; color: inherit; }
 .diff ins, .diff del { text-decoration: none; font-weight: bold; }
+.ask-hit { outline: 3px solid var(--accent); background: #fff2a8; }
+::highlight(ask-hit) { background: #ffd54f; }
+.ask-quote { margin: 4px 0; padding: 4px 10px; border-left: 3px solid var(--line); max-height: 12em; overflow: auto; white-space: pre-wrap; }
+.ask-input { min-width: 16em; }

@@ -98,5 +98,41 @@
     var e = offsetOf(r.endContainer, r.endOffset);
     return e > s ? { start: s, end: e } : null;
   }
-  FPX.viewDoc = { render: render, flatten: flatten, selectionOffsets: selectionOffsets, clear: clear };
+  // Scrolls the text node holding offset start (same text-length walk as selectionOffsets) to the middle of the view and highlights it briefly.
+  // Returns true when a position was found. The rendered output is not changed: only a class (or a Range highlight) is added and removed.
+  var HIT_MS = 2000;
+  function scrollToOffset(el, start) {
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+    var total = 0;
+    var n;
+    var last = null;
+    while ((n = walker.nextNode())) {
+      var len = n.nodeValue.length;
+      if (len > 0) last = n;
+      if (len > 0 && start < total + len) { return reveal(el, n, Math.max(0, start - total)); }
+      total += len;
+    }
+    return last ? reveal(el, last, last.nodeValue.length - 1) : false;
+  }
+  function reveal(el, node, off) {
+    var parent = node.parentNode;
+    if (parent && parent !== el && parent.scrollIntoView) {
+      parent.scrollIntoView({ block: 'center' });
+      parent.classList.add('ask-hit');
+      setTimeout(function () { parent.classList.remove('ask-hit'); }, HIT_MS);
+      return true;
+    }
+    if (typeof document.createRange !== 'function') return true;
+    var range = document.createRange();
+    range.setStart(node, off);
+    range.setEnd(node, Math.min(node.nodeValue.length, off + 1));
+    var rect = range.getBoundingClientRect ? range.getBoundingClientRect() : null;
+    if (rect && root.scrollBy) root.scrollBy(0, rect.top - (root.innerHeight || 0) / 2);
+    if (root.CSS && root.CSS.highlights && typeof root.Highlight === 'function') {
+      root.CSS.highlights.set('ask-hit', new root.Highlight(range));
+      setTimeout(function () { root.CSS.highlights.delete('ask-hit'); }, HIT_MS);
+    }
+    return true;
+  }
+  FPX.viewDoc = { render: render, flatten: flatten, selectionOffsets: selectionOffsets, scrollToOffset: scrollToOffset, clear: clear };
 })(typeof self !== 'undefined' ? self : this);

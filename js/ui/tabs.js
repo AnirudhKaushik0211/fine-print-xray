@@ -9,6 +9,7 @@
  *   questions        its own tab "Questions"
  *   law-notes        its own tab "Law notes"
  *   compare          its own tab "Changes" (compare two versions)
+ *   ask              its own tab "Ask" (Deeper scan only; hidden until a model result exists)
  *
  * Registration (a script loaded after tabs.js and before app.js, or any time before the first analysis):
  *
@@ -18,7 +19,7 @@
  *   });
  *
  * app.js calls FPX.tabs.renderExtensions(ctx) after every analysis stage. ctx is a read-only object:
- *   { redactedDoc, result, docType, showOriginal, quoteOf(span), hasModel }
+ *   { redactedDoc, result, docType, showOriginal, quoteOf(span), hasModel, locate(span), scrollTo(start), ask }
  * where result is the pipeline result and quoteOf returns the quote for a span (redacted unless the user toggled "Show original").
  * render(el, ctx) is called with the mount element emptied first. A tab button stays hidden until a renderer is registered for it,
  * so with no extension the mounts stay empty and invisible. A renderer that throws is logged by name only and its mount stays empty.
@@ -26,7 +27,7 @@
 (function (root) {
   'use strict';
   var FPX = root.FPX = root.FPX || {};
-  var EXT_POINTS = ['costs-deadlines', 'balance', 'vague-wording', 'questions', 'law-notes', 'compare'];
+  var EXT_POINTS = ['costs-deadlines', 'balance', 'vague-wording', 'questions', 'law-notes', 'compare', 'ask'];
   var registry = {};
   var tabRoot = null;
 

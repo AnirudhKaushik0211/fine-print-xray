@@ -3,7 +3,8 @@
 //   node scripts/dom-snapshot.cjs --write    takes the snapshot into eval/clf/BASELINE-DOM.json (P0 only)
 //   node scripts/dom-snapshot.cjs --check    compares the current page with it (exit 1 on any difference)
 // Compared region (and nothing else): textContent of #results, #doc-view and every tab panel body, for three samples.
-// ALLOWED names the only nodes this work adds inside that region; they are removed before textContent is taken.
+// ALLOWED names the only nodes this work adds inside that region; they are removed before textContent is taken. A tab panel whose only content is an
+// ALLOWED node (the Ask panel wrapper) is skipped as part of that node.
 // Headless Edge started by this script only. After a run, restart Explorer as the brief says.
 const fs = require('fs');
 const path = require('path');
@@ -16,8 +17,9 @@ const ALLOWED = ['[data-ext-tab="ask"]', '[data-ext="ask"]'];
 const SAMPLES = ['rental', 'vendor', 'tos'];
 const sha = (s) => crypto.createHash('sha256').update(s).digest('hex');
 const PAGE_FN = '(function(allowed){ function txt(el){ var c = el.cloneNode(true); allowed.forEach(function(s){ Array.prototype.slice.call(c.querySelectorAll(s)).forEach(function(n){ n.remove(); }); }); return c.textContent; } ' +
+  'function onlyAllowed(p){ if (!allowed.some(function(s){ return p.querySelector(s); })) return false; var c = p.cloneNode(true); allowed.forEach(function(s){ Array.prototype.slice.call(c.querySelectorAll(s)).forEach(function(n){ n.remove(); }); }); return c.children.length === 0 && c.textContent.trim() === ""; } ' +
   'var out = { results: txt(document.getElementById("results")), doc: txt(document.getElementById("doc-view")), panels: {} }; ' +
-  'Array.prototype.slice.call(document.querySelectorAll("[role=tabpanel]")).forEach(function(p){ out.panels[p.id] = txt(p); }); return JSON.stringify(out); })(' + JSON.stringify(ALLOWED) + ')';
+  'Array.prototype.slice.call(document.querySelectorAll("[role=tabpanel]")).forEach(function(p){ if (onlyAllowed(p)) return; out.panels[p.id] = txt(p); }); return JSON.stringify(out); })(' + JSON.stringify(ALLOWED) + ')';
 async function take() {
   const srv = await start({ port: 0 });
   const res = {};

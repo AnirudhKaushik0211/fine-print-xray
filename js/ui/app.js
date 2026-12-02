@@ -342,10 +342,23 @@
     return { quoteOf: quoteOf, decorateQuote: function (n, span, shown) { if (FPX.addendumUi) FPX.addendumUi.decorateQuote(n, span, shown, v); },
       locationText: function (f) { return FPX.addendumUi ? FPX.addendumUi.locationText(f, v) : null; } };
   }
+  // Ask tab helpers: where a clause sits (same locator as the findings) and a jump into the redacted document view.
+  function locateSpan(span) {
+    var r = state.view || state.result;
+    if (!r || !FPX.location) return null;
+    var loc = FPX.location.makeLocator(r.text, { layout: state.layout, toOriginal: function (a, b) { return FPX.redaction.toOriginal(state.doc, a, b); } }).locate(span);
+    return FPX.location.describe(loc) + (loc.buried ? ' (buried)' : '');
+  }
+  function scrollToStart(start) {
+    if (state.showOriginal) { state.showOriginal = false; $('show-original').checked = false; renderDoc(); renderResults(); }
+    FPX.viewDoc.scrollToOffset($('doc-view'), start);
+  }
   function ctxFor() {
     var r = state.view || state.result;
     return { redactedDoc: state.doc, result: r, docType: r && r.docType, showOriginal: state.showOriginal, quoteOf: quoteOf, checkText: checkText,
       hasModel: !!(r && r.model && r.model.used),
+      locate: locateSpan, scrollTo: scrollToStart,
+      ask: deeper.enabled && deeper.raw() ? { clauseEmbedder: deeper.embedder(), queryEmbedder: deeper.raw() } : null,
       compare: state.set ? { data: data, embedder: deeper.embedder(), seedKeys: state.set.keyToPlaceholder } : null };
   }
   function renderResults() {

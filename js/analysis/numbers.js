@@ -11,8 +11,11 @@
   'use strict';
   var AMT = '(?:\\d{1,3}(?:,\\d{3})+|\\d{1,2}(?:,\\d{2})*,\\d{3}|\\d+)(?:\\.\\d{1,2})?(?![\\d])';
   var MONEY_RE = new RegExp(
-    '(?<![A-Za-z])(?:Rs\\.?|INR|Rupees?|\\u20B9)\\s*(' + AMT + ')(?:\\s*(lakhs?|lacs?|crores?|cr|thousand|k|l)(?![A-Za-z]))?(\\s*\\/-)?' +
+    '(?<![A-Za-z])(?:Rs\\.?|INR|Rupees?|\\u20B9)[ \\t\\u00A0]*(' + AMT + ')(?:\\s*(lakhs?|lacs?|crores?|cr|thousand|k|l)(?![A-Za-z]))?(\\s*\\/-)?' +
     '|(' + AMT + ')(?:\\s*(lakhs?|lacs?|crores?|cr|thousand)(?![A-Za-z]))?\\s*(?:\\/-|rupees(?![A-Za-z]))', 'gi');
+  // A currency symbol that ends a line (a table header such as "Instalment ( ) ₹") does not belong to the number that starts the next line.
+  // The symbol and the amount must sit on the same line.
+  var LAST_BEFORE_RE = /\blast\s+(?:instal?lment\s+|emi\s+|payment\s+)?(?:of\s+|:\s*)?(?:[Rr]s\.?|INR|\u20B9)?\s*$/i;
   var WORDS_ONLY_RE = /(?<![A-Za-z])Rupees\s+[A-Za-z][A-Za-z\s-]{2,120}?\s+only(?![A-Za-z])/gi;
   // Number words 1..999 (units, teens, tens with optional unit, "N hundred [and] ..."). Hyphen or space between parts.
   var UNIT_W = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9 };
@@ -56,7 +59,8 @@
   // figure ("annual CTC Rs 14,40,000, payable monthly") says how it is paid, not what the figure covers, so it is not a basis.
   var MONEY_BASIS = [
     { re: /^[\s,]*(?:\/-\s*)?(?:only\s*)?(?:\([^)]{0,40}\)\s*)?(?:,\s*)?(?:per\s+month|monthly|p\.\s?m\.|\/\s*month|a\s+month|each\s+month|every\s+month)/i, value: 'monthly' },
-    { re: /^[\s,]*(?:\/-\s*)?(?:only\s*)?(?:\([^)]{0,40}\)\s*)?(?:,\s*)?(?:per\s+annum|p\.\s?a\.|per\s+year|\/\s*year|a\s+year|annually|yearly|each\s+year|every\s+year)/i, value: 'annual' }
+    { re: /^[\s,]*(?:\/-\s*)?(?:only\s*)?(?:\([^)]{0,40}\)\s*)?(?:,\s*)?(?:per\s+annum|p\.\s?a\.|per\s+year|\/\s*year|a\s+year|annually|yearly|each\s+year|every\s+year)/i, value: 'annual' },
+    { re: /^[\s,]*(?:\/-\s*)?(?:only\s*)?(?:\([^)]{0,40}\)\s*)?(?:,\s*)?(?:per\s+day|\/\s*day|a\s+day|each\s+day|daily)(?![A-Za-z])/i, value: 'daily' }
   ];
   var PCT_BASIS = [
     { re: /p\.\s?a\.?|per\s+annum|annually|yearly|per\s+year/i, value: 'annual' },
@@ -88,7 +92,10 @@
       }
       if (!isFinite(rupees) || rupees > 1e11) continue;
       var basis = earliest(text.slice(end, end + 25), MONEY_BASIS) || 'any';
-      refs.push({ kind: 'money', value: Math.round(rupees * 100), unit: 'paise', basis: basis, start: start, end: end });
+      var ref = { kind: 'money', value: Math.round(rupees * 100), unit: 'paise', basis: basis, start: start, end: end };
+      // "5 instalments of 1,478 (last 1,482)": the final instalment absorbs rounding and is not the regular amount.
+      if (LAST_BEFORE_RE.test(text.slice(Math.max(0, start - 24), start))) ref.isLast = true;
+      refs.push(ref);
     }
     WORDS_ONLY_RE.lastIndex = 0;
     while ((m = WORDS_ONLY_RE.exec(text))) {

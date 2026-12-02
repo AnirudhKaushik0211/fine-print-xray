@@ -97,6 +97,8 @@
       return r.kind === spec.kind && r.start >= span.start && r.end <= span.end && basisOk(spec, r);
     }).map(function (r) { return { ref: r, d: ranges ? distance(r, ranges) : 0 }; });
     if (ranges) cands = cands.filter(function (c) { return c.d <= NEAR_DISTANCE; });
+    // A final-instalment figure ("last 1,482") is dropped when a regular amount is present.
+    if (cands.some(function (c) { return !c.ref.isLast; })) cands = cands.filter(function (c) { return !c.ref.isLast; });
     if (spec.unit === 'months') cands = cands.filter(function (c) { return c.ref.unit === 'months' || c.ref.unit === 'years' || c.ref.unit === 'days' || c.ref.unit === 'weeks'; });
     if (!cands.length) return null;
     var how = spec.pick || 'first';
@@ -154,6 +156,16 @@
     });
     return active;
   }
+  // Worked examples and closure illustrations print figures that are not the contract's own (an EMI that is really the principal left when
+  // an EMI plan is closed, a fee charged on an invented statement). Their amounts are not read into these keys.
+  var EXAMPLE_KEYS = { emi_amount: true, annual_fee_amount: true };
+  var EXAMPLE_IN_CLAUSE_RE = /\b(?:for\s+e\.?\s?g\.?|examples?|illustrat\w+|assum(?:e|es|ed|ing|ption)|EMI\s+service\s+is\s+closed|principal\s+outstanding\s+remaining)\b/i;
+  var EXAMPLE_LEAD_RE = /\bexample\s*\d*\s*[\u2013\u2014:\-]/i;
+  var EXAMPLE_LOOKBACK = 400;
+  function inExample(text, clause) {
+    if (EXAMPLE_IN_CLAUSE_RE.test(text.slice(clause.start, clause.end))) return true;
+    return EXAMPLE_LEAD_RE.test(text.slice(Math.max(0, clause.start - EXAMPLE_LOOKBACK), clause.start));
+  }
   function ruleConfidence(score) { return score >= 0.9 ? 'high' : score >= 0.8 ? 'medium' : 'low'; }
 
   // Builds frozen Findings from candidates. A candidate that violates grounding is dropped with a warning.
@@ -170,7 +182,12 @@
       var ctext = analysis.text.slice(clause.start, clause.end);
       var numbers = [];
       var assigned = assignRefs(item, refs, clause, ctext);
+      var example = null;
       (item.numbers || []).forEach(function (spec) {
+        if (EXAMPLE_KEYS[spec.key]) {
+          if (example === null) example = inExample(analysis.text, clause);
+          if (example) return;
+        }
         var sole = (item.numbers || []).filter(function (s) { return s.kind === spec.kind; }).length === 1;
         var n = selectNumber(spec, assigned[spec.key], clause, ctext, sole);
         if (n) numbers.push(n);
@@ -192,8 +209,8 @@
     var po = base.opts && base.opts.params;
     var checklist = base.checklist;
     var missing = deps.missing.compute({ checklist: checklist, findings: findings, evidence: evidence, textLength: base.text.length,
-      typeConfidence: base.docType.confidence, closest: closest, unclearAt: po && typeof po.U === 'number' ? po.U : undefined });
-    var costs = deps.cost.runAll({ docType: checklist.docType, findings: findings, user: base.user });
+      typeConfidence: base.docType.confidence, closest: closest, checks: base.familyChecks, unclearAt: po && typeof po.U === 'number' ? po.U : undefined });
+    var costs = deps.cost.runAll({ docType: checklist.docType, findings: findings, user: base.user, text: base.text });
     var summary = deps.summary.build({ checklist: checklist, findings: findings, missing: missing, costs: costs });
     return { missing: missing, costs: costs, summary: summary };
   }
@@ -260,7 +277,13 @@
       var checklist = o.checklists[docType.type];
       base.checklist = checklist;
       base.refs = deps.numbers.extractAll(text).concat(extractInstalments(text));
-      base.rulesCandidates = deps.rules.run(text, clauses, checklist);
+      var ruleCands = deps.rules.run(text, clauses, checklist);
+      var haveRule = {};
+      ruleCands.forEach(function (c) { haveRule[c.itemId] = true; });
+      // Keyword-family search for items the item rules did not match, so "not found" is only shown after the whole text was searched.
+      var fam = deps.rules.runFamily(text, clauses, checklist, haveRule);
+      base.familyChecks = fam.checks;
+      base.rulesCandidates = ruleCands.concat(fam.candidates);
       var findings = buildFindings(analysis, checklist, base.rulesCandidates, base.refs);
       var res = assemble(base, findings, 'rules-only', model, {}, 1);
       return hide(res, base);

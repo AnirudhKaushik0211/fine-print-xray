@@ -14,6 +14,13 @@
     findings.forEach(function (f) { f.numbers.forEach(function (n) { if (!vals[n.key] && !n.ambiguous) vals[n.key] = n; }); });
     return vals;
   }
+  // A found-text whose optional figures are all missing can end on a bare "is." or "of."; that says nothing, so a plain sentence replaces it.
+  var DANGLING_RE = /\b(?:is|are|of|at|with|over|for|to)\.$/;
+  function foundText(it, values) {
+    var t = deps.checklist.renderTemplate(it.text.found, values);
+    if (DANGLING_RE.test(t)) return it.title + ' is mentioned in the document, but no figure could be read from the passage shown.';
+    return t;
+  }
   function headline(costs) {
     var ok = costs.filter(function (c) { return c.status === 'ok' && c.headline; });
     var rupees = ok.filter(function (c) { return c.unit === 'paise'; }).sort(function (a, b) { return b.value - a.value; });
@@ -38,7 +45,7 @@
         var score = w * (flagged ? 1.0 : 0.3) * (best.source === 'model' && best.confidence === 'low' ? 0.6 : 1);
         var flagText = flagged ? (it.flags || []).filter(function (f) { return best.flags.indexOf(f.id) >= 0; })[0] : null;
         cands.push({ itemId: it.id, title: it.title, kind: 'found', score: score, rank: it.missingRank, order: order,
-          text: deps.checklist.renderTemplate(it.text.found, numberValues(fs)), flagText: flagText ? flagText.text : null,
+          text: foundText(it, numberValues(fs)), flagText: flagText ? flagText.text : null,
           source: best.source, modelScore: best.source === 'model' ? best.score : null, findingId: best.id, link: '#finding-' + best.id });
       } else if (it.mustState && it.kind !== 'riskOnly' && opts.missing.items.some(function (m) { return m.itemId === it.id; })) {
         cands.push({ itemId: it.id, title: it.title, kind: 'missing', score: w * 1.0, rank: it.missingRank, order: order, text: it.text.missing,

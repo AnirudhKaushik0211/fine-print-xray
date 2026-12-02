@@ -266,6 +266,8 @@
     var feeItem = ctx.findings.filter(function (f) { return f.itemId === 'processing_fee'; });
     if (feeItem.length) {
       var fa = r.optional('processing_fee_amount', 'processing fee', ['processing_fee']);
+      // A fee quoted per day (or per month) is a running charge, not the one-time upfront fee this formula needs.
+      if (fa && fa.ok && fa.ref && (fa.ref.basis === 'daily' || fa.ref.basis === 'monthly' || fa.ref.basis === 'annual')) return r.cannot('The processing fee is quoted per ' + (fa.ref.basis === 'daily' ? 'day' : fa.ref.basis === 'monthly' ? 'month' : 'year') + ', not as a one-time amount');
       var fp = fa && fa.ok ? null : r.optional('processing_fee_pct', 'processing fee percentage', ['processing_fee']);
       var fee = null;
       if (fa && fa.ok) fee = fa.value / 100;
@@ -295,6 +297,73 @@
     r.steps.push('Nominal annual rate = 12 x i = ' + pct2(nominal * 100));
     return r.ok(ear * 100, 'EAR = (1 + i)^12 - 1 = ' + pct2(ear * 100) + ' with E = ' + rs(Math.round(E * 100)) + (derived ? ' (derived)' : ''),
       { details: { i: i, nominal: nominal, ear: ear, emi: E, upfront: U, received: Q, advance: advance, derivedEmi: derived } });
+  }
+  // ---- the rate the document prints (field-test fix B4) ----
+  // Card and loan documents often print "3.75% per month [45% per annum]" without an amount and a tenure to solve a rate from. The printed rate is
+  // then shown with its annual equivalent and its compounded annual rate. Penal, late, cash-advance and other special rates are not the base rate.
+  var RATE_CTX_RE = /(?:finance|interest|service)\s+charges?|interest\s+rate|rate\s+of\s+(?:interest|finance)|effective\s+rate/i;
+  var RATE_EXCL_RE = /\b(?:late|overdue|penal|default|revised|delayed|cash|advance|processing|bounce|foreclos\w*|prepay\w*|waiv\w*|reversal)\b/i;
+  var UPTO_RE = /\bup\s?to\s*$/i;
+  function printedRates(text) {
+    var out = { monthly: [], annual: [] };
+    if (typeof text !== 'string' || !text) return out;
+    deps.numbers.extractPercent(text).forEach(function (p) {
+      if ((p.basis !== 'monthly' && p.basis !== 'annual') || !(p.value > 0)) return;
+      if (p.basis === 'monthly' && p.value > 20) return;
+      if (p.basis === 'annual' && p.value > 240) return;
+      var ctx = text.slice(Math.max(0, p.start - 130), p.start);
+      if (!RATE_CTX_RE.test(ctx) || RATE_EXCL_RE.test(ctx.slice(-70))) return;
+      out[p.basis].push({ value: p.value, start: p.start, end: p.end, upto: UPTO_RE.test(ctx.slice(-12)) });
+    });
+    return out;
+  }
+  function printedRate(ctx) {
+    var pr = printedRates(ctx.text);
+    if (!pr.monthly.length && !pr.annual.length) return null;
+    var r = new Run('credit.printed_rate', 'Rate printed in the document, as an annual cost', 'percent', ctx);
+    var m = null;
+    var a = null;
+    var multi = false;
+    if (pr.monthly.length) {
+      m = pr.monthly[0];
+      multi = pr.monthly.some(function (x) { return x.value !== m.value; });
+      var after = pr.annual.filter(function (x) { return x.start >= m.end && x.start - m.end <= 80; })[0];
+      a = after || null;
+    } else {
+      a = pr.annual[0];
+      multi = pr.annual.some(function (x) { return x.value !== a.value; });
+    }
+    var mv = m ? m.value : a.value / 12;
+    var nominal = m ? 12 * m.value : a.value;
+    var ear = (Math.pow(1 + mv / 100, 12) - 1) * 100;
+    if (m) { r.inputs.push({ key: 'monthly_rate_pct', label: 'monthly rate printed', value: m.value }); r.steps.push('The document prints ' + (m.upto ? 'up to ' : '') + m.value + '% a month.'); }
+    if (a) {
+      r.inputs.push({ key: 'annual_rate_pct', label: 'annual rate printed', value: a.value });
+      r.steps.push(m ? 'It also prints ' + a.value + '% a year' + (Math.abs(a.value - nominal) > 0.6 ? '; 12 x the monthly rate is ' + pct2(nominal) + ', so the two printed figures differ.' : ', which equals 12 x the monthly rate.')
+        : 'The document prints ' + a.value + '% a year and no monthly rate, so the monthly rate is taken as ' + pct2(mv) + ' (annual / 12).');
+    }
+    if (m && !a) r.steps.push('Annual equivalent (12 x monthly) = ' + pct2(nominal) + '.');
+    r.steps.push('Compounded over 12 months, interest on interest makes ' + pct2(ear) + ' a year. A bill paid late pays this on the unpaid balance month after month.');
+    if (multi) r.steps.push('The document prints other rates as well (for example for other card types or loan products). The first rate printed is used here; check which one applies to you.');
+    // Worked example when the document gives an amount (and a tenure): one month's charge, and the EMI and total interest on a reducing balance.
+    var P = findRef(ctx.findings, 'principal', CREDIT_TERMS);
+    var n = findRef(ctx.findings, 'tenure_months', CREDIT_TERMS);
+    var Pv = P && !P.ref.ambiguous && P.ref.value ? P.ref.value / 100 : null;
+    var nv = n && !n.ref.ambiguous && n.ref.value ? n.ref.value : null;
+    if (Pv) {
+      r.inputs.push({ key: 'principal', label: 'amount financed', value: P.ref.value, findingId: P.finding.id, numberRefId: P.ref.id });
+      r.steps.push('Example: one month of charges on ' + rs(Math.round(Pv * 100)) + ' at ' + mv + '% is ' + rs(Math.round(Pv * mv)) + '.');
+      if (nv) {
+        r.inputs.push({ key: 'tenure_months', label: 'tenure', value: nv, findingId: n.finding.id, numberRefId: n.ref.id });
+        var E = annuity(Pv, nv, mv / 100);
+        r.steps.push('Example: repaid over ' + nv + ' months on a reducing balance, the EMI would be ' + rs(Math.round(E * 100)) + ' and the total interest ' + rs(Math.round((E * nv - Pv) * 100)) + '.');
+      }
+    } else r.steps.push('No loan amount is printed, so no rupee example is worked out. Enter the amount you plan to owe to see the cost.');
+    var res = r.ok(ear, 'compounded annual rate = (1 + monthly rate)^12 - 1 = (1 + ' + mv + '/100)^12 - 1 = ' + pct2(ear), { details: { monthly: mv, nominal: nominal, ear: ear, printedAnnual: a ? a.value : null } });
+    // A rate solved from the payments (credit.effective_rate) is the better headline when it exists.
+    var eff = effectiveRate({ docType: ctx.docType, findings: ctx.findings, user: ctx.user });
+    res.suppressHeadline = eff.status === 'ok';
+    return res;
   }
   // Outstanding principal after m payments, in rupees. r is the annual percent; r = 0 uses P (n - m) / n.
   function outstanding(P, n, r, m) {
@@ -365,6 +434,7 @@
     { id: 'employment.clawback_exposure', title: 'Clawback exposure', docTypes: ['employment'], headline: true, inputs: [{ key: 'month', label: 'Month of leaving', source: 'user', default: 6, min: 1, max: 120 }], run: clawbackExposure },
     { id: 'credit.effective_rate', title: 'Effective annual rate', docTypes: ['loan', 'card_emi'], headline: true, inputs: [], run: effectiveRate },
     { id: 'credit.prepayment_cost', title: 'Cost of closing early', docTypes: ['loan', 'card_emi'], headline: true, inputs: [{ key: 'month', label: 'Month of closing', source: 'user', default: 6, min: 1, max: 120 }], run: prepaymentCost },
+    { id: 'credit.printed_rate', title: 'Rate printed in the document, as an annual cost', docTypes: ['loan', 'card_emi'], headline: true, inputs: [], run: printedRate },
     { id: 'insurance.copay_example', title: 'Co-payment on a sample claim', docTypes: ['insurance'], headline: false, inputs: [{ key: 'claim', label: 'Claim amount (Rs)', source: 'user', default: 100000, min: 1, max: 1000000000 }], run: copayExample },
     { id: 'renewal.exposure', title: 'Cost of missing the cancellation window', docTypes: ['nda', 'tos'], headline: true, inputs: [], run: renewalExposure }
   ];
@@ -372,10 +442,11 @@
   function runAll(ctx) {
     var user = validateUser(ctx.user).values;
     return CALCULATORS.filter(function (c) { return c.docTypes.indexOf(ctx.docType) >= 0; }).map(function (c) {
-      var res = c.run({ docType: ctx.docType, findings: ctx.findings, user: user });
-      res.headline = c.headline;
+      var res = c.run({ docType: ctx.docType, findings: ctx.findings, user: user, text: ctx.text });
+      if (!res) return null; // a calculator that finds nothing to work from is left out, not shown as "cannot compute"
+      res.headline = c.headline && !res.suppressHeadline;
       return res;
-    });
+    }).filter(Boolean);
   }
   return { runAll: runAll, validateUser: validateUser, solveRate: solveRate, outstanding: outstanding, annuity: annuity, CALCULATORS: CALCULATORS, DEFAULT_USER: DEFAULT_USER };
 });

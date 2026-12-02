@@ -106,7 +106,7 @@
       li.appendChild(el('p', 'muted', m.wording));
       li.appendChild(el('p', 'muted', 'Why it matters: ' + m.whyMatters));
       if (m.closestPassage) {
-        li.appendChild(el('p', 'muted', 'Closest text, below the match threshold:'));
+        li.appendChild(el('p', 'muted', m.closestPassage.family ? 'Passage that may cover this:' : 'Closest text, below the match threshold:'));
         li.appendChild(el('blockquote', 'quote muted', ctx.quoteOf(m.closestPassage.span)));
       }
       ul.appendChild(li);

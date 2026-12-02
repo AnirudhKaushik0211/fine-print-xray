@@ -8,7 +8,13 @@
   else { root.FPX = root.FPX || {}; root.FPX.jurisdiction = api; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var TRIGGER_RE = /seat\s+of\s+arbitration|venue\s+of\s+arbitration|exclusive\s+jurisdiction|jurisdiction\s+of\s+(?:the\s+)?(?:\w+\s+)?courts?|subject\s+to\s+the\s+jurisdiction|courts?\s+(?:at|in|of)\s+[^.]{0,40}\b(?:alone|only)\b|arbitration[^.]{0,60}\b(?:seated\s+(?:at|in)|held\s+(?:at|in)|conducted\s+(?:at|in))\b/i;
+  // Also: "governed by the laws of India and the courts of Delhi", and "disputes shall be settled by arbitration"
+  // (field-test fix B2: a card agreement with both of these was reported as having no forum clause).
+  var TRIGGER_RE = /governed\s+by\s+the\s+laws?\s+of\s+[^.]{0,40}\band\s+(?:the\s+)?courts?\s+(?:of|at|in)\b|\bshall\s+be\s+(?:settled|resolved|referred)[^.]{0,30}\bby\s+arbitration\b|seat\s+of\s+arbitration|venue\s+of\s+arbitration|exclusive\s+jurisdiction|jurisdiction\s+of\s+(?:the\s+)?(?:\w+\s+)?courts?|subject\s+to\s+the\s+jurisdiction|courts?\s+(?:at|in|of)\s+[^.]{0,40}\b(?:alone|only)\b|arbitration[^.]{0,60}\b(?:seated\s+(?:at|in)|held\s+(?:at|in)|conducted\s+(?:at|in))\b/i;
+  // An arbitrator picked "at the instance and discretion of" one party, or "solely by" it, is chosen by one side.
+  var ONE_SIDED_RE = /\barbitrat\w*\b[\s\S]{0,300}?\b(?:appoint\w*|nominat\w*)\b[^.]{0,80}?\b(?:at\s+the\s+(?:sole\s+)?(?:instance|discretion|option|choice)(?:\s+and\s+(?:sole\s+)?(?:instance|discretion|option))?\s+of|solely\s+by|exclusively\s+by)\b/i;
+  var ONE_SIDED_TEXT = ' The arbitrator is chosen by one side only.';
+  var ONE_SIDED_EXPORT = ' The clause lets one side choose the arbitrator.';
   var PLACEHOLDER_RE = /\[(?:ADDRESS|NAME)_\d+\]/;
   var CITY_RE = /^[\p{L}][\p{L} .'\-]*$/u;
   var CITY_MIN = 2;
@@ -76,14 +82,16 @@
     var cityId = cityNorm ? places.bySurface[cityNorm] || null : null;
     var cityPlace = cityId ? places.byId[cityId] : null;
     var items = clauses.map(function (cl) {
+      var one = ONE_SIDED_RE.test(text.slice(cl.start, cl.end));
       var named = placesIn(places, text, cl.start, cl.end);
       var base = { span: { start: cl.start, end: cl.end }, places: named.map(function (p) { return { id: p.id, span: p.span }; }) };
+      if (one) base.oneSidedArbitrator = true;
       if (!named.length) {
-        if (PLACEHOLDER_RE.test(text.slice(cl.start, cl.end))) return Object.assign(base, { state: 'cannot_check', distant: null, text: 'Cannot check: the place may be inside redacted text.', exportText: 'Cannot check the forum: the place may be inside redacted text.' });
-        return Object.assign(base, { state: 'cannot_check', distant: null, text: 'Cannot check: no city or country is named.', exportText: 'Cannot check the forum: no city or country is named.' });
+        if (PLACEHOLDER_RE.test(text.slice(cl.start, cl.end))) return Object.assign(base, { state: 'cannot_check', distant: null, text: 'Cannot check: the place may be inside redacted text.' + (one ? ONE_SIDED_TEXT : ''), exportText: 'Cannot check the forum: the place may be inside redacted text.' + (one ? ONE_SIDED_EXPORT : '') });
+        return Object.assign(base, { state: 'cannot_check', distant: null, text: 'Cannot check: no city or country is named.' + (one ? ONE_SIDED_TEXT : ''), exportText: 'Cannot check the forum: no city or country is named.' + (one ? ONE_SIDED_EXPORT : '') });
       }
       var names = uniqueNames(named).join(', ');
-      if (!cityNorm) return Object.assign(base, { state: 'no_city', distant: null, text: 'This clause names ' + names + '. Enter your city to compare it.', exportText: 'The forum clause names ' + names + '. No city was entered to compare it with.' });
+      if (!cityNorm) return Object.assign(base, { state: 'no_city', distant: null, text: 'This clause names ' + names + '. Enter your city to compare it.' + (one ? ONE_SIDED_TEXT : ''), exportText: 'The forum clause names ' + names + '. No city was entered to compare it with.' + (one ? ONE_SIDED_EXPORT : '') });
       var distant;
       var note = null;
       var other;
@@ -102,7 +110,7 @@
       var t = distant ? 'Disputes would be heard in ' + uniqueNames(other).join(', ') + ', which differs from the city you entered.' : 'The place named matches the city you entered.';
       // The export text never names the entered city or any place that could contain it.
       var xt = distant ? 'The forum clause names a place that differs from the city you entered.' : 'The forum clause names the place you entered.';
-      return Object.assign(base, { state: distant ? 'distant' : 'same', distant: distant, text: note ? t + ' ' + note : t, exportText: xt, cityRecognised: !!cityPlace });
+      return Object.assign(base, { state: distant ? 'distant' : 'same', distant: distant, text: (note ? t + ' ' + note : t) + (one ? ONE_SIDED_TEXT : ''), exportText: xt + (one ? ONE_SIDED_EXPORT : ''), cityRecognised: !!cityPlace });
     });
     return { status: 'ok', items: items };
   }

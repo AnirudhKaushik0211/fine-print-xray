@@ -97,7 +97,10 @@ test('(c) rules-only output on the dev corpus is byte-identical to before the ch
     h.update(id + '\n' + JSON.stringify(r) + '\n');
   }
   // Digest taken on master (embedder null, same inputs) before the Deeper scan switch existed.
-  assert.equal(h.digest('hex'), '55fbaac4be75881391fec5ab3300f4bbd22fa6ae9f9a7c73024026c8044130a2');
+  // Updated 2026-12 for the field-test fixes (fix/field-test-b1-b4): the rules-only result now also carries a "credit.printed_rate" cost card on two dev
+  // documents (a printed monthly or annual rate) and a "daily" basis on per-day amounts. The dev findings and not-found lists are unchanged (see the commit message).
+  // The previous digest was 55fbaac4be75881391fec5ab3300f4bbd22fa6ae9f9a7c73024026c8044130a2.
+  assert.equal(h.digest('hex'), '3f6165be1093b4cb702217f652024a4e108a354c91b89ff06cf9fb4268894dcf');
 });
 
 test('selfscan and the repo ignore file skip .worktrees', () => {

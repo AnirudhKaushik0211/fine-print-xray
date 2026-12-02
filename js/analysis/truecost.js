@@ -67,7 +67,16 @@
     var zeroClause = null;
     clauses.forEach(function (c) { if (!zeroClause && ZERO_RE.test(text.slice(c.start, c.end))) zeroClause = c; });
     var title = 'Stated rate vs true rate';
-    if (!rate && !zeroClause) out.push(cannot('truecost.rate', title, 'No stated interest rate or "0% / no cost EMI" wording was found.'));
+    var printed = (res.costs || []).filter(function (c) { return c.id === 'credit.printed_rate' && c.status === 'ok'; })[0] || null;
+    if (printed && (!effective || effective.status !== 'ok')) {
+      // The document prints a monthly or annual rate but not enough to solve a rate from the payments: show the printed rate and what it compounds to.
+      var d = printed.details;
+      var ann = d.printedAnnual !== null && d.printedAnnual !== undefined ? d.printedAnnual : d.nominal;
+      var phead = 'Stated: ' + (Math.round(d.monthly * 100) / 100) + '% a month (' + (Math.round(ann * 100) / 100) + '% a year' + (d.printedAnnual !== null && d.printedAnnual !== undefined ? ' as printed' : ', 12 x the monthly rate') +
+        '). True: ' + pct(d.ear) + ' a year once interest on interest is counted.';
+      out.push(ok('truecost.rate', title, phead, printed.formula, printed.steps.slice(), [inp('Monthly rate', (Math.round(d.monthly * 100) / 100) + '%', null)],
+        { statedPct: d.monthly, truePct: d.ear, printed: true }));
+    } else if (!rate && !zeroClause) out.push(cannot('truecost.rate', title, 'No stated interest rate or "0% / no cost EMI" wording was found.'));
     else if (!effective || effective.status !== 'ok') out.push(cannot('truecost.rate', title, 'True rate cannot be computed: ' + (effective && effective.reason ? effective.reason : 'the cost calculator did not run'),
       rate ? [inp('Stated rate', rate.ref.value + '%', rate.ref)] : []));
     else {

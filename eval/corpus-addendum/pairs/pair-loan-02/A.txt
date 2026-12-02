@@ -1,0 +1,11 @@
+LOAN AGREEMENT
+Between Harbor Credit Limited (the Lender) and Nikhil Varma (the Borrower), both invented for this test.
+1. The Lender grants a loan of Rs 5,00,000 to the Borrower for 36 months.
+2. The processing fee is Rs 6,000.
+3. A late fee of Rs 400 applies to each missed instalment.
+4. Penal interest of 2% per month applies to overdue amounts.
+5. The Lender shall provide a key facts statement before disbursal.
+6. The Borrower may prepay the loan after 6 months on payment of a prepayment charge of 2% of the amount prepaid.
+7. Instalments are payable by auto-debit on the 5th of each month.
+8. The Borrower shall keep the contact details updated.
+9. Disputes are subject to the courts at Pune.

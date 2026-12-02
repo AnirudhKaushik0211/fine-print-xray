@@ -1,0 +1,12 @@
+STREAMING SERVICE TERMS
+Between Northwind Streaming Private Limited (hereinafter referred to as the "Provider") and Ritu Anand (hereinafter referred to as the "User"), both invented for this test.
+1. The User shall pay the subscription fee in advance for every billing period.
+2. The User must not share the login with any other person.
+3. The User shall pay a charge of Rs 2,000 for every violation of the acceptable use rules.
+4. The Provider reserves the right to change the fees and features at any time.
+5. The Provider may, without notice, suspend the account of the User.
+6. The Provider is entitled to terminate this agreement for any reason.
+7. The User agrees to indemnify the Provider against all claims arising from the use of the service by the User.
+8. The Provider shall make reasonable efforts to keep the service available.
+9. The aggregate liability of the Provider under these terms shall not exceed the fee paid for one month.
+10. The User shall bear damages for any breach of these terms.

@@ -1,0 +1,12 @@
+PERSONAL LOAN TERMS
+Between Greenfield Finance Limited (hereinafter referred to as the "Lender") and Arvind Pillai (hereinafter referred to as the "Borrower"), both invented for this test.
+1. The Borrower shall repay the loan in equal monthly instalments.
+2. The Lender shall disburse the loan amount within 3 working days of signing.
+3. The Lender shall pay a penalty of Rs 1,000 for every day of delay in disbursal.
+4. The Lender shall bear damages for any wrong debit made to the account of the Borrower.
+5. The Lender must give 60 days notice before any change in the interest rate.
+6. The Borrower may at any time prepay the loan without any charge.
+7. The Borrower is entitled to terminate the auto-debit mandate by written notice.
+8. The Borrower reserves the right to nominate a person to receive the closure documents.
+9. The Lender shall provide a loan statement every quarter.
+10. The Borrower shall pay the instalment on the due date.

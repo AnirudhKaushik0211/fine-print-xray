@@ -1,0 +1,111 @@
+{
+  "id": "balance-07",
+  "type": "tos",
+  "split": "heldout",
+  "parties": {
+    "roles": [
+      "user",
+      "provider"
+    ],
+    "mutual": false,
+    "yourSide": "user",
+    "counts": {
+      "user": {
+        "obligations": 5,
+        "penalties": 2,
+        "discretions": 0
+      },
+      "provider": {
+        "obligations": 1,
+        "penalties": 0,
+        "discretions": 3
+      }
+    },
+    "unattributed": [],
+    "indemnity": [
+      {
+        "start": 654,
+        "end": 763,
+        "by": "user",
+        "for": "provider"
+      }
+    ],
+    "liabilityCap": [
+      {
+        "start": 844,
+        "end": 946,
+        "limits": [
+          "provider"
+        ]
+      }
+    ],
+    "spans": {
+      "obligations": {
+        "user": [
+          {
+            "start": 200,
+            "end": 276
+          },
+          {
+            "start": 280,
+            "end": 336
+          },
+          {
+            "start": 340,
+            "end": 428
+          },
+          {
+            "start": 654,
+            "end": 763
+          },
+          {
+            "start": 951,
+            "end": 1009
+          }
+        ],
+        "provider": [
+          {
+            "start": 767,
+            "end": 840
+          }
+        ]
+      },
+      "penalties": {
+        "user": [
+          {
+            "start": 340,
+            "end": 428
+          },
+          {
+            "start": 951,
+            "end": 1009
+          }
+        ],
+        "provider": []
+      },
+      "discretions": {
+        "user": [],
+        "provider": [
+          {
+            "start": 432,
+            "end": 508
+          },
+          {
+            "start": 512,
+            "end": 578
+          },
+          {
+            "start": 582,
+            "end": 650
+          }
+        ]
+      }
+    }
+  },
+  "countingRule": "Per clause. A penalty clause and an indemnity clause also count as an obligation of the same role; \"both\" counts for both roles.",
+  "expectTilt": {
+    "against": 5,
+    "forYou": 0,
+    "result": "against_user"
+  }
+}

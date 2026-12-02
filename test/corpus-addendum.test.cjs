@@ -12,13 +12,16 @@ const read = (p) => fs.readFileSync(path.join(DIR, p), 'utf8');
 const json = (p) => JSON.parse(read(p));
 const walk = (d, out) => { fs.readdirSync(path.join(DIR, d), { withFileTypes: true }).forEach((e) => { const r = path.posix.join(d, e.name); if (e.isDirectory()) walk(r, out); else out.push(r); }); return out; };
 const split = json('split.json');
+const replSplit = json('split-replacements.json');
+const replManifest = json('MANIFEST-replacements.json').files;
+const REPL_FILES = Object.keys(replManifest).concat(['MANIFEST-replacements.json', 'split-replacements.json']);
 const ids = (dir) => fs.readdirSync(path.join(DIR, dir)).filter((f) => f.endsWith('.gold.json')).map((f) => f.replace('.gold.json', ''));
 
 test('manifest lists every addendum file with its SHA-256 and nothing else', () => {
   const m = json('MANIFEST.json').files;
   const all = [];
   fs.readdirSync(DIR, { withFileTypes: true }).forEach((e) => { if (e.isDirectory()) walk(e.name, all); else if (e.name !== 'MANIFEST.json') all.push(e.name); });
-  assert.deepEqual(Object.keys(m).sort(), all.sort());
+  assert.deepEqual(Object.keys(m).sort(), all.filter((f) => REPL_FILES.indexOf(f) < 0).sort());
   Object.keys(m).forEach((f) => assert.equal(sha(fs.readFileSync(path.join(DIR, f))), m[f], f));
 });
 
@@ -34,11 +37,12 @@ test('every case has a split entry; counts match the README', () => {
   assert.equal(ids('deadline').length, 11);
   assert.equal(ids('vague').length, 8);
   assert.equal(ids('buried').length, 6);
-  assert.equal(ids('balance').length, 6);
+  assert.equal(ids('balance').length, 6 + 3); // 3 replacements for the contaminated held-out balance-04 to 06
   const pairs = fs.readdirSync(path.join(DIR, 'pairs'));
-  assert.equal(pairs.length, 7);
-  [].concat(ids('deadline'), ids('vague'), ids('buried'), ids('balance'), pairs).forEach((id) => assert.ok(split[id], id));
+  assert.equal(pairs.length, 7 + 1); // pair-loan-02 replaces the contaminated pair-loan-01
+  [].concat(ids('deadline'), ids('vague'), ids('buried'), ids('balance'), pairs).forEach((id) => assert.ok(split[id] || replSplit[id], id));
   assert.equal(Object.keys(split).length, 11 + 8 + 6 + 6 + 7);
+  assert.equal(Object.keys(replSplit).length, 4);
 });
 
 test('deadline gold: computable cases carry ISO dates, refusals carry a reason and no date', () => {
@@ -117,4 +121,10 @@ test('addendum files are ASCII only and use inclusive language', () => {
     assert.ok(/^[\x09\x0a\x0d\x20-\x7e]*$/.test(t), f);
     assert.ok(!/\b(master|slave|whitelist|blacklist)\b/i.test(t), f);
   });
+});
+
+test('replacement files: hashes match their own manifest and the replacements are held-out', () => {
+  Object.keys(replManifest).forEach((f) => assert.equal(sha(fs.readFileSync(path.join(DIR, f))), replManifest[f], f));
+  assert.ok(Object.values(replSplit).every((s) => s === 'heldout'));
+  Object.keys(replSplit).forEach((id) => assert.ok(!(id in split), id));
 });

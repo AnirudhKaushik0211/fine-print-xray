@@ -1,0 +1,126 @@
+{
+  "pair": "pair-loan-02",
+  "type": "loan",
+  "split": "heldout",
+  "side": "borrower",
+  "changes": [
+    {
+      "id": "pair-loan-02:c1",
+      "kind": "changed",
+      "label": "unfavourable",
+      "decidable": true,
+      "a": {
+        "start": 197,
+        "end": 228
+      },
+      "b": {
+        "start": 197,
+        "end": 228
+      }
+    },
+    {
+      "id": "pair-loan-02:c2",
+      "kind": "changed",
+      "label": "favourable",
+      "decidable": true,
+      "a": {
+        "start": 232,
+        "end": 287
+      },
+      "b": {
+        "start": 232,
+        "end": 287
+      }
+    },
+    {
+      "id": "pair-loan-02:c3",
+      "kind": "changed",
+      "label": "unfavourable",
+      "decidable": true,
+      "a": {
+        "start": 291,
+        "end": 349
+      },
+      "b": {
+        "start": 291,
+        "end": 349
+      }
+    },
+    {
+      "id": "pair-loan-02:c4",
+      "kind": "removed",
+      "label": "unfavourable",
+      "decidable": true,
+      "a": {
+        "start": 353,
+        "end": 417
+      }
+    },
+    {
+      "id": "pair-loan-02:c5",
+      "kind": "added",
+      "label": "unfavourable",
+      "decidable": true,
+      "b": {
+        "start": 475,
+        "end": 585
+      }
+    },
+    {
+      "id": "pair-loan-02:c6",
+      "kind": "cosmetic",
+      "label": "neutral",
+      "decidable": false,
+      "a": {
+        "start": 535,
+        "end": 598
+      },
+      "b": {
+        "start": 353,
+        "end": 416
+      }
+    },
+    {
+      "id": "pair-loan-02:c7",
+      "kind": "cosmetic",
+      "label": "neutral",
+      "decidable": false,
+      "a": {
+        "start": 602,
+        "end": 654
+      },
+      "b": {
+        "start": 420,
+        "end": 471
+      }
+    },
+    {
+      "id": "pair-loan-02:c8",
+      "kind": "changed",
+      "label": "unfavourable",
+      "decidable": false,
+      "a": {
+        "start": 658,
+        "end": 701
+      },
+      "b": {
+        "start": 589,
+        "end": 634
+      }
+    },
+    {
+      "id": "pair-loan-02:c9",
+      "kind": "moved",
+      "label": "neutral",
+      "decidable": false,
+      "a": {
+        "start": 421,
+        "end": 531
+      },
+      "b": {
+        "start": 638,
+        "end": 748
+      }
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "id": "balance-09",
+  "type": "loan",
+  "split": "heldout",
+  "parties": {
+    "roles": [
+      "borrower",
+      "lender"
+    ],
+    "mutual": false,
+    "yourSide": "borrower",
+    "counts": {
+      "borrower": {
+        "obligations": 2,
+        "penalties": 0,
+        "discretions": 3
+      },
+      "lender": {
+        "obligations": 5,
+        "penalties": 2,
+        "discretions": 0
+      }
+    },
+    "unattributed": [],
+    "indemnity": [],
+    "liabilityCap": [],
+    "spans": {
+      "obligations": {
+        "borrower": [
+          {
+            "start": 192,
+            "end": 255
+          },
+          {
+            "start": 892,
+            "end": 946
+          }
+        ],
+        "lender": [
+          {
+            "start": 259,
+            "end": 334
+          },
+          {
+            "start": 338,
+            "end": 417
+          },
+          {
+            "start": 421,
+            "end": 507
+          },
+          {
+            "start": 511,
+            "end": 586
+          },
+          {
+            "start": 831,
+            "end": 887
+          }
+        ]
+      },
+      "penalties": {
+        "borrower": [],
+        "lender": [
+          {
+            "start": 338,
+            "end": 417
+          },
+          {
+            "start": 421,
+            "end": 507
+          }
+        ]
+      },
+      "discretions": {
+        "borrower": [
+          {
+            "start": 590,
+            "end": 654
+          },
+          {
+            "start": 658,
+            "end": 737
+          },
+          {
+            "start": 741,
+            "end": 827
+          }
+        ],
+        "lender": []
+      }
+    }
+  },
+  "countingRule": "Per clause. A penalty clause and an indemnity clause also count as an obligation of the same role; \"both\" counts for both roles.",
+  "expectTilt": {
+    "against": 0,
+    "forYou": 5,
+    "result": "for_user"
+  }
+}

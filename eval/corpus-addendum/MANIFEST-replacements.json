@@ -1,0 +1,14 @@
+{
+  "note": "SHA-256 of the four replacement files for the contaminated held-out addendum documents (balance-04, balance-05, balance-06, pair-loan-01). New files only; MANIFEST.json and split.json are unchanged. No measurement had been run on these files when they were written.",
+  "files": {
+    "balance/balance-07.gold.json": "da72a070ad7cf18af9fdcb75b79f18757921527688f04e30d68b1c95e4d979ac",
+    "balance/balance-07.txt": "f707739fa8c2bde9c407a438475ff2ace90e3c68990d4572b41ccee33dc89878",
+    "balance/balance-08.gold.json": "fe49243280f3f613d9de4d05334da1a1fb8f166fc46ffc248cbbf34ac209a6ac",
+    "balance/balance-08.txt": "ad1ff2c6bdb76015a9acb292d995c16983ccbbec99de2c847109b3b20000f1dd",
+    "balance/balance-09.gold.json": "9e538728a2a4de6a88462ce6f66d430f269b0e69475421321263da7d336a6499",
+    "balance/balance-09.txt": "55969f0c0f411451efad1f0f1a2b522ed223daf7354be30a1e801ffaf0da15dc",
+    "pairs/pair-loan-02/A.txt": "28277fc536185102e91699d6888e2510a896ae1fd22b9f41dbbc2f822afd0d01",
+    "pairs/pair-loan-02/B.txt": "599b34c045d0111b355748e6582dc8284fffd9ba9c96d1740f064ffc56e2467d",
+    "pairs/pair-loan-02/changes.gold.json": "f8b226ee8525ef411cf44eff35d8aa69c166032206838837aaab91ba33fa064f"
+  }
+}

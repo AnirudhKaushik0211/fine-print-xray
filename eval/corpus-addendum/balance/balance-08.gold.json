@@ -1,0 +1,98 @@
+{
+  "id": "balance-08",
+  "type": "insurance",
+  "split": "heldout",
+  "parties": {
+    "roles": [
+      "insured",
+      "insurer"
+    ],
+    "mutual": false,
+    "yourSide": "insured",
+    "counts": {
+      "insured": {
+        "obligations": 3,
+        "penalties": 1,
+        "discretions": 2
+      },
+      "insurer": {
+        "obligations": 3,
+        "penalties": 1,
+        "discretions": 1
+      }
+    },
+    "unattributed": [],
+    "indemnity": [],
+    "liabilityCap": [],
+    "spans": {
+      "obligations": {
+        "insured": [
+          {
+            "start": 194,
+            "end": 254
+          },
+          {
+            "start": 258,
+            "end": 324
+          },
+          {
+            "start": 504,
+            "end": 588
+          }
+        ],
+        "insurer": [
+          {
+            "start": 328,
+            "end": 418
+          },
+          {
+            "start": 422,
+            "end": 500
+          },
+          {
+            "start": 756,
+            "end": 823
+          }
+        ]
+      },
+      "penalties": {
+        "insured": [
+          {
+            "start": 504,
+            "end": 588
+          }
+        ],
+        "insurer": [
+          {
+            "start": 422,
+            "end": 500
+          }
+        ]
+      },
+      "discretions": {
+        "insured": [
+          {
+            "start": 660,
+            "end": 752
+          },
+          {
+            "start": 827,
+            "end": 900
+          }
+        ],
+        "insurer": [
+          {
+            "start": 592,
+            "end": 656
+          }
+        ]
+      }
+    }
+  },
+  "countingRule": "Per clause. A penalty clause and an indemnity clause also count as an obligation of the same role; \"both\" counts for both roles.",
+  "expectTilt": {
+    "against": 2,
+    "forYou": 3,
+    "result": "balanced"
+  }
+}

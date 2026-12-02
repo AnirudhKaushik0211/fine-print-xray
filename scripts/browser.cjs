@@ -83,15 +83,19 @@ class Rpc {
   close() { try { this.ws.close(); } catch (e) { /* ignore */ } }
 }
 const isNet = (url) => !/^(data|blob|about):/i.test(String(url));
-// opts: { exe, blockedUrls: [patterns], downloadDir }. Returns the driver.
+// opts: { exe, blockedUrls: [patterns], downloadDir, userDataDir (persistent profile, never deleted by close()), args (extra switches), omitArgs (default switches to drop) }. Returns the driver.
 async function openEdge(opts) {
   opts = opts || {};
   const exe = resolveExe(opts.exe);
   if (!exe) throw new Error('Microsoft Edge was not found');
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'fpx-edge-'));
-  const proc = spawn(exe, ['--headless=new', '--remote-debugging-address=127.0.0.1', '--remote-debugging-port=0', '--user-data-dir=' + dir,
+  const persistent = !!opts.userDataDir;
+  const dir = persistent ? opts.userDataDir : fs.mkdtempSync(path.join(os.tmpdir(), 'fpx-edge-'));
+  if (persistent) { fs.mkdirSync(dir, { recursive: true }); try { fs.rmSync(path.join(dir, 'DevToolsActivePort'), { force: true }); } catch (e) { /* stale file */ } }
+  const omit = opts.omitArgs || [];
+  const base = ['--headless=new', '--remote-debugging-address=127.0.0.1', '--remote-debugging-port=0', '--user-data-dir=' + dir,
     '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--disable-sync', '--disable-background-networking',
-    '--window-size=1400,1000', 'about:blank'], { stdio: 'ignore' });
+    '--window-size=1400,1000'].filter((a) => omit.indexOf(a) < 0);
+  const proc = spawn(exe, base.concat(opts.args || [], ['about:blank']), { stdio: 'ignore' });
   const d = { version: '', errors: [], requests: [], responses: [], violations: [], proc, dir };
   try {
     const port = await waitFor(async () => {
@@ -168,6 +172,7 @@ async function openEdge(opts) {
       const r = await cdp.send('Page.captureScreenshot', params, 60000);
       return Buffer.from(r.data, 'base64');
     };
+    d.send = (method, params, ms) => cdp.send(method, params, ms);
     d.sleep = sleep;
     d.waitFor = waitFor;
     d.close = async () => {
@@ -175,12 +180,12 @@ async function openEdge(opts) {
       cdp.close();
       await sleep(300);
       killTree(proc);
-      rmTemp(dir);
+      if (!persistent) rmTemp(dir);
     };
     return d;
   } catch (e) {
     killTree(proc);
-    rmTemp(dir);
+    if (!persistent) rmTemp(dir);
     throw e;
   }
 }

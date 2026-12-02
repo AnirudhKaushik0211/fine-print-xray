@@ -131,3 +131,11 @@ The contaminated G25 and G25b failures came from balance-04, which the type dete
 - G26 and G28 have no gold data and were not measured.
 - Addendum measurements are in rules-only node mode, not the shipping browser blend.
 - Default parallel `npm test` can crash whole files on the 20 ms adversarial regex budget under CPU load; this flake was made deterministic in step f (eval/HISTORY.md) and is checked again in the build report.
+
+## 7. The in-browser model: tested three times, opt-in Deeper scan
+
+The embedding model was tested three times: held-out run 1 (lift -0.037, 2 of 39 rules-missed clauses found), held-out run 2 (lift +0.042, 5 of 59) and the real-contract benchmark (EXT-4 lift +0.056, 19 of 91 rules-missed clauses recovered; docs/eval/REAL-CONTRACT-BENCHMARK.md). It gave small gains, below the pre-registered marks every time. Rules suffice: the evaluation does not show the model making results more complete in a way that justifies loading it for everyone.
+
+Owner decision: rules-only is the default. The model is an opt-in "Deeper scan", off by default. On the real-contract benchmark it helped most on liability caps (0.64 to 0.89), terms-of-service unilateral changes (0.50 to 0.61) and the NDA confidentiality term (0.54 to 0.69), at some precision cost. The evaluation runners still run both modes. With the toggle off the app uses the same pipeline call as the rules-only evaluation (embedder null); a test checks the dev-corpus output byte for byte.
+
+First-visit download, measured: about 47.3 MB before, about 1.1 MB now (Deeper scan off). Ticking Deeper scan adds about 46 MB.

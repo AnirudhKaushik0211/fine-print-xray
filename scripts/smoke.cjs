@@ -98,7 +98,9 @@ async function mainRun(srv) {
     const link = await b.evaluate('(() => { const bt = document.querySelector("#aha button[data-target^=finding]"); if (!bt) return "none"; bt.click(); return document.activeElement ? document.activeElement.id : "?"; })()');
     check('aha link focuses the highlighted span', /^finding-/.test(link) || link === 'none', link);
 
+    check('model is off and not requested by default', await b.evaluate('document.getElementById("deeper-scan").checked === false && document.getElementById("model-status").getAttribute("data-status") === "off"') && !b.requests.some((u) => /vendor\/(models|ort|transformers)\//.test(u)), b.requests.filter((u) => /vendor\/(models|ort|transformers)\//.test(u)).join(' '));
     if (!process.argv.includes('--skip-model-wait')) {
+    await b.evaluate('(() => { const c = document.getElementById("deeper-scan"); c.checked = true; c.dispatchEvent(new Event("change")); return true; })()');
       await until(b, 'document.getElementById("model-status").getAttribute("data-status") === "ready"', 150000, 'model ready');
       await until(b, 'document.getElementById("results").getAttribute("data-stage") === "2"', 30000, 'stage 2');
       check('model ready and stage 2 results shown', await b.evaluate('document.body.getAttribute("data-state") === "analysed_model"'));
@@ -180,6 +182,7 @@ async function blockedRun(srv) {
     await b.goto(srv.url + 'index.html');
     await until(b, 'document.body.getAttribute("data-ready") === "true"', 20000, 'page ready (blocked run)');
     await pasteText(b, sampleText());
+    await b.evaluate('(() => { const c = document.getElementById("deeper-scan"); c.checked = true; c.dispatchEvent(new Event("change")); return true; })()');
     await until(b, 'document.getElementById("model-status").getAttribute("data-status") === "unavailable"', 60000, 'model unavailable');
     await until(b, 'document.body.getAttribute("data-state") === "analysed_rules_only"', 20000, 'rules only state');
     const r = JSON.parse(await b.evaluate('JSON.stringify({ banner: !document.getElementById("rules-only-banner").hidden, text: document.getElementById("rules-only-banner").textContent, findings: document.querySelectorAll("#findings-list article.item").length, missing: document.querySelectorAll("#missing-list li.missing-item").length, view: document.getElementById("doc-view").getAttribute("data-view"), chip: document.getElementById("model-status").textContent })'));

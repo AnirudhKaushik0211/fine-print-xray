@@ -11,7 +11,7 @@ const ALL_IF = '0.0.' + '0.0';
 const LISTEN = 'listen' + '(';
 const HOST_FLAG = '--' + 'host';
 const STORAGE = new RegExp('\\b(local' + 'Storage|session' + 'Storage|indexed' + 'DB|document\\.cook' + 'ie|history\\.push' + 'State|caches\\.|Cache' + 'Storage)\\b|location\\.hash\\s*=[^=]');
-const SKIP_DIRS = new Set(['node_modules', '.git', 'vendor']);
+const SKIP_DIRS = new Set(['node_modules', '.git', '.worktrees', 'vendor']);
 function walk(dir, out) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     if (e.isDirectory()) { if (!SKIP_DIRS.has(e.name)) walk(path.join(dir, e.name), out); } else out.push(path.join(dir, e.name));

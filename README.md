@@ -55,9 +55,11 @@ The deadline screenshot uses the bundled sample "Rental with a renewal date" (da
 
 ## Rules, and the embedding model: why both exist
 
-The core is keyword and pattern rules, written per document type. They are fast, explainable and work with no model. On top sits an optional in-browser sentence-embedding model (all-MiniLM-L6-v2, quantised, run in a worker with WebAssembly). Its job was to catch clauses whose wording the rules miss.
+The core is keyword and pattern rules, written per document type. They are fast, explainable and work with no model. Beside them sits an optional in-browser sentence-embedding model (all-MiniLM-L6-v2, quantised, run in a worker with WebAssembly). Its job was to catch clauses whose wording the rules miss. It is off by default and available as an opt-in **Deeper scan** (see below).
 
-The evaluation below shows it did not do that reliably. The gate for model lift (G6) failed in both held-out runs, so the honest conclusion is that rules suffice. The model is kept as an optional blend because it is already built and tested, and the page falls back to rules-only on its own if the model files cannot load (a banner says "Rules only" and why).
+The evaluation below shows it did not do that reliably. The gate for model lift (G6) failed in both held-out runs, so the honest conclusion is that rules suffice. The model was tested three times: two held-out runs (lift -0.037 and +0.042) and the real-contract benchmark (lift +0.056, 19 of 91 rules-missed clauses recovered). It gave small gains, below the pre-registered marks every time, so **rules-only is the default** and the model is an opt-in **Deeper scan**.
+
+**Deeper scan** is a checkbox, off by default. Nothing about the model is downloaded or started until you tick it. Ticking it loads the model from the same local site (about 46 MB, with progress shown) and re-runs the analysis with rules plus model; unticking returns to the rules-only results, which are identical to what the evaluations call rules-only. On the real-contract benchmark it helped most on liability caps (recall 0.64 to 0.89), unilateral changes in terms of service (0.50 to 0.61) and the NDA confidentiality term (0.54 to 0.69), at some cost in precision, so it may add false flags. The choice is not saved between visits. If the model files cannot load, the page stays rules-only and a banner says "Rules only" and why. The decision record is in .agents/tasks/fine-print-xray/DECISION-model-after-benchmark.md.
 
 ## Quotes are verbatim by construction
 
@@ -201,9 +203,9 @@ One pre-registered run on public real contracts (CUAD, ContractNLI) and terms of
 ## Privacy
 
 - Your document is never sent anywhere. The page has no upload endpoint and no server component.
-- Only static files are downloaded, from the same site as the page. The first visit downloads about 48 MB (vendor/MANIFEST.json totals 47,757,917 bytes: model, WebAssembly runtime, PDF reader). Later visits ask the server whether the files changed and reuse your browser's copy when they did not (revalidated, not re-downloaded). The smoke test does not prove skipped requests, so "downloaded once" is not claimed.
+- Only static files are downloaded, from the same site as the page. The first visit downloads about 1.1 MB (measured with scripts/measure-firstload.cjs: 1,082,248 bytes of pages, scripts, rules data and the PDF reader, with the Deeper scan off; it was about 47.3 MB before the model became opt-in). Ticking Deeper scan downloads about 46 MB more (model, tokenizer and WebAssembly runtime; 46,216,937 bytes measured). vendor/MANIFEST.json totals 47,757,917 bytes for everything vendored. Later visits ask the server whether the files changed and reuse your browser's copy when they did not (revalidated, not re-downloaded). The smoke test does not prove skipped requests, so "downloaded once" is not claimed.
 - A Content-Security-Policy in index.html allows scripts, workers, connections and frames from the page's own origin only (`connect-src 'self'`, `worker-src 'self'`, `default-src 'none'`). The worker also wraps fetch and XMLHttpRequest and refuses any other origin.
-- No localStorage, sessionStorage, IndexedDB, cookies or Cache API entries hold document text (smoke test G17). The browser's normal HTTP cache holds only the public model files.
+- No localStorage, sessionStorage, IndexedDB, cookies or Cache API entries hold document text (smoke test G17). The browser's normal HTTP cache holds only public static files (and the model files if you used Deeper scan).
 - Model weights are vendored in vendor/ with a SHA-256 manifest that a test verifies. No CDN and no API key.
 - The local server (scripts/serve.cjs) binds 127.0.0.1 only. scripts/selfscan.cjs checks the repository for all-interfaces binds, stray listen calls, external URLs and storage APIs.
 - Law-note links open with `rel="noopener noreferrer"` and the page sets a no-referrer policy.

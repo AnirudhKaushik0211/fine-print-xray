@@ -70,9 +70,13 @@
   <section id="right-pane" class="pane" aria-label="Results">
     <h2>2. What the fine print says</h2>
     <div class="row">
-      <span id="model-status" class="chip" data-status="idle">Model: not loaded</span>
+      <span id="model-status" class="chip" data-status="off">Model: off (rules only)</span>
       <button id="model-retry" type="button" hidden>Try loading the model again</button>
     </div>
+    <div id="deeper-box" class="row">
+      <label for="deeper-scan"><input id="deeper-scan" type="checkbox"> Deeper scan (experimental, downloads ~46 MB once)</label>
+    </div>
+    <p id="deeper-note" class="muted">Deeper scan adds an in-browser language model that can catch some extra clauses, for example liability caps, but it may also add false flags. Rules-only is the tested default and needs no download.</p>
     <p id="rules-only-banner" class="warn" role="status" hidden></p>
     <p id="analysis-note" class="muted" role="status" hidden></p>
     <div id="type-picker" class="warn" hidden>
@@ -167,6 +171,7 @@
 <script src="js/ingest/ingest.js"></script>
 <script src="js/analysis/netguard.js"></script>
 <script src="js/analysis/embed.js"></script>
+<script src="js/analysis/deeper.js"></script>
 <script src="js/analysis/segment.js"></script>
 <script src="js/analysis/grounding.js"></script>
 <script src="js/analysis/rules.js"></script>

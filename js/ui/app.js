@@ -20,8 +20,7 @@
   var data = { checklists: {}, doctypes: null, params: null, disabled: {} };
   var state = null;
   var cachedSel = null;
-  var rawEmbedder = null;
-  var embedder = null;
+  var deeper = null;
 
   function freshState() {
     return { phase: 'idle', original: null, set: null, doc: null, result: null, stage1: null, runId: 0, user: {}, showOriginal: false,
@@ -67,23 +66,28 @@
   }
 
   // ---------- model ----------
-  function ensureEmbedder() {
-    if (rawEmbedder) return;
-    rawEmbedder = FPX.embed.createWorkerEmbedder({ workerUrl: 'js/analysis/embed-worker.js', protocol: location.protocol, onChange: onModelChange });
-    embedder = FPX.embed.cachedEmbedder(rawEmbedder);
+  // The model is opt-in (Deeper scan, off by default): nothing is created or downloaded until the box is ticked.
+  function makeDeeper() {
+    return FPX.deeper.create({
+      create: function () { return FPX.embed.createWorkerEmbedder({ workerUrl: 'js/analysis/embed-worker.js', protocol: location.protocol, onChange: onModelChange }); },
+      wrap: FPX.embed.cachedEmbedder
+    });
   }
   function chipText() {
-    if (!rawEmbedder || rawEmbedder.status === 'idle') return 'Model: not loaded';
+    var rawEmbedder = deeper.raw();
+    if (!deeper.enabled) return 'Model: off (rules only)';
+    if (!rawEmbedder || rawEmbedder.status === 'idle') return 'Model: starting';
     if (rawEmbedder.status === 'loading') return 'Model: downloading ' + Math.round((rawEmbedder.progress || 0) * 100) + '% (rules results already shown)';
     if (rawEmbedder.status === 'ready') return 'Model: ready';
     return 'Model: unavailable (' + (rawEmbedder.reason || 'unknown') + ')';
   }
   function updateModelUi() {
-    var st = rawEmbedder ? rawEmbedder.status : 'idle';
+    var rawEmbedder = deeper.raw();
+    var st = !deeper.enabled ? 'off' : rawEmbedder ? rawEmbedder.status : 'idle';
     var chip = $('model-status');
     chip.textContent = chipText();
     chip.setAttribute('data-status', st);
-    chip.setAttribute('data-reason', rawEmbedder && rawEmbedder.reason ? rawEmbedder.reason : '');
+    chip.setAttribute('data-reason', deeper.enabled && rawEmbedder && rawEmbedder.reason ? rawEmbedder.reason : '');
     var banner = $('rules-only-banner');
     var unavailable = st === 'unavailable' && state && state.doc;
     show(banner, !!unavailable);
@@ -91,8 +95,10 @@
     show($('model-retry'), st === 'unavailable' && location.protocol !== 'file:');
   }
   function onModelChange() {
+    if (!deeper) return;
     updateModelUi();
-    if (!state || !state.doc || !rawEmbedder) return;
+    var rawEmbedder = deeper.raw();
+    if (!deeper.enabled || !state || !state.doc || !rawEmbedder) return;
     if (rawEmbedder.status === 'ready' && state.stage1 && state.result && state.result.stage === 1 && !state.result.needsTypePick) {
       var myRun = state.runId;
       FPX.pipeline.runStage2(state.stage1).then(function (out) {
@@ -107,7 +113,7 @@
     if (!state || !state.result) return;
     var modelDone = state.result.model && state.result.model.used;
     if (modelDone) setPhase('analysed_model');
-    else if (rawEmbedder && rawEmbedder.status === 'unavailable') setPhase('analysed_rules_only');
+    else if (deeper.enabled && deeper.raw() && deeper.raw().status === 'unavailable') setPhase('analysed_rules_only');
     else setPhase('analysed_rules');
   }
 
@@ -146,8 +152,6 @@
     var note = $('analysis-note');
     note.textContent = ing.warnings && ing.warnings.length ? ing.warnings.join(' ') : 'Analysing...';
     show(note, true);
-    ensureEmbedder();
-    rawEmbedder.init();
     updateModelUi();
     setTimeout(analyse, 0);
   }
@@ -177,7 +181,7 @@
     if (state) state.runId++;
     state = freshState();
     state.user = keepUser;
-    if (embedder) embedder.clear();
+    deeper.clear();
     cachedSel = null;
     if (FPX.compareUi) FPX.compareUi.reset();
     $('paste-box').value = '';
@@ -320,7 +324,7 @@
     var r = state.view || state.result;
     return { redactedDoc: state.doc, result: r, docType: r && r.docType, showOriginal: state.showOriginal, quoteOf: quoteOf, checkText: checkText,
       hasModel: !!(r && r.model && r.model.used),
-      compare: state.set ? { data: data, embedder: embedder, seedKeys: state.set.keyToPlaceholder } : null };
+      compare: state.set ? { data: data, embedder: deeper.embedder(), seedKeys: state.set.keyToPlaceholder } : null };
   }
   function renderResults() {
     if (!state.result) return;
@@ -362,7 +366,7 @@
     var my = ++state.runId;
     var note = $('analysis-note');
     if (!state.result) { note.textContent = note.textContent || 'Analysing...'; show(note, true); }
-    var opts = { redactedDoc: state.doc.text, checklists: data.checklists, doctypes: data.doctypes, params: data.params, user: state.user, embedder: embedder,
+    var opts = { redactedDoc: state.doc.text, checklists: data.checklists, doctypes: data.doctypes, params: data.params, user: state.user, embedder: deeper.embedder(),
       runId: my, docTypeOverride: state.typeOverride || undefined,
       onStage: function (r) {
         if (!state || my !== state.runId) return;
@@ -378,6 +382,15 @@
       renderResults();
       updatePhase();
     }, function () { warn('ANALYSIS_FAILED'); text('analysis-note', 'The analysis failed. The redacted text is still shown above.'); show($('analysis-note'), true); });
+  }
+
+  // Deeper scan switch: on lazy-loads the model and re-runs in rules+model mode; off re-runs the plain rules-only path.
+  function setDeeper(on) {
+    if (on) deeper.enable(); else deeper.disable();
+    updateModelUi();
+    if (!state || !state.doc) return;
+    state.stage1 = null;
+    analyse();
   }
 
   // ---------- links ----------
@@ -413,6 +426,8 @@
   // ---------- wiring ----------
   function init() {
     FPX.netguard.guardNetwork(root);
+    deeper = makeDeeper();
+    $('deeper-scan').checked = false;
     state = freshState();
     setPhase('idle');
     if (root.pdfjsLib && root.pdfjsLib.GlobalWorkerOptions) root.pdfjsLib.GlobalWorkerOptions.workerSrc = 'vendor/pdfjs/pdf.worker.min.js';
@@ -438,7 +453,8 @@
       if (state.result) { FPX.viewResults.renderFindings($('findings-list'), state.view || state.result, findingHooks()); FPX.viewResults.renderMissing($('missing-list'), state.result, { quoteOf: quoteOf }); FPX.tabs.renderExtensions(ctxFor()); }
     });
     $('type-select').addEventListener('change', function (e) { if (e.target.value) { state.typeOverride = e.target.value; analyse(); } });
-    $('model-retry').addEventListener('click', function () { if (rawEmbedder) rawEmbedder.retry(); });
+    $('model-retry').addEventListener('click', function () { if (deeper.enabled && deeper.raw()) deeper.raw().retry(); });
+    $('deeper-scan').addEventListener('change', function (e) { setDeeper(e.target.checked); });
     document.addEventListener('selectionchange', function () { var s = state && state.doc ? FPX.viewDoc.selectionOffsets($('doc-view')) : null; if (s) cachedSel = s; });
     document.addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('button[data-target]') : null;

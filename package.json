@@ -2,6 +2,7 @@
   "name": "fine-print-xray",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "Client-only fine print analyser. Redacts personal details in the browser before analysis.",
   "type": "commonjs",
   "scripts": {

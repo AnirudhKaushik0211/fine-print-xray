@@ -172,7 +172,7 @@ async function main() {
     return;
   }
   if (fs.existsSync(OUT_FILE)) { console.error('REFUSED: ' + path.relative(ROOT, OUT_FILE) + ' exists. The benchmark is run once.'); process.exit(1); }
-  const toolCommit = '0b74a2d';
+  const toolCommit = 'd2a3bce';
   const changed = git(['diff', '--name-only', toolCommit, 'HEAD', '--', 'js', 'data']);
   if (changed) { console.error('REFUSED: tool files changed since ' + toolCommit + ':\n' + changed); process.exit(1); }
   const rtLib = require('../runtime.cjs');
@@ -180,7 +180,7 @@ async function main() {
   if (modelSha !== 'afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1') { console.error('REFUSED: model hash differs: ' + modelSha); process.exit(1); }
   const sampleSha = sha256(fs.readFileSync(path.join(__dirname, 'SAMPLE.json')));
   if (sampleSha !== 'afeae01d661f01aa66aba425ebc5c5ca96920dacf97a8afbee0fb08172b9c95f') { console.error('REFUSED: SAMPLE.json hash differs: ' + sampleSha); process.exit(1); }
-  const meta = { startedAt: new Date().toISOString(), node: process.version, toolCommit, head: git(['rev-parse', 'HEAD']), protocolCommit: '2f08e12', model: { id: 'Xenova/all-MiniLM-L6-v2', sha256: modelSha },
+  const meta = { startedAt: new Date().toISOString(), node: process.version, toolCommit, head: git(['rev-parse', 'HEAD']), protocolCommit: 'f956d7e', model: { id: 'Xenova/all-MiniLM-L6-v2', sha256: modelSha },
     sampleSha256: sampleSha, seed: sample.seed, params: data.params, weakMappings: WEAK, maps: { cuad: CUAD_MAP, contractnli: NLI_MAP, claudette: CLA_MAP } };
   const rt = await rtLib.openRuntime('browser');
   meta.runtimeInfo = rt.info;

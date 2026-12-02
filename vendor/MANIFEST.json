@@ -1,6 +1,6 @@
 {
   "generatedBy": "scripts/fetch-assets.cjs",
-  "totalBytes": 47757917,
+  "totalBytes": 47758841,
   "model": {
     "id": "Xenova/all-MiniLM-L6-v2",
     "revision": "751bff37182d3f1213fa05d7196b954e230abad9"
@@ -49,8 +49,8 @@
       "version": null
     },
     "ort/LICENSE": {
-      "size": 230,
-      "sha256": "e4d9d060664154a4c9a57e6f09581a6137e1f7cd1fc11b7f15ede7c98bb158e2",
+      "size": 1154,
+      "sha256": "b8a01f9a906197302fdef35a0f82a40cf7f0a7d9dfa17fe5e03683fae743d98b",
       "name": "onnxruntime-web",
       "licence": "MIT",
       "version": "1.22.0-dev.20250409-89f8206ba4"

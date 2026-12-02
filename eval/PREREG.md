@@ -2,7 +2,7 @@
 
 Status: committed together with `eval/gates.json`, `eval/corpus/split.json`, the corpus and `eval/preflight.cjs`, before any measurement, tuning run or pipeline run on the corpus. No evaluation has been run. The `eval/results/` directory does not exist.
 
-The gate definitions are in `docs/eval/GATES.md` (frozen region, committed in 7351466 before any corpus file). `eval/gates.json` copies the gate text verbatim and records the SHA-256 of the frozen region and of every file under `eval/corpus/`.
+The gate definitions are in `docs/eval/GATES.md` (frozen region, committed in 4292eab before any corpus file). `eval/gates.json` copies the gate text verbatim and records the SHA-256 of the frozen region and of every file under `eval/corpus/`.
 
 ## 1. Corpus
 

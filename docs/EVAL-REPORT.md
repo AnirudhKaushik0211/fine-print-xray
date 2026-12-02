@@ -43,7 +43,7 @@ Source: GATES.md section 6; eval/results/heldout-both-browser-2026-12-01T04-58-2
 
 ## 3. Held-out run 2 (heldout-v2, 2026-12-02)
 
-Source: GATES.md section 7 (AMENDMENT 2 written first, commit 6880d6c; run recorded in cfce4d6); eval/results/heldout-v2-both-browser-2026-12-02T07-05-02-922Z.json. One invocation, same thresholds, new fresh 16-document set. Frozen parameters from fdb1e5b: T 0.625, M 0.03, Z 2, U 0.65, W_RULES 0.4, ACCEPT_BLENDED 0.4, ACCEPT_RULES_ONLY 0.125, MARGIN_RATIO 1.1.
+Source: GATES.md section 7 (AMENDMENT 2 written first, commit 5cd9fa2; run recorded in 2159363); eval/results/heldout-v2-both-browser-2026-12-02T07-05-02-922Z.json. One invocation, same thresholds, new fresh 16-document set. Frozen parameters from a3e6217: T 0.625, M 0.03, Z 2, U 0.65, W_RULES 0.4, ACCEPT_BLENDED 0.4, ACCEPT_RULES_ONLY 0.125, MARGIN_RATIO 1.1.
 
 | Id | Run 1 | Run 2 | Run 2 measured (Wilson 95 percent interval) | Threshold |
 |---|---|---|---|---|
@@ -69,7 +69,7 @@ Source: GATES.md section 7 (AMENDMENT 2 written first, commit 6880d6c; run recor
 | G17 | NOT MEASURED | PASS | same smoke run | pass |
 | G19 | PASS | PASS | npm test 388 of 388 | all pass |
 
-What changed between the runs: fixes on dev only (commit fdb1e5b: numbers, cost inputs, missing-clause wording, document type, address, model z-gate, held-out guard, deterministic regex budget); a new held-out set because the run-1 set cannot be reused; same thresholds; run 1 stays published unchanged. G6 failed again: rules suffice.
+What changed between the runs: fixes on dev only (commit a3e6217: numbers, cost inputs, missing-clause wording, document type, address, model z-gate, held-out guard, deterministic regex budget); a new held-out set because the run-1 set cannot be reused; same thresholds; run 1 stays published unchanged. G6 failed again: rules suffice.
 
 Diagnosis (GATES.md section 7 notes): type detection left nda-05, tos-06 and vendor-06 unsure and mistyped loan-06; a document with an unsure or wrong type gets no checklist findings, no missing list and no costs. That explains most of G2, G8, G9, G13 and G15. On the 10 documents typed correctly in model mode, missing-clause recall was 9/9 and precision 9/18, and clause recall 64/85. These are diagnostic breakdowns, not gate values. G14 missed one of 11 (rental-07 deposit_locked, a deposit written as a multiple of rent).
 
@@ -93,7 +93,7 @@ Report only; no threshold. "Leaked" is as recorded by the runner for the exporte
 
 ## 5. Addendum gates (GATES.md AMENDMENT 1)
 
-Source: docs/eval/ADDENDUM-RESULTS.md. Single run on 2026-12-01 from commit 623a7b8, rules-only node mode. Small sets.
+Source: docs/eval/ADDENDUM-RESULTS.md. Single run on 2026-12-01 from commit d8c1580, rules-only node mode. Small sets.
 
 | Id | Verdict | Measured | Threshold |
 |---|---|---|---|
@@ -111,7 +111,7 @@ Source: docs/eval/ADDENDUM-RESULTS.md. Single run on 2026-12-01 from commit 623a
 
 ### Balance and compare gates: contaminated run and uncontaminated re-measurement
 
-Held-out documents balance-04, balance-05, balance-06 and pair-loan-01 were opened during feat-A2 calibration (commit 5e912fc). The first run (feat-A3 table in ADDENDUM-RESULTS.md) included them and is labelled contaminated and superseded for these five gates. They were replaced by fresh balance-07, balance-08, balance-09 and pair-loan-02 (commit c521ab8) and the gates were measured once more on the uncontaminated set (GATES.md AMENDMENT 3; results below from ADDENDUM-RESULTS.md, 2026-12-02). 3 balance documents and 3 pairs only.
+Held-out documents balance-04, balance-05, balance-06 and pair-loan-01 were opened during feat-A2 calibration (commit 8859f71). The first run (feat-A3 table in ADDENDUM-RESULTS.md) included them and is labelled contaminated and superseded for these five gates. They were replaced by fresh balance-07, balance-08, balance-09 and pair-loan-02 (commit e04f09c) and the gates were measured once more on the uncontaminated set (GATES.md AMENDMENT 3; results below from ADDENDUM-RESULTS.md, 2026-12-02). 3 balance documents and 3 pairs only.
 
 | Id | Contaminated run (superseded) | Uncontaminated run | Threshold |
 |---|---|---|---|

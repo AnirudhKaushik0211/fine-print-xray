@@ -7,6 +7,8 @@ secrets*
 node_modules/
 # local git worktrees of parallel workflows (never part of the repo or its scans)
 .worktrees/
+# local planning notes of the author (never part of the repo)
+.agents/
 # note: eval/cache/ is intentionally NOT ignored
 
 # external benchmark datasets (downloaded, not redistributed; see docs/eval/EXTERNAL-BENCHMARK-PROTOCOL.md)

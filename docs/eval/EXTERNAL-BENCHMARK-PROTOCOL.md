@@ -1,10 +1,10 @@
 # External benchmark on real public documents: pre-registered protocol
-Version 1.0, written and committed BEFORE any measurement. Outside the FROZEN region of docs/eval/GATES.md (recorded there as AMENDMENT 4). Owner approval of the plan: 2026-12-01 (.agents/tasks/fine-print-xray/NEXT-real-contract-benchmark.md).
+Version 1.0, written and committed BEFORE any measurement. Outside the FROZEN region of docs/eval/GATES.md (recorded there as AMENDMENT 4). Owner approval of the plan: 2026-12-01 (recorded in the author's private planning notes, not part of this repository).
 
 Status at commit time: datasets downloaded and sample ids drawn by seed (ids only). The tool has not been run on any external document. No label was scored. No rule, exemplar or parameter is changed on external data, before or after the run.
 
 ## 1. Frozen tool
-Tool commit: 0b74a2d (HEAD when this protocol was written; this commit changes no source file). Parameters: data/model-params.json as committed. Model: MiniLM in-browser, SHA-256 afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1. Checklists: data/checklists/*.json as committed. Any change to these before the run voids this protocol.
+Tool commit: d2a3bce (HEAD when this protocol was written; this commit changes no source file). Parameters: data/model-params.json as committed. Model: MiniLM in-browser, SHA-256 afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1. Checklists: data/checklists/*.json as committed. Any change to these before the run voids this protocol.
 
 ## 2. Datasets, versions, licences
 Downloaded 2026-12-02 into eval/external/ (git-ignored, not redistributed). Total download 165.5 MB (about 351 MB extracted; the ContractNLI raw PDFs are not extracted and not used).

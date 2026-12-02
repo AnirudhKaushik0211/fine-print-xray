@@ -2,9 +2,13 @@
 
 Paste or upload a long agreement (rental, job offer, loan, card EMI, insurance, NDA, terms of service, vendor contract). The page first hides personal details, then shows what matters before you sign: clauses that deserve a second look, clauses that are missing, and what the wording costs you in rupees. Everything runs in your browser. There is no cloud model, no API key and no server that receives your document.
 
-There are no users, no production deployment and no adoption. This is a portfolio project.
+Live demo: https://anirudhkaushik0211.github.io/fine-print-xray/ (GitHub Pages, a static copy of this repository; the link works once Pages is switched on).
+
+There are no users and no adoption. This is a portfolio project.
 
 Not legal advice. The app says so on every screen. Law notes end with "check with a lawyer".
+
+All sample documents (data/samples/) and all evaluation corpora (eval/corpus/, eval/corpus-heldout-v2/, eval/corpus-addendum/) are synthetic. Every person, company, address, phone number, email address (example.com, example.org and similar reserved domains), Aadhaar, PAN, card and account number in them is invented. Some identifiers are made to pass checksums (Verhoeff, Luhn) so the redaction can be tested; they do not belong to anyone.
 
 ## Screenshots
 
@@ -59,7 +63,7 @@ The core is keyword and pattern rules, written per document type. They are fast,
 
 The evaluation below shows it did not do that reliably. The gate for model lift (G6) failed in both held-out runs, so the honest conclusion is that rules suffice. The model was tested three times: two held-out runs (lift -0.037 and +0.042) and the real-contract benchmark (lift +0.056, 19 of 91 rules-missed clauses recovered). It gave small gains, below the pre-registered marks every time, so **rules-only is the default** and the model is an opt-in **Deeper scan**.
 
-**Deeper scan** is a checkbox, off by default. Nothing about the model is downloaded or started until you tick it. Ticking it loads the model from the same local site (about 46 MB, with progress shown) and re-runs the analysis with rules plus model; unticking returns to the rules-only results, which are identical to what the evaluations call rules-only. On the real-contract benchmark it helped most on liability caps (recall 0.64 to 0.89), unilateral changes in terms of service (0.50 to 0.61) and the NDA confidentiality term (0.54 to 0.69), at some cost in precision, so it may add false flags. The choice is not saved between visits. If the model files cannot load, the page stays rules-only and a banner says "Rules only" and why. The decision record is in .agents/tasks/fine-print-xray/DECISION-model-after-benchmark.md.
+**Deeper scan** is a checkbox, off by default. Nothing about the model is downloaded or started until you tick it. Ticking it loads the model from the same site as the page (about 46 MB, with progress shown) and re-runs the analysis with rules plus model; unticking returns to the rules-only results, which are identical to what the evaluations call rules-only. On the real-contract benchmark it helped most on liability caps (recall 0.64 to 0.89), unilateral changes in terms of service (0.50 to 0.61) and the NDA confidentiality term (0.54 to 0.69), at some cost in precision, so it may add false flags. The choice is not saved between visits. If the model files cannot load, the page stays rules-only and a banner says "Rules only" and why. The decision was recorded in the author's private planning notes, which are not part of this repository.
 
 ## Quotes are verbatim by construction
 
@@ -148,7 +152,7 @@ Source: docs/eval/GATES.md section 7. Same thresholds. Browser runtime, rules an
 
 ### What changed between run 1 and run 2
 
-- After run 1, defects were diagnosed and fixed on the dev split only (numbers, cost inputs, missing-clause wording, document type, address detection, the model z-gate; eval/HISTORY.md, commit fdb1e5b). The model parameters were re-tuned on dev as well.
+- After run 1, defects were diagnosed and fixed on the dev split only (numbers, cost inputs, missing-clause wording, document type, address detection, the model z-gate; eval/HISTORY.md, commit a3e6217). The model parameters were re-tuned on dev as well.
 - Run 1's held-out documents could not be reused without breaking the "measured once" rule, so a new held-out set (heldout-v2, 16 documents, same count per type, new wording and invented data) was written and left unopened. Run 2 was measured once on it.
 - The thresholds are identical. None was lowered, added or dropped. The run-1 table is published unchanged.
 - Result: G7 and G11b moved from fail to pass, and G13 and G14 improved but still fail. Type detection got worse (G10b went from 0.813 to 0.563 and now fails too), which also pulled down G8, G9 and G15. The dev-only fixes did not transfer well to new wording. This repeats the run-1 lesson that dev numbers are fitted.
@@ -178,12 +182,12 @@ Balance and compare gates are in the next section, because some of their documen
 
 ## Held-out contamination
 
-During calibration of the balance meter and the compare mode (step feat-A2, commit 5e912fc, 2026-12-01), the implementer opened four documents from the addendum held-out set, text and gold: balance-04, balance-05 and balance-06 (eval/corpus-addendum/balance/) and pair-loan-01 (eval/corpus-addendum/pairs/). Nothing was tuned on them, but they were no longer unseen, so results that include them are not clean held-out evidence.
+During calibration of the balance meter and the compare mode (step feat-A2, commit 8859f71, 2026-12-01), the implementer opened four documents from the addendum held-out set, text and gold: balance-04, balance-05 and balance-06 (eval/corpus-addendum/balance/) and pair-loan-01 (eval/corpus-addendum/pairs/). Nothing was tuned on them, but they were no longer unseen, so results that include them are not clean held-out evidence.
 
 What was done about it (recorded in docs/eval/GATES.md, AMENDMENT 3):
 
 - The four files are kept unchanged and are excluded from scoring. They are listed in eval/lib/contaminated.json, eval/run-addendum.cjs drops them from every listing, and eval/lib/heldout-guard.cjs refuses to read them, like every other held-out file, unless a runner is started in its explicit single-run held-out mode. Tuning and calibration scripts install that guard, and test/heldout-guard.test.cjs shows that a tuning script is refused.
-- Four fresh replacements were written in a separate pass with new wording and invented data and not opened afterwards: balance-07, balance-08, balance-09 and pair-loan-02 (commit c521ab8, new files only).
+- Four fresh replacements were written in a separate pass with new wording and invented data and not opened afterwards: balance-07, balance-08, balance-09 and pair-loan-02 (commit e04f09c, new files only).
 - The balance and compare gates were measured once more, only on the uncontaminated held-out set (the untouched originals plus the replacements), with the thresholds unchanged. Results: G21 PASS (20/20), G21b PASS (21/21), G21c FAIL (decidable labels 11/12; undecidable moved clauses labelled "neutral" in 2 of 8 cases instead of "changed - review"), G25 PASS (3/3 documents identified, 18/18 cells), G25b PASS (3/3, no inversions). With only 3 balance documents and 3 pairs, these passes are weak evidence.
 - The earlier table in docs/eval/ADDENDUM-RESULTS.md, measured with the four files included, stays in place and is labelled contaminated and superseded for those five gates.
 
@@ -246,4 +250,10 @@ Dev dependencies (@huggingface/transformers and pdfjs-dist, pinned) are used onl
 
 ## Licences
 
-all-MiniLM-L6-v2: Apache-2.0. Transformers.js: Apache-2.0. onnxruntime-web: MIT. pdf.js: Apache-2.0. Licence texts sit next to the vendored files. The PII detection modules in js/pii/vendor/ are copied from the sibling project indiapii-guard (hashes in PROVENANCE.md).
+all-MiniLM-L6-v2: Apache-2.0. Transformers.js: Apache-2.0. onnxruntime-web: MIT. pdf.js: Apache-2.0. Licence texts sit next to the vendored files. The PII detection modules in js/pii/vendor/ are copied from the author's sibling project indiapii-guard (hashes in PROVENANCE.md).
+
+Fine Print X-ray itself is released under the MIT License (see LICENSE).
+
+Real-contract benchmark data: CUAD v1 (The Atticus Project; Hendrycks, Burns, Chen and Ball, NeurIPS 2021) and ContractNLI (Hitachi America; Koreeda and Manning, Findings of EMNLP 2021) are licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). The datasets are not in this repository. docs/eval/REAL-CONTRACT-MISSES.md and the result files in eval/external-benchmark/results/ quote short labelled excerpts (160 characters at most) from them, with document names as given in the datasets; changes made: excerpts are cut to 160 characters and, in the misses list only, non-ASCII characters are shown as ? and four terms are replaced by [term omitted]. Full attribution is in docs/eval/REAL-CONTRACT-BENCHMARK.md. CLAUDETTE (European University Institute) text is not included: only document names and sentence indexes appear.
+
+The evaluation sets were all written by the author, who also wrote the rules. The dev and held-out sets therefore share one author's habits, and the held-out scores should be read with that in mind (see "Held-out contamination" and docs/eval/CONTAMINATION-NOTE.md for a recorded lapse).

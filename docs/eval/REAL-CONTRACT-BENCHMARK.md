@@ -1,6 +1,6 @@
 # Real-contract benchmark: external benchmark on real public documents
 
-One run, 2026-12-02, on public datasets of real contracts and terms of service. Rules-only and rules+model were measured in the same invocation (headless Edge 158.0.4370.45, WASM, the shipping runtime). The protocol was committed before any measurement (2f08e12, `docs/eval/EXTERNAL-BENCHMARK-PROTOCOL.md`, GATES.md AMENDMENT 4). No rule, exemplar, parameter or checklist was changed on this data. All numbers below come from `eval/external-benchmark/results/external-run.json` through `eval/external-benchmark/summarize.cjs` (tables are the script output, copied unedited).
+One run, 2026-12-02, on public datasets of real contracts and terms of service. Rules-only and rules+model were measured in the same invocation (headless Edge 158.0.4370.45, WASM, the shipping runtime). The protocol was committed before any measurement (f956d7e, `docs/eval/EXTERNAL-BENCHMARK-PROTOCOL.md`, GATES.md AMENDMENT 4). No rule, exemplar, parameter or checklist was changed on this data. All numbers below come from `eval/external-benchmark/results/external-run.json` through `eval/external-benchmark/summarize.cjs` (tables are the script output, copied unedited).
 
 ## Summary in plain language
 
@@ -14,7 +14,7 @@ One run, 2026-12-02, on public datasets of real contracts and terms of service. 
 
 | Item | Value |
 |---|---|
-| Tool | commit 0b74a2d (no file under `js/` or `data/` changed afterwards; the runner refuses otherwise). Runner committed as 23109d3. The run recorded `head` 2f08e12 in its metadata, which is the protocol commit and not the runner commit; the tool files are the same at both |
+| Tool | commit d2a3bce (no file under `js/` or `data/` changed afterwards; the runner refuses otherwise). Runner committed as a6f2842. The run recorded `head` f956d7e in its metadata, which is the protocol commit and not the runner commit; the tool files are the same at both |
 | Model | MiniLM, SHA-256 afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1 |
 | Sample | `eval/external-benchmark/SAMPLE.json` (SHA-256 afeae01d661f01aa66aba425ebc5c5ca96920dacf97a8afbee0fb08172b9c95f), seed 20261202 |
 | Measured documents | CUAD 50, ContractNLI 20 (test split), CLAUDETTE 47 |
@@ -144,7 +144,7 @@ Per the protocol, nothing was changed on this data. Candidate fixes for a separa
 - Intervals are Wilson on units, not documents. Units from one document are correlated.
 - CUAD precision is understated for auto_renewal (CUAD labels non-automatic renewals too) and for the approximate mappings. CLAUDETTE precision is not computed.
 - The datasets are English, mostly US documents. They test whether the checklists generalise, not whether the tool works on Indian consumer documents, which the earlier held-out sets covered.
-- The run metadata field `head` holds 2f08e12 although the runner was committed first as 23109d3; the tool files are identical at both commits.
+- The run metadata field `head` holds f956d7e although the runner was committed first as a6f2842; the tool files are identical at both commits.
 - The selfscan test failure noted at protocol time (untracked worktree `.worktrees/xray-compare-sample`) was not touched; see the results commit for the test run.
 
 ## Files

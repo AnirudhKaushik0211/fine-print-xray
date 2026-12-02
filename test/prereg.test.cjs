@@ -131,12 +131,12 @@ test('real repo: gates.json lists every GATES.md gate verbatim and matches the c
   assert.ok(!files.some((f) => /corpus-addendum/.test(f)));
 });
 
-test('real repo: GATES.md frozen region equals the region committed in 7351466; GATES precedes the corpus', (t) => {
+test('real repo: GATES.md frozen region equals the region committed in 4292eab; GATES precedes the corpus', (t) => {
   let inRepo = true;
   try { git(REPO, ['rev-parse', '--git-dir']); } catch (e) { inRepo = false; }
   if (!inRepo) return t.skip('not inside a git repository');
   let old = null;
-  try { old = git(REPO, ['show', '7351466:docs/eval/GATES.md']); } catch (e) { return t.skip('commit 7351466 not available'); }
+  try { old = git(REPO, ['show', '4292eab:docs/eval/GATES.md']); } catch (e) { return t.skip('commit 4292eab not available'); }
   assert.equal(frozenRegionSha(old), frozenRegionSha(fs.readFileSync(path.join(REPO, 'docs', 'eval', 'GATES.md'), 'utf8')));
   const adds = (p) => { const o = git(REPO, ['log', '--diff-filter=A', '--format=%H', '--', p]); return o ? o.split('\n') : []; };
   const g = adds('docs/eval/GATES.md');

@@ -9,7 +9,9 @@ const { start } = require('./serve.cjs');
 const { openEdge } = require('./browser.cjs');
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'docs', 'screenshots');
-const PLANTED = ['Ramesh Iyer', 'Kavita Rao', '9876543210', 'ramesh.iyer@example.com', 'BNZPM2501F', '2345 6789 0124', 'Lotus Residency'];
+const DL = fs.mkdtempSync(path.join(require('os').tmpdir(), 'fpx-shots-dl-'));
+const PLANTED = ['Ramesh Iyer', 'Kavita Rao', '9876543210', 'ramesh.iyer@example.com', 'BNZPM2501F', '2345 6789 0124', 'Lotus Residency',
+  'Anand Testwala', 'Meera Demokar', 'anand.testwala@example.com', 'Sample Heights'];
 const leaks = (s) => PLANTED.filter((p) => String(s).indexOf(p) >= 0);
 const results = [];
 function check(name, ok, detail) { results.push({ name, ok: !!ok }); console.log((ok ? 'PASS ' : 'FAIL ') + name + (detail && !ok ? ' :: ' + detail : '')); }
@@ -36,7 +38,7 @@ async function shot(b, name, scrollSel) {
 async function tab(b, id) { await b.evaluate('document.getElementById(' + JSON.stringify(id) + ').click()'); await b.sleep(250); }
 async function main(srv) {
   fs.mkdirSync(OUT, { recursive: true });
-  const b = await openEdge({});
+  const b = await openEdge({ downloadDir: DL });
   try {
     await b.addPreload(PRELOAD);
     await b.setViewport(1400, 1000);
@@ -59,17 +61,23 @@ async function main(srv) {
     const bal = await b.evaluate('document.querySelectorAll("[data-ext=balance] meter").length');
     check('balance meter rendered', bal >= 6, String(bal));
     await shot(b, '04-balance-meter.png', '[data-ext=balance]');
-    // Deadline and .ics card: try samples until a deadline card with the Add to calendar button shows.
-    await tab(b, 'tab-costs');
-    // The bundled samples carry no computable renewal date, so this card uses a short invented subscription text (no personal details).
-    const icsSample = 'invented subscription text';
+    // Deadline and .ics card: the bundled sample rental_renewal, chosen from the sample list like a user would.
+    // Hand check: start 1 May 2026 + 11 months - 1 day = 31 Mar 2027 (end of term); 31 Mar 2027 - 30 days = 1 Mar 2027 (cancel-by).
     await b.goto(srv.url + 'index.html');
     await until(b, 'document.body.getAttribute(\"data-ready\") === \"true\"', 20000, 'page ready');
-    await paste(b, 'SUBSCRIPTION AGREEMENT\n\n1. Term. This agreement commences on 1 March 2026 for a term of 12 months. The subscription fee is Rs. 1,200 per month.\n\n2. Renewal. This agreement renews automatically for 12 months at a time unless you give 30 days notice before the end of the term.\n\n3. Cancellation. Notice of cancellation must be given in writing.\n');
-    await until(b, '/^analysed_/.test(document.body.getAttribute("data-state"))', 30000, 'analysis of the subscription text');
+    await b.evaluate('(() => { const s = document.getElementById("sample-select"); s.value = "rental_renewal"; s.dispatchEvent(new Event("change")); return s.value; })()');
+    await until(b, '/^analysed_/.test(document.body.getAttribute("data-state"))', 30000, 'analysis of the rental_renewal sample');
     await tab(b, 'tab-costs');
-    const hasIcs = await b.evaluate('Array.from(document.querySelectorAll("[data-ext=costs-deadlines] button")).some(x => /Add to calendar/.test(x.textContent))');
-    check('deadline card with Add to calendar (.ics) rendered (sample: ' + icsSample + ')', hasIcs);
+    const dlCard = JSON.parse(await b.evaluate('JSON.stringify({ text: document.querySelector("[data-ext=costs-deadlines]").innerText, ics: Array.from(document.querySelectorAll("[data-ext=costs-deadlines] button")).some(x => /Add to calendar/.test(x.textContent)), body: document.body.innerText })'));
+    check('deadline card with Add to calendar (.ics) rendered (sample: rental_renewal)', dlCard.ics);
+    check('deadline card says cancel by 1 Mar 2027 with the worked formula', /Cancel by 1 Mar 2027 or it renews for 11 months\./.test(dlCard.text) && /1 May 2026 \+ 11 months - 1 day = 31 Mar 2027/.test(dlCard.text) && /end date - 30 days = 1 Mar 2027/.test(dlCard.text), dlCard.text.slice(0, 300));
+    check('DOM: no planted original on screen for rental_renewal', leaks(dlCard.body).length === 0, leaks(dlCard.body).join(','));
+    await b.evaluate('Array.from(document.querySelectorAll("[data-ext=costs-deadlines] button")).find(x => /Add to calendar/.test(x.textContent)).click()');
+    const icsFile = path.join(DL, 'fine-print-xray-deadline.ics');
+    const icsText = await b.waitFor(async () => (fs.existsSync(icsFile) && fs.statSync(icsFile).size > 0 ? fs.readFileSync(icsFile, 'utf8') : null), 10000, 150);
+    check('.ics downloaded: all-day event on 1 Mar 2027 (DTSTART 20270301, DTEND 20270302), reminder 7 days before, no planted original',
+      !!icsText && icsText.includes('DTSTART;VALUE=DATE:20270301') && icsText.includes('DTEND;VALUE=DATE:20270302') && icsText.includes('TRIGGER:-P7D') && leaks(icsText.replace(/\r\n /g, '')).length === 0,
+      String(icsText).slice(0, 400));
     await shot(b, '05-deadline-ics.png', '[data-ext=costs-deadlines]');
     // Back to the rental sample for compare and export.
     await b.goto(srv.url + 'index.html');
@@ -94,7 +102,7 @@ async function main(srv) {
     check('no CSP violation and no console errors', vio === 0 && b.errors.length === 0, vio + ' ' + b.errors.slice(0, 2).join(' | '));
     const bad = b.requests.filter((u) => !u.startsWith(srv.url));
     check('only 127.0.0.1 requests', bad.length === 0, bad.slice(0, 3).join(' '));
-  } finally { await b.close(); }
+  } finally { await b.close(); fs.rmSync(DL, { recursive: true, force: true }); }
 }
 (async () => {
   const srv = await start({ port: 4422 });

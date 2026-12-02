@@ -26,7 +26,7 @@ All screenshots use the bundled sample documents (invented people and numbers). 
 ![Deadline and calendar card](docs/screenshots/05-deadline-ics.png)
 ![Compare two versions](docs/screenshots/06-compare-view.png)
 
-The deadline screenshot uses a short invented subscription text, because none of the eight bundled samples states a start date and a term that the arithmetic can use.
+The deadline screenshot uses the bundled sample "Rental with a renewal date" (data/samples/rental_renewal.txt, invented parties in Pune), chosen from the sample list. It commences on 1 May 2026 for 11 months and needs 30 days notice before expiry, so the card shows "Cancel by 1 Mar 2027" and the downloaded .ics is an all-day event on that date. This sample is not part of any evaluation set.
 
 ## Flow
 

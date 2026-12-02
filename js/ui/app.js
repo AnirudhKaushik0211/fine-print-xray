@@ -5,6 +5,9 @@
   'use strict';
   var FPX = root.FPX;
   var TYPES = ['rental', 'employment', 'loan', 'card_emi', 'insurance', 'nda', 'tos', 'vendor'];
+  // Samples beyond the one per type (data/samples/<id>.txt). rental_renewal states a start date, a term and a notice window, so the
+  // renewal deadline and the .ics reminder can be shown on a bundled sample.
+  var EXTRA_SAMPLES = [{ id: 'rental_renewal', type: 'rental', label: 'Rental with a renewal date' }];
   var REASON_TEXT = {
     NO_WASM: 'this browser has no WebAssembly',
     FILE_PROTOCOL: 'the page was opened from a file, so the model cannot load; serve it over http',
@@ -51,6 +54,14 @@
         o.disabled = !!data.disabled[t];
         $('sample-select').appendChild(o.cloneNode(true));
         $('type-select').appendChild(o);
+      });
+      EXTRA_SAMPLES.forEach(function (s) {
+        if (!data.doctypes[s.type]) return;
+        var o = document.createElement('option');
+        o.value = s.id;
+        o.textContent = s.label + (data.disabled[s.type] ? ' (unavailable)' : '');
+        o.disabled = !!data.disabled[s.type];
+        $('sample-select').appendChild(o);
       });
     });
   }

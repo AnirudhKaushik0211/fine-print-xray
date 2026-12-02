@@ -93,7 +93,7 @@
       if (!isFinite(rupees) || rupees > 1e11) continue;
       var basis = earliest(text.slice(end, end + 25), MONEY_BASIS) || 'any';
       var ref = { kind: 'money', value: Math.round(rupees * 100), unit: 'paise', basis: basis, start: start, end: end };
-      // "5 instalments of 1,478 (last 1,482)": the final instalment absorbs rounding and is not the regular amount.
+      // "N instalments of X (last Y)": the final instalment absorbs rounding and is not the regular amount.
       if (LAST_BEFORE_RE.test(text.slice(Math.max(0, start - 24), start))) ref.isLast = true;
       refs.push(ref);
     }

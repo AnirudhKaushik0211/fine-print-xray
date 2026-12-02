@@ -18,7 +18,7 @@ About 7 in 10 of the findings the tool flagged were right and 2 in 10 were wrong
 
 | Id | Problem seen | Status |
 |---|---|---|
-| B1 | "Not found" shown for clauses that are in the document (penal interest and late charges written in plurals or in another order, a payment due for leaving inside the lock-in, "amended only in writing") | Fixed |
+| B1 | "Not found" shown for clauses that are in the document (penal interest and late charges written in plurals or in another order, a payment due for leaving inside the lock-in, a clause allowing changes only by written agreement) | Fixed |
 | B2 | A lender-chosen arbitrator and a courts clause reported as absent in the forum card | Fixed |
 | B3 | Wrong or empty headline numbers: a currency sign at the end of a table header took the next row number as an EMI; sentences with no figure ("The loan is."); an EMI taken from a closure example; a per-day fee used as the upfront fee | Fixed |
 | B4 | Stated monthly or annual rate not used in the Costs view | Fixed |

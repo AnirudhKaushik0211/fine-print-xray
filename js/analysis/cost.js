@@ -299,7 +299,7 @@
       { details: { i: i, nominal: nominal, ear: ear, emi: E, upfront: U, received: Q, advance: advance, derivedEmi: derived } });
   }
   // ---- the rate the document prints (field-test fix B4) ----
-  // Card and loan documents often print "3.75% per month [45% per annum]" without an amount and a tenure to solve a rate from. The printed rate is
+  // Card and loan documents often print "N% per month [12N% per annum]" without an amount and a tenure to solve a rate from. The printed rate is
   // then shown with its annual equivalent and its compounded annual rate. Penal, late, cash-advance and other special rates are not the base rate.
   var RATE_CTX_RE = /(?:finance|interest|service)\s+charges?|interest\s+rate|rate\s+of\s+(?:interest|finance)|effective\s+rate/i;
   var RATE_EXCL_RE = /\b(?:late|overdue|penal|default|revised|delayed|cash|advance|processing|bounce|foreclos\w*|prepay\w*|waiv\w*|reversal)\b/i;

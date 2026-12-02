@@ -8,10 +8,10 @@
   else { root.FPX = root.FPX || {}; root.FPX.jurisdiction = api; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  // Also: "governed by the laws of India and the courts of Delhi", and "disputes shall be settled by arbitration"
+  // Also: "governed by the laws of <country> and the courts of <city>", and "disputes shall be settled by arbitration"
   // (field-test fix B2: a card agreement with both of these was reported as having no forum clause).
   var TRIGGER_RE = /governed\s+by\s+the\s+laws?\s+of\s+[^.]{0,40}\band\s+(?:the\s+)?courts?\s+(?:of|at|in)\b|\bshall\s+be\s+(?:settled|resolved|referred)[^.]{0,30}\bby\s+arbitration\b|seat\s+of\s+arbitration|venue\s+of\s+arbitration|exclusive\s+jurisdiction|jurisdiction\s+of\s+(?:the\s+)?(?:\w+\s+)?courts?|subject\s+to\s+the\s+jurisdiction|courts?\s+(?:at|in|of)\s+[^.]{0,40}\b(?:alone|only)\b|arbitration[^.]{0,60}\b(?:seated\s+(?:at|in)|held\s+(?:at|in)|conducted\s+(?:at|in))\b/i;
-  // An arbitrator picked "at the instance and discretion of" one party, or "solely by" it, is chosen by one side.
+  // An arbitrator picked at one party's instance or discretion, or "solely by" it, is chosen by one side.
   var ONE_SIDED_RE = /\barbitrat\w*\b[\s\S]{0,300}?\b(?:appoint\w*|nominat\w*)\b[^.]{0,80}?\b(?:at\s+the\s+(?:sole\s+)?(?:instance|discretion|option|choice)(?:\s+and\s+(?:sole\s+)?(?:instance|discretion|option))?\s+of|solely\s+by|exclusively\s+by)\b/i;
   var ONE_SIDED_TEXT = ' The arbitrator is chosen by one side only.';
   var ONE_SIDED_EXPORT = ' The clause lets one side choose the arbitrator.';

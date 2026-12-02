@@ -97,7 +97,7 @@
       return r.kind === spec.kind && r.start >= span.start && r.end <= span.end && basisOk(spec, r);
     }).map(function (r) { return { ref: r, d: ranges ? distance(r, ranges) : 0 }; });
     if (ranges) cands = cands.filter(function (c) { return c.d <= NEAR_DISTANCE; });
-    // A final-instalment figure ("last 1,482") is dropped when a regular amount is present.
+    // A final-instalment figure ("last Y") is dropped when a regular amount is present.
     if (cands.some(function (c) { return !c.ref.isLast; })) cands = cands.filter(function (c) { return !c.ref.isLast; });
     if (spec.unit === 'months') cands = cands.filter(function (c) { return c.ref.unit === 'months' || c.ref.unit === 'years' || c.ref.unit === 'days' || c.ref.unit === 'weeks'; });
     if (!cands.length) return null;

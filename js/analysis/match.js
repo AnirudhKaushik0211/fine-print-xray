@@ -15,38 +15,56 @@
   function letters(s) { var m = s.match(/[A-Za-z]/g); return m ? m.length : 0; }
   function label(s, T) { return s >= T + 0.12 ? 'high' : s >= T + 0.05 ? 'medium' : 'low'; }
   // Pure scoring over vectors. clauseVecs: [{ clause, vec }], exemplarVecs: { itemId: Float32Array[] }, ruleItems: { itemId: true }
+  // A clause is a candidate for an item when its best exemplar similarity s >= T, it beats every other item by at least M, and
+  // (when params.Z > 0) it stands out from the document's other clauses for that item: (s - mean) / sd >= Z. The z-gate is relative,
+  // so it does not depend on how close the exemplar wording happens to be to this particular document.
   function scoreVectors(clauseVecs, exemplarVecs, ruleItems, params) {
     var p = Object.assign({}, DEFAULTS, params || {});
     var ids = Object.keys(exemplarVecs);
     var perItem = {};
     ids.forEach(function (id) { perItem[id] = []; });
     var best = {};
-    clauseVecs.forEach(function (cv) {
+    var rows = clauseVecs.map(function (cv) {
       var s = {};
       ids.forEach(function (id) {
         var m = -Infinity;
         exemplarVecs[id].forEach(function (ev) { var d = deps.embed.dot(cv.vec, ev); if (d > m) m = d; });
         s[id] = m;
       });
+      return s;
+    });
+    var stat = {};
+    ids.forEach(function (id) {
+      var n = rows.length || 1;
+      var mu = 0;
+      rows.forEach(function (s) { mu += s[id]; });
+      mu /= n;
+      var v = 0;
+      rows.forEach(function (s) { v += (s[id] - mu) * (s[id] - mu); });
+      stat[id] = { mu: mu, sd: Math.sqrt(v / n) || 1 };
+    });
+    clauseVecs.forEach(function (cv, ci) {
+      var s = rows[ci];
       ids.forEach(function (id) {
         var second = -Infinity;
         ids.forEach(function (o) { if (o !== id && s[o] > second) second = s[o]; });
         if (second === -Infinity) second = 0;
         if (!best[id] || s[id] > best[id].score) best[id] = { clauseId: cv.clause.id, score: s[id] };
         if (ruleItems[id]) return;
-        if (s[id] >= p.T && s[id] - second >= p.M) perItem[id].push({ itemId: id, clauseId: cv.clause.id, source: 'model', score: s[id], confidence: label(s[id], p.T) });
+        var z = (s[id] - stat[id].mu) / stat[id].sd;
+        if (s[id] >= p.T && s[id] - second >= p.M && (!p.Z || z >= p.Z)) perItem[id].push({ itemId: id, clauseId: cv.clause.id, source: 'model', score: s[id], confidence: label(s[id], p.T) });
       });
     });
     var candidates = [];
     var closest = {};
+    var floor = typeof p.U === 'number' ? Math.min(p.U, p.T - NEAR_MISS) : p.T - NEAR_MISS;
     ids.forEach(function (id) {
       perItem[id].sort(function (a, b) { return b.score - a.score || a.clauseId - b.clauseId; });
       perItem[id].slice(0, TOP_PER_ITEM).forEach(function (c) { candidates.push(c); });
-      if (!ruleItems[id] && !perItem[id].length && best[id] && best[id].score >= p.T - NEAR_MISS) closest[id] = best[id];
+      if (!ruleItems[id] && !perItem[id].length && best[id] && best[id].score >= floor) closest[id] = best[id];
     });
     return { candidates: candidates, closest: closest };
-  }
-  // Async: embeds exemplars (per item of the active type) and clauses (at least 25 letters, first 1,500).
+  }  // Async: embeds exemplars (per item of the active type) and clauses (at least 25 letters, first 1,500).
   function run(text, clauses, checklist, ruleItemIds, embedder, params) {
     var limited = deps.segment.limitForEmbedding(clauses);
     var usable = limited.clauses.filter(function (c) { return letters(text.slice(c.start, c.end)) >= MIN_LETTERS; });

@@ -46,22 +46,22 @@
     "label": "Employment offer / contract",
     "signals": [
       {
-        "pattern": "\\b(employee|employer|employment)\\b",
+        "pattern": "\\b(employee|employer|employment|staff\\s+member|worker)\\b",
         "flags": "i",
         "weight": 1
       },
       {
-        "pattern": "\\b(CTC|cost\\s+to\\s+company|salary|compensation)\\b",
+        "pattern": "\\b(CTC|cost\\s+to\\s+company|salary|compensation|monthly\\s+pay|annual\\s+package)\\b",
         "flags": "i",
         "weight": 1
       },
       {
-        "pattern": "\\bprobation\\w*\\b",
+        "pattern": "\\b(probation\\w*|trial\\s+(period|stretch|phase))\\b",
         "flags": "i",
         "weight": 1
       },
       {
-        "pattern": "\\bnotice\\s+period\\b",
+        "pattern": "\\b(notice\\s+period|resign\\w*|(months?|weeks?)\\s+(ahead|in\\s+advance))\\b",
         "flags": "i",
         "weight": 1
       },
@@ -261,27 +261,27 @@
     "label": "Terms of service / subscription",
     "signals": [
       {
-        "pattern": "\\b(terms\\s+of\\s+(service|use)|terms\\s+and\\s+conditions)\\b",
+        "pattern": "\\b(terms\\s+of\\s+(service|use)|terms\\s+and\\s+conditions|(membership|user|usage|general|service)\\s+(conditions|terms)|conditions\\s+of\\s+(use|membership))\\b",
         "flags": "i",
         "weight": 1
       },
       {
-        "pattern": "\\b(user|users|you)\\b[^.]{0,40}\\b(account|service|platform|app)\\b",
+        "pattern": "\\b(user|users|you)\\b[^.]{0,40}\\b(account|service|platform|app|application|website|membership)\\b",
         "flags": "i",
         "weight": 1
       },
       {
-        "pattern": "\\b(subscription|subscribe\\w*)\\b",
+        "pattern": "\\b(subscription|subscribe\\w*|membership|plan)\\b",
         "flags": "i",
         "weight": 1
       },
       {
-        "pattern": "\\b(privacy\\s+policy|our\\s+website|the\\s+service)\\b",
+        "pattern": "\\b(privacy\\s+policy|our\\s+website|the\\s+service|the\\s+app|our\\s+app|the\\s+platform)\\b",
         "flags": "i",
         "weight": 1
       },
       {
-        "pattern": "\\b(we\\s+may|we\\s+reserve)\\b",
+        "pattern": "\\b(we\\s+may|we\\s+reserve|we\\s+can|we\\s+are\\s+not\\s+responsible|we\\s+charge)\\b",
         "flags": "i",
         "weight": 1
       },

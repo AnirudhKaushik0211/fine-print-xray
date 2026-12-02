@@ -94,7 +94,7 @@
   }
   function renderMissing(ul, result, ctx) {
     clear(ul);
-    var items = (result.missing && result.missing.items) || [];
+    var items = ((result.missing && result.missing.items) || []).concat((result.missing && result.missing.unclear) || []);
     items.forEach(function (m) {
       var li = el('li', 'missing-item');
       li.id = 'missing-' + m.itemId;

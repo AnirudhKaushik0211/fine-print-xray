@@ -27,6 +27,8 @@
   var TEXT_FIELDS = ['found', 'missing', 'whyMatters'];
   var ID_RE = /^[a-z][a-z0-9_]*$/;
   var BUDGET_MS = 20;
+  var ATTEMPTS = 8;
+  var HARD_MS = 400;
   // Calculator input keys per document type (design 7.2 mapping table). Every key must be declared by an item of that type.
   var CALC_KEYS = {
     rental: ['rent_monthly', 'lock_in_months', 'notice_months', 'exit_penalty_amount', 'exit_penalty_multiple', 'deposit_amount',
@@ -68,9 +70,17 @@
     var re;
     try { re = new RegExp(pattern, flags || ''); } catch (e) { bad(where, 'pattern does not compile'); }
     if (adversarial && adversarial.length) {
-      var t0 = now();
-      for (var i = 0; i < adversarial.length; i++) re.test(adversarial[i].slice(0, 600));
-      if (now() - t0 > BUDGET_MS) bad(where, 'pattern is too slow on the adversarial set');
+      // Wall-clock time is noisy when the machine is busy, so the pattern is timed up to ATTEMPTS times and fails only if every attempt
+      // is over budget. A pattern that backtracks badly is slow on every attempt; a busy machine is not.
+      var fastest = Infinity;
+      for (var attempt = 0; attempt < ATTEMPTS && fastest > BUDGET_MS; attempt++) {
+        var t0 = now();
+        for (var i = 0; i < adversarial.length; i++) re.test(adversarial[i].slice(0, 600));
+        var took = now() - t0;
+        fastest = Math.min(fastest, took);
+        if (took > HARD_MS) break; // clearly catastrophic: no retry
+      }
+      if (fastest > BUDGET_MS) bad(where, 'pattern is too slow on the adversarial set');
     }
     return re;
   }

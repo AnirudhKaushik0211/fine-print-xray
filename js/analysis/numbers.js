@@ -11,16 +11,38 @@
   'use strict';
   var AMT = '(?:\\d{1,3}(?:,\\d{3})+|\\d{1,2}(?:,\\d{2})*,\\d{3}|\\d+)(?:\\.\\d{1,2})?(?![\\d])';
   var MONEY_RE = new RegExp(
-    '(?<![A-Za-z])(?:Rs\\.?|INR|Rupees?|\\u20B9)\\s*(' + AMT + ')(?:\\s*(lakhs?|lacs?|crores?|cr|thousand|k)(?![A-Za-z]))?(\\s*\\/-)?' +
+    '(?<![A-Za-z])(?:Rs\\.?|INR|Rupees?|\\u20B9)\\s*(' + AMT + ')(?:\\s*(lakhs?|lacs?|crores?|cr|thousand|k|l)(?![A-Za-z]))?(\\s*\\/-)?' +
     '|(' + AMT + ')(?:\\s*(lakhs?|lacs?|crores?|cr|thousand)(?![A-Za-z]))?\\s*(?:\\/-|rupees(?![A-Za-z]))', 'gi');
   var WORDS_ONLY_RE = /(?<![A-Za-z])Rupees\s+[A-Za-z][A-Za-z\s-]{2,120}?\s+only(?![A-Za-z])/gi;
-  var PERCENT_RE = /(\d+(?:\.\d+)?)\s*(?:%|per\s*cent(?![A-Za-z])|percent(?![A-Za-z]))/gi;
-  var NUM_WORDS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11,
-    twelve: 12, fifteen: 15, eighteen: 18, 'twenty-four': 24, 'twenty four': 24, thirty: 30, sixty: 60, ninety: 90 };
-  var WORD_ALT = 'twenty-four|twenty four|eleven|twelve|fifteen|eighteen|thirty|sixty|ninety|one|two|three|four|five|six|seven|eight|nine|ten';
-  var DURATION_RE = new RegExp('(?<![A-Za-z\\d.])(\\d+(?:\\.\\d+)?|' + WORD_ALT + ')[\\s-]{0,2}(?:\\(\\s*\\d+\\s*\\)\\s*)?(days?|weeks?|months?|years?)(?![A-Za-z])', 'gi');
+  // Number words 1..999 (units, teens, tens with optional unit, "N hundred [and] ..."). Hyphen or space between parts.
+  var UNIT_W = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9 };
+  var TEEN_W = { ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19 };
+  var TENS_W = { twenty: 20, thirty: 30, forty: 40, fourty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
+  var UNIT_A = 'one|two|three|four|five|six|seven|eight|nine';
+  var TEEN_A = 'thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|eleven|twelve|ten';
+  var TENS_A = 'twenty|thirty|forty|fourty|fifty|sixty|seventy|eighty|ninety';
+  var SUB100 = '(?:(?:' + TENS_A + ')(?:[\\s-]+(?:' + UNIT_A + '))?|' + TEEN_A + '|' + UNIT_A + ')';
+  var WORD_ALT = '(?:(?:' + UNIT_A + ')\\s+hundred(?:\\s+(?:and\\s+)?' + SUB100 + ')?|' + SUB100 + ')';
+  var PERCENT_RE = new RegExp('(?<![A-Za-z\\d.])(\\d+(?:\\.\\d+)?|' + WORD_ALT + ')\\s*(?:%|per[\\s-]*cent(?![A-Za-z]))', 'gi');
+  // Value of a number word string ("forty-five", "one hundred and eighty"); NaN when it is not one.
+  function wordsValue(tok) {
+    var parts = String(tok).toLowerCase().split(/[\s-]+/);
+    var total = 0;
+    var cur = 0;
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i];
+      if (p === 'and') continue;
+      if (p === 'hundred') { cur = (cur || 1) * 100; continue; }
+      if (UNIT_W[p]) cur += UNIT_W[p];
+      else if (TEEN_W[p]) cur += TEEN_W[p];
+      else if (TENS_W[p]) cur += TENS_W[p];
+      else return NaN;
+    }
+    total += cur;
+    return total || NaN;
+  }  var DURATION_RE = new RegExp('(?<![A-Za-z\\d.])(\\d+(?:\\.\\d+)?|' + WORD_ALT + ')[\\s-]{0,2}(?:\\(\\s*\\d+\\s*\\)\\s*)?(days?|weeks?|months?|years?)(?![A-Za-z])', 'gi');
   var MULTIPLE_RE = new RegExp('(?<![A-Za-z\\d.])(\\d+(?:\\.\\d+)?|' + WORD_ALT + ')\\s*months?[\'\\u2019]?\\s*(?:of\\s+)?(?:the\\s+)?(?:monthly\\s+)?(rent|salary|CTC|premium)(?![A-Za-z])', 'gi');
-  var SCALE = { lakh: 1e5, lakhs: 1e5, lac: 1e5, lacs: 1e5, crore: 1e7, crores: 1e7, cr: 1e7, thousand: 1e3, k: 1e3 };
+  var SCALE = { lakh: 1e5, lakhs: 1e5, lac: 1e5, lacs: 1e5, crore: 1e7, crores: 1e7, cr: 1e7, thousand: 1e3, k: 1e3, l: 1e5 };
 
   function earliest(str, patterns) {
     var best = null;
@@ -30,9 +52,11 @@
     }
     return best ? best.value : null;
   }
+  // The basis must qualify the amount itself ("Rs 5,000 per month", "Rs 60,000 p.a."). "payable monthly" after an annual
+  // figure ("annual CTC Rs 14,40,000, payable monthly") says how it is paid, not what the figure covers, so it is not a basis.
   var MONEY_BASIS = [
-    { re: /per\s+month|p\.\s?m\.|monthly|\/\s*month/i, value: 'monthly' },
-    { re: /per\s+annum|p\.\s?a\.|annually|per\s+year|\/\s*year/i, value: 'annual' }
+    { re: /^[\s,]*(?:\/-\s*)?(?:only\s*)?(?:\([^)]{0,40}\)\s*)?(?:,\s*)?(?:per\s+month|monthly|p\.\s?m\.|\/\s*month|a\s+month|each\s+month|every\s+month)/i, value: 'monthly' },
+    { re: /^[\s,]*(?:\/-\s*)?(?:only\s*)?(?:\([^)]{0,40}\)\s*)?(?:,\s*)?(?:per\s+annum|p\.\s?a\.|per\s+year|\/\s*year|a\s+year|annually|yearly|each\s+year|every\s+year)/i, value: 'annual' }
   ];
   var PCT_BASIS = [
     { re: /p\.\s?a\.?|per\s+annum|annually|yearly|per\s+year/i, value: 'annual' },
@@ -40,9 +64,8 @@
     { re: /per\s+day|daily/i, value: 'daily' }
   ];
   function wordOrNumber(tok) {
-    var t = tok.toLowerCase();
-    if (Object.prototype.hasOwnProperty.call(NUM_WORDS, t)) return NUM_WORDS[t];
-    return parseFloat(t);
+    if (/^\d/.test(tok)) return parseFloat(tok);
+    return wordsValue(tok);
   }
 
   function extractMoney(text) {
@@ -59,6 +82,10 @@
       if (scaleWord && scaleWord.toLowerCase() === 'cr' && !prefixed && !slash) scaleWord = undefined;
       var scale = scaleWord ? SCALE[scaleWord.toLowerCase()] : 1;
       var rupees = parseFloat(amt.replace(/,/g, '')) * scale;
+      if (scaleWord && SCALE[scaleWord.toLowerCase()] >= 1e5) {
+        var tail = /^\s*(?:and\s+)?(\d{1,3}(?:\.\d+)?)\s*(thousand|k)(?![A-Za-z])/i.exec(text.slice(end));
+        if (tail) { rupees += parseFloat(tail[1]) * 1e3; end += tail[0].length; }
+      }
       if (!isFinite(rupees) || rupees > 1e11) continue;
       var basis = earliest(text.slice(end, end + 25), MONEY_BASIS) || 'any';
       refs.push({ kind: 'money', value: Math.round(rupees * 100), unit: 'paise', basis: basis, start: start, end: end });
@@ -87,7 +114,8 @@
     while ((m = PERCENT_RE.exec(text))) {
       var start = m.index;
       var end = m.index + m[0].length;
-      var value = parseFloat(m[1]);
+      var value = wordOrNumber(m[1]);
+      if (!isFinite(value)) continue;
       var basis = earliest(text.slice(end, end + 25), PCT_BASIS) || 'unspecified';
       var around = text.slice(Math.max(0, start - 25), start) + ' ' + text.slice(end, end + 25);
       var method = 'unspecified';

@@ -5,6 +5,7 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const guard = require('./lib/heldout-guard.cjs');
 const { execFileSync } = require('child_process');
 
 const GATES_FILE = 'eval/gates.json';
@@ -86,7 +87,7 @@ function preflight(repo, opts) {
   Object.keys(listed).forEach((rel) => {
     const p = path.join(repo, rel);
     if (!fs.existsSync(p)) fail('listed corpus file is missing: ' + rel);
-    else if (sha256(fs.readFileSync(p)) !== listed[rel]) fail('corpus file hash differs: ' + rel);
+    else if (guard.sha256File(p) !== listed[rel]) fail('corpus file hash differs: ' + rel);
   });
   walk(path.join(repo, 'eval', 'corpus'), repo, []).forEach((rel) => {
     if (!Object.prototype.hasOwnProperty.call(listed, rel)) fail('corpus file is not listed in gates.json: ' + rel);

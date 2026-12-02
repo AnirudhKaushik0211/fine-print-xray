@@ -36,9 +36,9 @@
   var HONOR = '(?:Mr|Mrs|Ms|Miss|Shri|Smt|Sri|Dr|Prof|Mx)';
   var NAME_LABELS = '(?<!(?:Company|Business|Firm|Project|Product|Brand|Trade|Entity|Bank|Plan|Scheme|File|Document|Property)[ \\t])Name|Employee Name|Tenant|Lessee|Landlord|Lessor|Licensor|Licensee|Borrower|Co-borrower|Applicant|Policyholder|Insured|Proposer|Nominee|Cardholder|Customer|Recipient|Disclosing Party|Receiving Party|Freelancer|Consultant';
   var ID_LABELS = 'Passport(?:[ \\t]+(?:No|Number)\\.?)?|Driving[ \\t]+Licen[cs]e(?:[ \\t]+(?:No|Number)\\.?)?|DL[ \\t]+No\\.?|Voter[ \\t]+ID|EPIC|Employee[ \\t]+ID|Emp[ \\t]+ID|Employee[ \\t]+Code|Customer[ \\t]+ID|CIF|Policy(?:[ \\t]+(?:No|Number)\\.?)?|Loan[ \\t]+Account(?:[ \\t]+(?:No|Number)\\.?)?|Account[ \\t]+ID|Reference[ \\t]+No\\.?|Agreement[ \\t]+No\\.?|Member[ \\t]+ID';
-  var ADDR_LABELS = 'Permanent Address|Correspondence Address|Address|Residing at|R\\/o|Resident of|Premises situated at';
+  var ADDR_LABELS = 'Permanent Address|Correspondence Address|Address of the (?:Premises|Property|Flat|Licensee|Licensor|Tenant|Landlord|Lessee|Lessor|Owner|Occupant|Borrower|Employee)|Premises Address|Site Address|Address|Residing at|R\\/o|Resident of|Premises situated at';
   var DOB_LABELS = 'Date of Birth|D\\.O\\.B\\.?|DOB|Born on|Born';
-  var ADDR_LEAD = /^(?:(?:Permanent|Correspondence)[ \t]+)?(?:Address|Residing at|R\/o|Resident of|Premises situated at)[ \t]*[:\-]?[ \t]*/i;
+  var ADDR_LEAD = /^(?:(?:Permanent|Correspondence)[ \t]+)?(?:Address of the (?:Premises|Property|Flat|Licensee|Licensor|Tenant|Landlord|Lessee|Lessor|Owner|Occupant|Borrower|Employee)|Premises Address|Site Address|Address|Residing at|R\/o|Resident of|Premises situated at)[ \t]*[:\-]?[ \t]*/i;
   var PIN_RE = /(?<![\d,.])[1-9]\d{5}(?![\d,]\d)(?!\d)/g;
 
   function collapse(s) { return String(s).toLowerCase().replace(/\s+/g, ' ').trim(); }
@@ -197,6 +197,9 @@
     var starts = labelValues(text, ADDR_LABELS, '[^\\n]+', false).map(function (v) { return v.start; });
     var fh = new RegExp('(?<![A-Za-z])(?:Flat|House)[ \\t]+No\\b', 'gi');
     while ((m = fh.exec(text))) starts.push(m.index);
+    // A unit-style address with no label and no PIN code: Flat 201, Maple Court, Wakad, Pune
+    var st = /(?<![A-Za-z])(?:Flat|Plot|House|Shop|Unit|Door|Room)[ \t]*(?:No\.?|Number|#)?[ \t]*[A-Z]?\d[\w\-\/]*(?:[ \t]*,[ \t]*[A-Z0-9][^,.\n;()]{2,40}){2,6}/g;
+    while ((m = st.exec(text))) starts.push(m.index);
     starts.forEach(function (s) {
       var eol = lineEndOf(text, s);
       var end = Math.min(eol, s + 240);

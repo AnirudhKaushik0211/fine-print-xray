@@ -1,0 +1,6968 @@
+{
+  "schema": 1,
+  "split": "dev",
+  "mode": "both",
+  "runtime": "browser",
+  "startedAt": "2026-12-02T06:46:48.012Z",
+  "node": "v24.19.0",
+  "head": "03a3d567aba75d1f1196501807ae8918d9d5c9ea",
+  "gatesCommit": "1935ffe91e87c6dc58721dd8fc095839774f1afb",
+  "params": {
+    "T": 0.625,
+    "M": 0.03,
+    "W_RULES": 0.4,
+    "EMB_FLOOR": 0.15,
+    "EMB_SPAN": 0.5,
+    "ACCEPT_BLENDED": 0.4,
+    "ACCEPT_RULES_ONLY": 0.125,
+    "MARGIN_RATIO": 1.1,
+    "tuned": true,
+    "tunedOn": "dev",
+    "tunedAt": "2026-12-02",
+    "runtime": "browser",
+    "modelSha256": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1",
+    "devResult": {
+      "note": "tuned on this data, not evidence",
+      "typeAccuracyBlended": "18/18",
+      "typeAccuracyRulesOnly": "18/18",
+      "f05ModelFindings": 0.9117647058823529,
+      "modelPrecision": 0.96875,
+      "modelRecallOnRulesMissed": 0.7380952380952381,
+      "modelFindings": 32
+    },
+    "Z": 2,
+    "U": 0.65
+  },
+  "model": {
+    "id": "Xenova/all-MiniLM-L6-v2",
+    "sha256": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1"
+  },
+  "runtimeInfo": {
+    "browser": "Edg/158.0.4370.45",
+    "label": "browser WASM (shipping runtime)"
+  },
+  "finishedAt": "2026-12-02T06:47:41.652Z",
+  "docs": [
+    {
+      "id": "card_emi-01",
+      "type": "card_emi",
+      "rules": {
+        "docType": {
+          "type": "card_emi",
+          "mode": "rules-only",
+          "ok": true
+        },
+        "clauses": {
+          "instances": [
+            {
+              "itemId": "emi_terms",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "stated_interest_rate",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "processing_fee",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "foreclosure_charges",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "annual_fee",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "auto_debit",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            }
+          ],
+          "findings": [
+            {
+              "itemId": "emi_terms",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "stated_interest_rate",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "processing_fee",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "foreclosure_charges",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "annual_fee",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "auto_debit",
+              "source": "rule",
+              "tp": true
+            }
+          ]
+        },
+        "missing": {
+          "absent": [
+            "late_fee",
+            "penal_interest"
+          ],
+          "hit": [
+            "late_fee",
+            "penal_interest"
+          ],
+          "reported": [
+            "penal_interest",
+            "late_fee"
+          ],
+          "reportedOk": [
+            "penal_interest",
+            "late_fee"
+          ]
+        },
+        "grounding": {
+          "checked": 14,
+          "violations": 0
+        },
+        "numbers": {
+          "items": [
+            {
+              "key": "principal",
+              "matched": true
+            },
+            {
+              "key": "tenure_months",
+              "matched": true
+            },
+            {
+              "key": "emi_amount",
+              "matched": true
+            },
+            {
+              "key": "stated_rate_pct",
+              "matched": true
+            },
+            {
+              "key": "processing_fee_amount",
+              "matched": true
+            },
+            {
+              "key": "fee_gst_pct",
+              "matched": true
+            },
+            {
+              "key": "prepayment_pct",
+              "matched": true
+            },
+            {
+              "key": "annual_fee_amount",
+              "matched": true
+            }
+          ],
+          "extra": 0
+        },
+        "cost": [
+          {
+            "calculator": "credit.effective_rate",
+            "kind": "compute",
+            "pass": true,
+            "got": 32.93884389295458
+          },
+          {
+            "calculator": "credit.prepayment_cost",
+            "kind": "refuse",
+            "pass": true,
+            "got": "cannot_compute"
+          }
+        ]
+      },
+      "model": {
+        "docType": {
+          "type": "card_emi",
+          "mode": "blended",
+          "ok": true
+        },
+        "clauses": {
+          "instances": [
+            {
+              "itemId": "emi_terms",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "stated_interest_rate",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "processing_fee",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "foreclosure_charges",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "annual_fee",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "auto_debit",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            }
+          ],
+          "findings": [
+            {
+              "itemId": "emi_terms",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "stated_interest_rate",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "processing_fee",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "foreclosure_charges",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "annual_fee",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "auto_debit",
+              "source": "rule",
+              "tp": true
+            }
+          ]
+        },
+        "missing": {
+          "absent": [
+            "late_fee",
+            "penal_interest"
+          ],
+          "hit": [
+            "late_fee",
+            "penal_interest"
+          ],
+          "reported": [
+            "penal_interest",
+            "late_fee"
+          ],
+          "reportedOk": [
+            "penal_interest",
+            "late_fee"
+          ]
+        },
+        "grounding": {
+          "checked": 14,
+          "violations": 0
+        },
+        "numbers": {
+          "items": [
+            {
+              "key": "principal",
+              "matched": true
+            },
+            {
+              "key": "tenure_months",
+              "matched": true
+            },
+            {
+              "key": "emi_amount",
+              "matched": true
+            },
+            {
+              "key": "stated_rate_pct",
+              "matched": true
+            },
+            {
+              "key": "processing_fee_amount",
+              "matched": true
+            },
+            {
+              "key": "fee_gst_pct",
+              "matched": true
+            },
+            {
+              "key": "prepayment_pct",
+              "matched": true
+            },
+            {
+              "key": "annual_fee_amount",
+              "matched": true
+            }
+          ],
+          "extra": 0
+        },
+        "cost": [
+          {
+            "calculator": "credit.effective_rate",
+            "kind": "compute",
+            "pass": true,
+            "got": 32.93884389295458
+          },
+          {
+            "calculator": "credit.prepayment_cost",
+            "kind": "refuse",
+            "pass": true,
+            "got": "cannot_compute"
+          }
+        ],
+        "modelUsed": true
+      },
+      "pii": {
+        "items": [
+          {
+            "type": "NAME",
+            "form": "honorific",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "CARD",
+            "form": "spaced",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "PHONE",
+            "form": "plus91",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "EMAIL",
+            "form": "plain",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "GSTIN",
+            "form": "plain",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "ADDRESS",
+            "form": "labelled-pin",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          }
+        ],
+        "protectedTotal": 8,
+        "protectedRedacted": 0,
+        "falsePositives": 0,
+        "exportBuilt": true
+      }
+    },
+    {
+      "id": "card_emi-02",
+      "type": "card_emi",
+      "rules": {
+        "docType": {
+          "type": "card_emi",
+          "mode": "rules-only",
+          "ok": true
+        },
+        "clauses": {
+          "instances": [
+            {
+              "itemId": "emi_terms",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "stated_interest_rate",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "processing_fee",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "bundled_insurance",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "late_fee",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "penal_interest",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            }
+          ],
+          "findings": [
+            {
+              "itemId": "emi_terms",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "stated_interest_rate",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "processing_fee",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "bundled_insurance",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "late_fee",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "penal_interest",
+              "source": "rule",
+              "tp": true
+            }
+          ]
+        },
+        "missing": {
+          "absent": [
+            "foreclosure_charges",
+            "auto_debit"
+          ],
+          "hit": [
+            "foreclosure_charges",
+            "auto_debit"
+          ],
+          "reported": [
+            "foreclosure_charges",
+            "auto_debit"
+          ],
+          "reportedOk": [
+            "foreclosure_charges",
+            "auto_debit"
+          ]
+        },
+        "grounding": {
+          "checked": 11,
+          "violations": 0
+        },
+        "numbers": {
+          "items": [
+            {
+              "key": "principal",
+              "matched": true
+            },
+            {
+              "key": "tenure_months",
+              "matched": true
+            },
+            {
+              "key": "stated_rate_pct",
+              "matched": true
+            },
+            {
+              "key": "processing_fee_pct",
+              "matched": true
+            },
+            {
+              "key": "insurance_premium_amount",
+              "matched": true
+            }
+          ],
+          "extra": 0
+        },
+        "cost": [
+          {
+            "calculator": "credit.effective_rate",
+            "kind": "refuse",
+            "pass": true,
+            "got": "cannot_compute"
+          },
+          {
+            "calculator": "credit.prepayment_cost",
+            "kind": "refuse",
+            "pass": true,
+            "got": "cannot_compute"
+          }
+        ]
+      },
+      "model": {
+        "docType": {
+          "type": "card_emi",
+          "mode": "blended",
+          "ok": true
+        },
+        "clauses": {
+          "instances": [
+            {
+              "itemId": "emi_terms",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "stated_interest_rate",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "processing_fee",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "bundled_insurance",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "late_fee",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "penal_interest",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            }
+          ],
+          "findings": [
+            {
+              "itemId": "emi_terms",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "stated_interest_rate",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "processing_fee",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "bundled_insurance",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "late_fee",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "penal_interest",
+              "source": "rule",
+              "tp": true
+            }
+          ]
+        },
+        "missing": {
+          "absent": [
+            "foreclosure_charges",
+            "auto_debit"
+          ],
+          "hit": [
+            "foreclosure_charges",
+            "auto_debit"
+          ],
+          "reported": [
+            "foreclosure_charges",
+            "auto_debit"
+          ],
+          "reportedOk": [
+            "foreclosure_charges",
+            "auto_debit"
+          ]
+        },
+        "grounding": {
+          "checked": 11,
+          "violations": 0
+        },
+        "numbers": {
+          "items": [
+            {
+              "key": "principal",
+              "matched": true
+            },
+            {
+              "key": "tenure_months",
+              "matched": true
+            },
+            {
+              "key": "stated_rate_pct",
+              "matched": true
+            },
+            {
+              "key": "processing_fee_pct",
+              "matched": true
+            },
+            {
+              "key": "insurance_premium_amount",
+              "matched": true
+            }
+          ],
+          "extra": 0
+        },
+        "cost": [
+          {
+            "calculator": "credit.effective_rate",
+            "kind": "refuse",
+            "pass": true,
+            "got": "cannot_compute"
+          },
+          {
+            "calculator": "credit.prepayment_cost",
+            "kind": "refuse",
+            "pass": true,
+            "got": "cannot_compute"
+          }
+        ],
+        "modelUsed": true
+      },
+      "pii": {
+        "items": [
+          {
+            "type": "NAME",
+            "form": "label",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "ID_NUMBER",
+            "form": "labelled",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "EMAIL",
+            "form": "plain",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "PHONE",
+            "form": "labelled10",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "CARD",
+            "form": "unspaced",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "IFSC",
+            "form": "canonical-labelled",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          }
+        ],
+        "protectedTotal": 5,
+        "protectedRedacted": 0,
+        "falsePositives": 0,
+        "exportBuilt": true
+      }
+    },
+    {
+      "id": "employment-01",
+      "type": "employment",
+      "rules": {
+        "docType": {
+          "type": "employment",
+          "mode": "rules-only",
+          "ok": true
+        },
+        "clauses": {
+          "instances": [
+            {
+              "itemId": "term_and_start",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "ctc_amount",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "joining_bonus_clawback",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "notice_period",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "non_compete",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "ip_assignment",
+              "matched": false,
+              "sources": []
+            },
+            {
+              "itemId": "termination",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "arbitration_jurisdiction",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            }
+          ],
+          "findings": [
+            {
+              "itemId": "term_and_start",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "ctc_amount",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "joining_bonus_clawback",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "notice_period",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "non_compete",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "termination",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "arbitration_jurisdiction",
+              "source": "rule",
+              "tp": true
+            }
+          ]
+        },
+        "missing": {
+          "absent": [
+            "probation"
+          ],
+          "hit": [
+            "probation"
+          ],
+          "reported": [
+            "probation",
+            "ip_assignment"
+          ],
+          "reportedOk": [
+            "probation"
+          ]
+        },
+        "grounding": {
+          "checked": 13,
+          "violations": 0
+        },
+        "numbers": {
+          "items": [
+            {
+              "key": "start_date",
+              "matched": true
+            },
+            {
+              "key": "ctc_annual",
+              "matched": true
+            },
+            {
+              "key": "notice_duration",
+              "matched": true
+            },
+            {
+              "key": "noncompete_months",
+              "matched": true
+            },
+            {
+              "key": "joining_bonus_amount",
+              "matched": true
+            },
+            {
+              "key": "joining_bonus_clawback_months",
+              "matched": true
+            }
+          ],
+          "extra": 0
+        },
+        "cost": [
+          {
+            "calculator": "employment.notice_buyout",
+            "kind": "compute",
+            "pass": true,
+            "got": 24000000
+          },
+          {
+            "calculator": "employment.clawback_exposure",
+            "kind": "compute",
+            "pass": true,
+            "got": 20000000
+          }
+        ]
+      },
+      "model": {
+        "docType": {
+          "type": "employment",
+          "mode": "blended",
+          "ok": true
+        },
+        "clauses": {
+          "instances": [
+            {
+              "itemId": "term_and_start",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "ctc_amount",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "joining_bonus_clawback",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "notice_period",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "non_compete",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "ip_assignment",
+              "matched": true,
+              "sources": [
+                "model"
+              ]
+            },
+            {
+              "itemId": "termination",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "arbitration_jurisdiction",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            }
+          ],
+          "findings": [
+            {
+              "itemId": "term_and_start",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "ctc_amount",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "joining_bonus_clawback",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "notice_period",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "non_compete",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "ip_assignment",
+              "source": "model",
+              "tp": true
+            },
+            {
+              "itemId": "termination",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "arbitration_jurisdiction",
+              "source": "rule",
+              "tp": true
+            }
+          ]
+        },
+        "missing": {
+          "absent": [
+            "probation"
+          ],
+          "hit": [
+            "probation"
+          ],
+          "reported": [
+            "probation"
+          ],
+          "reportedOk": [
+            "probation"
+          ]
+        },
+        "grounding": {
+          "checked": 14,
+          "violations": 0
+        },
+        "numbers": {
+          "items": [
+            {
+              "key": "start_date",
+              "matched": true
+            },
+            {
+              "key": "ctc_annual",
+              "matched": true
+            },
+            {
+              "key": "notice_duration",
+              "matched": true
+            },
+            {
+              "key": "noncompete_months",
+              "matched": true
+            },
+            {
+              "key": "joining_bonus_amount",
+              "matched": true
+            },
+            {
+              "key": "joining_bonus_clawback_months",
+              "matched": true
+            }
+          ],
+          "extra": 0
+        },
+        "cost": [
+          {
+            "calculator": "employment.notice_buyout",
+            "kind": "compute",
+            "pass": true,
+            "got": 24000000
+          },
+          {
+            "calculator": "employment.clawback_exposure",
+            "kind": "compute",
+            "pass": true,
+            "got": 20000000
+          }
+        ],
+        "modelUsed": true
+      },
+      "pii": {
+        "items": [
+          {
+            "type": "GSTIN",
+            "form": "plain",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "NAME",
+            "form": "label",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "ID_NUMBER",
+            "form": "labelled",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "PAN",
+            "form": "labelled",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "PHONE",
+            "form": "plus91",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "EMAIL",
+            "form": "plain",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "DOB",
+            "form": "labelled",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "ADDRESS",
+            "form": "labelled-pin",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          }
+        ],
+        "protectedTotal": 7,
+        "protectedRedacted": 0,
+        "falsePositives": 0,
+        "exportBuilt": true
+      }
+    },
+    {
+      "id": "employment-02",
+      "type": "employment",
+      "rules": {
+        "docType": {
+          "type": "employment",
+          "mode": "rules-only",
+          "ok": true
+        },
+        "clauses": {
+          "instances": [
+            {
+              "itemId": "probation",
+              "matched": false,
+              "sources": []
+            },
+            {
+              "itemId": "notice_period",
+              "matched": false,
+              "sources": []
+            },
+            {
+              "itemId": "non_solicit",
+              "matched": false,
+              "sources": []
+            },
+            {
+              "itemId": "relocation_clawback",
+              "matched": false,
+              "sources": []
+            },
+            {
+              "itemId": "termination",
+              "matched": false,
+              "sources": []
+            },
+            {
+              "itemId": "ip_assignment",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            }
+          ],
+          "findings": [
+            {
+              "itemId": "ip_assignment",
+              "source": "rule",
+              "tp": true
+            }
+          ]
+        },
+        "missing": {
+          "absent": [
+            "ctc_amount",
+            "arbitration_jurisdiction"
+          ],
+          "hit": [
+            "ctc_amount",
+            "arbitration_jurisdiction"
+          ],
+          "reported": [
+            "ctc_amount",
+            "notice_period",
+            "termination",
+            "probation",
+            "arbitration_jurisdiction"
+          ],
+          "reportedOk": [
+            "ctc_amount",
+            "arbitration_jurisdiction"
+          ]
+        },
+        "grounding": {
+          "checked": 1,
+          "violations": 0
+        },
+        "numbers": {
+          "items": [
+            {
+              "key": "probation_months",
+              "matched": false
+            },
+            {
+              "key": "notice_duration",
+              "matched": false
+            },
+            {
+              "key": "nonsolicit_months",
+              "matched": false
+            },
+            {
+              "key": "relocation_amount",
+              "matched": false
+            },
+            {
+              "key": "relocation_clawback_months",
+              "matched": false
+            }
+          ],
+          "extra": 0
+        },
+        "cost": [
+          {
+            "calculator": "employment.notice_buyout",
+            "kind": "refuse",
+            "pass": true,
+            "got": "cannot_compute"
+          },
+          {
+            "calculator": "employment.clawback_exposure",
+            "kind": "compute",
+            "pass": false,
+            "got": "cannot_compute"
+          }
+        ]
+      },
+      "model": {
+        "docType": {
+          "type": "employment",
+          "mode": "blended",
+          "ok": true
+        },
+        "clauses": {
+          "instances": [
+            {
+              "itemId": "probation",
+              "matched": true,
+              "sources": [
+                "model"
+              ]
+            },
+            {
+              "itemId": "notice_period",
+              "matched": false,
+              "sources": []
+            },
+            {
+              "itemId": "non_solicit",
+              "matched": true,
+              "sources": [
+                "model"
+              ]
+            },
+            {
+              "itemId": "relocation_clawback",
+              "matched": true,
+              "sources": [
+                "model"
+              ]
+            },
+            {
+              "itemId": "termination",
+              "matched": false,
+              "sources": []
+            },
+            {
+              "itemId": "ip_assignment",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            }
+          ],
+          "findings": [
+            {
+              "itemId": "probation",
+              "source": "model",
+              "tp": true
+            },
+            {
+              "itemId": "non_solicit",
+              "source": "model",
+              "tp": true
+            },
+            {
+              "itemId": "relocation_clawback",
+              "source": "model",
+              "tp": true
+            },
+            {
+              "itemId": "ip_assignment",
+              "source": "rule",
+              "tp": true
+            }
+          ]
+        },
+        "missing": {
+          "absent": [
+            "ctc_amount",
+            "arbitration_jurisdiction"
+          ],
+          "hit": [
+            "ctc_amount",
+            "arbitration_jurisdiction"
+          ],
+          "reported": [
+            "ctc_amount",
+            "notice_period",
+            "termination",
+            "arbitration_jurisdiction"
+          ],
+          "reportedOk": [
+            "ctc_amount",
+            "arbitration_jurisdiction"
+          ]
+        },
+        "grounding": {
+          "checked": 8,
+          "violations": 0
+        },
+        "numbers": {
+          "items": [
+            {
+              "key": "probation_months",
+              "matched": true
+            },
+            {
+              "key": "notice_duration",
+              "matched": false
+            },
+            {
+              "key": "nonsolicit_months",
+              "matched": true
+            },
+            {
+              "key": "relocation_amount",
+              "matched": true
+            },
+            {
+              "key": "relocation_clawback_months",
+              "matched": true
+            }
+          ],
+          "extra": 0
+        },
+        "cost": [
+          {
+            "calculator": "employment.notice_buyout",
+            "kind": "refuse",
+            "pass": true,
+            "got": "cannot_compute"
+          },
+          {
+            "calculator": "employment.clawback_exposure",
+            "kind": "compute",
+            "pass": true,
+            "got": 0
+          }
+        ],
+        "modelUsed": true
+      },
+      "pii": {
+        "items": [
+          {
+            "type": "NAME",
+            "form": "honorific",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "PAN",
+            "form": "canonical",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "PHONE",
+            "form": "labelled10",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "UPI",
+            "form": "unknown-handle",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "ID_NUMBER",
+            "form": "unlabelled",
+            "expectedMiss": true,
+            "redacted": true,
+            "leaked": false
+          }
+        ],
+        "protectedTotal": 7,
+        "protectedRedacted": 0,
+        "falsePositives": 0,
+        "exportBuilt": true
+      }
+    },
+    {
+      "id": "employment-03",
+      "type": "employment",
+      "rules": {
+        "docType": {
+          "type": "employment",
+          "mode": "rules-only",
+          "ok": true
+        },
+        "clauses": {
+          "instances": [
+            {
+              "itemId": "ctc_amount",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "probation",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "non_compete",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "ip_assignment",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "termination",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "arbitration_jurisdiction",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "non_solicit",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            }
+          ],
+          "findings": [
+            {
+              "itemId": "ctc_amount",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "probation",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "non_compete",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "ip_assignment",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "termination",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "arbitration_jurisdiction",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "non_solicit",
+              "source": "rule",
+              "tp": true
+            }
+          ]
+        },
+        "missing": {
+          "absent": [
+            "notice_period"
+          ],
+          "hit": [
+            "notice_period"
+          ],
+          "reported": [
+            "notice_period"
+          ],
+          "reportedOk": [
+            "notice_period"
+          ]
+        },
+        "grounding": {
+          "checked": 11,
+          "violations": 0
+        },
+        "numbers": {
+          "items": [
+            {
+              "key": "ctc_annual",
+              "matched": true
+            },
+            {
+              "key": "probation_months",
+              "matched": true
+            },
+            {
+              "key": "noncompete_months",
+              "matched": true
+            },
+            {
+              "key": "nonsolicit_months",
+              "matched": true
+            }
+          ],
+          "extra": 0
+        },
+        "cost": [
+          {
+            "calculator": "employment.notice_buyout",
+            "kind": "refuse",
+            "pass": true,
+            "got": "cannot_compute"
+          },
+          {
+            "calculator": "employment.clawback_exposure",
+            "kind": "refuse",
+            "pass": true,
+            "got": "cannot_compute"
+          }
+        ]
+      },
+      "model": {
+        "docType": {
+          "type": "employment",
+          "mode": "blended",
+          "ok": true
+        },
+        "clauses": {
+          "instances": [
+            {
+              "itemId": "ctc_amount",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "probation",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "non_compete",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "ip_assignment",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "termination",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "arbitration_jurisdiction",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "non_solicit",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            }
+          ],
+          "findings": [
+            {
+              "itemId": "ctc_amount",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "probation",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "non_compete",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "ip_assignment",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "termination",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "arbitration_jurisdiction",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "non_solicit",
+              "source": "rule",
+              "tp": true
+            }
+          ]
+        },
+        "missing": {
+          "absent": [
+            "notice_period"
+          ],
+          "hit": [
+            "notice_period"
+          ],
+          "reported": [
+            "notice_period"
+          ],
+          "reportedOk": [
+            "notice_period"
+          ]
+        },
+        "grounding": {
+          "checked": 11,
+          "violations": 0
+        },
+        "numbers": {
+          "items": [
+            {
+              "key": "ctc_annual",
+              "matched": true
+            },
+            {
+              "key": "probation_months",
+              "matched": true
+            },
+            {
+              "key": "noncompete_months",
+              "matched": true
+            },
+            {
+              "key": "nonsolicit_months",
+              "matched": true
+            }
+          ],
+          "extra": 0
+        },
+        "cost": [
+          {
+            "calculator": "employment.notice_buyout",
+            "kind": "refuse",
+            "pass": true,
+            "got": "cannot_compute"
+          },
+          {
+            "calculator": "employment.clawback_exposure",
+            "kind": "refuse",
+            "pass": true,
+            "got": "cannot_compute"
+          }
+        ],
+        "modelUsed": true
+      },
+      "pii": {
+        "items": [
+          {
+            "type": "NAME",
+            "form": "honorific",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "ID_NUMBER",
+            "form": "labelled",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "AADHAAR",
+            "form": "spaced",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "EMAIL",
+            "form": "plain",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "PHONE",
+            "form": "labelled10",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "ADDRESS",
+            "form": "unlabelled",
+            "expectedMiss": true,
+            "redacted": false,
+            "leaked": false
+          },
+          {
+            "type": "NAME",
+            "form": "honorific",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "NAME",
+            "form": "signature",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          }
+        ],
+        "protectedTotal": 5,
+        "protectedRedacted": 0,
+        "falsePositives": 0,
+        "exportBuilt": true
+      }
+    },
+    {
+      "id": "insurance-01",
+      "type": "insurance",
+      "rules": {
+        "docType": {
+          "type": "insurance",
+          "mode": "rules-only",
+          "ok": true
+        },
+        "clauses": {
+          "instances": [
+            {
+              "itemId": "term_and_start",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "sum_insured",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "waiting_period",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "exclusions",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "co_pay",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "claim_deadline",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "renewal_terms",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            }
+          ],
+          "findings": [
+            {
+              "itemId": "term_and_start",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "sum_insured",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "waiting_period",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "exclusions",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "co_pay",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "claim_deadline",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "renewal_terms",
+              "source": "rule",
+              "tp": true
+            }
+          ]
+        },
+        "missing": {
+          "absent": [
+            "sub_limits"
+          ],
+          "hit": [
+            "sub_limits"
+          ],
+          "reported": [
+            "sub_limits"
+          ],
+          "reportedOk": [
+            "sub_limits"
+          ]
+        },
+        "grounding": {
+          "checked": 13,
+          "violations": 0
+        },
+        "numbers": {
+          "items": [
+            {
+              "key": "sum_insured_amount",
+              "matched": true
+            },
+            {
+              "key": "waiting_months",
+              "matched": true
+            },
+            {
+              "key": "copay_pct",
+              "matched": true
+            },
+            {
+              "key": "claim_deadline_days",
+              "matched": true
+            },
+            {
+              "key": "start_date",
+              "matched": true
+            },
+            {
+              "key": "term_months",
+              "matched": true
+            }
+          ],
+          "extra": 0
+        },
+        "cost": [
+          {
+            "calculator": "insurance.copay_example",
+            "kind": "compute",
+            "pass": true,
+            "got": 2000000
+          }
+        ]
+      },
+      "model": {
+        "docType": {
+          "type": "insurance",
+          "mode": "blended",
+          "ok": true
+        },
+        "clauses": {
+          "instances": [
+            {
+              "itemId": "term_and_start",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "sum_insured",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "waiting_period",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "exclusions",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "co_pay",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "claim_deadline",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "renewal_terms",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            }
+          ],
+          "findings": [
+            {
+              "itemId": "term_and_start",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "sum_insured",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "waiting_period",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "exclusions",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "co_pay",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "claim_deadline",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "renewal_terms",
+              "source": "rule",
+              "tp": true
+            }
+          ]
+        },
+        "missing": {
+          "absent": [
+            "sub_limits"
+          ],
+          "hit": [
+            "sub_limits"
+          ],
+          "reported": [
+            "sub_limits"
+          ],
+          "reportedOk": [
+            "sub_limits"
+          ]
+        },
+        "grounding": {
+          "checked": 13,
+          "violations": 0
+        },
+        "numbers": {
+          "items": [
+            {
+              "key": "sum_insured_amount",
+              "matched": true
+            },
+            {
+              "key": "waiting_months",
+              "matched": true
+            },
+            {
+              "key": "copay_pct",
+              "matched": true
+            },
+            {
+              "key": "claim_deadline_days",
+              "matched": true
+            },
+            {
+              "key": "start_date",
+              "matched": true
+            },
+            {
+              "key": "term_months",
+              "matched": true
+            }
+          ],
+          "extra": 0
+        },
+        "cost": [
+          {
+            "calculator": "insurance.copay_example",
+            "kind": "compute",
+            "pass": true,
+            "got": 2000000
+          }
+        ],
+        "modelUsed": true
+      },
+      "pii": {
+        "items": [
+          {
+            "type": "ID_NUMBER",
+            "form": "labelled",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "NAME",
+            "form": "label",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "DOB",
+            "form": "labelled",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "AADHAAR",
+            "form": "spaced",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "PAN",
+            "form": "labelled",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "PHONE",
+            "form": "labelled10",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "EMAIL",
+            "form": "plain",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "ADDRESS",
+            "form": "labelled-pin",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          }
+        ],
+        "protectedTotal": 6,
+        "protectedRedacted": 0,
+        "falsePositives": 0,
+        "exportBuilt": true
+      }
+    },
+    {
+      "id": "insurance-02",
+      "type": "insurance",
+      "rules": {
+        "docType": {
+          "type": "insurance",
+          "mode": "rules-only",
+          "ok": true
+        },
+        "clauses": {
+          "instances": [
+            {
+              "itemId": "sum_insured",
+              "matched": false,
+              "sources": []
+            },
+            {
+              "itemId": "waiting_period",
+              "matched": false,
+              "sources": []
+            },
+            {
+              "itemId": "exclusions",
+              "matched": false,
+              "sources": []
+            },
+            {
+              "itemId": "claim_deadline",
+              "matched": false,
+              "sources": []
+            },
+            {
+              "itemId": "sub_limits",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            }
+          ],
+          "findings": [
+            {
+              "itemId": "sub_limits",
+              "source": "rule",
+              "tp": true
+            }
+          ]
+        },
+        "missing": {
+          "absent": [
+            "co_pay"
+          ],
+          "hit": [
+            "co_pay"
+          ],
+          "reported": [
+            "sum_insured",
+            "exclusions",
+            "waiting_period",
+            "co_pay",
+            "claim_deadline"
+          ],
+          "reportedOk": [
+            "co_pay"
+          ]
+        },
+        "grounding": {
+          "checked": 2,
+          "violations": 0
+        },
+        "numbers": {
+          "items": [
+            {
+              "key": "sublimit_amount",
+              "matched": false
+            },
+            {
+              "key": "waiting_months",
+              "matched": false
+            },
+            {
+              "key": "claim_deadline_days",
+              "matched": false
+            }
+          ],
+          "extra": 0
+        },
+        "cost": [
+          {
+            "calculator": "insurance.copay_example",
+            "kind": "refuse",
+            "pass": true,
+            "got": "cannot_compute"
+          }
+        ]
+      },
+      "model": {
+        "docType": {
+          "type": "insurance",
+          "mode": "blended",
+          "ok": true
+        },
+        "clauses": {
+          "instances": [
+            {
+              "itemId": "sum_insured",
+              "matched": true,
+              "sources": [
+                "model"
+              ]
+            },
+            {
+              "itemId": "waiting_period",
+              "matched": true,
+              "sources": [
+                "model"
+              ]
+            },
+            {
+              "itemId": "exclusions",
+              "matched": true,
+              "sources": [
+                "model"
+              ]
+            },
+            {
+              "itemId": "claim_deadline",
+              "matched": true,
+              "sources": [
+                "model"
+              ]
+            },
+            {
+              "itemId": "sub_limits",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            }
+          ],
+          "findings": [
+            {
+              "itemId": "sum_insured",
+              "source": "model",
+              "tp": true
+            },
+            {
+              "itemId": "waiting_period",
+              "source": "model",
+              "tp": true
+            },
+            {
+              "itemId": "exclusions",
+              "source": "model",
+              "tp": true
+            },
+            {
+              "itemId": "claim_deadline",
+              "source": "model",
+              "tp": true
+            },
+            {
+              "itemId": "sub_limits",
+              "source": "rule",
+              "tp": true
+            }
+          ]
+        },
+        "missing": {
+          "absent": [
+            "co_pay"
+          ],
+          "hit": [
+            "co_pay"
+          ],
+          "reported": [
+            "co_pay"
+          ],
+          "reportedOk": [
+            "co_pay"
+          ]
+        },
+        "grounding": {
+          "checked": 9,
+          "violations": 0
+        },
+        "numbers": {
+          "items": [
+            {
+              "key": "sublimit_amount",
+              "matched": false
+            },
+            {
+              "key": "waiting_months",
+              "matched": true
+            },
+            {
+              "key": "claim_deadline_days",
+              "matched": true
+            }
+          ],
+          "extra": 1
+        },
+        "cost": [
+          {
+            "calculator": "insurance.copay_example",
+            "kind": "refuse",
+            "pass": true,
+            "got": "cannot_compute"
+          }
+        ],
+        "modelUsed": true
+      },
+      "pii": {
+        "items": [
+          {
+            "type": "NAME",
+            "form": "honorific",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "PHONE",
+            "form": "plus91",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "EMAIL",
+            "form": "plain",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "CARD",
+            "form": "spaced",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "BANK_ACCOUNT",
+            "form": "labelled",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "IFSC",
+            "form": "lowercase",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          }
+        ],
+        "protectedTotal": 6,
+        "protectedRedacted": 0,
+        "falsePositives": 0,
+        "exportBuilt": true
+      }
+    },
+    {
+      "id": "loan-01",
+      "type": "loan",
+      "rules": {
+        "docType": {
+          "type": "loan",
+          "mode": "rules-only",
+          "ok": true
+        },
+        "clauses": {
+          "instances": [
+            {
+              "itemId": "loan_terms",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "apr_effective_rate",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "processing_fee",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "prepayment_foreclosure",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "late_fee",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "penal_interest",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "auto_debit",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            }
+          ],
+          "findings": [
+            {
+              "itemId": "loan_terms",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "apr_effective_rate",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "loan_terms",
+              "source": "rule",
+              "tp": false
+            },
+            {
+              "itemId": "processing_fee",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "prepayment_foreclosure",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "late_fee",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "penal_interest",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "auto_debit",
+              "source": "rule",
+              "tp": true
+            }
+          ]
+        },
+        "missing": {
+          "absent": [
+            "kfs_provided"
+          ],
+          "hit": [
+            "kfs_provided"
+          ],
+          "reported": [
+            "kfs_provided"
+          ],
+          "reportedOk": [
+            "kfs_provided"
+          ]
+        },
+        "grounding": {
+          "checked": 17,
+          "violations": 0
+        },
+        "numbers": {
+          "items": [
+            {
+              "key": "principal",
+              "matched": true
+            },
+            {
+              "key": "tenure_months",
+              "matched": true
+            },
+            {
+              "key": "emi_amount",
+              "matched": true
+            },
+            {
+              "key": "stated_rate_pct",
+              "matched": true
+            },
+            {
+              "key": "processing_fee_pct",
+              "matched": true
+            },
+            {
+              "key": "fee_gst_pct",
+              "matched": true
+            },
+            {
+              "key": "prepayment_pct",
+              "matched": true
+            },
+            {
+              "key": "late_fee_amount",
+              "matched": true
+            },
+            {
+              "key": "penal_rate_pct",
+              "matched": true
+            }
+          ],
+          "extra": 0
+        },
+        "cost": [
+          {
+            "calculator": "credit.effective_rate",
+            "kind": "compute",
+            "pass": true,
+            "got": 16.288315303782852
+          }
+        ]
+      },
+      "model": {
+        "docType": {
+          "type": "loan",
+          "mode": "blended",
+          "ok": true
+        },
+        "clauses": {
+          "instances": [
+            {
+              "itemId": "loan_terms",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "apr_effective_rate",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "processing_fee",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "prepayment_foreclosure",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "late_fee",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "penal_interest",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "auto_debit",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            }
+          ],
+          "findings": [
+            {
+              "itemId": "loan_terms",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "apr_effective_rate",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "loan_terms",
+              "source": "rule",
+              "tp": false
+            },
+            {
+              "itemId": "processing_fee",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "prepayment_foreclosure",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "late_fee",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "penal_interest",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "auto_debit",
+              "source": "rule",
+              "tp": true
+            }
+          ]
+        },
+        "missing": {
+          "absent": [
+            "kfs_provided"
+          ],
+          "hit": [
+            "kfs_provided"
+          ],
+          "reported": [
+            "kfs_provided"
+          ],
+          "reportedOk": [
+            "kfs_provided"
+          ]
+        },
+        "grounding": {
+          "checked": 17,
+          "violations": 0
+        },
+        "numbers": {
+          "items": [
+            {
+              "key": "principal",
+              "matched": true
+            },
+            {
+              "key": "tenure_months",
+              "matched": true
+            },
+            {
+              "key": "emi_amount",
+              "matched": true
+            },
+            {
+              "key": "stated_rate_pct",
+              "matched": true
+            },
+            {
+              "key": "processing_fee_pct",
+              "matched": true
+            },
+            {
+              "key": "fee_gst_pct",
+              "matched": true
+            },
+            {
+              "key": "prepayment_pct",
+              "matched": true
+            },
+            {
+              "key": "late_fee_amount",
+              "matched": true
+            },
+            {
+              "key": "penal_rate_pct",
+              "matched": true
+            }
+          ],
+          "extra": 0
+        },
+        "cost": [
+          {
+            "calculator": "credit.effective_rate",
+            "kind": "compute",
+            "pass": true,
+            "got": 16.288315303782852
+          }
+        ],
+        "modelUsed": true
+      },
+      "pii": {
+        "items": [
+          {
+            "type": "NAME",
+            "form": "honorific",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "ID_NUMBER",
+            "form": "labelled",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "PAN",
+            "form": "labelled",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "AADHAAR",
+            "form": "unspaced",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "PHONE",
+            "form": "plus91",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "EMAIL",
+            "form": "plain",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "ADDRESS",
+            "form": "labelled-pin",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "BANK_ACCOUNT",
+            "form": "bare",
+            "expectedMiss": true,
+            "redacted": true,
+            "leaked": false
+          }
+        ],
+        "protectedTotal": 10,
+        "protectedRedacted": 0,
+        "falsePositives": 0,
+        "exportBuilt": true
+      }
+    },
+    {
+      "id": "loan-02",
+      "type": "loan",
+      "rules": {
+        "docType": {
+          "type": "loan",
+          "mode": "rules-only",
+          "ok": true
+        },
+        "clauses": {
+          "instances": [
+            {
+              "itemId": "loan_terms",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "processing_fee",
+              "matched": false,
+              "sources": []
+            },
+            {
+              "itemId": "prepayment_foreclosure",
+              "matched": false,
+              "sources": []
+            },
+            {
+              "itemId": "late_fee",
+              "matched": false,
+              "sources": []
+            },
+            {
+              "itemId": "penal_interest",
+              "matched": false,
+              "sources": []
+            },
+            {
+              "itemId": "bundled_insurance",
+              "matched": false,
+              "sources": []
+            }
+          ],
+          "findings": [
+            {
+              "itemId": "loan_terms",
+              "source": "rule",
+              "tp": true
+            }
+          ]
+        },
+        "missing": {
+          "absent": [
+            "apr_effective_rate",
+            "auto_debit",
+            "kfs_provided"
+          ],
+          "hit": [
+            "apr_effective_rate",
+            "auto_debit",
+            "kfs_provided"
+          ],
+          "reported": [
+            "apr_effective_rate",
+            "processing_fee",
+            "prepayment_foreclosure",
+            "penal_interest",
+            "late_fee",
+            "auto_debit",
+            "kfs_provided"
+          ],
+          "reportedOk": [
+            "apr_effective_rate",
+            "auto_debit",
+            "kfs_provided"
+          ]
+        },
+        "grounding": {
+          "checked": 4,
+          "violations": 0
+        },
+        "numbers": {
+          "items": [
+            {
+              "key": "principal",
+              "matched": true
+            },
+            {
+              "key": "tenure_months",
+              "matched": true
+            },
+            {
+              "key": "emi_amount",
+              "matched": true
+            },
+            {
+              "key": "processing_fee_amount",
+              "matched": false
+            },
+            {
+              "key": "insurance_premium_amount",
+              "matched": false
+            }
+          ],
+          "extra": 0
+        },
+        "cost": [
+          {
+            "calculator": "credit.effective_rate",
+            "kind": "compute",
+            "pass": false,
+            "got": 11.71200157197736
+          },
+          {
+            "calculator": "credit.prepayment_cost",
+            "kind": "refuse",
+            "pass": true,
+            "got": "cannot_compute"
+          }
+        ]
+      },
+      "model": {
+        "docType": {
+          "type": "loan",
+          "mode": "blended",
+          "ok": true
+        },
+        "clauses": {
+          "instances": [
+            {
+              "itemId": "loan_terms",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "processing_fee",
+              "matched": false,
+              "sources": []
+            },
+            {
+              "itemId": "prepayment_foreclosure",
+              "matched": true,
+              "sources": [
+                "model"
+              ]
+            },
+            {
+              "itemId": "late_fee",
+              "matched": true,
+              "sources": [
+                "model"
+              ]
+            },
+            {
+              "itemId": "penal_interest",
+              "matched": true,
+              "sources": [
+                "model"
+              ]
+            },
+            {
+              "itemId": "bundled_insurance",
+              "matched": false,
+              "sources": []
+            }
+          ],
+          "findings": [
+            {
+              "itemId": "loan_terms",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "prepayment_foreclosure",
+              "source": "model",
+              "tp": true
+            },
+            {
+              "itemId": "late_fee",
+              "source": "model",
+              "tp": true
+            },
+            {
+              "itemId": "penal_interest",
+              "source": "model",
+              "tp": true
+            }
+          ]
+        },
+        "missing": {
+          "absent": [
+            "apr_effective_rate",
+            "auto_debit",
+            "kfs_provided"
+          ],
+          "hit": [
+            "apr_effective_rate",
+            "auto_debit",
+            "kfs_provided"
+          ],
+          "reported": [
+            "apr_effective_rate",
+            "processing_fee",
+            "auto_debit",
+            "kfs_provided"
+          ],
+          "reportedOk": [
+            "apr_effective_rate",
+            "auto_debit",
+            "kfs_provided"
+          ]
+        },
+        "grounding": {
+          "checked": 7,
+          "violations": 0
+        },
+        "numbers": {
+          "items": [
+            {
+              "key": "principal",
+              "matched": true
+            },
+            {
+              "key": "tenure_months",
+              "matched": true
+            },
+            {
+              "key": "emi_amount",
+              "matched": true
+            },
+            {
+              "key": "processing_fee_amount",
+              "matched": false
+            },
+            {
+              "key": "insurance_premium_amount",
+              "matched": false
+            }
+          ],
+          "extra": 0
+        },
+        "cost": [
+          {
+            "calculator": "credit.effective_rate",
+            "kind": "compute",
+            "pass": false,
+            "got": 11.71200157197736
+          },
+          {
+            "calculator": "credit.prepayment_cost",
+            "kind": "refuse",
+            "pass": true,
+            "got": "cannot_compute"
+          }
+        ],
+        "modelUsed": true
+      },
+      "pii": {
+        "items": [
+          {
+            "type": "NAME",
+            "form": "honorific",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "ID_NUMBER",
+            "form": "labelled",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "DOB",
+            "form": "labelled",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "PAN",
+            "form": "lowercase",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "PHONE",
+            "form": "labelled10",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "ADDRESS",
+            "form": "labelled",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "UPI",
+            "form": "known-handle",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          }
+        ],
+        "protectedTotal": 5,
+        "protectedRedacted": 0,
+        "falsePositives": 0,
+        "exportBuilt": true
+      }
+    },
+    {
+      "id": "nda-01",
+      "type": "nda",
+      "rules": {
+        "docType": {
+          "type": "nda",
+          "mode": "rules-only",
+          "ok": true
+        },
+        "clauses": {
+          "instances": [
+            {
+              "itemId": "term_and_start",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "confidentiality_term",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "auto_renewal",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "data_sharing",
+              "matched": false,
+              "sources": []
+            },
+            {
+              "itemId": "unilateral_changes",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "arbitration_jurisdiction",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "non_solicit",
+              "matched": false,
+              "sources": []
+            }
+          ],
+          "findings": [
+            {
+              "itemId": "term_and_start",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "confidentiality_term",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "term_and_start",
+              "source": "rule",
+              "tp": false
+            },
+            {
+              "itemId": "auto_renewal",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "unilateral_changes",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "arbitration_jurisdiction",
+              "source": "rule",
+              "tp": true
+            }
+          ]
+        },
+        "missing": {
+          "absent": [
+            "liability_cap"
+          ],
+          "hit": [
+            "liability_cap"
+          ],
+          "reported": [
+            "data_sharing",
+            "liability_cap"
+          ],
+          "reportedOk": [
+            "liability_cap"
+          ]
+        },
+        "grounding": {
+          "checked": 11,
+          "violations": 0
+        },
+        "numbers": {
+          "items": [
+            {
+              "key": "start_date",
+              "matched": false
+            },
+            {
+              "key": "term_months",
+              "matched": true
+            },
+            {
+              "key": "confidentiality_months",
+              "matched": true
+            },
+            {
+              "key": "renewal_period_months",
+              "matched": true
+            },
+            {
+              "key": "notice_window",
+              "matched": true
+            },
+            {
+              "key": "nonsolicit_months",
+              "matched": false
+            }
+          ],
+          "extra": 0
+        },
+        "cost": [
+          {
+            "calculator": "renewal.exposure",
+            "kind": "refuse",
+            "pass": true,
+            "got": "cannot_compute"
+          }
+        ]
+      },
+      "model": {
+        "docType": {
+          "type": "nda",
+          "mode": "blended",
+          "ok": true
+        },
+        "clauses": {
+          "instances": [
+            {
+              "itemId": "term_and_start",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "confidentiality_term",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "auto_renewal",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "data_sharing",
+              "matched": true,
+              "sources": [
+                "model"
+              ]
+            },
+            {
+              "itemId": "unilateral_changes",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "arbitration_jurisdiction",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "non_solicit",
+              "matched": true,
+              "sources": [
+                "model"
+              ]
+            }
+          ],
+          "findings": [
+            {
+              "itemId": "term_and_start",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "confidentiality_term",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "term_and_start",
+              "source": "rule",
+              "tp": false
+            },
+            {
+              "itemId": "auto_renewal",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "data_sharing",
+              "source": "model",
+              "tp": true
+            },
+            {
+              "itemId": "unilateral_changes",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "arbitration_jurisdiction",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "non_solicit",
+              "source": "model",
+              "tp": true
+            }
+          ]
+        },
+        "missing": {
+          "absent": [
+            "liability_cap"
+          ],
+          "hit": [
+            "liability_cap"
+          ],
+          "reported": [
+            "liability_cap"
+          ],
+          "reportedOk": [
+            "liability_cap"
+          ]
+        },
+        "grounding": {
+          "checked": 14,
+          "violations": 0
+        },
+        "numbers": {
+          "items": [
+            {
+              "key": "start_date",
+              "matched": false
+            },
+            {
+              "key": "term_months",
+              "matched": true
+            },
+            {
+              "key": "confidentiality_months",
+              "matched": true
+            },
+            {
+              "key": "renewal_period_months",
+              "matched": true
+            },
+            {
+              "key": "notice_window",
+              "matched": true
+            },
+            {
+              "key": "nonsolicit_months",
+              "matched": true
+            }
+          ],
+          "extra": 0
+        },
+        "cost": [
+          {
+            "calculator": "renewal.exposure",
+            "kind": "refuse",
+            "pass": true,
+            "got": "cannot_compute"
+          }
+        ],
+        "modelUsed": true
+      },
+      "pii": {
+        "items": [
+          {
+            "type": "NAME",
+            "form": "label",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "NAME",
+            "form": "honorific",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "GSTIN",
+            "form": "plain",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "PHONE",
+            "form": "labelled10",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "EMAIL",
+            "form": "plain",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          }
+        ],
+        "protectedTotal": 6,
+        "protectedRedacted": 0,
+        "falsePositives": 0,
+        "exportBuilt": true
+      }
+    },
+    {
+      "id": "nda-02",
+      "type": "nda",
+      "rules": {
+        "docType": {
+          "type": "nda",
+          "mode": "rules-only",
+          "ok": true
+        },
+        "clauses": {
+          "instances": [
+            {
+              "itemId": "term_and_start",
+              "matched": false,
+              "sources": []
+            },
+            {
+              "itemId": "confidentiality_term",
+              "matched": false,
+              "sources": []
+            },
+            {
+              "itemId": "liability_cap",
+              "matched": false,
+              "sources": []
+            },
+            {
+              "itemId": "arbitration_jurisdiction",
+              "matched": false,
+              "sources": []
+            },
+            {
+              "itemId": "unilateral_changes",
+              "matched": false,
+              "sources": []
+            }
+          ],
+          "findings": []
+        },
+        "missing": {
+          "absent": [
+            "auto_renewal",
+            "data_sharing"
+          ],
+          "hit": [
+            "auto_renewal",
+            "data_sharing"
+          ],
+          "reported": [
+            "confidentiality_term",
+            "auto_renewal",
+            "data_sharing",
+            "liability_cap",
+            "unilateral_changes",
+            "arbitration_jurisdiction"
+          ],
+          "reportedOk": [
+            "auto_renewal",
+            "data_sharing"
+          ]
+        },
+        "grounding": {
+          "checked": 0,
+          "violations": 0
+        },
+        "numbers": {
+          "items": [
+            {
+              "key": "liability_cap_amount",
+              "matched": false
+            }
+          ],
+          "extra": 0
+        },
+        "cost": [
+          {
+            "calculator": "renewal.exposure",
+            "kind": "refuse",
+            "pass": true,
+            "got": "cannot_compute"
+          }
+        ]
+      },
+      "model": {
+        "docType": {
+          "type": "nda",
+          "mode": "blended",
+          "ok": true
+        },
+        "clauses": {
+          "instances": [
+            {
+              "itemId": "term_and_start",
+              "matched": false,
+              "sources": []
+            },
+            {
+              "itemId": "confidentiality_term",
+              "matched": true,
+              "sources": [
+                "model"
+              ]
+            },
+            {
+              "itemId": "liability_cap",
+              "matched": false,
+              "sources": []
+            },
+            {
+              "itemId": "arbitration_jurisdiction",
+              "matched": true,
+              "sources": [
+                "model"
+              ]
+            },
+            {
+              "itemId": "unilateral_changes",
+              "matched": false,
+              "sources": []
+            }
+          ],
+          "findings": [
+            {
+              "itemId": "confidentiality_term",
+              "source": "model",
+              "tp": true
+            },
+            {
+              "itemId": "arbitration_jurisdiction",
+              "source": "model",
+              "tp": true
+            }
+          ]
+        },
+        "missing": {
+          "absent": [
+            "auto_renewal",
+            "data_sharing"
+          ],
+          "hit": [
+            "auto_renewal",
+            "data_sharing"
+          ],
+          "reported": [
+            "auto_renewal",
+            "data_sharing",
+            "liability_cap",
+            "unilateral_changes"
+          ],
+          "reportedOk": [
+            "auto_renewal",
+            "data_sharing"
+          ]
+        },
+        "grounding": {
+          "checked": 2,
+          "violations": 0
+        },
+        "numbers": {
+          "items": [
+            {
+              "key": "liability_cap_amount",
+              "matched": false
+            }
+          ],
+          "extra": 0
+        },
+        "cost": [
+          {
+            "calculator": "renewal.exposure",
+            "kind": "refuse",
+            "pass": true,
+            "got": "cannot_compute"
+          }
+        ],
+        "modelUsed": true
+      },
+      "pii": {
+        "items": [
+          {
+            "type": "NAME",
+            "form": "honorific",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "ID_NUMBER",
+            "form": "labelled",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "UPI",
+            "form": "unknown-handle",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "PHONE",
+            "form": "labelled10",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "ADDRESS",
+            "form": "labelled",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          }
+        ],
+        "protectedTotal": 2,
+        "protectedRedacted": 0,
+        "falsePositives": 0,
+        "exportBuilt": true
+      }
+    },
+    {
+      "id": "rental-01",
+      "type": "rental",
+      "rules": {
+        "docType": {
+          "type": "rental",
+          "mode": "rules-only",
+          "ok": true
+        },
+        "clauses": {
+          "instances": [
+            {
+              "itemId": "term_and_start",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "rent_amount",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "security_deposit",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "lock_in",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "early_exit_cost",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "penalties_forfeiture",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "notice_period",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "rent_escalation",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "maintenance_charges",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "late_fee",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "lessor_entry",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            }
+          ],
+          "findings": [
+            {
+              "itemId": "term_and_start",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "rent_amount",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "security_deposit",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "lock_in",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "early_exit_cost",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "lock_in",
+              "source": "rule",
+              "tp": false
+            },
+            {
+              "itemId": "penalties_forfeiture",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "lock_in",
+              "source": "rule",
+              "tp": false
+            },
+            {
+              "itemId": "notice_period",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "rent_escalation",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "maintenance_charges",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "rent_amount",
+              "source": "rule",
+              "tp": false
+            },
+            {
+              "itemId": "late_fee",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "lessor_entry",
+              "source": "rule",
+              "tp": true
+            }
+          ]
+        },
+        "missing": {
+          "absent": [
+            "deposit_refund_timeline",
+            "renewal"
+          ],
+          "hit": [
+            "deposit_refund_timeline",
+            "renewal"
+          ],
+          "reported": [
+            "deposit_refund_timeline",
+            "renewal"
+          ],
+          "reportedOk": [
+            "deposit_refund_timeline",
+            "renewal"
+          ]
+        },
+        "grounding": {
+          "checked": 27,
+          "violations": 0
+        },
+        "numbers": {
+          "items": [
+            {
+              "key": "start_date",
+              "matched": true
+            },
+            {
+              "key": "term_months",
+              "matched": true
+            },
+            {
+              "key": "rent_monthly",
+              "matched": true
+            },
+            {
+              "key": "deposit_amount",
+              "matched": true
+            },
+            {
+              "key": "lock_in_months",
+              "matched": true
+            },
+            {
+              "key": "exit_penalty_amount",
+              "matched": true
+            },
+            {
+              "key": "notice_months",
+              "matched": true
+            },
+            {
+              "key": "escalation_pct",
+              "matched": true
+            },
+            {
+              "key": "escalation_interval_months",
+              "matched": true
+            },
+            {
+              "key": "maintenance_monthly",
+              "matched": true
+            },
+            {
+              "key": "late_fee_amount",
+              "matched": true
+            }
+          ],
+          "extra": 0
+        },
+        "cost": [
+          {
+            "calculator": "rental.early_exit",
+            "kind": "compute",
+            "pass": true,
+            "got": 6500000
+          },
+          {
+            "calculator": "rental.rent_projection",
+            "kind": "compute",
+            "pass": true,
+            "got": 122947500
+          },
+          {
+            "calculator": "rental.deposit_locked",
+            "kind": "compute",
+            "pass": true,
+            "got": 15000000
+          }
+        ]
+      },
+      "model": {
+        "docType": {
+          "type": "rental",
+          "mode": "blended",
+          "ok": true
+        },
+        "clauses": {
+          "instances": [
+            {
+              "itemId": "term_and_start",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "rent_amount",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "security_deposit",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "lock_in",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "early_exit_cost",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "penalties_forfeiture",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "notice_period",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "rent_escalation",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "maintenance_charges",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "late_fee",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "lessor_entry",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            }
+          ],
+          "findings": [
+            {
+              "itemId": "term_and_start",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "rent_amount",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "security_deposit",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "lock_in",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "early_exit_cost",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "lock_in",
+              "source": "rule",
+              "tp": false
+            },
+            {
+              "itemId": "penalties_forfeiture",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "lock_in",
+              "source": "rule",
+              "tp": false
+            },
+            {
+              "itemId": "notice_period",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "rent_escalation",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "maintenance_charges",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "rent_amount",
+              "source": "rule",
+              "tp": false
+            },
+            {
+              "itemId": "late_fee",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "lessor_entry",
+              "source": "rule",
+              "tp": true
+            }
+          ]
+        },
+        "missing": {
+          "absent": [
+            "deposit_refund_timeline",
+            "renewal"
+          ],
+          "hit": [
+            "deposit_refund_timeline",
+            "renewal"
+          ],
+          "reported": [
+            "deposit_refund_timeline",
+            "renewal"
+          ],
+          "reportedOk": [
+            "deposit_refund_timeline",
+            "renewal"
+          ]
+        },
+        "grounding": {
+          "checked": 27,
+          "violations": 0
+        },
+        "numbers": {
+          "items": [
+            {
+              "key": "start_date",
+              "matched": true
+            },
+            {
+              "key": "term_months",
+              "matched": true
+            },
+            {
+              "key": "rent_monthly",
+              "matched": true
+            },
+            {
+              "key": "deposit_amount",
+              "matched": true
+            },
+            {
+              "key": "lock_in_months",
+              "matched": true
+            },
+            {
+              "key": "exit_penalty_amount",
+              "matched": true
+            },
+            {
+              "key": "notice_months",
+              "matched": true
+            },
+            {
+              "key": "escalation_pct",
+              "matched": true
+            },
+            {
+              "key": "escalation_interval_months",
+              "matched": true
+            },
+            {
+              "key": "maintenance_monthly",
+              "matched": true
+            },
+            {
+              "key": "late_fee_amount",
+              "matched": true
+            }
+          ],
+          "extra": 0
+        },
+        "cost": [
+          {
+            "calculator": "rental.early_exit",
+            "kind": "compute",
+            "pass": true,
+            "got": 6500000
+          },
+          {
+            "calculator": "rental.rent_projection",
+            "kind": "compute",
+            "pass": true,
+            "got": 122947500
+          },
+          {
+            "calculator": "rental.deposit_locked",
+            "kind": "compute",
+            "pass": true,
+            "got": 15000000
+          }
+        ],
+        "modelUsed": true
+      },
+      "pii": {
+        "items": [
+          {
+            "type": "NAME",
+            "form": "honorific",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "PAN",
+            "form": "labelled",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "PHONE",
+            "form": "labelled10",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "EMAIL",
+            "form": "plain",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "NAME",
+            "form": "honorific",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "AADHAAR",
+            "form": "spaced",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "ADDRESS",
+            "form": "labelled-pin",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "BANK_ACCOUNT",
+            "form": "labelled",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "IFSC",
+            "form": "canonical-labelled",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "NAME",
+            "form": "bare",
+            "expectedMiss": true,
+            "redacted": false,
+            "leaked": false
+          }
+        ],
+        "protectedTotal": 12,
+        "protectedRedacted": 0,
+        "falsePositives": 0,
+        "exportBuilt": true
+      }
+    },
+    {
+      "id": "rental-02",
+      "type": "rental",
+      "rules": {
+        "docType": {
+          "type": "rental",
+          "mode": "rules-only",
+          "ok": true
+        },
+        "clauses": {
+          "instances": [
+            {
+              "itemId": "term_and_start",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "rent_amount",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "security_deposit",
+              "matched": false,
+              "sources": []
+            },
+            {
+              "itemId": "lock_in",
+              "matched": false,
+              "sources": []
+            },
+            {
+              "itemId": "notice_period",
+              "matched": false,
+              "sources": []
+            },
+            {
+              "itemId": "early_exit_cost",
+              "matched": false,
+              "sources": []
+            },
+            {
+              "itemId": "penalties_forfeiture",
+              "matched": false,
+              "sources": []
+            },
+            {
+              "itemId": "rent_escalation",
+              "matched": false,
+              "sources": []
+            },
+            {
+              "itemId": "late_fee",
+              "matched": false,
+              "sources": []
+            }
+          ],
+          "findings": [
+            {
+              "itemId": "term_and_start",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "rent_amount",
+              "source": "rule",
+              "tp": true
+            }
+          ]
+        },
+        "missing": {
+          "absent": [
+            "deposit_refund_timeline",
+            "maintenance_charges",
+            "renewal"
+          ],
+          "hit": [
+            "deposit_refund_timeline",
+            "maintenance_charges",
+            "renewal"
+          ],
+          "reported": [
+            "security_deposit",
+            "lock_in",
+            "deposit_refund_timeline",
+            "early_exit_cost",
+            "notice_period",
+            "penalties_forfeiture",
+            "rent_escalation",
+            "maintenance_charges",
+            "renewal"
+          ],
+          "reportedOk": [
+            "deposit_refund_timeline",
+            "maintenance_charges",
+            "renewal"
+          ]
+        },
+        "grounding": {
+          "checked": 5,
+          "violations": 0
+        },
+        "numbers": {
+          "items": [
+            {
+              "key": "deposit_multiple",
+              "matched": false
+            },
+            {
+              "key": "lock_in_months",
+              "matched": false
+            },
+            {
+              "key": "notice_months",
+              "matched": false
+            },
+            {
+              "key": "escalation_pct",
+              "matched": false
+            },
+            {
+              "key": "escalation_interval_months",
+              "matched": false
+            }
+          ],
+          "extra": 2
+        },
+        "cost": [
+          {
+            "calculator": "rental.deposit_locked",
+            "kind": "refuse",
+            "pass": true,
+            "got": "cannot_compute"
+          },
+          {
+            "calculator": "rental.rent_projection",
+            "kind": "refuse",
+            "pass": true,
+            "got": "cannot_compute"
+          }
+        ]
+      },
+      "model": {
+        "docType": {
+          "type": "rental",
+          "mode": "blended",
+          "ok": true
+        },
+        "clauses": {
+          "instances": [
+            {
+              "itemId": "term_and_start",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "rent_amount",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "security_deposit",
+              "matched": true,
+              "sources": [
+                "model"
+              ]
+            },
+            {
+              "itemId": "lock_in",
+              "matched": false,
+              "sources": []
+            },
+            {
+              "itemId": "notice_period",
+              "matched": true,
+              "sources": [
+                "model"
+              ]
+            },
+            {
+              "itemId": "early_exit_cost",
+              "matched": true,
+              "sources": [
+                "model"
+              ]
+            },
+            {
+              "itemId": "penalties_forfeiture",
+              "matched": false,
+              "sources": []
+            },
+            {
+              "itemId": "rent_escalation",
+              "matched": true,
+              "sources": [
+                "model"
+              ]
+            },
+            {
+              "itemId": "late_fee",
+              "matched": true,
+              "sources": [
+                "model"
+              ]
+            }
+          ],
+          "findings": [
+            {
+              "itemId": "term_and_start",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "rent_amount",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "security_deposit",
+              "source": "model",
+              "tp": true
+            },
+            {
+              "itemId": "notice_period",
+              "source": "model",
+              "tp": true
+            },
+            {
+              "itemId": "early_exit_cost",
+              "source": "model",
+              "tp": true
+            },
+            {
+              "itemId": "rent_escalation",
+              "source": "model",
+              "tp": true
+            },
+            {
+              "itemId": "late_fee",
+              "source": "model",
+              "tp": true
+            }
+          ]
+        },
+        "missing": {
+          "absent": [
+            "deposit_refund_timeline",
+            "maintenance_charges",
+            "renewal"
+          ],
+          "hit": [
+            "deposit_refund_timeline",
+            "maintenance_charges",
+            "renewal"
+          ],
+          "reported": [
+            "deposit_refund_timeline",
+            "maintenance_charges",
+            "renewal"
+          ],
+          "reportedOk": [
+            "deposit_refund_timeline",
+            "maintenance_charges",
+            "renewal"
+          ]
+        },
+        "grounding": {
+          "checked": 14,
+          "violations": 0
+        },
+        "numbers": {
+          "items": [
+            {
+              "key": "deposit_multiple",
+              "matched": true
+            },
+            {
+              "key": "lock_in_months",
+              "matched": false
+            },
+            {
+              "key": "notice_months",
+              "matched": true
+            },
+            {
+              "key": "escalation_pct",
+              "matched": true
+            },
+            {
+              "key": "escalation_interval_months",
+              "matched": false
+            }
+          ],
+          "extra": 3
+        },
+        "cost": [
+          {
+            "calculator": "rental.deposit_locked",
+            "kind": "refuse",
+            "pass": true,
+            "got": "cannot_compute"
+          },
+          {
+            "calculator": "rental.rent_projection",
+            "kind": "refuse",
+            "pass": true,
+            "got": "cannot_compute"
+          }
+        ],
+        "modelUsed": true
+      },
+      "pii": {
+        "items": [
+          {
+            "type": "NAME",
+            "form": "honorific",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "PHONE",
+            "form": "plus91",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "PAN",
+            "form": "lowercase",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "UPI",
+            "form": "known-handle",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "NAME",
+            "form": "label",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "ID_NUMBER",
+            "form": "labelled",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "DOB",
+            "form": "labelled",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "DOB",
+            "form": "unlabelled",
+            "expectedMiss": true,
+            "redacted": false,
+            "leaked": false
+          }
+        ],
+        "protectedTotal": 11,
+        "protectedRedacted": 0,
+        "falsePositives": 0,
+        "exportBuilt": true
+      }
+    },
+    {
+      "id": "rental-03",
+      "type": "rental",
+      "rules": {
+        "docType": {
+          "type": "rental",
+          "mode": "rules-only",
+          "ok": true
+        },
+        "clauses": {
+          "instances": [
+            {
+              "itemId": "term_and_start",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "rent_amount",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "security_deposit",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "deposit_refund_timeline",
+              "matched": false,
+              "sources": []
+            },
+            {
+              "itemId": "rent_escalation",
+              "matched": false,
+              "sources": []
+            },
+            {
+              "itemId": "notice_period",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "early_exit_cost",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "late_fee",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "maintenance_charges",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            }
+          ],
+          "findings": [
+            {
+              "itemId": "term_and_start",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "rent_amount",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "security_deposit",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "notice_period",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "early_exit_cost",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "late_fee",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "maintenance_charges",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "rent_amount",
+              "source": "rule",
+              "tp": false
+            }
+          ]
+        },
+        "missing": {
+          "absent": [
+            "lock_in",
+            "penalties_forfeiture",
+            "renewal"
+          ],
+          "hit": [
+            "lock_in",
+            "penalties_forfeiture",
+            "renewal"
+          ],
+          "reported": [
+            "lock_in",
+            "deposit_refund_timeline",
+            "penalties_forfeiture",
+            "rent_escalation",
+            "renewal"
+          ],
+          "reportedOk": [
+            "lock_in",
+            "penalties_forfeiture",
+            "renewal"
+          ]
+        },
+        "grounding": {
+          "checked": 16,
+          "violations": 0
+        },
+        "numbers": {
+          "items": [
+            {
+              "key": "start_date",
+              "matched": true
+            },
+            {
+              "key": "term_months",
+              "matched": true
+            },
+            {
+              "key": "rent_monthly",
+              "matched": true
+            },
+            {
+              "key": "notice_months",
+              "matched": true
+            },
+            {
+              "key": "escalation_pct",
+              "matched": false
+            },
+            {
+              "key": "escalation_interval_months",
+              "matched": false
+            },
+            {
+              "key": "refund_months",
+              "matched": false
+            },
+            {
+              "key": "exit_penalty_multiple",
+              "matched": true
+            },
+            {
+              "key": "maintenance_monthly",
+              "matched": true
+            },
+            {
+              "key": "late_fee_pct",
+              "matched": true
+            }
+          ],
+          "extra": 0
+        },
+        "cost": [
+          {
+            "calculator": "rental.deposit_locked",
+            "kind": "refuse",
+            "pass": true,
+            "got": "cannot_compute"
+          },
+          {
+            "calculator": "rental.early_exit",
+            "kind": "refuse",
+            "pass": true,
+            "got": "cannot_compute"
+          }
+        ]
+      },
+      "model": {
+        "docType": {
+          "type": "rental",
+          "mode": "blended",
+          "ok": true
+        },
+        "clauses": {
+          "instances": [
+            {
+              "itemId": "term_and_start",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "rent_amount",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "security_deposit",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "deposit_refund_timeline",
+              "matched": true,
+              "sources": [
+                "model"
+              ]
+            },
+            {
+              "itemId": "rent_escalation",
+              "matched": false,
+              "sources": []
+            },
+            {
+              "itemId": "notice_period",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "early_exit_cost",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "late_fee",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "maintenance_charges",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            }
+          ],
+          "findings": [
+            {
+              "itemId": "term_and_start",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "rent_amount",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "security_deposit",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "deposit_refund_timeline",
+              "source": "model",
+              "tp": true
+            },
+            {
+              "itemId": "notice_period",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "early_exit_cost",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "late_fee",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "maintenance_charges",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "rent_amount",
+              "source": "rule",
+              "tp": false
+            }
+          ]
+        },
+        "missing": {
+          "absent": [
+            "lock_in",
+            "penalties_forfeiture",
+            "renewal"
+          ],
+          "hit": [
+            "penalties_forfeiture",
+            "renewal"
+          ],
+          "reported": [
+            "penalties_forfeiture",
+            "renewal"
+          ],
+          "reportedOk": [
+            "penalties_forfeiture",
+            "renewal"
+          ]
+        },
+        "grounding": {
+          "checked": 18,
+          "violations": 0
+        },
+        "numbers": {
+          "items": [
+            {
+              "key": "start_date",
+              "matched": true
+            },
+            {
+              "key": "term_months",
+              "matched": true
+            },
+            {
+              "key": "rent_monthly",
+              "matched": true
+            },
+            {
+              "key": "notice_months",
+              "matched": true
+            },
+            {
+              "key": "escalation_pct",
+              "matched": false
+            },
+            {
+              "key": "escalation_interval_months",
+              "matched": false
+            },
+            {
+              "key": "refund_months",
+              "matched": true
+            },
+            {
+              "key": "exit_penalty_multiple",
+              "matched": true
+            },
+            {
+              "key": "maintenance_monthly",
+              "matched": true
+            },
+            {
+              "key": "late_fee_pct",
+              "matched": true
+            }
+          ],
+          "extra": 0
+        },
+        "cost": [
+          {
+            "calculator": "rental.deposit_locked",
+            "kind": "refuse",
+            "pass": true,
+            "got": "cannot_compute"
+          },
+          {
+            "calculator": "rental.early_exit",
+            "kind": "refuse",
+            "pass": true,
+            "got": "cannot_compute"
+          }
+        ],
+        "modelUsed": true
+      },
+      "pii": {
+        "items": [
+          {
+            "type": "NAME",
+            "form": "honorific",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "NAME",
+            "form": "honorific",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "AADHAAR",
+            "form": "unspaced",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "EMAIL",
+            "form": "plain",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "UPI",
+            "form": "labelled",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "BANK_ACCOUNT",
+            "form": "labelled",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "IFSC",
+            "form": "lowercase",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "ADDRESS",
+            "form": "labelled",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "ADDRESS",
+            "form": "unlabelled",
+            "expectedMiss": true,
+            "redacted": false,
+            "leaked": false
+          }
+        ],
+        "protectedTotal": 11,
+        "protectedRedacted": 0,
+        "falsePositives": 1,
+        "exportBuilt": true
+      }
+    },
+    {
+      "id": "tos-01",
+      "type": "tos",
+      "rules": {
+        "docType": {
+          "type": "tos",
+          "mode": "rules-only",
+          "ok": true
+        },
+        "clauses": {
+          "instances": [
+            {
+              "itemId": "term_and_start",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "auto_renewal",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "cancellation_refund",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "liability_cap",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "unilateral_changes",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            }
+          ],
+          "findings": [
+            {
+              "itemId": "term_and_start",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "auto_renewal",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "cancellation_refund",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "liability_cap",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "unilateral_changes",
+              "source": "rule",
+              "tp": true
+            }
+          ]
+        },
+        "missing": {
+          "absent": [
+            "data_sharing",
+            "arbitration_jurisdiction"
+          ],
+          "hit": [
+            "data_sharing",
+            "arbitration_jurisdiction"
+          ],
+          "reported": [
+            "data_sharing",
+            "arbitration_jurisdiction"
+          ],
+          "reportedOk": [
+            "data_sharing",
+            "arbitration_jurisdiction"
+          ]
+        },
+        "grounding": {
+          "checked": 12,
+          "violations": 0
+        },
+        "numbers": {
+          "items": [
+            {
+              "key": "start_date",
+              "matched": true
+            },
+            {
+              "key": "term_months",
+              "matched": true
+            },
+            {
+              "key": "renewal_period_months",
+              "matched": true
+            },
+            {
+              "key": "notice_window",
+              "matched": true
+            },
+            {
+              "key": "renewal_fee_amount",
+              "matched": true
+            },
+            {
+              "key": "liability_cap_amount",
+              "matched": true
+            },
+            {
+              "key": "refund_window_days",
+              "matched": true
+            }
+          ],
+          "extra": 0
+        },
+        "cost": [
+          {
+            "calculator": "renewal.exposure",
+            "kind": "compute",
+            "pass": true,
+            "got": 1198800
+          }
+        ]
+      },
+      "model": {
+        "docType": {
+          "type": "tos",
+          "mode": "blended",
+          "ok": true
+        },
+        "clauses": {
+          "instances": [
+            {
+              "itemId": "term_and_start",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "auto_renewal",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "cancellation_refund",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "liability_cap",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "unilateral_changes",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            }
+          ],
+          "findings": [
+            {
+              "itemId": "term_and_start",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "auto_renewal",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "cancellation_refund",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "liability_cap",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "unilateral_changes",
+              "source": "rule",
+              "tp": true
+            }
+          ]
+        },
+        "missing": {
+          "absent": [
+            "data_sharing",
+            "arbitration_jurisdiction"
+          ],
+          "hit": [
+            "data_sharing",
+            "arbitration_jurisdiction"
+          ],
+          "reported": [
+            "data_sharing",
+            "arbitration_jurisdiction"
+          ],
+          "reportedOk": [
+            "data_sharing",
+            "arbitration_jurisdiction"
+          ]
+        },
+        "grounding": {
+          "checked": 12,
+          "violations": 0
+        },
+        "numbers": {
+          "items": [
+            {
+              "key": "start_date",
+              "matched": true
+            },
+            {
+              "key": "term_months",
+              "matched": true
+            },
+            {
+              "key": "renewal_period_months",
+              "matched": true
+            },
+            {
+              "key": "notice_window",
+              "matched": true
+            },
+            {
+              "key": "renewal_fee_amount",
+              "matched": true
+            },
+            {
+              "key": "liability_cap_amount",
+              "matched": true
+            },
+            {
+              "key": "refund_window_days",
+              "matched": true
+            }
+          ],
+          "extra": 0
+        },
+        "cost": [
+          {
+            "calculator": "renewal.exposure",
+            "kind": "compute",
+            "pass": true,
+            "got": 1198800
+          }
+        ],
+        "modelUsed": true
+      },
+      "pii": {
+        "items": [
+          {
+            "type": "NAME",
+            "form": "honorific",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "EMAIL",
+            "form": "plain",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "PHONE",
+            "form": "plus91",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "CARD",
+            "form": "unspaced",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "ADDRESS",
+            "form": "labelled-pin",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          }
+        ],
+        "protectedTotal": 8,
+        "protectedRedacted": 0,
+        "falsePositives": 0,
+        "exportBuilt": true
+      }
+    },
+    {
+      "id": "tos-02",
+      "type": "tos",
+      "rules": {
+        "docType": {
+          "type": "tos",
+          "mode": "rules-only",
+          "ok": true
+        },
+        "clauses": {
+          "instances": [
+            {
+              "itemId": "auto_renewal",
+              "matched": false,
+              "sources": []
+            },
+            {
+              "itemId": "data_sharing",
+              "matched": false,
+              "sources": []
+            },
+            {
+              "itemId": "unilateral_changes",
+              "matched": false,
+              "sources": []
+            },
+            {
+              "itemId": "liability_cap",
+              "matched": false,
+              "sources": []
+            },
+            {
+              "itemId": "arbitration_jurisdiction",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            }
+          ],
+          "findings": [
+            {
+              "itemId": "arbitration_jurisdiction",
+              "source": "rule",
+              "tp": true
+            }
+          ]
+        },
+        "missing": {
+          "absent": [
+            "cancellation_refund"
+          ],
+          "hit": [
+            "cancellation_refund"
+          ],
+          "reported": [
+            "auto_renewal",
+            "cancellation_refund",
+            "data_sharing",
+            "liability_cap",
+            "unilateral_changes"
+          ],
+          "reportedOk": [
+            "cancellation_refund"
+          ]
+        },
+        "grounding": {
+          "checked": 1,
+          "violations": 0
+        },
+        "numbers": {
+          "items": [],
+          "extra": 0
+        },
+        "cost": [
+          {
+            "calculator": "renewal.exposure",
+            "kind": "refuse",
+            "pass": true,
+            "got": "cannot_compute"
+          }
+        ]
+      },
+      "model": {
+        "docType": {
+          "type": "tos",
+          "mode": "blended",
+          "ok": true
+        },
+        "clauses": {
+          "instances": [
+            {
+              "itemId": "auto_renewal",
+              "matched": true,
+              "sources": [
+                "model"
+              ]
+            },
+            {
+              "itemId": "data_sharing",
+              "matched": true,
+              "sources": [
+                "model"
+              ]
+            },
+            {
+              "itemId": "unilateral_changes",
+              "matched": true,
+              "sources": [
+                "model"
+              ]
+            },
+            {
+              "itemId": "liability_cap",
+              "matched": true,
+              "sources": [
+                "model"
+              ]
+            },
+            {
+              "itemId": "arbitration_jurisdiction",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            }
+          ],
+          "findings": [
+            {
+              "itemId": "auto_renewal",
+              "source": "model",
+              "tp": true
+            },
+            {
+              "itemId": "data_sharing",
+              "source": "model",
+              "tp": true
+            },
+            {
+              "itemId": "unilateral_changes",
+              "source": "model",
+              "tp": true
+            },
+            {
+              "itemId": "liability_cap",
+              "source": "model",
+              "tp": true
+            },
+            {
+              "itemId": "arbitration_jurisdiction",
+              "source": "rule",
+              "tp": true
+            }
+          ]
+        },
+        "missing": {
+          "absent": [
+            "cancellation_refund"
+          ],
+          "hit": [
+            "cancellation_refund"
+          ],
+          "reported": [
+            "cancellation_refund"
+          ],
+          "reportedOk": [
+            "cancellation_refund"
+          ]
+        },
+        "grounding": {
+          "checked": 6,
+          "violations": 0
+        },
+        "numbers": {
+          "items": [],
+          "extra": 0
+        },
+        "cost": [
+          {
+            "calculator": "renewal.exposure",
+            "kind": "refuse",
+            "pass": true,
+            "got": "cannot_compute"
+          }
+        ],
+        "modelUsed": true
+      },
+      "pii": {
+        "items": [
+          {
+            "type": "NAME",
+            "form": "honorific",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "EMAIL",
+            "form": "plain",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "UPI",
+            "form": "known-handle",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "ID_NUMBER",
+            "form": "labelled",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "PHONE",
+            "form": "labelled10",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          }
+        ],
+        "protectedTotal": 2,
+        "protectedRedacted": 0,
+        "falsePositives": 0,
+        "exportBuilt": true
+      }
+    },
+    {
+      "id": "vendor-01",
+      "type": "vendor",
+      "rules": {
+        "docType": {
+          "type": "vendor",
+          "mode": "rules-only",
+          "ok": true
+        },
+        "clauses": {
+          "instances": [
+            {
+              "itemId": "term_and_start",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "auto_renewal",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "scope_deliverables",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "milestones_timelines",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "payment_schedule",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "change_requests",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "ip_deliverables",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "termination_kill_fee",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "liability_cap",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "confidentiality",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "arbitration_jurisdiction",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            }
+          ],
+          "findings": [
+            {
+              "itemId": "term_and_start",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "auto_renewal",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "scope_deliverables",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "milestones_timelines",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "payment_schedule",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "change_requests",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "ip_deliverables",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "scope_deliverables",
+              "source": "rule",
+              "tp": false
+            },
+            {
+              "itemId": "termination_kill_fee",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "liability_cap",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "payment_schedule",
+              "source": "rule",
+              "tp": false
+            },
+            {
+              "itemId": "confidentiality",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "arbitration_jurisdiction",
+              "source": "rule",
+              "tp": true
+            }
+          ]
+        },
+        "missing": {
+          "absent": [
+            "acceptance_criteria",
+            "late_payment",
+            "exclusions"
+          ],
+          "hit": [
+            "acceptance_criteria",
+            "late_payment",
+            "exclusions"
+          ],
+          "reported": [
+            "acceptance_criteria",
+            "late_payment",
+            "exclusions"
+          ],
+          "reportedOk": [
+            "acceptance_criteria",
+            "late_payment",
+            "exclusions"
+          ]
+        },
+        "grounding": {
+          "checked": 22,
+          "violations": 0
+        },
+        "numbers": {
+          "items": [
+            {
+              "key": "start_date",
+              "matched": true
+            },
+            {
+              "key": "term_months",
+              "matched": true
+            },
+            {
+              "key": "contract_value",
+              "matched": true
+            },
+            {
+              "key": "payment_days",
+              "matched": true
+            },
+            {
+              "key": "kill_fee_pct",
+              "matched": true
+            },
+            {
+              "key": "liability_cap_amount",
+              "matched": true
+            },
+            {
+              "key": "renewal_period_months",
+              "matched": true
+            },
+            {
+              "key": "notice_window",
+              "matched": true
+            }
+          ],
+          "extra": 0
+        },
+        "cost": []
+      },
+      "model": {
+        "docType": {
+          "type": "vendor",
+          "mode": "blended",
+          "ok": true
+        },
+        "clauses": {
+          "instances": [
+            {
+              "itemId": "term_and_start",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "auto_renewal",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "scope_deliverables",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "milestones_timelines",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "payment_schedule",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "change_requests",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "ip_deliverables",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "termination_kill_fee",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "liability_cap",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "confidentiality",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "arbitration_jurisdiction",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            }
+          ],
+          "findings": [
+            {
+              "itemId": "term_and_start",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "auto_renewal",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "scope_deliverables",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "milestones_timelines",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "payment_schedule",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "change_requests",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "ip_deliverables",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "scope_deliverables",
+              "source": "rule",
+              "tp": false
+            },
+            {
+              "itemId": "termination_kill_fee",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "liability_cap",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "payment_schedule",
+              "source": "rule",
+              "tp": false
+            },
+            {
+              "itemId": "confidentiality",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "arbitration_jurisdiction",
+              "source": "rule",
+              "tp": true
+            }
+          ]
+        },
+        "missing": {
+          "absent": [
+            "acceptance_criteria",
+            "late_payment",
+            "exclusions"
+          ],
+          "hit": [
+            "acceptance_criteria",
+            "late_payment",
+            "exclusions"
+          ],
+          "reported": [
+            "acceptance_criteria",
+            "late_payment",
+            "exclusions"
+          ],
+          "reportedOk": [
+            "acceptance_criteria",
+            "late_payment",
+            "exclusions"
+          ]
+        },
+        "grounding": {
+          "checked": 22,
+          "violations": 0
+        },
+        "numbers": {
+          "items": [
+            {
+              "key": "start_date",
+              "matched": true
+            },
+            {
+              "key": "term_months",
+              "matched": true
+            },
+            {
+              "key": "contract_value",
+              "matched": true
+            },
+            {
+              "key": "payment_days",
+              "matched": true
+            },
+            {
+              "key": "kill_fee_pct",
+              "matched": true
+            },
+            {
+              "key": "liability_cap_amount",
+              "matched": true
+            },
+            {
+              "key": "renewal_period_months",
+              "matched": true
+            },
+            {
+              "key": "notice_window",
+              "matched": true
+            }
+          ],
+          "extra": 0
+        },
+        "cost": [],
+        "modelUsed": true
+      },
+      "pii": {
+        "items": [
+          {
+            "type": "NAME",
+            "form": "honorific",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "GSTIN",
+            "form": "plain",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "PAN",
+            "form": "labelled",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "PHONE",
+            "form": "plus91",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "EMAIL",
+            "form": "plain",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "BANK_ACCOUNT",
+            "form": "labelled",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "IFSC",
+            "form": "canonical-labelled",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          }
+        ],
+        "protectedTotal": 11,
+        "protectedRedacted": 0,
+        "falsePositives": 0,
+        "exportBuilt": true
+      }
+    },
+    {
+      "id": "vendor-02",
+      "type": "vendor",
+      "rules": {
+        "docType": {
+          "type": "vendor",
+          "mode": "rules-only",
+          "ok": true
+        },
+        "clauses": {
+          "instances": [
+            {
+              "itemId": "scope_deliverables",
+              "matched": false,
+              "sources": []
+            },
+            {
+              "itemId": "milestones_timelines",
+              "matched": false,
+              "sources": []
+            },
+            {
+              "itemId": "acceptance_criteria",
+              "matched": false,
+              "sources": []
+            },
+            {
+              "itemId": "payment_schedule",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "late_payment",
+              "matched": false,
+              "sources": []
+            },
+            {
+              "itemId": "exclusions",
+              "matched": false,
+              "sources": []
+            },
+            {
+              "itemId": "confidentiality",
+              "matched": false,
+              "sources": []
+            },
+            {
+              "itemId": "change_requests",
+              "matched": false,
+              "sources": []
+            },
+            {
+              "itemId": "termination_kill_fee",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "arbitration_jurisdiction",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            }
+          ],
+          "findings": [
+            {
+              "itemId": "payment_schedule",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "payment_schedule",
+              "source": "rule",
+              "tp": false
+            },
+            {
+              "itemId": "termination_kill_fee",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "arbitration_jurisdiction",
+              "source": "rule",
+              "tp": true
+            }
+          ]
+        },
+        "missing": {
+          "absent": [
+            "auto_renewal",
+            "ip_deliverables",
+            "liability_cap"
+          ],
+          "hit": [
+            "auto_renewal",
+            "ip_deliverables",
+            "liability_cap"
+          ],
+          "reported": [
+            "scope_deliverables",
+            "milestones_timelines",
+            "acceptance_criteria",
+            "ip_deliverables",
+            "auto_renewal",
+            "late_payment",
+            "change_requests",
+            "exclusions",
+            "liability_cap",
+            "confidentiality"
+          ],
+          "reportedOk": [
+            "ip_deliverables",
+            "auto_renewal",
+            "liability_cap"
+          ]
+        },
+        "grounding": {
+          "checked": 7,
+          "violations": 0
+        },
+        "numbers": {
+          "items": [
+            {
+              "key": "late_interest_pct",
+              "matched": false
+            },
+            {
+              "key": "payment_days",
+              "matched": true
+            },
+            {
+              "key": "kill_fee_amount",
+              "matched": true
+            }
+          ],
+          "extra": 1
+        },
+        "cost": []
+      },
+      "model": {
+        "docType": {
+          "type": "vendor",
+          "mode": "blended",
+          "ok": true
+        },
+        "clauses": {
+          "instances": [
+            {
+              "itemId": "scope_deliverables",
+              "matched": false,
+              "sources": []
+            },
+            {
+              "itemId": "milestones_timelines",
+              "matched": true,
+              "sources": [
+                "model"
+              ]
+            },
+            {
+              "itemId": "acceptance_criteria",
+              "matched": true,
+              "sources": [
+                "model"
+              ]
+            },
+            {
+              "itemId": "payment_schedule",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "late_payment",
+              "matched": true,
+              "sources": [
+                "model"
+              ]
+            },
+            {
+              "itemId": "exclusions",
+              "matched": true,
+              "sources": [
+                "model"
+              ]
+            },
+            {
+              "itemId": "confidentiality",
+              "matched": true,
+              "sources": [
+                "model"
+              ]
+            },
+            {
+              "itemId": "change_requests",
+              "matched": true,
+              "sources": [
+                "model"
+              ]
+            },
+            {
+              "itemId": "termination_kill_fee",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            },
+            {
+              "itemId": "arbitration_jurisdiction",
+              "matched": true,
+              "sources": [
+                "rule"
+              ]
+            }
+          ],
+          "findings": [
+            {
+              "itemId": "milestones_timelines",
+              "source": "model",
+              "tp": true
+            },
+            {
+              "itemId": "acceptance_criteria",
+              "source": "model",
+              "tp": true
+            },
+            {
+              "itemId": "payment_schedule",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "late_payment",
+              "source": "model",
+              "tp": true
+            },
+            {
+              "itemId": "exclusions",
+              "source": "model",
+              "tp": true
+            },
+            {
+              "itemId": "confidentiality",
+              "source": "model",
+              "tp": true
+            },
+            {
+              "itemId": "change_requests",
+              "source": "model",
+              "tp": true
+            },
+            {
+              "itemId": "payment_schedule",
+              "source": "rule",
+              "tp": false
+            },
+            {
+              "itemId": "termination_kill_fee",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "arbitration_jurisdiction",
+              "source": "rule",
+              "tp": true
+            },
+            {
+              "itemId": "confidentiality",
+              "source": "model",
+              "tp": false
+            }
+          ]
+        },
+        "missing": {
+          "absent": [
+            "auto_renewal",
+            "ip_deliverables",
+            "liability_cap"
+          ],
+          "hit": [
+            "auto_renewal",
+            "ip_deliverables",
+            "liability_cap"
+          ],
+          "reported": [
+            "scope_deliverables",
+            "ip_deliverables",
+            "auto_renewal",
+            "liability_cap"
+          ],
+          "reportedOk": [
+            "ip_deliverables",
+            "auto_renewal",
+            "liability_cap"
+          ]
+        },
+        "grounding": {
+          "checked": 15,
+          "violations": 0
+        },
+        "numbers": {
+          "items": [
+            {
+              "key": "late_interest_pct",
+              "matched": true
+            },
+            {
+              "key": "payment_days",
+              "matched": true
+            },
+            {
+              "key": "kill_fee_amount",
+              "matched": true
+            }
+          ],
+          "extra": 1
+        },
+        "cost": [],
+        "modelUsed": true
+      },
+      "pii": {
+        "items": [
+          {
+            "type": "NAME",
+            "form": "honorific",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "PHONE",
+            "form": "labelled10",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "EMAIL",
+            "form": "plain",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "UPI",
+            "form": "known-handle",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "PAN",
+            "form": "lowercase",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "AADHAAR",
+            "form": "unspaced",
+            "expectedMiss": false,
+            "redacted": true,
+            "leaked": false
+          },
+          {
+            "type": "BANK_ACCOUNT",
+            "form": "bare",
+            "expectedMiss": true,
+            "redacted": true,
+            "leaked": false
+          }
+        ],
+        "protectedTotal": 4,
+        "protectedRedacted": 0,
+        "falsePositives": 0,
+        "exportBuilt": true
+      }
+    }
+  ],
+  "metrics": {
+    "docs": 18,
+    "modes": {
+      "rules": {
+        "recall": {
+          "k": 88,
+          "n": 130,
+          "p": 0.676923076923077,
+          "lo": 0.5924551445716478,
+          "hi": 0.7512350720808575
+        },
+        "precision": {
+          "k": 88,
+          "n": 97,
+          "p": 0.9072164948453608,
+          "lo": 0.8329911625163829,
+          "hi": 0.9504167817597272
+        },
+        "modelPrecision": {
+          "k": 0,
+          "n": 0,
+          "p": null,
+          "lo": null,
+          "hi": null
+        },
+        "missingRecall": {
+          "k": 34,
+          "n": 34,
+          "p": 1,
+          "lo": 0.8984854444077807,
+          "hi": 0.9999999999999999
+        },
+        "missingPrecision": {
+          "k": 34,
+          "n": 70,
+          "p": 0.4857142857142857,
+          "lo": 0.37245878298903623,
+          "hi": 0.6004561616734858
+        },
+        "docType": {
+          "k": 18,
+          "n": 18,
+          "p": 1,
+          "lo": 0.8241207740667156,
+          "hi": 1
+        },
+        "grounding": {
+          "k": 187,
+          "n": 187,
+          "p": 1,
+          "lo": 0.9798709415458547,
+          "hi": 1
+        },
+        "numbers": {
+          "k": 80,
+          "n": 102,
+          "p": 0.7843137254901961,
+          "lo": 0.6949614246999715,
+          "hi": 0.8530279984716095
+        },
+        "numbersExtra": 3,
+        "costCompute": {
+          "k": 9,
+          "n": 11,
+          "p": 0.8181818181818182,
+          "lo": 0.5230194356457672,
+          "hi": 0.9486323107214162
+        },
+        "costRefuse": {
+          "k": 15,
+          "n": 15,
+          "p": 1,
+          "lo": 0.7961166964035129,
+          "hi": 1
+        },
+        "instances": 130,
+        "findings": 97,
+        "modelFindings": 0
+      },
+      "model": {
+        "recall": {
+          "k": 119,
+          "n": 130,
+          "p": 0.9153846153846154,
+          "lo": 0.854828737916243,
+          "hi": 0.9520961185722477
+        },
+        "precision": {
+          "k": 119,
+          "n": 129,
+          "p": 0.9224806201550387,
+          "lo": 0.8631767464765692,
+          "hi": 0.957350225433607
+        },
+        "modelPrecision": {
+          "k": 31,
+          "n": 32,
+          "p": 0.96875,
+          "lo": 0.8425573603233156,
+          "hi": 0.9944621398972968
+        },
+        "missingRecall": {
+          "k": 33,
+          "n": 34,
+          "p": 0.9705882352941176,
+          "lo": 0.8508442656612141,
+          "hi": 0.9947890937814032
+        },
+        "missingPrecision": {
+          "k": 33,
+          "n": 39,
+          "p": 0.8461538461538461,
+          "lo": 0.7027053621962731,
+          "hi": 0.927525276653139
+        },
+        "docType": {
+          "k": 18,
+          "n": 18,
+          "p": 1,
+          "lo": 0.8241207740667156,
+          "hi": 1
+        },
+        "grounding": {
+          "k": 234,
+          "n": 234,
+          "p": 1,
+          "lo": 0.9838486574234595,
+          "hi": 1
+        },
+        "numbers": {
+          "k": 92,
+          "n": 102,
+          "p": 0.9019607843137255,
+          "lo": 0.828871687516992,
+          "hi": 0.945871979725588
+        },
+        "numbersExtra": 5,
+        "costCompute": {
+          "k": 10,
+          "n": 11,
+          "p": 0.9090909090909091,
+          "lo": 0.6226415608917041,
+          "hi": 0.9837678272946745
+        },
+        "costRefuse": {
+          "k": 15,
+          "n": 15,
+          "p": 1,
+          "lo": 0.7961166964035129,
+          "hi": 1
+        },
+        "instances": 130,
+        "findings": 129,
+        "modelFindings": 32
+      }
+    },
+    "lift": {
+      "value": 0.2384615384615384,
+      "rulesMissed": {
+        "k": 31,
+        "n": 42,
+        "p": 0.7380952380952381,
+        "lo": 0.5893126917005247,
+        "hi": 0.8469735977866604
+      }
+    },
+    "pii": {
+      "structured": {
+        "k": 70,
+        "n": 70,
+        "p": 1,
+        "lo": 0.9479769368117258,
+        "hi": 0.9999999999999999
+      },
+      "structuredPerType": {
+        "AADHAAR": {
+          "k": 6,
+          "n": 6,
+          "p": 1,
+          "lo": 0.6096657083436265,
+          "hi": 1
+        },
+        "PAN": {
+          "k": 9,
+          "n": 9,
+          "p": 1,
+          "lo": 0.700854948272956,
+          "hi": 1
+        },
+        "PHONE": {
+          "k": 17,
+          "n": 17,
+          "p": 1,
+          "lo": 0.8156818626193445,
+          "hi": 1
+        },
+        "EMAIL": {
+          "k": 14,
+          "n": 14,
+          "p": 1,
+          "lo": 0.7846891945970195,
+          "hi": 0.9999999999999999
+        },
+        "UPI": {
+          "k": 7,
+          "n": 7,
+          "p": 1,
+          "lo": 0.6456695613241317,
+          "hi": 1
+        },
+        "IFSC": {
+          "k": 5,
+          "n": 5,
+          "p": 1,
+          "lo": 0.5655175313406071,
+          "hi": 1
+        },
+        "BANK_ACCOUNT": {
+          "k": 4,
+          "n": 4,
+          "p": 1,
+          "lo": 0.5101091596030786,
+          "hi": 0.9999999999999999
+        },
+        "CARD": {
+          "k": 4,
+          "n": 4,
+          "p": 1,
+          "lo": 0.5101091596030786,
+          "hi": 0.9999999999999999
+        },
+        "GSTIN": {
+          "k": 4,
+          "n": 4,
+          "p": 1,
+          "lo": 0.5101091596030786,
+          "hi": 0.9999999999999999
+        }
+      },
+      "structuredLeaks": 0,
+      "heuristicPerType": {
+        "NAME": {
+          "k": 24,
+          "n": 24,
+          "p": 1,
+          "lo": 0.862023793448672,
+          "hi": 0.9999999999999999,
+          "misses": 0
+        },
+        "ADDRESS": {
+          "k": 9,
+          "n": 9,
+          "p": 1,
+          "lo": 0.700854948272956,
+          "hi": 1,
+          "misses": 0
+        },
+        "DOB": {
+          "k": 4,
+          "n": 4,
+          "p": 1,
+          "lo": 0.5101091596030786,
+          "hi": 0.9999999999999999,
+          "misses": 0
+        },
+        "ID_NUMBER": {
+          "k": 9,
+          "n": 9,
+          "p": 1,
+          "lo": 0.700854948272956,
+          "hi": 1,
+          "misses": 0
+        }
+      },
+      "nameFormLeaks": 0,
+      "nameForms": 23,
+      "knownMiss": [
+        {
+          "type": "ID_NUMBER",
+          "form": "unlabelled",
+          "redacted": true,
+          "leaked": false
+        },
+        {
+          "type": "ADDRESS",
+          "form": "unlabelled",
+          "redacted": false,
+          "leaked": false
+        },
+        {
+          "type": "BANK_ACCOUNT",
+          "form": "bare",
+          "redacted": true,
+          "leaked": false
+        },
+        {
+          "type": "NAME",
+          "form": "bare",
+          "redacted": false,
+          "leaked": false
+        },
+        {
+          "type": "DOB",
+          "form": "unlabelled",
+          "redacted": false,
+          "leaked": false
+        },
+        {
+          "type": "ADDRESS",
+          "form": "unlabelled",
+          "redacted": false,
+          "leaked": false
+        },
+        {
+          "type": "BANK_ACCOUNT",
+          "form": "bare",
+          "redacted": true,
+          "leaked": false
+        }
+      ],
+      "protectedRedacted": 0,
+      "protectedTotal": 126,
+      "falsePositivesPerDoc": 0.05555555555555555,
+      "exportsBuilt": 18
+    }
+  }
+}

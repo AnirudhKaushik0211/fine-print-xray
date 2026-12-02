@@ -30,6 +30,12 @@
           "set": {
             "emiInAdvance": true
           }
+        },
+        {
+          "id": "loan_terms.r_monthly",
+          "pattern": "\\b\\d{1,3}\\s+(?:equal\\s+|equated\\s+)?monthly\\s+(?:instal\\w*|sums|payments|parts|repayments)\\b",
+          "flags": "i",
+          "confidence": 0.85
         }
       ],
       "exemplars": [
@@ -38,7 +44,9 @@
         "The principal sanctioned and the number of instalments are set out in the schedule.",
         "The purchase is converted into easy monthly instalments of an equal amount.",
         "The lender gives a stated amount to the customer, to be returned in equal monthly sums over a fixed number of months.",
-        "The customer repays the amount borrowed in equal monthly payments, as set out in the schedule."
+        "The customer repays the amount borrowed in equal monthly payments, as set out in the schedule.",
+        "The lender pays out the sum sanctioned and you repay it in equal monthly sums over the stated number of months.",
+        "The principal, the length of the loan and the monthly payment are fixed as shown."
       ],
       "numbers": [
         {
@@ -46,7 +54,7 @@
           "kind": "money",
           "pick": "first",
           "required": false,
-          "near": "loan\\s+amount|principal|amount\\s+financed|sanctioned|product\\s+price|purchase\\s+amount"
+          "near": "loan\\s+amount|principal|amount\\s+financed|sanctioned|product\\s+price|purchase\\s+amount|hands?\\s+over|lends?|disburs|bill\\s+of|borrow"
         },
         {
           "key": "tenure_months",
@@ -61,7 +69,7 @@
           "kind": "money",
           "pick": "first",
           "required": false,
-          "near": "emi|instal?ment"
+          "near": "emi|instal?ment|monthly\\s+(?:sums?|payments?|parts?)|each\\s+month|every\\s+month|per\\s+month"
         }
       ],
       "text": {
@@ -107,7 +115,11 @@
         "Interest is charged at the rate stated in the schedule, calculated on the outstanding balance.",
         "The annual percentage rate applicable to this credit is given in the key facts statement.",
         "The stated interest rate is applied to the amount financed for the full tenure.",
-        "A fixed rate of interest per annum applies from the date of disbursal."
+        "A fixed rate of interest per annum applies from the date of disbursal.",
+        "The true yearly cost of this credit, including fees, is expressed as a single annual percentage.",
+        "An annualised rate that takes all charges into account is disclosed.",
+        "The all-in annual percentage rate is given so you can compare offers.",
+        "The effective cost of borrowing per year is stated."
       ],
       "numbers": [
         {
@@ -145,6 +157,12 @@
           "pattern": "\\b(processing|documentation|administrative|origination)\\s+(fee|charges?)\\b",
           "flags": "i",
           "confidence": 0.9
+        },
+        {
+          "id": "processing_fee.r_for",
+          "pattern": "\\b(?:charges?|fees?)\\s+for\\s+processing\\b|\\bprocessing\\s+(?:charges?|fees?)\\b",
+          "flags": "i",
+          "confidence": 0.85
         }
       ],
       "exemplars": [
@@ -153,7 +171,9 @@
         "Documentation charges are payable at the time of sanction.",
         "A fee of a stated percentage of the amount is collected for processing the application.",
         "A one-time charge for handling the application is taken out of the amount paid to the customer.",
-        "The lender deducts an upfront fee for processing before releasing the money."
+        "The lender deducts an upfront fee for processing before releasing the money.",
+        "A one-time charge for handling the application is taken from the amount paid out to you.",
+        "You pay an upfront administrative fee, with tax added, when the credit is sanctioned."
       ],
       "numbers": [
         {
@@ -205,7 +225,9 @@
         "Prepayment is permitted after a minimum number of instalments on payment of a charge.",
         "Early closure of the credit facility is subject to the charges in the schedule.",
         "The customer may close the loan before the last due date, subject to a charge the lender decides.",
-        "Paying off the whole balance early is allowed on terms stated by the lender."
+        "Paying off the whole balance early is allowed on terms stated by the lender.",
+        "The borrower may repay the loan early, on payment of the charge mentioned.",
+        "Paying off the loan before the due date is allowed on terms the lender sets."
       ],
       "numbers": [
         {
@@ -260,7 +282,9 @@
         "If the amount is paid after the due date, a penalty fee will be added to the bill.",
         "The borrower will pay a fixed charge on every overdue instalment.",
         "If a monthly payment arrives after its due date, an additional charge for lateness is added to the dues.",
-        "A fixed extra charge is levied for each late monthly payment."
+        "A fixed extra charge is levied for each late monthly payment.",
+        "If a payment reaches us after the due date, an additional charge for the delay is added.",
+        "A fixed amount is levied each time a monthly payment is delayed."
       ],
       "numbers": [
         {
@@ -305,7 +329,9 @@
         "Penal charges are levied on defaults in addition to the normal interest.",
         "Interest on delayed payments is charged at a rate above the contractual rate.",
         "Money left unpaid past the due date earns interest at a higher penal rate until cleared.",
-        "A default rate above the regular rate is charged on all overdue sums."
+        "A default rate above the regular rate is charged on all overdue sums.",
+        "A higher rate of interest runs on any overdue amount until it is cleared.",
+        "Unpaid sums bear extra interest over and above the normal rate."
       ],
       "numbers": [
         {
@@ -336,6 +362,12 @@
           "pattern": "\\binsurance\\b[^.]{0,80}\\b(premium|bundled|mandatory|compulsory|opt|financed)\\b|\\b(credit\\s+shield|credit\\s+protect\\w*)\\b",
           "flags": "i",
           "confidence": 0.85
+        },
+        {
+          "id": "bundled_insurance.r_cover",
+          "pattern": "\\b(?:life|credit|loan|purchase)\\s+(?:cover|protection|insurance|shield)\\b[^.]{0,80}\\b(?:must|mandatory|compulsory|bundled|added|required)\\b|\\b(?:must|mandatory|compulsory|required)\\b[^.]{0,40}\\b(?:life|credit)\\s+(?:cover|insurance)\\b",
+          "flags": "i",
+          "confidence": 0.85
         }
       ],
       "exemplars": [
@@ -344,7 +376,9 @@
         "The borrower must take the insurance policy offered along with this facility.",
         "A protection plan premium is collected together with the first instalment.",
         "The customer must take an insurance cover along with the loan, and the premium is financed.",
-        "Insurance premium is added to the principal and interest is charged on it."
+        "Insurance premium is added to the principal and interest is charged on it.",
+        "A life or credit-protection cover has to be bought along with the credit and its premium is financed.",
+        "You must take an insurance policy through us and the premium is added to the amount borrowed."
       ],
       "numbers": [
         {
@@ -387,7 +421,11 @@
         "Instalments are collected automatically from your bank account on the due date.",
         "You authorise a standing instruction for the monthly payment.",
         "An electronic mandate allows the lender to debit the amount when it falls due.",
-        "Post-dated cheques or a mandate must be given for every instalment."
+        "Post-dated cheques or a mandate must be given for every instalment.",
+        "You authorise the bank to take each instalment from your account automatically on the due date.",
+        "A standing instruction lets the lender pull the monthly amount straight from your account.",
+        "Payments will be collected by electronic mandate from the account you have named.",
+        "Your bank account is debited directly for every payment without a separate request."
       ],
       "text": {
         "found": "Payments are collected by auto-debit or mandate.",
@@ -414,7 +452,11 @@
         "A key facts statement summarising the cost of the loan is provided to the borrower.",
         "The lender has handed over a one-page statement of the main terms before disbursal.",
         "Annual percentage rate and all fees are listed in the key facts statement.",
-        "The borrower acknowledges receipt of the key fact statement for this loan."
+        "The borrower acknowledges receipt of the key fact statement for this loan.",
+        "A key facts statement summarising the cost and terms of the loan is given before you sign.",
+        "You are handed a short standard sheet of the main loan terms and charges.",
+        "A summary of the annual cost, fees and repayment schedule has been provided.",
+        "The lender has furnished a statement of key terms in a prescribed format."
       ],
       "text": {
         "found": "A key facts statement is mentioned.",

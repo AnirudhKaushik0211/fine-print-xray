@@ -44,7 +44,9 @@
       var s = cuts[c];
       var e = cuts[c + 1];
       var from = s;
-      for (i = s; i < e; i++) {
+      // A numbered or lettered line that fits in one clause is kept whole, so a figure and the rule about it stay together.
+      var whole = e - s <= SPLIT_LEN && MARKER_LINE.test(text.slice(s, Math.min(e, s + 40)));
+      for (i = s; i < e && !whole; i++) {
         var ch = text.charAt(i);
         if ((ch === '.' || ch === '?' || ch === '!' || ch === ';') && i + 1 < e) {
           if (ch === '.' && isAbbrev(text, i)) continue;

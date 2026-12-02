@@ -27,7 +27,11 @@
         "This agreement starts on the date written above and continues for the stated term.",
         "The arrangement takes effect from the commencement date and runs for a fixed period.",
         "The contract is valid for a period of twelve months from the date it is signed.",
-        "The term begins on the effective date and ends on the date given in the schedule."
+        "The term begins on the effective date and ends on the date given in the schedule.",
+        "The arrangement begins on the date given and continues for the stated period.",
+        "This agreement takes effect from the date of signing and lasts for the fixed duration set out below.",
+        "It starts on the effective date and stays in force for the term mentioned.",
+        "The period of this contract is counted from the start date written at the top."
       ],
       "numbers": [
         {
@@ -35,7 +39,7 @@
           "kind": "date",
           "pick": "first",
           "required": false,
-          "near": "commenc|with effect|effective date|starts?\\b"
+          "near": "commenc|with effect|effective date|starts?\\b|begin|from|valid|joins?\\b|takes?\\s+effect"
         },
         {
           "key": "term_months",
@@ -85,6 +89,15 @@
           "set": {
             "autoRenew": true
           }
+        },
+        {
+          "id": "auto_renewal.r4",
+          "pattern": "\\b(renew\\w*|extend\\w*|continu\\w*)\\s+(automatically|on\\s+its\\s+own|by\\s+itself)\\b|\\bautomatically\\s+(renew|extend|continu)\\w*",
+          "flags": "i",
+          "confidence": 0.9,
+          "set": {
+            "autoRenew": true
+          }
         }
       ],
       "exemplars": [
@@ -93,7 +106,9 @@
         "On expiry this contract extends itself for successive terms of equal length.",
         "To stop the renewal you must send notice before the end of the current term.",
         "The subscription renews automatically for a further period unless you cancel a few days before the renewal date.",
-        "Membership continues from one period to the next, and we charge the plan fee unless you tell us to stop."
+        "Membership continues from one period to the next, and we charge the plan fee unless you tell us to stop.",
+        "Unless you tell us in time that you want to stop, the arrangement carries on for another period.",
+        "The term is extended automatically for a further period if no cancellation is received before the date."
       ],
       "numbers": [
         {
@@ -160,7 +175,9 @@
         "Information you provide may be transferred to group companies and service providers.",
         "We reserve the right to pass your details to selected third parties for marketing.",
         "We hand your activity history, location and contact details to advertising partners so they can show you offers.",
-        "Your usage data and location are given to third parties for their marketing."
+        "Your usage data and location are given to third parties for their marketing.",
+        "Your information may be passed to affiliates, partners and other third parties.",
+        "We may disclose your personal and usage data to companies we work with, including for marketing."
       ],
       "flags": [
         {
@@ -208,7 +225,9 @@
         "The provider shall not be liable for any damages beyond the amount paid for the service.",
         "In no event will the aggregate liability of the company exceed the stated amount.",
         "We accept no responsibility for harm, lost data or lost money that results from using the service.",
-        "Our responsibility for any claim is excluded or limited to a small amount."
+        "Our responsibility for any claim is excluded or limited to a small amount.",
+        "Our total responsibility for any claim is limited to the amount stated.",
+        "Whatever the cause, the most we will have to pay you is a capped sum."
       ],
       "numbers": [
         {
@@ -216,7 +235,7 @@
           "kind": "money",
           "pick": "first",
           "required": false,
-          "near": "liabilit|exceed|limited"
+          "near": "liabilit|exceed|limited|responsib|capped|most|maximum|damages"
         }
       ],
       "flags": [
@@ -265,7 +284,9 @@
         "We can update this agreement at our discretion and will post the changes on our website.",
         "The provider may alter the charges or features of the service whenever it considers necessary.",
         "We may revise these conditions, prices and features at our own choice, and need not tell you beforehand.",
-        "Terms, charges and features can be modified by us at any time without notice to you."
+        "Terms, charges and features can be modified by us at any time without notice to you.",
+        "We can change these conditions, prices or features whenever we want, and carrying on means you accept.",
+        "The company may alter the terms at its sole discretion by posting a notice."
       ],
       "flags": [
         {
@@ -316,7 +337,9 @@
         "This agreement is governed by the laws of India and the stated courts have exclusive jurisdiction.",
         "The seat of arbitration is the city named in the schedule and its decision binds both sides.",
         "Every disagreement will be decided by arbitration in one named city and only that city courts have jurisdiction.",
-        "You agree to settle all disputes through arbitration at a place we choose and give up the right to sue elsewhere."
+        "You agree to settle all disputes through arbitration at a place we choose and give up the right to sue elsewhere.",
+        "Any dispute will be settled by an arbitrator in a named city and the courts of that place alone can hear it.",
+        "Disagreements go to arbitration, and only the courts of one specified city have power over them."
       ],
       "text": {
         "found": "Disputes are handled by arbitration or in the courts of a named place.",
@@ -349,7 +372,11 @@
         "You may cancel at any time but fees already paid are not refunded.",
         "Refunds are available only if you cancel within a short window after purchase.",
         "Amounts paid for the current period are non-refundable once the service has started.",
-        "A cancellation fee applies if you end the subscription before the term is over."
+        "A cancellation fee applies if you end the subscription before the term is over.",
+        "You may stop the service within a short window for a full refund, and later payments are not returned.",
+        "Cancelling after the trial period does not entitle you to money back.",
+        "A refund is available only for requests made within the stated days.",
+        "Fees already paid cannot be refunded once the window has closed."
       ],
       "numbers": [
         {

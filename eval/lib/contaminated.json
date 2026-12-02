@@ -1,0 +1,4 @@
+{
+  "note": "Addendum held-out documents that were opened by the implementer during feat-A2 calibration (commit 5e912fc, 2026-12-01). They are excluded from scoring. Ids only; this file does not read or describe their content.",
+  "files": ["balance-04", "balance-05", "balance-06", "pair-loan-01"]
+}

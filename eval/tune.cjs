@@ -7,6 +7,8 @@
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
+// Tuning must never read a held-out file: the guard refuses every held-out path in this process.
+require('./lib/heldout-guard.cjs').install({ singleRun: false });
 const { preflight } = require('./preflight.cjs');
 const run = require('./run.cjs');
 const M = require('./metrics.cjs');
@@ -14,6 +16,9 @@ const doctype = require('../js/analysis/doctype.js');
 const segment = require('../js/analysis/segment.js');
 const embedLib = require('../js/analysis/embed.js');
 const frange = (lo, hi, step) => { const o = []; for (let i = 0; lo + i * step <= hi + 1e-9; i++) o.push(Math.round((lo + i * step) * 1000) / 1000); return o; };
+// Z: within-document z-score gate of match.js (0 = off). U: closest-passage score at or above which a missing item reads 'not clearly stated'.
+const ZS = [0, 1.5, 2, 2.5, 3];
+const US = [null, 0.5, 0.525, 0.55, 0.575, 0.6, 0.625, 0.65];
 const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
 async function typeFeatures(docs, data, embedder) {
   const cents = embedder ? await doctype.centroids(data.doctypes, embedder) : null;
@@ -77,7 +82,8 @@ async function tuneModel(docs, data, params, embedder) {
   const grid = [];
   for (const T of frange(0.4, 0.8, 0.025)) {
     for (const Mg of [0, 0.03, 0.06]) {
-      const q = Object.assign({}, params, { T, M: Mg });
+     for (const Z of ZS) {
+      const q = Object.assign({}, params, { T, M: Mg, Z });
       let tp = 0;
       let nf = 0;
       let rec = 0;
@@ -98,11 +104,31 @@ async function tuneModel(docs, data, params, embedder) {
       }
       const P = nf ? tp / nf : 0;
       const R = den ? rec / den : 0;
-      grid.push({ T, M: Mg, f05: M.fBeta(P, R, 0.5), precision: P, recall: R, modelFindings: nf, tp, recovered: rec, rulesMissed: den });
+      grid.push({ T, M: Mg, Z, f05: M.fBeta(P, R, 0.5), precision: P, recall: R, modelFindings: nf, tp, recovered: rec, rulesMissed: den });
+     }
     }
   }
-  const bestG = grid.reduce((b, c) => (!b || c.f05 > b.f05 + 1e-12 || (Math.abs(c.f05 - b.f05) <= 1e-12 && (c.T > b.T || (c.T === b.T && c.M > b.M))) ? c : b), null);
+  const bestG = grid.reduce((b, c) => (!b || c.f05 > b.f05 + 1e-12 || (Math.abs(c.f05 - b.f05) <= 1e-12 && (c.T > b.T || (c.T === b.T && (c.M > b.M || (c.M === b.M && c.Z > b.Z))))) ? c : b), null);
   return { best: bestG, grid };
+}
+// Missing-clause wording threshold U on dev: F1 of "Not stated" reports over the gold-absent mandatory items (ties: no U, then the higher U).
+async function tuneUnclear(docs, data, params, embedder) {
+  const grid = [];
+  for (const U of US) {
+    const q = Object.assign({}, params);
+    if (U === null) delete q.U; else q.U = U;
+    let hit = 0, absent = 0, rep = 0, ok = 0;
+    for (const p of docs) {
+      const res = await run.analyse(p, data, q, embedder);
+      const sc = run.scoreMode(p, res, data);
+      hit += sc.missing.hit.length; absent += sc.missing.absent.length; rep += sc.missing.reported.length; ok += sc.missing.reportedOk.length;
+    }
+    const P = rep ? ok / rep : 0;
+    const R = absent ? hit / absent : 0;
+    grid.push({ U, f1: M.fBeta(P, R, 1), precision: P, recall: R, reported: rep });
+  }
+  const best = grid.reduce((b, c) => (!b || c.f1 > b.f1 + 1e-12 ? c : b), null);
+  return { best, grid };
 }
 function today() { return new Date().toISOString().slice(0, 10); }
 async function main() {
@@ -123,7 +149,10 @@ async function main() {
     const ty = tuneTypes(feats, data.params);
     const params = Object.assign({}, data.params, { W_RULES: ty.W_RULES, ACCEPT_BLENDED: ty.ACCEPT_BLENDED, ACCEPT_RULES_ONLY: ty.ACCEPT_RULES_ONLY, MARGIN_RATIO: ty.MR });
     const tm = await tuneModel(docs, data, params, rt.embedder);
-    out = { ty, tm, params: Object.assign({}, params, { T: tm.best.T, M: tm.best.M }) };
+    const mp = Object.assign({}, params, { T: tm.best.T, M: tm.best.M, Z: tm.best.Z });
+    const tu = await tuneUnclear(docs, data, mp, rt.embedder);
+    if (tu.best.U !== null) mp.U = tu.best.U; else delete mp.U;
+    out = { ty, tm, tu, params: mp };
   } finally { await rt.close(); }
   const sha = rtLib.modelSha256();
   const frozen = Object.assign({}, out.params, { tuned: !dry, tunedOn: 'dev', tunedAt: today(), runtime, modelSha256: sha,
@@ -135,11 +164,12 @@ async function main() {
   if (note) lines.push(note);
   lines.push('- doc type: W_RULES ' + out.ty.W_RULES + ', ACCEPT_BLENDED ' + out.ty.ACCEPT_BLENDED + ', ACCEPT_RULES_ONLY ' + out.ty.ACCEPT_RULES_ONLY + ', MARGIN_RATIO ' + out.ty.MR +
     '; dev type accuracy blended ' + out.ty.blendedCorrect + '/' + docs.length + ', rules-only ' + out.ty.rulesCorrect + '/' + docs.length + ' (tuned on this data, not evidence)');
-  lines.push('- model: T ' + out.tm.best.T + ', M ' + out.tm.best.M + '; F0.5 ' + out.tm.best.f05.toFixed(3) + ' (precision ' + out.tm.best.precision.toFixed(3) + ' over ' + out.tm.best.modelFindings +
+  lines.push('- missing wording: U ' + out.tu.best.U + '; dev missing precision ' + out.tu.best.precision.toFixed(3) + ', recall ' + out.tu.best.recall.toFixed(3) + ' (tuned on this data, not evidence)');
+  lines.push('- model: T ' + out.tm.best.T + ', M ' + out.tm.best.M + ', Z ' + out.tm.best.Z + '; F0.5 ' + out.tm.best.f05.toFixed(3) + ' (precision ' + out.tm.best.precision.toFixed(3) + ' over ' + out.tm.best.modelFindings +
     ' model findings, recall ' + out.tm.best.recall.toFixed(3) + ' over ' + out.tm.best.rulesMissed + ' rules-missed instances); tuned on this data, not evidence');
   fs.appendFileSync(path.join(ROOT, 'eval', 'HISTORY.md'), lines.join('\n') + '\n');
   console.log(lines.join('\n'));
-  if (a.indexOf('--grid') >= 0) out.tm.grid.forEach((g) => console.log(g.T + '\t' + g.M + '\t' + g.f05.toFixed(3) + '\t' + g.precision.toFixed(3) + '\t' + g.recall.toFixed(3) + '\t' + g.modelFindings));
+  if (a.indexOf('--grid') >= 0) out.tm.grid.forEach((g) => console.log(g.T + '\t' + g.M + '\t' + g.Z + '\t' + g.f05.toFixed(3) + '\t' + g.precision.toFixed(3) + '\t' + g.recall.toFixed(3) + '\t' + g.modelFindings));
 }
 module.exports = { tuneTypes, frange };
 if (require.main === module) main().catch((e) => { console.error('tune failed: ' + (e && e.stack || e)); process.exit(1); });

@@ -107,3 +107,26 @@ test('formatMoney uses Indian grouping', () => {
   assert.equal(N.formatMoney(4500050), 'Rs 45,000.50');
   assert.equal(N.formatMoney(null), null);
 });
+test('number words 1 to 999 in durations and percent', () => {
+  const d = (s) => N.extractDuration(s).map((r) => r.value);
+  assert.deepEqual(d('forty-five days'), [45]);
+  assert.deepEqual(d('twenty days notice'), [20]);
+  assert.deepEqual(d('one hundred and eighty days'), [180]);
+  assert.deepEqual(d('twenty four months'), [24]);
+  assert.deepEqual(d('sixty (60) days'), [60]);
+  const p = (s) => N.extractPercent(s).map((r) => r.value);
+  assert.deepEqual(p('twelve percent per annum'), [12]);
+  assert.deepEqual(p('seven per cent'), [7]);
+  assert.deepEqual(p('7.5 per cent p.a.'), [7.5]);
+  assert.deepEqual(p('twenty-four per cent'), [24]);
+});
+test('compound and short Indian scales are read in full, never half', () => {
+  assert.deepEqual(money('Rs 1 lakh 50 thousand'), [15000000]);
+  assert.deepEqual(money('Rs 2 lakh and 25 thousand'), [22500000]);
+  assert.deepEqual(money('Rs 5L'), [50000000]);
+  assert.deepEqual(money('Rs 1.5 L'), [15000000]);
+  assert.deepEqual(money('Rs.1,50,000'), [15000000]);
+  assert.deepEqual(money('Rs. 2.5 Lakh only'), [25000000]);
+  assert.deepEqual(money('INR 2.5 Cr'), [2500000000]);
+  assert.deepEqual(money('Rs. 10,00,00,000'), [10000000000]);
+});

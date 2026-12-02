@@ -6,6 +6,12 @@ const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
 const ROOT = path.resolve(__dirname, '..');
+// Held-out files can be read only when this file is the entry point, the split is a held-out one and --i-understand-single-run is given.
+{
+  const argv = process.argv.slice(2);
+  const sp = argv.indexOf('--split') >= 0 ? argv[argv.indexOf('--split') + 1] : '';
+  require('./lib/heldout-guard.cjs').install({ singleRun: require.main === module && (sp === 'heldout' || sp === 'heldout-v2') && argv.indexOf('--i-understand-single-run') >= 0 });
+}
 const { preflight } = require('./preflight.cjs');
 const M = require('./metrics.cjs');
 const checklistLib = require('../js/analysis/checklist.js');

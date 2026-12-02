@@ -29,7 +29,9 @@
         "The insured amount is the upper limit of the insurer's liability for all claims.",
         "Your coverage amount is stated in the policy schedule.",
         "The insurer pays hospital bills up to an overall amount for each year of cover.",
-        "The most the policy will ever pay in one year is the amount written in the schedule."
+        "The most the policy will ever pay in one year is the amount written in the schedule.",
+        "The most the insurer will pay in a policy year is the cover amount written in the schedule.",
+        "Your protection is capped at the insured amount stated for the policy."
       ],
       "numbers": [
         {
@@ -67,7 +69,9 @@
         "The insurer will not be liable for any expense that falls under the exclusions.",
         "Pre-existing conditions and certain treatments are excluded from cover.",
         "The insurer will not pay for injury caused by war, hazardous sports, or purely cosmetic treatment.",
-        "Treatment for the listed causes is outside cover and the insurer will not pay for it."
+        "Treatment for the listed causes is outside cover and the insurer will not pay for it.",
+        "The policy does not pay for the listed conditions, events and treatments.",
+        "Claims arising from the situations named here will not be covered."
       ],
       "flags": [
         {
@@ -109,7 +113,9 @@
         "No claim is payable for the named treatments during the first months of the policy.",
         "A waiting period applies before pre-existing conditions are covered.",
         "Illnesses that existed before the policy began are paid for only after a stated number of months of continuous cover.",
-        "For specified ailments, cover starts only after the waiting months have passed."
+        "For specified ailments, cover starts only after the waiting months have passed.",
+        "Cover for certain illnesses starts only after a stated number of months from the start of the policy.",
+        "Existing conditions are covered only once an initial waiting time has gone by."
       ],
       "numbers": [
         {
@@ -118,7 +124,7 @@
           "pick": "first",
           "required": false,
           "unit": "months",
-          "near": "waiting|first|initial"
+          "near": "waiting|first|initial|after|until|only\\s+once|begin|start"
         }
       ],
       "flags": [
@@ -163,7 +169,11 @@
         "You pay a fixed share of every admissible claim and the insurer pays the rest.",
         "A percentage of each claim amount is borne by the policyholder.",
         "Co-payment applies on all claims, and the insurer settles the balance.",
-        "The insured contributes a stated portion of every claim from their own pocket."
+        "The insured contributes a stated portion of every claim from their own pocket.",
+        "You bear a fixed share of every admissible claim and the insurer pays the rest.",
+        "A percentage of each claim is paid by you out of pocket.",
+        "The policyholder contributes a stated portion of the claim amount.",
+        "Part of every bill must be borne by the insured, as a percentage."
       ],
       "numbers": [
         {
@@ -210,7 +220,11 @@
         "Room rent is limited to a fixed amount per day and other charges are reduced in proportion.",
         "Payment for specified treatments is capped at a lower amount than the sum insured.",
         "A sub-limit applies to certain procedures regardless of the actual bill.",
-        "The insurer will pay up to a set maximum for each listed item."
+        "The insurer will pay up to a set maximum for each listed item.",
+        "Payment for room rent and certain treatments is capped at a lower amount than the total cover.",
+        "Some expenses are restricted to a smaller limit within the sum insured.",
+        "A ceiling applies to individual items such as room charges or particular procedures.",
+        "Specific treatments are payable only up to the limits listed."
       ],
       "numbers": [
         {
@@ -218,7 +232,7 @@
           "kind": "money",
           "pick": "first",
           "required": false,
-          "near": "sub[- ]?limit|capped|maximum|room\\s+rent"
+          "near": "sub[- ]?limit|capped|maximum|room\\s+rent|limit|ceiling|up\\s+to"
         }
       ],
       "text": {
@@ -254,7 +268,9 @@
         "Late intimation of a claim may lead to its rejection.",
         "Written notice of loss must reach the company within the time shown in the schedule.",
         "The insured must tell the insurer about a hospital stay within a few days of admission.",
-        "Information about a claim must reach the insurer no later than the stated number of days."
+        "Information about a claim must reach the insurer no later than the stated number of days.",
+        "You must inform the insurer of a claim within a few days of the event or admission.",
+        "Intimation of the claim has to reach us within the stated period, failing which it may be refused."
       ],
       "numbers": [
         {
@@ -262,7 +278,7 @@
           "kind": "duration",
           "pick": "first",
           "required": false,
-          "near": "claim|intimat|notify|notice|submit"
+          "near": "claim|intimat|notify|notice|submit|inform|tell|report|within"
         }
       ],
       "flags": [
@@ -306,7 +322,11 @@
         "The policy can be renewed each year on payment of the premium before the due date.",
         "Renewal is guaranteed for life subject to the premium being paid on time.",
         "The insurer may revise the premium at the time of renewal.",
-        "A grace period is allowed for paying the renewal premium."
+        "A grace period is allowed for paying the renewal premium.",
+        "The policy can be renewed each year, and the premium or terms may change at renewal.",
+        "Continuing the cover after the term needs renewal on or before the due date.",
+        "Renewal is at the insurer's option and the premium may be revised.",
+        "A grace period is allowed for renewing after the expiry date."
       ],
       "numbers": [
         {
@@ -356,7 +376,11 @@
         "This agreement starts on the date written above and continues for the stated term.",
         "The arrangement takes effect from the commencement date and runs for a fixed period.",
         "The contract is valid for a period of twelve months from the date it is signed.",
-        "The term begins on the effective date and ends on the date given in the schedule."
+        "The term begins on the effective date and ends on the date given in the schedule.",
+        "The arrangement begins on the date given and continues for the stated period.",
+        "This agreement takes effect from the date of signing and lasts for the fixed duration set out below.",
+        "It starts on the effective date and stays in force for the term mentioned.",
+        "The period of this contract is counted from the start date written at the top."
       ],
       "numbers": [
         {
@@ -364,7 +388,7 @@
           "kind": "date",
           "pick": "first",
           "required": false,
-          "near": "commenc|with effect|effective date|starts?\\b"
+          "near": "commenc|with effect|effective date|starts?\\b|begin|from|valid|joins?\\b|takes?\\s+effect"
         },
         {
           "key": "term_months",

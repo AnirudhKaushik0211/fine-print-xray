@@ -42,7 +42,7 @@
   }
   function basisOk(spec, ref) {
     if (!spec.basis || spec.basis === 'any') return true;
-    if (spec.kind === 'money') return spec.basis === 'annual' ? ref.basis === 'annual' : (ref.basis === 'monthly' || ref.basis === 'any');
+    if (spec.kind === 'money') return spec.basis === 'annual' ? (ref.basis === 'annual' || ref.basis === 'any') : (ref.basis === 'monthly' || ref.basis === 'any');
     if (spec.kind === 'percent') return spec.basis === 'annual' ? (ref.basis === 'annual' || ref.basis === 'unspecified') : (ref.basis === 'monthly' || ref.basis === 'unspecified');
     return true;
   }
@@ -87,8 +87,12 @@
     });
     return out;
   }
-  function selectNumber(spec, refs, span, ctext) {
+  // soleOfKind: the item has no other number spec of this kind. Then a clause whose wording has none of the spec's keywords (a paraphrase,
+  // often found by the model) still gives its number, and two different values of that kind make it ambiguous instead of guessed.
+  function selectNumber(spec, refs, span, ctext, soleOfKind) {
     var ranges = nearRanges(spec, ctext, span.start);
+    var fallback = !!(ranges && !ranges.length && soleOfKind);
+    if (fallback) ranges = null;
     var cands = refs.filter(function (r) {
       return r.kind === spec.kind && r.start >= span.start && r.end <= span.end && basisOk(spec, r);
     }).map(function (r) { return { ref: r, d: ranges ? distance(r, ranges) : 0 }; });
@@ -96,7 +100,7 @@
     if (spec.unit === 'months') cands = cands.filter(function (c) { return c.ref.unit === 'months' || c.ref.unit === 'years' || c.ref.unit === 'days' || c.ref.unit === 'weeks'; });
     if (!cands.length) return null;
     var how = spec.pick || 'first';
-    var check = spec.ambiguityCheck === undefined ? (spec.kind === 'money' || spec.kind === 'percent') : !!spec.ambiguityCheck;
+    var check = fallback || (spec.ambiguityCheck === undefined ? (spec.kind === 'money' || spec.kind === 'percent') : !!spec.ambiguityCheck);
     var valued = cands.filter(function (c) { return c.ref.value !== null && c.ref.value !== undefined; });
     var chosen;
     if (how === 'first') {
@@ -121,7 +125,7 @@
     return null;
   }
   // 6 equal monthly instalments and 12 EMIs give a tenure in months (numbers.js only reads explicit months and years).
-  var INSTAL_RE = /(?<![A-Za-z\d.])(\d{1,3})\s+(?:equal\s+|equated\s+|monthly\s+|fixed\s+){0,3}(?:instal?lments?|emis)(?![A-Za-z])/gi;
+  var INSTAL_RE = /(?<![A-Za-z\d.])(\d{1,3})\s+(?:equal\s+|equated\s+|monthly\s+|fixed\s+){0,3}(?:instal?lments?|emis|sums|payments|repayments|parts)(?![A-Za-z])/gi;
   function extractInstalments(text) {
     var out = [];
     var m;
@@ -167,7 +171,8 @@
       var numbers = [];
       var assigned = assignRefs(item, refs, clause, ctext);
       (item.numbers || []).forEach(function (spec) {
-        var n = selectNumber(spec, assigned[spec.key], clause, ctext);
+        var sole = (item.numbers || []).filter(function (s) { return s.kind === spec.kind; }).length === 1;
+        var n = selectNumber(spec, assigned[spec.key], clause, ctext, sole);
         if (n) numbers.push(n);
       });
       try {
@@ -184,9 +189,10 @@
 
   // Derives everything that depends on the merged findings. Never patched, always recomputed.
   function derive(base, findings, evidence, closest) {
+    var po = base.opts && base.opts.params;
     var checklist = base.checklist;
     var missing = deps.missing.compute({ checklist: checklist, findings: findings, evidence: evidence, textLength: base.text.length,
-      typeConfidence: base.docType.confidence, closest: closest });
+      typeConfidence: base.docType.confidence, closest: closest, unclearAt: po && typeof po.U === 'number' ? po.U : undefined });
     var costs = deps.cost.runAll({ docType: checklist.docType, findings: findings, user: base.user });
     var summary = deps.summary.build({ checklist: checklist, findings: findings, missing: missing, costs: costs });
     return { missing: missing, costs: costs, summary: summary };

@@ -27,7 +27,11 @@
         "The licensee shall pay a monthly licence fee on or before the fifth day of each month.",
         "Rent for the flat is fixed at an agreed amount per month, payable in advance.",
         "The tenant agrees to pay the monthly rent through bank transfer by the due date.",
-        "The occupant will pay the agreed rental every month for the premises."
+        "The occupant will pay the agreed rental every month for the premises.",
+        "The tenant pays the agreed sum every month for the use of the property.",
+        "A fixed monthly payment is due for staying in the flat.",
+        "The monthly amount for occupation is stated and is due in advance.",
+        "The licensee pays a set periodic fee for occupying the premises."
       ],
       "numbers": [
         {
@@ -73,7 +77,8 @@
         "If the occupant leaves before the minimum stay ends, rent for the balance period is payable.",
         "The licensee commits to occupy the premises for at least one year.",
         "The occupant promises to stay for the first twelve months and neither side may leave before that.",
-        "For an initial fixed stay, the arrangement cannot be ended by either party."
+        "For an initial fixed stay, the arrangement cannot be ended by either party.",
+        "Neither side may end the stay during the first stated months."
       ],
       "numbers": [
         {
@@ -82,7 +87,7 @@
           "pick": "first",
           "required": false,
           "unit": "months",
-          "near": "lock[- ]?in|minimum|before|bound|period"
+          "near": "lock[- ]?in|minimum|before|bound|period|stay|commit|first|initial|leave"
         }
       ],
       "flags": [
@@ -138,7 +143,9 @@
         "A notice of thirty days is required from the side that wants to terminate.",
         "Termination takes effect only after the notice period has run out.",
         "After the initial stay, whoever wants to end the arrangement must warn the other side in writing some months ahead.",
-        "A written warning of the stated length must be given before either side can end the stay."
+        "A written warning of the stated length must be given before either side can end the stay.",
+        "To end the arrangement, the side who wants out must warn the other side in writing in advance.",
+        "A set time of prior warning is required before leaving or terminating."
       ],
       "numbers": [
         {
@@ -147,7 +154,7 @@
           "pick": "first",
           "required": false,
           "unit": "months",
-          "near": "notice"
+          "near": "notice|advance|ahead|in\\s+writing|warn|inform|tell"
         }
       ],
       "flags": [
@@ -194,7 +201,9 @@
         "An annual increase applies to the rent from the second year onwards.",
         "Rent is revised upward at the stated interval during the term.",
         "Every year the rent goes up by a stated percentage over the previous year rent.",
-        "The monthly fee is raised by a set percent after each block of months."
+        "The monthly fee is raised by a set percent after each block of months.",
+        "The monthly payment goes up by a fixed percentage after each completed period.",
+        "After a stated interval the rent is raised by an agreed rate."
       ],
       "numbers": [
         {
@@ -203,7 +212,7 @@
           "pick": "first",
           "required": false,
           "basis": "annual",
-          "near": "escalat|increase|enhance|revis"
+          "near": "escalat|increase|enhance|revis|rais|rise|goes\\s+up|hike|higher"
         },
         {
           "key": "escalation_interval_months",
@@ -211,7 +220,7 @@
           "pick": "first",
           "required": false,
           "unit": "months",
-          "near": "every|each|after|annual|interval|escalat|increase|enhance"
+          "near": "every|each|after|annual|interval|escalat|increase|enhance|rais|rise|goes\\s+up|hike"
         }
       ],
       "flags": [
@@ -267,7 +276,9 @@
         "The licensee shall deposit an amount as security for dues and damages.",
         "The refundable advance is kept with the owner until the premises are handed back.",
         "A refundable sum equal to a few months of rent is kept by the owner as a safeguard for the premises.",
-        "The occupant leaves a returnable amount with the landlord to cover unpaid dues and damage."
+        "The occupant leaves a returnable amount with the landlord to cover unpaid dues and damage.",
+        "The tenant gives the owner a refundable sum as safeguard against damage and dues.",
+        "A sum equal to some months of rent is held by the owner during the stay."
       ],
       "numbers": [
         {
@@ -275,14 +286,14 @@
           "kind": "money",
           "pick": "first",
           "required": false,
-          "near": "deposit|security|advance"
+          "near": "deposit|security|advance|refundable|safeguard|held"
         },
         {
           "key": "deposit_multiple",
           "kind": "multiple",
           "pick": "first",
           "required": false,
-          "near": "deposit|security|advance"
+          "near": "deposit|security|advance|refundable|safeguard|held|keeps?"
         }
       ],
       "flags": [
@@ -323,7 +334,9 @@
         "The owner shall repay the advance on vacation of the flat, less any deductions.",
         "Return of the deposit happens after inspection and settlement of all outstanding bills.",
         "The owner pays back the held sum within a stated number of months after the occupant hands over vacant possession.",
-        "The safeguard amount is returned some weeks after the premises are vacated, after deductions."
+        "The safeguard amount is returned some weeks after the premises are vacated, after deductions.",
+        "The held sum is returned within the stated number of days after the premises are vacated.",
+        "Refund of the security is made after deducting dues, within a set time of handover."
       ],
       "numbers": [
         {
@@ -332,7 +345,7 @@
           "pick": "first",
           "required": false,
           "unit": "months",
-          "near": "refund|return|repay"
+          "near": "refund|return|repay|pay\\s+back|give\\s+back|hand\\s+back|returned"
         }
       ],
       "flags": [
@@ -377,7 +390,11 @@
         "Society maintenance charges are to be paid by the tenant along with the rent.",
         "The occupant bears the monthly maintenance and utility bills for the flat.",
         "Maintenance dues of the building are payable by the licensee each month.",
-        "Repairs and upkeep charges up to a stated limit are borne by the owner."
+        "Repairs and upkeep charges up to a stated limit are borne by the owner.",
+        "Society and upkeep charges are paid by the tenant on top of the rent.",
+        "Charges for maintenance of the building are borne by the occupant each month.",
+        "The tenant also pays utilities and common-area charges.",
+        "Outgoings such as maintenance and electricity are the occupant's responsibility."
       ],
       "numbers": [
         {
@@ -434,7 +451,9 @@
         "Violation of the terms leads to deduction of damages from the deposit.",
         "The licensor may recover compensation from the licensee for breach of the terms.",
         "On leaving early the owner may keep the deposit and recover further sums from the occupant.",
-        "Breach of any condition lets the owner keep the safeguard amount and charge extra for damage."
+        "Breach of any condition lets the owner keep the safeguard amount and charge extra for damage.",
+        "If the occupant leaves early, the owner keeps the deposit and may claim further amounts.",
+        "A breach lets the owner withhold the held sum and recover rent for the remaining period."
       ],
       "flags": [
         {
@@ -512,7 +531,9 @@
         "Vacating ahead of time makes the licensee liable to pay compensation to the owner.",
         "The occupant who exits during the minimum stay must pay the agreed exit charge.",
         "If the occupant walks out early, the owner keeps the sum held and can claim rent for the rest of the stay.",
-        "Leaving before the committed stay is over makes the occupant pay a stated amount to the owner."
+        "Leaving before the committed stay is over makes the occupant pay a stated amount to the owner.",
+        "If you leave before the lock-in is over, you pay a stated amount or the rent for the balance months.",
+        "Quitting early costs you a fixed charge or the remaining rent."
       ],
       "numbers": [
         {
@@ -571,7 +592,11 @@
         "The agreement may be renewed for a further period on terms agreed by both sides.",
         "At expiry the tenancy can be extended by mutual consent, with revised rent.",
         "The licence is renewable for another term if notice is given before it ends.",
-        "A fresh agreement will be signed on renewal with the rent increased as agreed."
+        "A fresh agreement will be signed on renewal with the rent increased as agreed.",
+        "The stay may be extended for another term on mutually agreed terms.",
+        "On expiry, the arrangement can be renewed by written agreement, possibly at a higher payment.",
+        "The tenant has an option to continue after the term ends.",
+        "Extension of the period requires a fresh agreement."
       ],
       "numbers": [
         {
@@ -622,7 +647,11 @@
         "This agreement starts on the date written above and continues for the stated term.",
         "The arrangement takes effect from the commencement date and runs for a fixed period.",
         "The contract is valid for a period of twelve months from the date it is signed.",
-        "The term begins on the effective date and ends on the date given in the schedule."
+        "The term begins on the effective date and ends on the date given in the schedule.",
+        "The arrangement begins on the date given and continues for the stated period.",
+        "This agreement takes effect from the date of signing and lasts for the fixed duration set out below.",
+        "It starts on the effective date and stays in force for the term mentioned.",
+        "The period of this contract is counted from the start date written at the top."
       ],
       "numbers": [
         {
@@ -630,7 +659,7 @@
           "kind": "date",
           "pick": "first",
           "required": false,
-          "near": "commenc|with effect|effective date|starts?\\b"
+          "near": "commenc|with effect|effective date|starts?\\b|begin|from|valid|joins?\\b|takes?\\s+effect"
         },
         {
           "key": "term_months",
@@ -665,7 +694,11 @@
         "The owner may enter the premises at reasonable times to inspect their condition.",
         "The landlord has the right to visit the flat after giving prior notice.",
         "Inspection by the licensor is allowed during working hours with advance intimation.",
-        "The lessor may access the property for repairs and showing it to new occupants."
+        "The lessor may access the property for repairs and showing it to new occupants.",
+        "The owner may come into the property to inspect it after giving short notice.",
+        "The landlord has the right to enter at reasonable times to check its condition.",
+        "Access to the premises is allowed to the owner or the agent after informing the occupant.",
+        "The licensor may visit the flat for inspection or repairs."
       ],
       "text": {
         "found": "The owner has rights to enter or inspect the premises.",
@@ -699,7 +732,9 @@
         "If the amount is paid after the due date, a penalty fee will be added to the bill.",
         "The borrower will pay a fixed charge on every overdue instalment.",
         "Rent that arrives after the due day carries an extra charge for each day of lateness.",
-        "A daily charge is added when the monthly payment is received after the due day."
+        "A daily charge is added when the monthly payment is received after the due day.",
+        "If a payment reaches us after the due date, an additional charge for the delay is added.",
+        "A fixed amount is levied each time a monthly payment is delayed."
       ],
       "numbers": [
         {

@@ -27,7 +27,11 @@
         "This agreement starts on the date written above and continues for the stated term.",
         "The arrangement takes effect from the commencement date and runs for a fixed period.",
         "The contract is valid for a period of twelve months from the date it is signed.",
-        "The term begins on the effective date and ends on the date given in the schedule."
+        "The term begins on the effective date and ends on the date given in the schedule.",
+        "The arrangement begins on the date given and continues for the stated period.",
+        "This agreement takes effect from the date of signing and lasts for the fixed duration set out below.",
+        "It starts on the effective date and stays in force for the term mentioned.",
+        "The period of this contract is counted from the start date written at the top."
       ],
       "numbers": [
         {
@@ -35,7 +39,7 @@
           "kind": "date",
           "pick": "first",
           "required": false,
-          "near": "commenc|with effect|effective date|starts?\\b"
+          "near": "commenc|with effect|effective date|starts?\\b|begin|from|valid|joins?\\b|takes?\\s+effect"
         },
         {
           "key": "term_months",
@@ -76,7 +80,11 @@
         "Your total annual compensation will be as per the annexure to this letter.",
         "The cost to company for this role is stated as a yearly figure including all components.",
         "You will receive a gross annual package made up of fixed and variable parts.",
-        "Salary is paid monthly and the annual total is shown in the compensation table."
+        "Salary is paid monthly and the annual total is shown in the compensation table.",
+        "Your yearly pay package, with all its components, is set out in the table that is part of this letter.",
+        "The total annual remuneration, including fixed and variable parts, is the figure shown.",
+        "Pay is made up of a base amount, allowances and a performance part that add up to the annual total.",
+        "You will be paid the gross yearly sum mentioned, subject to tax deductions."
       ],
       "numbers": [
         {
@@ -130,7 +138,9 @@
         "The company may relieve you early by paying salary for the unserved part of the notice.",
         "Resignation takes effect only after the notice period has been completed.",
         "Resignation needs advance warning of the stated length, and the employer must give equal warning to dismiss.",
-        "Both the employee and the firm must give a stated period of warning before parting ways."
+        "Both the employee and the firm must give a stated period of warning before parting ways.",
+        "To end the arrangement, the side who wants out must warn the other side in writing in advance.",
+        "A set time of prior warning is required before leaving or terminating."
       ],
       "numbers": [
         {
@@ -139,7 +149,7 @@
           "pick": "first",
           "required": false,
           "unit": "months",
-          "near": "notice"
+          "near": "notice|advance|ahead|in\\s+writing|warn|inform|tell"
         }
       ],
       "flags": [
@@ -185,7 +195,11 @@
         "After leaving, you may not work for a competing business for the stated period.",
         "You agree not to join a rival firm in the same field after your employment ends.",
         "A restriction on taking similar work elsewhere continues after your last day.",
-        "During and after the term you shall not engage in any business that competes with the company."
+        "During and after the term you shall not engage in any business that competes with the company.",
+        "After you leave, you may not take up work with a rival business for the stated time.",
+        "You agree not to join or set up a competing business within the restricted period after exit.",
+        "A restriction stops you from working for competitors once your employment has ended.",
+        "For a period after separation you must stay away from competing employment in the same field."
       ],
       "numbers": [
         {
@@ -236,7 +250,9 @@
         "Neither party shall approach the other's staff or clients for employment or business.",
         "A non-solicitation promise applies for the stated period after this agreement ends.",
         "After leaving, the employee will not approach the firm clients or tempt its colleagues away for a fixed time.",
-        "For a fixed time after exit, the former employee shall not lure the firm customers or staff."
+        "For a fixed time after exit, the former employee shall not lure the firm customers or staff.",
+        "You will not try to hire the other side's staff or lure away its customers after the relationship ends.",
+        "For the stated period neither party may entice the other party's employees or clients."
       ],
       "numbers": [
         {
@@ -245,7 +261,7 @@
           "pick": "first",
           "required": false,
           "unit": "months",
-          "near": "solicit|poach|entice|induce"
+          "near": "solicit|poach|entice|induce|approach|tempt|lure|hire|clients|customers"
         }
       ],
       "flags": [
@@ -285,7 +301,11 @@
         "If you leave within the stated period, the joining bonus must be paid back in full.",
         "The sign-on amount is recoverable from you when you resign before completing the minimum service.",
         "A signing bonus will be refunded to the company if employment ends early.",
-        "Early exit makes the bonus you received repayable on a pro rata or full basis."
+        "Early exit makes the bonus you received repayable on a pro rata or full basis.",
+        "A sign-up payment must be handed back if you quit before completing the minimum period.",
+        "The one-time amount paid when you join is repayable if you leave early.",
+        "If you resign soon after joining, the bonus paid at the start has to be returned in full or in part.",
+        "Leaving within the stated months means refunding the welcome payment."
       ],
       "numbers": [
         {
@@ -343,7 +363,9 @@
         "The cost of moving you is recoverable if your employment ends early.",
         "Relocation support is conditional on staying for the minimum service period.",
         "Moving costs paid by the firm must be returned in full if the employee quits within the stated period.",
-        "A relocation payment is repayable by the employee if they leave before a fixed length of service."
+        "A relocation payment is repayable by the employee if they leave before a fixed length of service.",
+        "Money spent on moving you to a new city must be repaid if you leave before the stated period.",
+        "The relocation allowance is recoverable from you if you resign early."
       ],
       "numbers": [
         {
@@ -351,7 +373,7 @@
           "kind": "money",
           "pick": "first",
           "required": false,
-          "near": "relocation"
+          "near": "relocation|moving|shift|relocat"
         },
         {
           "key": "relocation_clawback_months",
@@ -359,7 +381,7 @@
           "pick": "first",
           "required": false,
           "unit": "months",
-          "near": "within|before|period|repay|refund|recover"
+          "near": "within|before|period|repay|refund|recover|quits?|leaves?|resign|give\\s+back|paid\\s+back"
         }
       ],
       "text": {
@@ -394,7 +416,9 @@
         "During the probationary months either side may end employment on shorter notice.",
         "Your service is not confirmed until the company writes to you after the trial period.",
         "The opening months of service are a trial phase, and permanent status follows only on written confirmation.",
-        "A new joiner is on trial for a fixed time before the company decides whether to keep the position."
+        "A new joiner is on trial for a fixed time before the company decides whether to keep the position.",
+        "The first few months are a trial period, after which your continued job is confirmed in writing.",
+        "Your position is provisional until you complete the initial review stage."
       ],
       "numbers": [
         {
@@ -403,7 +427,7 @@
           "pick": "first",
           "required": false,
           "unit": "months",
-          "near": "probation|confirmation"
+          "near": "probation|confirmation|trial|provisional|confirm"
         }
       ],
       "text": {
@@ -439,7 +463,9 @@
         "Intellectual property developed by you for the company is the company's property.",
         "Ownership of your work product passes to the organisation as soon as it is created.",
         "Work, code, designs and inventions produced by the employee are assigned to the employer.",
-        "Rights in anything the staff member makes for the firm pass to the firm from the moment it exists."
+        "Rights in anything the staff member makes for the firm pass to the firm from the moment it exists.",
+        "All work, ideas and inventions you create during the job belong to the company.",
+        "Anything you develop in the course of your duties becomes the employer's property from creation."
       ],
       "text": {
         "found": "Work you create is assigned to the employer.",
@@ -474,7 +500,9 @@
         "Either side may terminate for cause by written notice stating the reasons.",
         "Summary dismissal applies where the employee acts against the interests of the company.",
         "The firm may dismiss an employee immediately for dishonesty or serious wrongdoing, without notice.",
-        "Employment ends at once if the employee commits fraud or grave misconduct."
+        "Employment ends at once if the employee commits fraud or grave misconduct.",
+        "The employer may end your job straight away for serious misconduct, without any warning period.",
+        "Employment can be brought to an end by the company for cause or breach."
       ],
       "flags": [
         {
@@ -523,7 +551,11 @@
         "Any dispute will be settled by arbitration and the courts of one named city alone will have jurisdiction.",
         "Disputes arising from this agreement go to a sole arbitrator and not to a court of general choice.",
         "This agreement is governed by the laws of India and the stated courts have exclusive jurisdiction.",
-        "The seat of arbitration is the city named in the schedule and its decision binds both sides."
+        "The seat of arbitration is the city named in the schedule and its decision binds both sides.",
+        "Any dispute will be settled by an arbitrator in a named city and the courts of that place alone can hear it.",
+        "Disagreements go to arbitration, and only the courts of one specified city have power over them.",
+        "The parties agree that legal proceedings can be brought only in the stated place.",
+        "Conflicts under this document are resolved by arbitration seated in the named location."
       ],
       "text": {
         "found": "Disputes are handled by arbitration or in the courts of a named place.",

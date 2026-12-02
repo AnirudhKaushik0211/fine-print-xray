@@ -27,7 +27,11 @@
         "This agreement starts on the date written above and continues for the stated term.",
         "The arrangement takes effect from the commencement date and runs for a fixed period.",
         "The contract is valid for a period of twelve months from the date it is signed.",
-        "The term begins on the effective date and ends on the date given in the schedule."
+        "The term begins on the effective date and ends on the date given in the schedule.",
+        "The arrangement begins on the date given and continues for the stated period.",
+        "This agreement takes effect from the date of signing and lasts for the fixed duration set out below.",
+        "It starts on the effective date and stays in force for the term mentioned.",
+        "The period of this contract is counted from the start date written at the top."
       ],
       "numbers": [
         {
@@ -35,7 +39,7 @@
           "kind": "date",
           "pick": "first",
           "required": false,
-          "near": "commenc|with effect|effective date|starts?\\b"
+          "near": "commenc|with effect|effective date|starts?\\b|begin|from|valid|joins?\\b|takes?\\s+effect"
         },
         {
           "key": "term_months",
@@ -85,13 +89,26 @@
           "set": {
             "autoRenew": true
           }
+        },
+        {
+          "id": "auto_renewal.r4",
+          "pattern": "\\b(renew\\w*|extend\\w*|continu\\w*)\\s+(automatically|on\\s+its\\s+own|by\\s+itself)\\b|\\bautomatically\\s+(renew|extend|continu)\\w*",
+          "flags": "i",
+          "confidence": 0.9,
+          "set": {
+            "autoRenew": true
+          }
         }
       ],
       "exemplars": [
         "The agreement renews automatically for another term unless you cancel before the notice date.",
         "Unless either side gives written notice in time, the subscription continues for a further period.",
         "On expiry this contract extends itself for successive terms of equal length.",
-        "To stop the renewal you must send notice before the end of the current term."
+        "To stop the renewal you must send notice before the end of the current term.",
+        "Unless you tell us in time that you want to stop, the arrangement carries on for another period.",
+        "The term is extended automatically for a further period if no cancellation is received before the date.",
+        "This continues from period to period and is charged again until cancelled.",
+        "Failure to cancel before the deadline means the agreement renews and the fee is due again."
       ],
       "numbers": [
         {
@@ -152,7 +169,9 @@
         "Deliverables include the items named below and nothing else unless agreed in writing.",
         "The services to be performed are set out in the project description.",
         "The studio will produce the work described in the attached brief, including the films or files listed.",
-        "The vendor delivers the specific outputs named in the brief, and the quantity of each is stated."
+        "The vendor delivers the specific outputs named in the brief, and the quantity of each is stated.",
+        "The service provider will carry out the work and hand over the items described in the statement of work.",
+        "The tasks to be done and what will be delivered are listed in the schedule."
       ],
       "text": {
         "found": "The document describes the scope and deliverables.",
@@ -187,7 +206,9 @@
         "The final delivery date is fixed in the schedule and delays must be reported at once.",
         "Timelines for the project are set by the milestones listed below.",
         "A first draft is shown a few weeks after the start, and final files follow after the client comments.",
-        "Dates for each stage are fixed, and the final delivery follows a set number of weeks after feedback."
+        "Dates for each stage are fixed, and the final delivery follows a set number of weeks after feedback.",
+        "The work is to be finished in stages by the dates given in the project plan.",
+        "Each phase has a delivery date, and the final delivery is due on the stated day."
       ],
       "text": {
         "found": "Milestones or timelines are stated.",
@@ -222,7 +243,9 @@
         "Acceptance depends on the deliverables meeting the criteria written in the specification.",
         "Payment for a stage is due once the stage has been formally accepted.",
         "Work is treated as approved if the client does not send comments within a few working days of each delivery.",
-        "The client reviews each delivery and silence after the review window counts as approval."
+        "The client reviews each delivery and silence after the review window counts as approval.",
+        "The client will review each delivery and confirm in writing that it meets the agreed standard.",
+        "Deliverables are deemed accepted if no objection is raised within the review period."
       ],
       "flags": [
         {
@@ -262,7 +285,11 @@
         "Invoices are payable within a stated number of days from the date they are received.",
         "The fee is paid in instalments tied to the milestones in the schedule.",
         "An advance is due at the start and the balance on completion of the work.",
-        "Payment terms and amounts are set out in the commercial annexure."
+        "Payment terms and amounts are set out in the commercial annexure.",
+        "The fee is paid in instalments tied to stages, with invoices raised on completion of each.",
+        "Payment is due within a set number of days of each invoice.",
+        "The client pays part in advance and the balance on delivery.",
+        "Amounts and due dates of payments are listed in the schedule."
       ],
       "numbers": [
         {
@@ -313,7 +340,9 @@
         "Late payment will lead to a penalty on the outstanding invoice.",
         "Interest accrues on unpaid sums from the day after they fall due.",
         "Sums left unpaid after the due date carry interest at a monthly rate until paid.",
-        "Unpaid invoices accrue a percentage charge every month after the due date."
+        "Unpaid invoices accrue a percentage charge every month after the due date.",
+        "Invoices not paid on time carry interest every month until cleared.",
+        "An additional charge is added to any invoice settled after its due date."
       ],
       "numbers": [
         {
@@ -357,7 +386,9 @@
         "A change order is needed before the vendor starts work that is outside the original scope.",
         "Variations to the project are priced and approved before they are carried out.",
         "If the client asks for work beyond the brief, the vendor quotes for it and starts only after written approval.",
-        "Additional work outside the original brief is quoted and carried out only after the client agrees in writing."
+        "Additional work outside the original brief is quoted and carried out only after the client agrees in writing.",
+        "Any change to the scope must be agreed in writing, and extra work is charged separately.",
+        "Requests for additional features are handled through a change process with revised fees and timelines."
       ],
       "text": {
         "found": "The document sets a process for changes.",
@@ -386,7 +417,9 @@
         "Third-party costs and travel expenses are excluded from the price.",
         "The service does not include hosting, licences or ongoing support unless stated.",
         "Music licences, travel and paid models are not part of this engagement and cost extra.",
-        "Items that are not part of the engagement, such as licences and travel, are charged separately."
+        "Items that are not part of the engagement, such as licences and travel, are charged separately.",
+        "The policy does not pay for the listed conditions, events and treatments.",
+        "Claims arising from the situations named here will not be covered."
       ],
       "text": {
         "found": "The document lists exclusions.",
@@ -419,7 +452,11 @@
         "Ownership of the deliverables passes to the client only after full payment is received.",
         "The vendor keeps the rights in its tools and grants the client a licence to use the output.",
         "All work product created under this contract belongs to the client on creation.",
-        "Copyright in the final deliverables is assigned to the customer once paid for."
+        "Copyright in the final deliverables is assigned to the customer once paid for.",
+        "Rights in the finished work pass to the client once payment is complete.",
+        "The contractor keeps ownership of its tools but the client owns the output.",
+        "The customer becomes owner of what is delivered after paying in full.",
+        "Copyright in the deliverables is transferred to the client."
       ],
       "flags": [
         {
@@ -459,7 +496,11 @@
         "Either side may end the contract on written notice and the client pays for work done so far.",
         "If the client cancels, a percentage of the remaining fee is payable to the vendor.",
         "A cancellation charge applies when the project is stopped after work has started.",
-        "On termination the vendor will hand over completed work against payment of the dues."
+        "On termination the vendor will hand over completed work against payment of the dues.",
+        "Either party may cancel the engagement on notice, and the client pays for work done up to that date plus a cancellation fee.",
+        "If the client stops the project early, a percentage of the remaining fee is due.",
+        "Ending the contract before completion requires payment for the effort already spent.",
+        "A termination charge is payable on early cancellation."
       ],
       "numbers": [
         {
@@ -514,7 +555,11 @@
         "Our total liability under this agreement is limited to the fees you paid in the last twelve months.",
         "Neither party will be liable for indirect or consequential loss of any kind.",
         "The provider shall not be liable for any damages beyond the amount paid for the service.",
-        "In no event will the aggregate liability of the company exceed the stated amount."
+        "In no event will the aggregate liability of the company exceed the stated amount.",
+        "Our total responsibility for any claim is limited to the amount stated.",
+        "Whatever the cause, the most we will have to pay you is a capped sum.",
+        "Damages are restricted to the fees paid in a recent period.",
+        "The maximum liability of either party under this agreement is fixed at a set amount."
       ],
       "numbers": [
         {
@@ -522,7 +567,7 @@
           "kind": "money",
           "pick": "first",
           "required": false,
-          "near": "liabilit|exceed|limited"
+          "near": "liabilit|exceed|limited|responsib|capped|most|maximum|damages"
         }
       ],
       "flags": [
@@ -565,7 +610,9 @@
         "Confidential material must be protected with the same care as one's own secrets.",
         "These duties of secrecy continue after the agreement ends.",
         "The studio will not speak about the client unreleased campaign or materials to anyone.",
-        "Neither party will share the private business information of the other with outsiders."
+        "Neither party will share the private business information of the other with outsiders.",
+        "Each side must keep the other's business information secret and use it only for this engagement.",
+        "Information exchanged in the course of the work is confidential and cannot be passed on."
       ],
       "text": {
         "found": "The document sets confidentiality duties.",
@@ -607,7 +654,11 @@
         "Any dispute will be settled by arbitration and the courts of one named city alone will have jurisdiction.",
         "Disputes arising from this agreement go to a sole arbitrator and not to a court of general choice.",
         "This agreement is governed by the laws of India and the stated courts have exclusive jurisdiction.",
-        "The seat of arbitration is the city named in the schedule and its decision binds both sides."
+        "The seat of arbitration is the city named in the schedule and its decision binds both sides.",
+        "Any dispute will be settled by an arbitrator in a named city and the courts of that place alone can hear it.",
+        "Disagreements go to arbitration, and only the courts of one specified city have power over them.",
+        "The parties agree that legal proceedings can be brought only in the stated place.",
+        "Conflicts under this document are resolved by arbitration seated in the named location."
       ],
       "text": {
         "found": "Disputes are handled by arbitration or in the courts of a named place.",

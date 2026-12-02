@@ -9,6 +9,11 @@ const path = require('path');
 const crypto = require('crypto');
 const { execFileSync } = require('child_process');
 const ROOT = path.resolve(__dirname, '..');
+{
+  const argv = process.argv.slice(2);
+  const sp = argv.indexOf('--split') >= 0 ? argv[argv.indexOf('--split') + 1] : '';
+  require('./lib/heldout-guard.cjs').install({ singleRun: require.main === module && (sp === 'all' || sp === 'uncontaminated') && argv.indexOf('--i-understand-single-run') >= 0 });
+}
 const CORPUS = path.join(ROOT, 'eval', 'corpus-addendum');
 const OUT_DIR = path.join(ROOT, 'eval', 'results-addendum');
 const M = require('./metrics.cjs');
@@ -30,7 +35,10 @@ const Addendum = require('../js/analysis/addendum.js');
 const Questions = require('../js/analysis/questions.js');
 
 const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
-const readC = (rel) => fs.readFileSync(path.join(CORPUS, rel), 'utf8');
+const guard = require('./lib/heldout-guard.cjs');
+// Held-out documents that were opened during feat-A2 calibration (eval/lib/contaminated.json). They are never scored: every listing below drops them.
+const EXCLUDED = JSON.parse(fs.readFileSync(path.join(__dirname, 'lib', 'contaminated.json'), 'utf8')).files;
+const readC = (rel) => { const p = path.join(CORPUS, rel); if (guard.isContaminated(p)) throw new Error('excluded contaminated file: ' + rel); return fs.readFileSync(p, 'utf8'); };
 const TODAY = { y: 2026, m: 12, d: 1 };
 const REVIEW = 'changed - review';
 
@@ -54,9 +62,14 @@ function verifyManifest() {
   Object.keys(man.files).forEach((f) => {
     const p = path.join(CORPUS, f);
     if (!fs.existsSync(p)) { bad.push(f + ' missing'); return; }
-    const h = crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
-    if (h !== man.files[f]) bad.push(f + ' hash differs');
+    if (guard.sha256File(p) !== man.files[f]) bad.push(f + ' hash differs');
   });
+  const rp = path.join(CORPUS, 'MANIFEST-replacements.json');
+  if (fs.existsSync(rp)) {
+    const rm = JSON.parse(fs.readFileSync(rp, 'utf8'));
+    Object.keys(rm.files).forEach((f) => { const p = path.join(CORPUS, f); if (!fs.existsSync(p)) bad.push(f + ' missing'); else if (guard.sha256File(p) !== rm.files[f]) bad.push(f + ' hash differs'); });
+    man.files = Object.assign({}, man.files, rm.files);
+  }
   return { files: Object.keys(man.files).length, bad };
 }
 // Forward map: offset in the original text T -> offset in the redacted text R (placeholders collapse to their edges).
@@ -81,7 +94,7 @@ const ratio = (k, n) => M.wilson(k, n);
 const fmt = (w) => (w.n ? w.p.toFixed(3) + ' [' + w.lo.toFixed(3) + ', ' + w.hi.toFixed(3) + '] (' + w.k + '/' + w.n + ')' : 'n/a (0/0)');
 
 function listDocs(kind, splitSel, split) {
-  return Object.keys(split).filter((id) => id.startsWith(kind + '-') && (splitSel === 'all' || split[id] === splitSel)).sort().map((id) => ({
+  return Object.keys(split).filter((id) => EXCLUDED.indexOf(id) < 0 && id.startsWith(kind + '-') && (splitSel === 'all' || splitSel === 'uncontaminated' || split[id] === splitSel)).sort().map((id) => ({
     id, split: split[id], file: kind + '/' + id }));
 }
 
@@ -183,7 +196,7 @@ async function runBalance(docs, data) {
 }
 // ---------- G21, G21b, G21c ----------
 async function runCompare(splitSel, split, data) {
-  const ids = Object.keys(split).filter((id) => id.startsWith('pair-') && (splitSel === 'all' || split[id] === splitSel)).sort();
+  const ids = Object.keys(split).filter((id) => EXCLUDED.indexOf(id) < 0 && id.startsWith('pair-') && (splitSel === 'all' || splitSel === 'uncontaminated' || split[id] === splitSel)).sort();
   const rows = [];
   for (const id of ids) {
     const gold = JSON.parse(readC('pairs/' + id + '/changes.gold.json'));
@@ -275,7 +288,7 @@ function exportsOf(p, res, a, extraLines) {
   return { built, outs };
 }
 async function runQuestionsAndLeaks(splitSel, split, data) {
-  const ids = Object.keys(split).filter((id) => splitSel === 'all' || split[id] === splitSel).sort();
+  const ids = Object.keys(split).filter((id) => EXCLUDED.indexOf(id) < 0 && (splitSel === 'all' || split[id] === splitSel)).sort();
   const singles = ids.filter((id) => !id.startsWith('pair-')).map((id) => ({ id, split: split[id], file: id.replace(/-\d+$/, '') + '/' + id + '.txt' }));
   const pairs = ids.filter((id) => id.startsWith('pair-'));
   const texts = [];
@@ -424,11 +437,38 @@ function verdicts(agg, hel, extras) {
   return V;
 }
 
-function arg(a, n) { const i = a.indexOf(n); return i >= 0 ? a[i + 1] : undefined; }
+// Balance and compare gates (G21, G21b, G21c, G25, G25b) on the uncontaminated set only: the untouched original documents plus the four fresh
+// replacements, with the four contaminated documents (eval/lib/contaminated.json) excluded. Measured once; a second run is refused.
+async function runUncontaminated(a, origSplit, data, mani) {
+  if (a.indexOf('--i-understand-single-run') < 0) { console.error('--split uncontaminated reads the held-out replacement files once; pass --i-understand-single-run'); process.exit(2); }
+  if (fs.existsSync(OUT_DIR) && fs.readdirSync(OUT_DIR).some((f) => /^addendum-uncontaminated-.*\.json$/.test(f))) { console.error('an uncontaminated addendum result already exists; this run is single'); process.exit(1); }
+  const split = Object.assign({}, origSplit, JSON.parse(readC('split-replacements.json')));
+  const R = { deadline: [], vague: [], buried: [], balance: await runBalance(listDocs('balance', 'uncontaminated', split), data), compare: await runCompare('uncontaminated', split, data) };
+  const hel = aggregate('heldout', R);
+  const dev = aggregate('dev', R);
+  const g21 = hel.G21, g21b = hel.G21b, g21c = hel.G21c, g25 = hel.G25, g25b = hel.G25b;
+  const P = (ok) => (ok ? 'PASS' : 'FAIL');
+  const V = {
+    G21: { verdict: P(g21.n > 0 && g21.k / g21.n >= 0.9), value: fmt(ratio(g21.k, g21.n)), threshold: 'at least 0.90' },
+    G21b: { verdict: P(g21b.n > 0 && g21b.k / g21b.n >= 0.85), value: fmt(ratio(g21b.k, g21b.n)), threshold: 'at least 0.85' },
+    G21c: { verdict: P(g21c.decN > 0 && g21c.decK / g21c.decN >= 0.9 && g21c.undK === g21c.undN), value: 'decidable labels ' + fmt(ratio(g21c.decK, g21c.decN)) + '; undecidable (non-cosmetic) read "' + REVIEW + '" ' + g21c.undK + '/' + g21c.undN, threshold: 'at least 0.90, and 100 percent of undecidable changes labelled "changed - review"' },
+    G25: { verdict: P(g25.idN > 0 && g25.idK / g25.idN >= 0.9 && g25.cellN > 0 && g25.cellK / g25.cellN >= 0.8), value: 'identified ' + fmt(ratio(g25.idK, g25.idN)) + '; cells ' + fmt(ratio(g25.cellK, g25.cellN)), threshold: 'identified at least 0.90, cells at least 0.80' },
+    G25b: { verdict: P(g25b.n > 0 && g25b.k / g25b.n >= 0.8 && g25b.inversions.length === 0), value: fmt(ratio(g25b.k, g25b.n)) + '; inversions ' + g25b.inversions.length, threshold: 'at least 0.80 and exactly 0 inversions' }
+  };
+  const result = { generatedAt: new Date().toISOString(), splitSel: 'uncontaminated', excluded: EXCLUDED, mode: 'rules-only (no embedding model); node; balance and compare only',
+    manifest: { files: mani.files, ok: true }, today: TODAY, heldoutUncontaminated: { balance: R.balance.filter((r) => r.split === 'heldout').map((r) => r.id), compare: R.compare.filter((r) => r.split === 'heldout').map((r) => r.id) },
+    rows: R, agg: { heldout: hel, dev }, verdicts: V };
+  fs.mkdirSync(OUT_DIR, { recursive: true });
+  const name = 'addendum-uncontaminated-' + new Date().toISOString().replace(/[:.]/g, '-') + '.json';
+  fs.writeFileSync(path.join(OUT_DIR, name), JSON.stringify(result, null, 2));
+  console.log('wrote eval/results-addendum/' + name);
+  console.log('held-out uncontaminated: balance ' + result.heldoutUncontaminated.balance.join(', ') + '; compare ' + result.heldoutUncontaminated.compare.join(', '));
+  Object.keys(V).forEach((k) => console.log(k.padEnd(5), V[k].verdict.padEnd(6), V[k].value));
+}function arg(a, n) { const i = a.indexOf(n); return i >= 0 ? a[i + 1] : undefined; }
 async function main() {
   const a = process.argv.slice(2);
   const splitSel = arg(a, '--split') || 'dev';
-  if (['dev', 'all'].indexOf(splitSel) < 0) { console.error('usage: node eval/run-addendum.cjs --split dev|all [--i-understand-single-run]'); process.exit(2); }
+  if (['dev', 'all', 'uncontaminated'].indexOf(splitSel) < 0) { console.error('usage: node eval/run-addendum.cjs --split dev|all|uncontaminated [--i-understand-single-run]'); process.exit(2); }
   const mani = verifyManifest();
   if (mani.bad.length) { console.error('corpus hash check failed: ' + mani.bad.join('; ')); process.exit(1); }
   if (splitSel === 'all') {
@@ -437,6 +477,7 @@ async function main() {
   }
   const data = loadData();
   const split = JSON.parse(readC('split.json'));
+  if (splitSel === 'uncontaminated') return runUncontaminated(a, split, data, mani);
   const R = {
     deadline: await runDeadline(listDocs('deadline', splitSel, split), data),
     vague: await runVague(listDocs('vague', splitSel, split), data),

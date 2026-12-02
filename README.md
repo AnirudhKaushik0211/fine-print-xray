@@ -1,22 +1,243 @@
 # Fine Print X-ray
 
-Client-only fine print analyser: it redacts personal details in the browser, then flags important clauses, missing clauses and true costs. Nothing leaves the browser; there is no cloud model and no API key.
+Paste or upload a long agreement (rental, job offer, loan, card EMI, insurance, NDA, terms of service, vendor contract). The page first hides personal details, then shows what matters before you sign: clauses that deserve a second look, clauses that are missing, and what the wording costs you in rupees. Everything runs in your browser. There is no cloud model, no API key and no server that receives your document.
 
-(The full README, with screenshots and usage, is written by the final build step. The two sections below are required disclosures.)
+There are no users, no production deployment and no adoption. This is a portfolio project.
 
-## Does the in-browser model help? Rules suffice
+Not legal advice. The app says so on every screen. Law notes end with "check with a lawyer".
 
-The embedding model (vendored all-MiniLM-L6-v2, run in the browser, no key and no network) was meant to find clauses that the keyword rules miss. On held-out data it did not. Gate G6 needs a recall lift of at least +0.10 and at least 0.25 recall on the clauses the rules miss.
-- Run 1 (core held-out split, 16 documents): lift -0.037, 2 of 39 rules-missed clauses found. FAIL.
-- Run 2 (fresh heldout-v2 set, 16 documents, after dev-only fixes): lift +0.042, 5 of 59 rules-missed clauses found. FAIL.
-On dev data the same parameters gave large lifts (+0.254 for run 2), which shows the tuning fitted the dev documents. The honest conclusion is that rules suffice: the app works without the model, the rules-only mode is the fallback the gates were designed around, and turning the model on does not make results more complete on unseen documents. Full tables: docs/eval/GATES.md, sections 6 and 7.
+## Screenshots
+
+All screenshots use the bundled sample documents (invented people and numbers). They are produced by `node scripts/screenshots.cjs`, which also checks the DOM in the same run (see "Privacy").
+
+| View | File |
+|---|---|
+| Redacted view, shown automatically right after upload | docs/screenshots/01-redacted-view.png |
+| Results and the summary at the top (the "aha" view) | docs/screenshots/02-results-aha.png |
+| Export preview (placeholders, leak check passed) | docs/screenshots/03-export-preview.png |
+| Balance meter | docs/screenshots/04-balance-meter.png |
+| Renewal deadline card with "Add to calendar (.ics)" | docs/screenshots/05-deadline-ics.png |
+| Compare two versions | docs/screenshots/06-compare-view.png |
+
+![Redacted view](docs/screenshots/01-redacted-view.png)
+![Results and aha view](docs/screenshots/02-results-aha.png)
+![Export preview](docs/screenshots/03-export-preview.png)
+![Balance meter](docs/screenshots/04-balance-meter.png)
+![Deadline and calendar card](docs/screenshots/05-deadline-ics.png)
+![Compare two versions](docs/screenshots/06-compare-view.png)
+
+The deadline screenshot uses a short invented subscription text, because none of the eight bundled samples states a start date and a term that the arithmetic can use.
+
+## Flow
+
+1. Paste text or choose a .txt, .pdf or .docx file.
+2. The page redacts personal details at once and shows the redacted document. This is the default view (`#doc-view` has `data-view="redacted"`). A banner counts what was hidden. "Show original" is an explicit toggle for the document pane only; it never feeds analysis or export.
+3. The analysis runs on the redacted text. Results appear in tabs: Checklist, Costs, Balance, Wording and terms, Questions, Law notes, Changes (compare) and Export.
+4. Pick or confirm the document type if the detector is unsure. When the type is unsure the app says so and does not guess a checklist.
+5. Export a Markdown, HTML or short summary report. A leak check runs on the exact string before the Download, Copy and Print buttons are enabled.
+
+## What it does
+
+- **Clauses to look at.** Each document type has a checklist (rental, employment, loan, card EMI, insurance, NDA, terms of service, vendor). Each finding quotes the document.
+- **Missing clauses.** Items a document of this type normally states and this one does not are listed as "Not stated", with a plain-words reason to ask about it.
+- **True cost card.** Where the document gives enough inputs, the app works out a rupee figure beside the headline figure and shows the formula and every input. If an input is missing it says "cannot compute" and names what is missing. It does not guess.
+- **Jargon decoder.** About 50 legal and finance terms (for example "indemnify", "lock-in", "foreclosure") get a plain-words tooltip inside quotes and a "Terms explained" list.
+- **Vague language.** Words such as "reasonable", "sole discretion", "from time to time" and "as may be decided" are flagged, with who the vagueness favours when that can be read from the text.
+- **Where it was hiding.** Each finding says where it sits: body, schedule, annexure, appendix or footnote. The summary calls out a clause buried outside the body.
+- **Deadlines and .ics.** From a start date, a term and a notice period, the app computes the cancel-by date and offers an iCalendar reminder file. The file is built on your device and passes the same personal-details check as the exports.
+- **Questions to ask.** One question per missing item and per red flag, in the Questions tab and in the exports. The top three go into the summary.
+- **IP and confidentiality overreach.** Assignment of everything you make, perpetual or worldwide licences to your content, one-sided confidentiality and similar wording are flagged.
+- **Jurisdiction.** An exclusive-court or arbitration-seat clause is read. If you type your city (kept in the page, never saved or exported) the app says whether the forum is far from you.
+- **Balance meter.** Parties are detected from the document. For each party the app counts obligations, penalties and discretions, shows a meter per party and a tilt line (against you, balanced, for you). You choose "Your side".
+- **Indemnity and liability flags.** One-sided indemnity and missing or one-sided liability caps are flagged inside the Balance tab.
+- **Compare two versions.** Load a second version. Both are redacted the same way (same name gets the same placeholder). Changes are matched clause by clause. A label such as favourable or unfavourable appears only where a checklist rule decides it. Otherwise the change reads "changed - review". Moved clauses are shown as changes.
+- **Indian-law notes.** Five curated notes (Indian Contract Act sections 27 and 74, Consumer Protection Act 2019 section 2(46), two RBI circulars on key facts statements and penal charges). Each entry has an exact citation, a primary-source link and a "checked on" date in data/law/india-redflags.json, and a unit test fails if one is missing. Wording is "may conflict with ... check with a lawyer". The notes do not say a clause is void or illegal.
+
+## Rules, and the embedding model: why both exist
+
+The core is keyword and pattern rules, written per document type. They are fast, explainable and work with no model. On top sits an optional in-browser sentence-embedding model (all-MiniLM-L6-v2, quantised, run in a worker with WebAssembly). Its job was to catch clauses whose wording the rules miss.
+
+The evaluation below shows it did not do that reliably. The gate for model lift (G6) failed in both held-out runs, so the honest conclusion is that rules suffice. The model is kept as an optional blend because it is already built and tested, and the page falls back to rules-only on its own if the model files cannot load (a banner says "Rules only" and why).
+
+## Quotes are verbatim by construction
+
+Every finding is a pair of character offsets into the redacted text. The quote shown is that text sliced at those offsets, never text a model wrote. Findings are only created through one function that checks bounds and slice equality, and the evaluation checks it again (G1: 100 percent on every run).
+
+## Cost maths
+
+All arithmetic is plain integer-paise or percent maths on numbers extracted from the document (Indian formats such as 1,50,000, Rs. 2.5 lakh and crore are parsed). Each result prints its formula. Examples from js/analysis/cost.js:
+
+- Notice buy-out: N x CTC / 12.
+- Rent over 36 months: sum over 36 months of rent x (1 + e/100)^floor((month - 1) / interval).
+- Deposit locked: multiple x rent.
+- Effective annual rate: EAR = (1 + i)^12 - 1.
+- Cost of closing a loan early: prepayment % x outstanding principal.
+- Insurance co-payment on a sample claim: co-pay % x claim.
+- Cost of missing a renewal window: the renewal fee, and the months it covers.
+- Exit cost for a rental: the sum of the exit terms the clause names, or 0 after the lock-in.
+
+If any input is missing the result is "cannot compute" with the reason.
+
+## Export redaction and the leak check
+
+Exports are built from the redacted text only, so originals are never in the string. As a second line of defence, a leak check scans the final string for every detected original value (and for structured identifier patterns) and blocks Download, Copy, Print and the calendar file if anything matches. The same check covers the questions, deadline text, terms explained, locations and the .ics file. The city you type for the jurisdiction check is never written into any export.
+
+Redaction recall is not perfect. See Limitations.
+
+## Evaluation
+
+The gates were written down and frozen before any measurement (docs/eval/GATES.md). The corpus is eight document types of invented documents, split into dev (tuned on, not evidence) and held-out (measured once). The same person wrote the rules and the documents, so independence is limited. Held-out sets are 16 documents with about 110 to 120 gold clauses, so every interval is wide.
+
+### Run 1: core held-out split, 2026-12-01
+
+Source: docs/eval/GATES.md section 6. Browser runtime, rules and model modes, 16 documents.
+
+| Id | Metric | Result | Threshold | Verdict |
+|---|---|---|---|---|
+| G1 | Spans grounded | 143/143 and 122/122 | 100 percent | PASS |
+| G2 | Clause recall, model mode | 0.602 (65/108) | 0.80 | FAIL |
+| G3 | Clause precision, model mode | 0.930 (66/71) | 0.85 | PASS |
+| G4 | Clause precision, rules mode | 0.875 (70/80) | 0.90 | FAIL |
+| G5 | Clause recall, rules mode | 0.639 (69/108) | 0.50 | PASS |
+| G6 | Model lift / recall on rules-missed | -0.037; 2/39 | +0.10; 0.25 | FAIL |
+| G7 | Precision of model-sourced findings | 0.667 (2/3) | 0.75 | FAIL |
+| G8 | Missing-clause recall | 0.818 (27/33) | 0.85 | FAIL |
+| G9 | Missing-clause precision | 0.540 (27/50) | 0.85 | FAIL |
+| G10 | Document type accuracy, blended | 0.813 (13/16) | 0.90 | FAIL |
+| G10b | Document type accuracy, rules only | 0.813 (13/16) | 0.80 | PASS |
+| G11a | Structured PII recall, leaks | 1.000 (53/53), 0 leaks | 1.00 and 0 | PASS |
+| G11b | Heuristic PII per type | ADDRESS 0.750 (3/4); NAME, DOB, ID_NUMBER 1.000 | 0.90 each | FAIL |
+| G11c | Known-miss group | 7 planted, 2 redacted, 0 leaked | report only | REPORT ONLY |
+| G12 | Protected spans redacted; false positives | 0 of 96; 0.19 per document | 0; at most 2 | PASS |
+| G13 | Number extraction | 0.556 (50/90) | 0.95 | FAIL |
+| G14 | Cost exact match | 0.462 (6/13) | 100 percent | FAIL |
+| G15 | Cannot-compute refused | 0.857 (6/7) | 100 percent | FAIL |
+| G16 | Export placeholders, no originals | not measured in run 1 | pass | NOT MEASURED |
+| G17 | Privacy smoke test | not measured in run 1 | pass | NOT MEASURED |
+| G19 | Unit tests | pass | all pass | PASS |
+
+### Run 2: fresh held-out set heldout-v2, 2026-12-02
+
+Source: docs/eval/GATES.md section 7. Same thresholds. Browser runtime, rules and model modes, 16 documents.
+
+| Id | Metric | Result | Threshold | Verdict |
+|---|---|---|---|---|
+| G1 | Spans grounded | 124/124 and 133/133 | 100 percent | PASS |
+| G2 | Clause recall, model mode | 0.542 (64/118) | 0.80 | FAIL |
+| G3 | Clause precision, model mode | 0.889 (64/72) | 0.85 | PASS |
+| G4 | Clause precision, rules mode | 0.881 (59/67) | 0.90 | FAIL |
+| G5 | Clause recall, rules mode | 0.500 (59/118) | 0.50 | PASS |
+| G6 | Model lift / recall on rules-missed | +0.042; 5/59 | +0.10; 0.25 | FAIL |
+| G7 | Precision of model-sourced findings | 1.000 (4/4) | 0.75 | PASS |
+| G8 | Missing-clause recall | 0.346 (9/26) | 0.85 | FAIL |
+| G9 | Missing-clause precision | 0.290 (9/31) | 0.85 | FAIL |
+| G10 | Document type accuracy, blended | 0.625 (10/16) | 0.90 | FAIL |
+| G10b | Document type accuracy, rules only | 0.563 (9/16) | 0.80 | FAIL |
+| G11a | Structured PII recall, leaks | 1.000 (39/39), 0 leaks | 1.00 and 0 | PASS |
+| G11b | Heuristic PII per type | NAME 0.944 (17/18); ADDRESS, DOB, ID_NUMBER 1.000 | 0.90 each | PASS |
+| G11c | Known-miss group | 4 planted, 2 redacted, 0 leaked | report only | REPORT ONLY |
+| G12 | Protected spans redacted; false positives | 0 of 106; 0.06 per document | 0; at most 2 | PASS |
+| G13 | Number extraction | 0.613 (57/93) | 0.95 | FAIL |
+| G14 | Cost exact match | 0.909 (10/11) | 100 percent | FAIL |
+| G15 | Cannot-compute refused | 0.417 (5/12) | 100 percent | FAIL |
+| G16 | Export placeholders, no originals | smoke test, 49/49 checks | pass | PASS |
+| G17 | Privacy smoke test | smoke test, same run | pass | PASS |
+| G19 | Unit tests | 388/388 | all pass | PASS |
+
+### What changed between run 1 and run 2
+
+- After run 1, defects were diagnosed and fixed on the dev split only (numbers, cost inputs, missing-clause wording, document type, address detection, the model z-gate; eval/HISTORY.md, commit fdb1e5b). The model parameters were re-tuned on dev as well.
+- Run 1's held-out documents could not be reused without breaking the "measured once" rule, so a new held-out set (heldout-v2, 16 documents, same count per type, new wording and invented data) was written and left unopened. Run 2 was measured once on it.
+- The thresholds are identical. None was lowered, added or dropped. The run-1 table is published unchanged.
+- Result: G7 and G11b moved from fail to pass, and G13 and G14 improved but still fail. Type detection got worse (G10b went from 0.813 to 0.563 and now fails too), which also pulled down G8, G9 and G15. The dev-only fixes did not transfer well to new wording. This repeats the run-1 lesson that dev numbers are fitted.
+- G6 failed again. Rules suffice: the in-browser model does not make results more complete on unseen documents. Run 2 lift was +0.042 and the model found 5 of 59 clauses the rules missed.
+
+Of the eleven core gates that failed in run 1 (G2, G4, G6, G7, G8, G9, G10, G11b, G13, G14, G15), nine still fail in run 2 (G7 and G11b now pass; G10b is a new failure). Most of the loss comes from document type detection: a document with an unsure or wrong type gets no checklist, no missing list and no costs. Treat the clause results as a working prototype, not a validated detector.
+
+### Addendum features
+
+The addendum features had their own gates (G20 to G30) written before measurement (GATES.md AMENDMENT 1). Source: docs/eval/ADDENDUM-RESULTS.md. Rules-only node mode, small sets (3 to 20 instances per gate).
+
+| Gate | Result | Verdict |
+|---|---|---|
+| G20 deadline dates | held-out 3/3, dev 4/4 | PASS |
+| G20b deadline cannot-compute | 2/2 and 2/2 | PASS |
+| G22 law notes all cited | 5 entries, 0 uncited | PASS |
+| G23 vague-language recall and precision | 9/9 and 9/9, 0 flags on no-marker documents | PASS |
+| G23b who the vagueness favours | 3/3 | PASS |
+| G24 where it was hiding | 11/11, both decoys correct | PASS |
+| G27 questions complete | 38 documents, 0 problems | PASS |
+| G29 export leak check with addendum content | 0 leaks, entered city never exported | PASS |
+| G30 addendum unit tests | 94/94 | PASS |
+| G26 distant jurisdiction | no gold in the frozen corpus | NOT MEASURED |
+| G28 law-note triggers | no gold in the frozen corpus | NOT MEASURED |
+
+Balance and compare gates are in the next section, because some of their documents were contaminated.
 
 ## Held-out contamination
 
 During calibration of the balance meter and the compare mode (step feat-A2, commit 5e912fc, 2026-12-01), the implementer opened four documents from the addendum held-out set, text and gold: balance-04, balance-05 and balance-06 (eval/corpus-addendum/balance/) and pair-loan-01 (eval/corpus-addendum/pairs/). Nothing was tuned on them, but they were no longer unseen, so results that include them are not clean held-out evidence.
 
 What was done about it (recorded in docs/eval/GATES.md, AMENDMENT 3):
+
 - The four files are kept unchanged and are excluded from scoring. They are listed in eval/lib/contaminated.json, eval/run-addendum.cjs drops them from every listing, and eval/lib/heldout-guard.cjs refuses to read them, like every other held-out file, unless a runner is started in its explicit single-run held-out mode. Tuning and calibration scripts install that guard, and test/heldout-guard.test.cjs shows that a tuning script is refused.
 - Four fresh replacements were written in a separate pass with new wording and invented data and not opened afterwards: balance-07, balance-08, balance-09 and pair-loan-02 (commit c521ab8, new files only).
 - The balance and compare gates were measured once more, only on the uncontaminated held-out set (the untouched originals plus the replacements), with the thresholds unchanged. Results: G21 PASS (20/20), G21b PASS (21/21), G21c FAIL (decidable labels 11/12; undecidable moved clauses labelled "neutral" in 2 of 8 cases instead of "changed - review"), G25 PASS (3/3 documents identified, 18/18 cells), G25b PASS (3/3, no inversions). With only 3 balance documents and 3 pairs, these passes are weak evidence.
 - The earlier table in docs/eval/ADDENDUM-RESULTS.md, measured with the four files included, stays in place and is labelled contaminated and superseded for those five gates.
+
+## Does the in-browser model help? Rules suffice
+
+The embedding model (vendored all-MiniLM-L6-v2, run in the browser, no key and no network) was meant to find clauses that the keyword rules miss. On held-out data it did not. Gate G6 needs a recall lift of at least +0.10 and at least 0.25 recall on the clauses the rules miss.
+
+- Run 1 (core held-out split, 16 documents): lift -0.037, 2 of 39 rules-missed clauses found. FAIL.
+- Run 2 (fresh heldout-v2 set, 16 documents, after dev-only fixes): lift +0.042, 5 of 59 rules-missed clauses found. FAIL.
+
+On dev data the same parameters gave large lifts (+0.254 for run 2), which shows the tuning fitted the dev documents. The honest conclusion is that rules suffice: the app works without the model, the rules-only mode is the fallback the gates were designed around, and turning the model on does not make results more complete on unseen documents. Full tables: docs/eval/GATES.md, sections 6 and 7.
+
+## Privacy
+
+- Your document is never sent anywhere. The page has no upload endpoint and no server component.
+- Only static files are downloaded, from the same site as the page. The first visit downloads about 48 MB (vendor/MANIFEST.json totals 47,757,917 bytes: model, WebAssembly runtime, PDF reader). Later visits ask the server whether the files changed and reuse your browser's copy when they did not (revalidated, not re-downloaded). The smoke test does not prove skipped requests, so "downloaded once" is not claimed.
+- A Content-Security-Policy in index.html allows scripts, workers, connections and frames from the page's own origin only (`connect-src 'self'`, `worker-src 'self'`, `default-src 'none'`). The worker also wraps fetch and XMLHttpRequest and refuses any other origin.
+- No localStorage, sessionStorage, IndexedDB, cookies or Cache API entries hold document text (smoke test G17). The browser's normal HTTP cache holds only the public model files.
+- Model weights are vendored in vendor/ with a SHA-256 manifest that a test verifies. No CDN and no API key.
+- The local server (scripts/serve.cjs) binds 127.0.0.1 only. scripts/selfscan.cjs checks the repository for all-interfaces binds, stray listen calls, external URLs and storage APIs.
+- Law-note links open with `rel="noopener noreferrer"` and the page sets a no-referrer policy.
+
+## Limitations
+
+- Heuristic redaction can leak. Names without a title or label, free-form addresses and unlabelled account numbers, dates of birth and ID numbers are the known-miss group (G11c): in run 1, 7 were planted and 2 redacted; in run 2, 4 were planted and 2 redacted (the bare name and the unlabelled address were not). None of those planted values leaked into the exports in the measured runs, but that is not a guarantee. Read the redacted view before you share anything. The "Show original" toggle and the document pane are the only places originals appear.
+- Document type detection is weak on unseen wording (G10 and G10b above). When it is wrong or unsure the checklist, missing list and costs are empty or wrong. You can pick the type by hand.
+- Number extraction and cost maths fail on many unseen documents (G13, G14, G15). Costs show "cannot compute" rather than a guess, but one cannot-compute case in run 1 returned a value.
+- No OCR. Scanned PDFs and photos are not read.
+- Word headers, footers and footnotes inside .docx files are not read.
+- Compare is rule-decided; a clause can be labelled "neutral" when "changed - review" would be right (G21c).
+- Indian-law notes cover five provisions only and are not a legal opinion.
+- The evaluation corpus is invented, small and written by the same person who wrote the rules.
+
+## Future work
+
+- Compare more than two versions, and improve the moved-clause label.
+- OCR for scanned documents.
+- Better document-type detection and number extraction (the largest source of failed gates).
+- More Indian-law notes, each with a primary source.
+- Gold data for the distant-jurisdiction and law-note gates (G26, G28).
+- A server-side option is not planned. If one were added it would need its own privacy review.
+
+## Run it
+
+Needs Node 22 or later. Nothing to install to use the app: serve the folder as static files.
+
+```
+node scripts/serve.cjs            (serves on 127.0.0.1, default port 4401)
+npm test                          (unit tests, offline)
+node scripts/selfscan.cjs         (host and URL scan)
+node scripts/smoke.cjs            (headless Edge smoke test on 127.0.0.1)
+node scripts/screenshots.cjs      (regenerates docs/screenshots/)
+```
+
+Dev dependencies (@huggingface/transformers and pdfjs-dist, pinned) are used only by scripts/fetch-assets.cjs and the eval tools to vendor assets and run the evaluation. The app does not load them at runtime.
+
+## Licences
+
+all-MiniLM-L6-v2: Apache-2.0. Transformers.js: Apache-2.0. onnxruntime-web: MIT. pdf.js: Apache-2.0. Licence texts sit next to the vendored files. The PII detection modules in js/pii/vendor/ are copied from the sibling project indiapii-guard (hashes in PROVENANCE.md).

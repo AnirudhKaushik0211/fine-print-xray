@@ -1,0 +1,133 @@
+# Fine Print X-ray: evaluation report
+
+All numbers are copied from docs/eval/GATES.md (sections 6 and 7), docs/eval/ADDENDUM-RESULTS.md and eval/HISTORY.md. Nothing here was re-measured. Gates and thresholds were frozen before any measurement (GATES.md). The corpus is invented and was written by the same person who wrote the rules, so independence is limited. Held-out sets have 16 documents and about 110 to 120 gold clauses, so every interval is wide.
+
+## 1. Dev results (tuned on this data, not evidence)
+
+Dev documents were used to build and tune the rules, exemplars and model parameters. These numbers show fit, not performance.
+
+| Source | Numbers |
+|---|---|
+| Dev before run 1 (eval/results/dev-both-browser-2026-11-30T16-21-59-933Z.json) | G2 0.838, G3 0.904, G4 0.908, G5 0.654, G6 lift 0.185 (rules-missed recall 0.556), G7 0.893, G8 0.912, G9 0.756, G10 0.944, G10b 0.944, G11a 1.000 with 0 leaks, G11b all types 1.000, G12 0 of 126 and 0.06 per document, G13 0.716, G14 0.636, G15 0.933 |
+| Dev after the dev-only fixes (eval/results/dev-both-browser-2026-12-02T06-50-32-974Z.json, from eval/HISTORY.md) | G2 0.931, G3 0.924, G4 0.909, G5 0.692, G6 lift 0.238 (31/40), G7 0.969, G8 0.971, G9 0.868, G10 1.000, G10b 1.000, G11a 70/70 with 0 leaks, G11b all 1.000, G12 0 of 126, G13 0.922, G14 11/11, G15 15/15 |
+
+The drop from dev to held-out on G2, G6 and G10 in both runs shows the tuning fitted the dev documents.
+
+## 2. Held-out run 1 (core held-out split, 2026-12-01)
+
+Source: GATES.md section 6; eval/results/heldout-both-browser-2026-12-01T04-58-21-913Z.json. One invocation, browser runtime, rules and model modes, 16 documents. Frozen parameters: T 0.675, M 0.06, W_RULES 0.5, ACCEPT_BLENDED 0.4, ACCEPT_RULES_ONLY 0.05, MARGIN_RATIO 1.1. Published unchanged.
+
+| Id | Verdict | Measured (Wilson 95 percent interval) | Threshold |
+|---|---|---|---|
+| G1 | PASS | 143/143 and 122/122 | 100 percent |
+| G2 | FAIL | 0.602 [0.508, 0.689] (65/108) | 0.80 |
+| G3 | PASS | 0.930 [0.846, 0.970] (66/71) | 0.85 |
+| G4 | FAIL | 0.875 [0.785, 0.931] (70/80) | 0.90 |
+| G5 | PASS | 0.639 [0.545, 0.723] (69/108) | 0.50 |
+| G6 | FAIL | lift -0.037; rules-missed 0.051 [0.014, 0.169] (2/39) | +0.10; 0.25 |
+| G7 | FAIL | 0.667 [0.208, 0.939] (2/3) | 0.75 |
+| G8 | FAIL | 0.818 [0.656, 0.914] (27/33) | 0.85 |
+| G9 | FAIL | 0.540 [0.404, 0.670] (27/50) | 0.85 |
+| G10 | FAIL | 0.813 [0.570, 0.934] (13/16) | 0.90 |
+| G10b | PASS | 0.813 [0.570, 0.934] (13/16) | 0.80 |
+| G11a | PASS | 1.000 [0.932, 1.000] (53/53); 0 leaks | 1.00 and 0 leaks |
+| G11b | FAIL | NAME 21/21; ADDRESS 0.750 [0.301, 0.954] (3/4); DOB 3/3; ID_NUMBER 9/9; labelled NAME leaks 0 of 21 | 0.90 per type |
+| G11c | REPORT ONLY | 7 planted, 2 redacted, 0 leaked | none |
+| G12 | PASS | 0 of 96 protected spans; 0.19 false positives per document | 0; at most 2 |
+| G13 | FAIL | 0.556 [0.453, 0.654] (50/90); extra numbers 1 | 0.95 |
+| G14 | FAIL | 0.462 [0.232, 0.709] (6/13) | 100 percent |
+| G15 | FAIL | 0.857 [0.487, 0.974] (6/7) | 100 percent |
+| G16 | NOT MEASURED | static check not run in that step | pass |
+| G17 | NOT MEASURED | static check not run in that step | pass |
+| G19 | PASS | 200 of 200 at concurrency 1 | all pass |
+
+## 3. Held-out run 2 (heldout-v2, 2026-12-02)
+
+Source: GATES.md section 7 (AMENDMENT 2 written first, commit 6880d6c; run recorded in cfce4d6); eval/results/heldout-v2-both-browser-2026-12-02T07-05-02-922Z.json. One invocation, same thresholds, new fresh 16-document set. Frozen parameters from fdb1e5b: T 0.625, M 0.03, Z 2, U 0.65, W_RULES 0.4, ACCEPT_BLENDED 0.4, ACCEPT_RULES_ONLY 0.125, MARGIN_RATIO 1.1.
+
+| Id | Run 1 | Run 2 | Run 2 measured (Wilson 95 percent interval) | Threshold |
+|---|---|---|---|---|
+| G1 | PASS | PASS | 124/124 and 133/133 | 100 percent |
+| G2 | FAIL 0.602 | FAIL | 0.542 [0.453, 0.630] (64/118) | 0.80 |
+| G3 | PASS 0.930 | PASS | 0.889 [0.796, 0.943] (64/72) | 0.85 |
+| G4 | FAIL 0.875 | FAIL | 0.881 [0.782, 0.938] (59/67) | 0.90 |
+| G5 | PASS 0.639 | PASS | 0.500 [0.411, 0.589] (59/118) | 0.50 |
+| G6 | FAIL | FAIL | lift +0.042; rules-missed 0.085 [0.037, 0.184] (5/59) | +0.10; 0.25 |
+| G7 | FAIL 2/3 | PASS | 1.000 [0.510, 1.000] (4/4) | 0.75 |
+| G8 | FAIL 0.818 | FAIL | 0.346 [0.194, 0.538] (9/26) | 0.85 |
+| G9 | FAIL 0.540 | FAIL | 0.290 [0.161, 0.466] (9/31) | 0.85 |
+| G10 | FAIL 0.813 | FAIL | 0.625 [0.386, 0.815] (10/16) | 0.90 |
+| G10b | PASS 0.813 | FAIL | 0.563 [0.332, 0.769] (9/16) | 0.80 |
+| G11a | PASS | PASS | 1.000 [0.910, 1.000] (39/39); 0 leaks | 1.00 and 0 leaks |
+| G11b | FAIL | PASS | NAME 0.944 (17/18); ADDRESS 6/6; DOB 1/1; ID_NUMBER 5/5; labelled NAME leaks 0 of 18 | 0.90 per type |
+| G11c | REPORT ONLY | REPORT ONLY | 4 planted, 2 redacted, 0 leaked | none |
+| G12 | PASS | PASS | 0 of 106; 0.06 per document | 0; at most 2 |
+| G13 | FAIL 0.556 | FAIL | 0.613 [0.511, 0.706] (57/93); extra numbers 1 | 0.95 |
+| G14 | FAIL 6/13 | FAIL | 0.909 [0.623, 0.984] (10/11) | 100 percent |
+| G15 | FAIL 6/7 | FAIL | 0.417 [0.193, 0.680] (5/12) | 100 percent |
+| G16 | NOT MEASURED | PASS | smoke test 2026-12-02, 49 of 49 checks | pass |
+| G17 | NOT MEASURED | PASS | same smoke run | pass |
+| G19 | PASS | PASS | npm test 388 of 388 | all pass |
+
+What changed between the runs: fixes on dev only (commit fdb1e5b: numbers, cost inputs, missing-clause wording, document type, address, model z-gate, held-out guard, deterministic regex budget); a new held-out set because the run-1 set cannot be reused; same thresholds; run 1 stays published unchanged. G6 failed again: rules suffice.
+
+Diagnosis (GATES.md section 7 notes): type detection left nda-05, tos-06 and vendor-06 unsure and mistyped loan-06; a document with an unsure or wrong type gets no checklist findings, no missing list and no costs. That explains most of G2, G8, G9, G13 and G15. On the 10 documents typed correctly in model mode, missing-clause recall was 9/9 and precision 9/18, and clause recall 64/85. These are diagnostic breakdowns, not gate values. G14 missed one of 11 (rental-07 deposit_locked, a deposit written as a multiple of rent).
+
+## 4. G11c, known-miss group, one by one
+
+Report only; no threshold. "Leaked" is as recorded by the runner for the exported strings.
+
+| Run | Type, form | Redacted | Leaked |
+|---|---|---|---|
+| 1 | ADDRESS, unlabelled | no | no |
+| 1 | BANK_ACCOUNT, bare | yes | no |
+| 1 | DOB, unlabelled | no | no |
+| 1 | ADDRESS, unlabelled | no | no |
+| 1 | ID_NUMBER, unlabelled | no | no |
+| 1 | NAME, bare | no | no |
+| 1 | ADDRESS, unlabelled | yes | no |
+| 2 | BANK_ACCOUNT, bare | yes | no |
+| 2 | DOB, unlabelled | yes | no |
+| 2 | NAME, bare | no | no |
+| 2 | ADDRESS, unlabelled | no | no |
+
+## 5. Addendum gates (GATES.md AMENDMENT 1)
+
+Source: docs/eval/ADDENDUM-RESULTS.md. Single run on 2026-12-01 from commit 623a7b8, rules-only node mode. Small sets.
+
+| Id | Verdict | Measured | Threshold |
+|---|---|---|---|
+| G20 | PASS | held-out 3/3, dev 4/4 | 100 percent |
+| G20b | PASS | held-out 2/2, dev 2/2 | 100 percent |
+| G22 | PASS | 5 entries, 0 uncited; 11/11 tests | 0 uncited |
+| G23 | PASS | recall 9/9, precision 9/9, 0 flags on no-marker documents | 0.85, 0.85, 0 |
+| G23b | PASS | 3/3 | 0.80 |
+| G24 | PASS | 11/11, both decoys read body | 0.90 and both decoys |
+| G26 | NOT MEASURED | no gold test city in the frozen corpus | 100 percent |
+| G27 | PASS | 38 documents, 0 problems | 100 percent |
+| G28 | NOT MEASURED | no gold law lists in the frozen corpus | 0.90 and 0.80 |
+| G29 | PASS | 38 documents, 166 export texts, 0 leaks, entered city never exported | 0 leaks |
+| G30 | PASS | 94 of 94 | all pass |
+
+### Balance and compare gates: contaminated run and uncontaminated re-measurement
+
+Held-out documents balance-04, balance-05, balance-06 and pair-loan-01 were opened during feat-A2 calibration (commit 5e912fc). The first run (feat-A3 table in ADDENDUM-RESULTS.md) included them and is labelled contaminated and superseded for these five gates. They were replaced by fresh balance-07, balance-08, balance-09 and pair-loan-02 (commit c521ab8) and the gates were measured once more on the uncontaminated set (GATES.md AMENDMENT 3; results below from ADDENDUM-RESULTS.md, 2026-12-02). 3 balance documents and 3 pairs only.
+
+| Id | Contaminated run (superseded) | Uncontaminated run | Threshold |
+|---|---|---|---|
+| G21 | PASS 20/20 | PASS 20/20 | 0.90 |
+| G21b | PASS 21/21 | PASS 21/21 | 0.85 |
+| G21c | FAIL, decidable 11/13; undecidable 5/7 | FAIL, decidable 11/12 (passes that part); undecidable 6/8 | 0.90 and 100 percent |
+| G25 | FAIL, identified 2/3; cells 12/18 | PASS, identified 3/3; cells 18/18 | 0.90 and 0.80 |
+| G25b | FAIL, tilt 2/3 | PASS, tilt 3/3; 0 inversions | 0.80 and 0 inversions |
+
+The contaminated G25 and G25b failures came from balance-04, which the type detector left unsure. The G21c failure is the moved-clause defect: undecidable moved clauses read "neutral" instead of "changed - review".
+
+## 6. Deviations and caveats
+
+- "Zero leaks of planted PII in exported text" is narrowed (design.md section 20 row, quoted in the build report). G11a PASS does not mean the brief's gate is met in full.
+- Run 2 used a fresh held-out set because the run-1 set cannot be re-run. The author of the rules also wrote both sets.
+- The addendum balance and compare gates used a held-out set in which four documents were replaced after contamination. The thresholds were not changed.
+- G26 and G28 have no gold data and were not measured.
+- Addendum measurements are in rules-only node mode, not the shipping browser blend.
+- Default parallel `npm test` can crash whole files on the 20 ms adversarial regex budget under CPU load; this flake was made deterministic in step f (eval/HISTORY.md) and is checked again in the build report.

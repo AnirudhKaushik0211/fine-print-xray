@@ -1,0 +1,451 @@
+{
+ "schemaVersion": 1,
+ "note": "rules-only output at the P-1 HEAD, before any AI-feature code. Hashes of the pipeline JSON (embedder null) and of the default export strings.",
+ "baseCommit": "c9b1b906846c1da9b1e1c70b3a05d76bc5dec6bb",
+ "testCount": 434,
+ "counts": {
+  "eval/corpus/dev": 18,
+  "eval/corpus/heldout": 16,
+  "eval/corpus-heldout-v2": 16,
+  "eval/corpus-addendum": 50,
+  "data/samples": 9
+ },
+ "docs": {
+  "eval/corpus/dev/card_emi-01.txt": {
+   "pipeline": "bc7c5181d323295dbc2d35b8d70f2bb1097620207ef653fe529ab66ec677ab68",
+   "exportStrings": "a88e8fc68053d68dcd71971862354d12b159828a5a5e3a3e6a84162e0a2782b1"
+  },
+  "eval/corpus/dev/card_emi-02.txt": {
+   "pipeline": "09954272e0711e631f02490d55bab8338cc78ba8e6d4ac03947306ecc4970504",
+   "exportStrings": "eb49398992d6079f8df4cbb0c6c3182e5f091ae3510e5e539826d8acfd0e3f6e"
+  },
+  "eval/corpus/dev/employment-01.txt": {
+   "pipeline": "8cd2336fb7591ae973062e11ec5151516d67b04b1139b721e51e5390fd2347ea",
+   "exportStrings": "4465a28a166fbca8a248ca4f696efd7b719ef2e0245c17f7b95c150612165817"
+  },
+  "eval/corpus/dev/employment-02.txt": {
+   "pipeline": "82d3350a4c4ba9bb0ae6139bb6c455c81bc201d4702d7f5228c2e72e302686b9",
+   "exportStrings": "24e6b92979ae06af085d49bdaf1d9d46afe673247c202bdf58ec324a4a916229"
+  },
+  "eval/corpus/dev/employment-03.txt": {
+   "pipeline": "b8cf1c51c23b9f2461fbe3e42e8bab754706f6e1fbb09c36f612d52f3cdaac29",
+   "exportStrings": "828048d4c596a1ade7b7b753b1ec1b981a8aefe8b9d0a8950de8ddaa422cfea9"
+  },
+  "eval/corpus/dev/insurance-01.txt": {
+   "pipeline": "94d860ae3ece5d56218f026963d8414d0b01538b4c807e66ab2da9b9f54ff821",
+   "exportStrings": "dafa3844f26b9b33ac137eecc6f6858b700c2e92aaf113676b4d5dfce1a547a4"
+  },
+  "eval/corpus/dev/insurance-02.txt": {
+   "pipeline": "52967fb6ced191a2e4e9843d2347efdbe7c673a15fb2691da96edaad6d75cdf3",
+   "exportStrings": "552944b654de6ef0a1ada528172d1c1e21398efb476e6627e1e0e7597f77be3f"
+  },
+  "eval/corpus/dev/loan-01.txt": {
+   "pipeline": "1e336c0ca2e7a8b372dc5409067adfde2b8bade0539c7a139e681c42bc41c0a6",
+   "exportStrings": "3e40416351507521e706bf7ec564aaef3a2563951ecb96ac75226d3e25b7aff8"
+  },
+  "eval/corpus/dev/loan-02.txt": {
+   "pipeline": "761efcb6446ff01dbedea3699cccac16d18ebc2027a960e1e32cba97561ea5c1",
+   "exportStrings": "0eeb78cb4f7e8801f8c2bcea7e5ec3d89b125ebc22ab512dc8db3f1c29b01628"
+  },
+  "eval/corpus/dev/nda-01.txt": {
+   "pipeline": "41c1889ea95044dd006e26bee0669b0e761ac36889c873cb5b5af36437bca33f",
+   "exportStrings": "93e3731f779181c1c5635e558afd7c8577c2acc066e7430b6ab6d0e6caa0ce27"
+  },
+  "eval/corpus/dev/nda-02.txt": {
+   "pipeline": "6474bcbb24959d6905eebde5f65388b5df3e71bf864981f00768d092cd3a84e3",
+   "exportStrings": "0249c7d416b6f65f26c93e71eea5de5b6a2eb87851761ba91cff8a2a828a1df4"
+  },
+  "eval/corpus/dev/rental-01.txt": {
+   "pipeline": "feb3ac498653f614bd69c2ee3f45316d1f96819e08e920d0c360d7de8567f15f",
+   "exportStrings": "e944fe6246b1c11cf5feed2d392453cffe8349697f086cf043a6a5031d14f1b6"
+  },
+  "eval/corpus/dev/rental-02.txt": {
+   "pipeline": "b002c51c8b22d01881a407b733a9276f0d049f151ebe325bb0126afdfa84401b",
+   "exportStrings": "c83e441b0dda5be28ccdb6543c28c3aded1d44090f4431c716ccbb16376fd8d0"
+  },
+  "eval/corpus/dev/rental-03.txt": {
+   "pipeline": "6e5d8331d78f52e7135e9eb1be986c82a5bec9ecb4f93279585b1ffd0d0065d7",
+   "exportStrings": "1d2c667c32082745417421424d3901f382d6939ae6b782af8af73e96b929b964"
+  },
+  "eval/corpus/dev/tos-01.txt": {
+   "pipeline": "eeef46533a42fba720e35f5ec9f05c11f9ba9d8cf14cbab40ff226fff17682e6",
+   "exportStrings": "2166269229345d497fd31bf0ced86098957213fb207678d59e6fa2978a50c35e"
+  },
+  "eval/corpus/dev/tos-02.txt": {
+   "pipeline": "7d50b0f7b2fb8e9dade319de87227fa7afd0d1d8eda13d67dfb269a38ad94329",
+   "exportStrings": "3b977c930b931e07b4a2536f20967e070f264ebf4b8930dc51310afc54b61f08"
+  },
+  "eval/corpus/dev/vendor-01.txt": {
+   "pipeline": "4ed9c8f5794fb1df4c857424a3bd62f38130dfb52900e1606817b815d405063e",
+   "exportStrings": "6e560ccd7398e789106d6f38fb21461cf17cee164401bab66707e58753c065c6"
+  },
+  "eval/corpus/dev/vendor-02.txt": {
+   "pipeline": "51cf1c131c9e8972de634f41f14e25d529b51463951fca24b974049e23eaeb4d",
+   "exportStrings": "4df2913174a1d2b58b30e279f7802089028b392f01a9fa0105b3880c417dc44a"
+  },
+  "eval/corpus/heldout/card_emi-03.txt": {
+   "pipeline": "4090a8fc35c96cbbebaab048c0b7399203a9ff2f2b1a2c659f7582d361e9ef78",
+   "exportStrings": "b65fcb517fa2c9bd54b035b27bb5679bbaebc80f8c6ecc74c5012dd6c3497ebc"
+  },
+  "eval/corpus/heldout/card_emi-04.txt": {
+   "pipeline": "912734f1b54ae817d701ba6d9dee180992f1d68bd7ec9b183b02a416371f1c41",
+   "exportStrings": "d6879954ecd8f359d1e9bf6a44c180d9184e1e445ad4fe1adf442bab805d76e7"
+  },
+  "eval/corpus/heldout/employment-04.txt": {
+   "pipeline": "bd846bee4bd06789969e7ec4caa9747b9c3e8bc0d82003daca05e3f5a36440cd",
+   "exportStrings": "80821bfb2c1acaa18cdb30aaa5d933f1165563bdaaa8bffa5d9b341edef5d408"
+  },
+  "eval/corpus/heldout/employment-05.txt": {
+   "pipeline": "a5cabd55f94fcb687be0cf904b3e1c786f8b6382b1e26a8bf5a7d89f5555599a",
+   "exportStrings": "676e1db55b6bd4ffac093ee2d82b016211e2ddb1716d0f075a12fbbae0557019"
+  },
+  "eval/corpus/heldout/insurance-03.txt": {
+   "pipeline": "99efce0128479cc5e07774b0ccc62ea146ae15c1198bd6678f4b6eaeb785e1f9",
+   "exportStrings": "dab4283e518b82e79fd3adadec68ae1683f473e2b4562b480ac851388b7ce959"
+  },
+  "eval/corpus/heldout/insurance-04.txt": {
+   "pipeline": "0a40538aba42ba86cdb6f9b29336b94854a1b200c672170d2cf95c5ab1de1db2",
+   "exportStrings": "631a7b6265fd4fe65e4ece039247767d54607980d6c286d1bc477d0fd90f8eff"
+  },
+  "eval/corpus/heldout/loan-03.txt": {
+   "pipeline": "60eebd365f182a6b2871d5f4b6aced0f43d68ee279d0a4247af64388606328b4",
+   "exportStrings": "128f34f7c85d9343be964b1a182ea6623b6dcb8e7202012c832a1dc24160c5e7"
+  },
+  "eval/corpus/heldout/loan-04.txt": {
+   "pipeline": "6e16d6e56e409250f73607124f0cc346c1958affda94dd609c167aab6193a221",
+   "exportStrings": "2c174895af93c5f96f12839a28c721643958545fc64c1076efef8924771eeace"
+  },
+  "eval/corpus/heldout/nda-03.txt": {
+   "pipeline": "9a6d80df36d06bf110ff0a605ddc53e6b54f7fafcf25d3658bf42eae603dc183",
+   "exportStrings": "835f7bf100d38cfee6216629e7334a5889df72bbef84ed9aa2a0e3769860023a"
+  },
+  "eval/corpus/heldout/nda-04.txt": {
+   "pipeline": "cb5bf0fef382161c8e572ccce3a969ff9788c33fd3c30fd95155f8f4a7856094",
+   "exportStrings": "940afbb253f4c846b4c85e5ca61779f5b023be5ed4b8368f0f9d4cd51af4d259"
+  },
+  "eval/corpus/heldout/rental-04.txt": {
+   "pipeline": "8ad0743990d3de524a6c69825ab2b4e9a174e470125509d36a1acc45afed3ff7",
+   "exportStrings": "6a74d697fa2b8008afe8b9f8f4eb09528d8b2ecfce28b25b79612c860afa07c4"
+  },
+  "eval/corpus/heldout/rental-05.txt": {
+   "pipeline": "f993cd8f9923cf420d39e3cb615ee8107413a663e4deec2a58d50a6cd8dac664",
+   "exportStrings": "7c6ab800406c7841a6458cb354674410db83d538b16f15c93b0e4f6fc5bbf1e7"
+  },
+  "eval/corpus/heldout/tos-03.txt": {
+   "pipeline": "ab9f4eef955d8d20260591d850ed8e53fb51d5f7ab77895c5b89b74957cb351d",
+   "exportStrings": "e5095e379561fcc8472175071b2ef672ac791101dffa231835cbfdc51e648d8c"
+  },
+  "eval/corpus/heldout/tos-04.txt": {
+   "pipeline": "0f2cb5145ad58d10c2cf7776334d3532c8e6aa2ac8bd3bdd63c0b717d7130588",
+   "exportStrings": "3cdf7e8deaa9d78d9037ea839f3ab84cfd490ed1b1808fc57ec2669a805f816b"
+  },
+  "eval/corpus/heldout/vendor-03.txt": {
+   "pipeline": "8191140ee7f51b8e613eaa576ba8fb65ae7d359a17f7de3457e0a1eedd72f367",
+   "exportStrings": "dda944b38bf435ac5998486b1cf8d0f80b6fe5b2bb8c5358609f7a6e7c3837d3"
+  },
+  "eval/corpus/heldout/vendor-04.txt": {
+   "pipeline": "80f7220bab0d567a1061c659819710d4a8435ef522285d20b38e1d51b9978c6b",
+   "exportStrings": "e415564f8d284dd56572b1da3fbe14895cc6bb0e8c48aaffced9197f6fa58786"
+  },
+  "eval/corpus-heldout-v2/card_emi-05.txt": {
+   "pipeline": "1cfbf474dbe612d6095d4a4e9fc56ab4ead587cf26d3439c462b4726d83df57c",
+   "exportStrings": "bbc8bd9ed551e7e6a22820971c18b5583208e168dce335327c28b3db8b969d5e"
+  },
+  "eval/corpus-heldout-v2/card_emi-06.txt": {
+   "pipeline": "58c32351d4edd09e3fec63e9fb9e274560c429c878d2f276c0ef8e46586f4ffd",
+   "exportStrings": "3f25951ab1edfdfe1683e233d486da321d0c7b5f868c2609cd7aa3133e22b7d1"
+  },
+  "eval/corpus-heldout-v2/employment-06.txt": {
+   "pipeline": "6b3323de3806f86fb605b835d78a56e676863fbdadb49a93965e7b0cf74a20dd",
+   "exportStrings": "1650d3100144c47d0ddb901b0537162c1d041b001256cd49537dc4e4a57a1e22"
+  },
+  "eval/corpus-heldout-v2/employment-07.txt": {
+   "pipeline": "0aa8c012e348fde3148840077b0c7697651489f4d359f578ed259d4181179be8",
+   "exportStrings": "bda64b54cb6aa524fc781c94f6adf7d9e2cb79f7a78e20d91881ab98a7883979"
+  },
+  "eval/corpus-heldout-v2/insurance-05.txt": {
+   "pipeline": "b162924bcd3d3d5cb090cd056909d06392ee7b63e3dda148bf73401cee9b4895",
+   "exportStrings": "d67a83370ec6facde0aa64ef4b74427a6b0bd4c0a9733af676b5471312ac72ea"
+  },
+  "eval/corpus-heldout-v2/insurance-06.txt": {
+   "pipeline": "642654e6aa2990d8b763f3af8ca83daba4467107241c98f6b9311d64365c89e1",
+   "exportStrings": "705aad317fe3251e1678715f0a5da1ba034c8157a97a1b37672d4b6c74ad0cde"
+  },
+  "eval/corpus-heldout-v2/loan-05.txt": {
+   "pipeline": "a53bf2e5d9e8b1c96f68f6ed5e297f94c4962ae951da32c5e779653b782f8a2d",
+   "exportStrings": "07dfdd59e0f989dc2582aaf15ba37c370ec6e064f334c51c5068abe72ec6c30e"
+  },
+  "eval/corpus-heldout-v2/loan-06.txt": {
+   "pipeline": "b2cf53b8029d1dbb64e754530915078fdeecfe9303ccf4c0465933c0a9af60c7",
+   "exportStrings": "b8340a08dc536bdd01b908251b485434c4433daff65af77c4da442f913ea8d7e"
+  },
+  "eval/corpus-heldout-v2/nda-05.txt": {
+   "pipeline": "2d98a54ba80a27dd4e9fdcd4525df320a151daaec68f750d6958f619ab29bf04",
+   "exportStrings": "32fdf9318d736863e0bcd740bc70d4705b8e0ba74571f324c1d43f5cd0091823"
+  },
+  "eval/corpus-heldout-v2/nda-06.txt": {
+   "pipeline": "d2a1077ea8d9b51dca59cf57b4c6241dc4a7167e95297bec7c36f15db882fa34",
+   "exportStrings": "027327651a099feaf4735d61e14aa6444f0c14a8751bbe8e5b1510952cfc213b"
+  },
+  "eval/corpus-heldout-v2/rental-06.txt": {
+   "pipeline": "130ee13a2258dd5e4112bac3d83a1f590c6e564a48b004fe076b9a6c7c617032",
+   "exportStrings": "9dc14006fad41e6aba47337e706c3688b14a3ae60689ec2ab1df1317e233c371"
+  },
+  "eval/corpus-heldout-v2/rental-07.txt": {
+   "pipeline": "a2be5753e4ec19bb22d8ecfce7e003ba03258c97ce0042ec2018d111804115ed",
+   "exportStrings": "27aeb49bc38acbaa26f767e5afde855a2508d5552197ad2d5b7e9aa6478e77d9"
+  },
+  "eval/corpus-heldout-v2/tos-05.txt": {
+   "pipeline": "7cd103618794042f7b5e52d5b6073ef1101dab63038b5c0973448adb43b07e95",
+   "exportStrings": "fc16b89dea3fc1a53465abc98ff816b05e5b8f60bfb5bf70f21cf9aab2ecdd72"
+  },
+  "eval/corpus-heldout-v2/tos-06.txt": {
+   "pipeline": "5374d0637e4a08aec6d62298ebc1a5c9c18aea899748f2861862bc2781c632a1",
+   "exportStrings": "1fe053412237efba972d55363d5fc42483c0ba59347e52a3eff42be57779edf9"
+  },
+  "eval/corpus-heldout-v2/vendor-05.txt": {
+   "pipeline": "b6eabe31eb6ec3108daf0ed9050d716744b8427e624d72f195baca438f082d13",
+   "exportStrings": "eadc695130529b22ced39d4cb28d378a0f8ecf100b9f4a50565c9338070f0389"
+  },
+  "eval/corpus-heldout-v2/vendor-06.txt": {
+   "pipeline": "b30edcd05ca6812396ee188817ca7d5c4ff144a86756e38af3329380d2efce54",
+   "exportStrings": "5fe630dc5d191c5605eabc96371fb09a48eb6ee10b2764e0ac35ebdc3bb154da"
+  },
+  "eval/corpus-addendum/balance/balance-01.txt": {
+   "pipeline": "7c27bce5b38c6a6d661b7666a1feb11ab505a8407dbc1a4c77e2814fb59db889",
+   "exportStrings": "8519eefe146234f50f4ee0551aff8fbe6b3e6bd5a7485af101366ed294f2a55e"
+  },
+  "eval/corpus-addendum/balance/balance-02.txt": {
+   "pipeline": "ba6f68612b15a8ced4402de5ce0f030870746e2bdf6dc1798e35e860fe692ce0",
+   "exportStrings": "0b1943bb669e160ef1dc56dd71e8f6cf5219070b33a51118dcd7b23901801015"
+  },
+  "eval/corpus-addendum/balance/balance-03.txt": {
+   "pipeline": "3a5c08515c317cf4d0c1c329b8d3903bbfaadb1865d0ec78b7cee586efc2b2bf",
+   "exportStrings": "b356527c541897f72e8b4db4d83fa058a7fac41472e5360ad2ae7f9e1bb59c91"
+  },
+  "eval/corpus-addendum/balance/balance-04.txt": {
+   "pipeline": "64b03e4e7709d1ad355861d38682343174cb63d20afaac040a8847ada6b56d13",
+   "exportStrings": "0be2075fd71908ae255cde63e54f6a7575bf845780d316b33f0c31ca612d6745"
+  },
+  "eval/corpus-addendum/balance/balance-05.txt": {
+   "pipeline": "3d32911f63f1ecd991f4d9fb3907ebe79009080207094f167381cfae348b8055",
+   "exportStrings": "c86fd79681009fbffedf33bbb07511878e74d7a18da641d428c0e484822f4665"
+  },
+  "eval/corpus-addendum/balance/balance-06.txt": {
+   "pipeline": "ce856d30dd62ef6f72a654cc0db3ea9a67771a56bf4950f79f01ce3d1f831b7f",
+   "exportStrings": "3c92e687af12fd4a1abc1f6956d4016b56df8941b78d4a2345999700004c156c"
+  },
+  "eval/corpus-addendum/balance/balance-07.txt": {
+   "pipeline": "e03fbcae918f2a780bfc3a8eeae3e04f09599ca44b709d656bebe0568aa48c47",
+   "exportStrings": "e8deff7b97731044222d738f6acb9eb825a9d4219b7a306466b1538f4b95b91a"
+  },
+  "eval/corpus-addendum/balance/balance-08.txt": {
+   "pipeline": "81f196dc899985ab0444f27f3cba68987aa13044c3d9ae93a1545b358537d73a",
+   "exportStrings": "1ccb1f85d1fe1f8d9dab0aebddc9f9d5754f7b78b168e627edaa9860ede0c129"
+  },
+  "eval/corpus-addendum/balance/balance-09.txt": {
+   "pipeline": "21f247e6492aa95b6de9d1b1527bf95844a2132f73b2fba688f77fe23d9e2a6a",
+   "exportStrings": "1201686ccbe184c58382e2fc62b7fcb2da606f9b0692176dd2256d5abe9df752"
+  },
+  "eval/corpus-addendum/buried/buried-01.txt": {
+   "pipeline": "a365f9954484497163513f5437a505c79f64d514c0ecb873258a89cad6014585",
+   "exportStrings": "4b6c961d5817eb0682caea1f22bf7523bd311516f4339529eb115a0defaf0eea"
+  },
+  "eval/corpus-addendum/buried/buried-02.txt": {
+   "pipeline": "85d328cef71b7b62fa6c483489ba4cb3b0f5994b43bdfe3a639c12e67d883ae8",
+   "exportStrings": "6f04cafd322fd5a2a44d9861e0e8d05fd615e47764006e6ac6008180f2a1875d"
+  },
+  "eval/corpus-addendum/buried/buried-03.txt": {
+   "pipeline": "2f4ffd800a0ebc0b37389cec42008d92dbca27a30a6df5a5d3440c62872097e7",
+   "exportStrings": "fdb75f9d3b5266442bc11442e7bd1daeb569a6e37265a358f6407a017f3c0d93"
+  },
+  "eval/corpus-addendum/buried/buried-04.txt": {
+   "pipeline": "663ed6152d23c9727b61555aaddde99c65097ba600d8a6b1a745fc28c44d8574",
+   "exportStrings": "181931644ae6b5deac506db1ebed2dfb7c074f588eec342c8fd4808dabdcd0fa"
+  },
+  "eval/corpus-addendum/buried/buried-05.txt": {
+   "pipeline": "25c2c62637aed6fa3941df8a5604047524015a15bb56440ffebf1f0ecd800719",
+   "exportStrings": "869b17338b414a41a79cca1fe4c660113248ed03bb72b258950cc6753fe38b02"
+  },
+  "eval/corpus-addendum/buried/buried-06.txt": {
+   "pipeline": "e9bb3e4fb21e7bb2cfd8f5690120173f64b6aa33df8e23e8b61c97649b4d8040",
+   "exportStrings": "010474eac310e88df4d0f839cf1e792e57a9acef498c1fac3ab81229d0dacf5c"
+  },
+  "eval/corpus-addendum/deadline/deadline-01.txt": {
+   "pipeline": "7cc454fd396a295885ebfdbdcf8fdd94332b9057b9d788bd9fd620e8c17cd5db",
+   "exportStrings": "6f775ba1798c2a2ad7d06a0b16fc3169760507593aed71fa49aa8846356aa36c"
+  },
+  "eval/corpus-addendum/deadline/deadline-02.txt": {
+   "pipeline": "b43c1f1539d68534684bf098b89f9d3fe794b128defde4e3688faf792f5f3d3a",
+   "exportStrings": "ba89d5268e673597d02cc55d089d2b5cf6ed06ef2bb77b53bf3fbb93bce49c1f"
+  },
+  "eval/corpus-addendum/deadline/deadline-03.txt": {
+   "pipeline": "774e5588d74f0473bf653de841010b1272bbd77e3f992e96df353e392e8e6945",
+   "exportStrings": "d526fbdbc1311fceaafddaaddae27f35b6c43022c48ca49a3bc729eb6a769f82"
+  },
+  "eval/corpus-addendum/deadline/deadline-04.txt": {
+   "pipeline": "9da3ed1c7590304de05420fb4576d6c1e506e87664461d672ede102214d21161",
+   "exportStrings": "b8980d74766c812afcda7b8f537c603e4bc59445300461344064f0eed853c9d1"
+  },
+  "eval/corpus-addendum/deadline/deadline-05.txt": {
+   "pipeline": "6a66b71088519277f39e626a280c235afcd9e501a4ac76bb5fdcca74e1fba4e2",
+   "exportStrings": "ba89d5268e673597d02cc55d089d2b5cf6ed06ef2bb77b53bf3fbb93bce49c1f"
+  },
+  "eval/corpus-addendum/deadline/deadline-06.txt": {
+   "pipeline": "bbdfa38711841fb2ff933f1c1af6dec7748404058d33dce003fdf422bd3b83b2",
+   "exportStrings": "907a8e67fe78c88fa09a048d3c67d90d400cd693b4dd186aa21f76faa266dd16"
+  },
+  "eval/corpus-addendum/deadline/deadline-07.txt": {
+   "pipeline": "14eeab57080aa205f1bbb9f1e0b0bcb08c7274d247070516a470a70edfdcf4f0",
+   "exportStrings": "df8d26fabf7e46ae7694f4263726a75274472270639821804afa1d2ddd29c4e3"
+  },
+  "eval/corpus-addendum/deadline/deadline-08.txt": {
+   "pipeline": "02adadb8550b1b6accee9ea235f8c7b5ca49ac667c17e93c93601a7efd8c8a62",
+   "exportStrings": "ba89d5268e673597d02cc55d089d2b5cf6ed06ef2bb77b53bf3fbb93bce49c1f"
+  },
+  "eval/corpus-addendum/deadline/deadline-09.txt": {
+   "pipeline": "b3771d20820999d22d76e2a77eeab7f97007f0eda9c65508be1256303937b889",
+   "exportStrings": "ba89d5268e673597d02cc55d089d2b5cf6ed06ef2bb77b53bf3fbb93bce49c1f"
+  },
+  "eval/corpus-addendum/deadline/deadline-10.txt": {
+   "pipeline": "5038bd68128ebc1967b44ac67a9ae06dffcb198c98a1037578701ddfb08a3c21",
+   "exportStrings": "270bc8df8e684cb581c0fd7f875f9eb93994ef61a0c7324c6c974231a67c3add"
+  },
+  "eval/corpus-addendum/deadline/deadline-11.txt": {
+   "pipeline": "3a4da090db0b62935eb59c050382997b32b333b19c25ae17cc3280aad08d4a60",
+   "exportStrings": "ba89d5268e673597d02cc55d089d2b5cf6ed06ef2bb77b53bf3fbb93bce49c1f"
+  },
+  "eval/corpus-addendum/pairs/pair-employment-01/A.txt": {
+   "pipeline": "b3b0f07608244ea0a34e62967f55a02b694e0bf7b6b0cb183fbb11d63974e9a3",
+   "exportStrings": "2fea302770bee13adb08710f8dcb0f306ad4afa7065aa40e1ba8d7a78a538727"
+  },
+  "eval/corpus-addendum/pairs/pair-employment-01/B.txt": {
+   "pipeline": "f49c1d39314385e4491530ac2e587f1d4d8f4932d5323d18e1cc595e70815b59",
+   "exportStrings": "4824260acde72538e1881153a3017b2e6c0581e9103bc910fb331ca9afd00fc2"
+  },
+  "eval/corpus-addendum/pairs/pair-loan-01/A.txt": {
+   "pipeline": "359e011bd744fa4ceaef0697b79b7bcf5edc2f3a77a46fff684a3cbaa27323cf",
+   "exportStrings": "f6a57f4e53c7c07cc24a809d992554279d253f3d20e710ff3a4c7eb398085723"
+  },
+  "eval/corpus-addendum/pairs/pair-loan-01/B.txt": {
+   "pipeline": "7d76735a766c0cf06ec87058870d02b37f076fc4d67ac5efaf86b0b80e988acc",
+   "exportStrings": "c2643449916e470c966df111862d8cdde52cdc9a9c45a530db416511878ab17e"
+  },
+  "eval/corpus-addendum/pairs/pair-loan-02/A.txt": {
+   "pipeline": "dfcc6049b06d5489901d1c5eac1b49bfe1ae6f971d22a8570e03d9b5973c6941",
+   "exportStrings": "f4778b5e9cce94bf2673e62b158c7256b9e331581f6f3f93947541640fa6480b"
+  },
+  "eval/corpus-addendum/pairs/pair-loan-02/B.txt": {
+   "pipeline": "ca18658d72b027d1b1111bddd48de5b0469cbd57d8defe94a3a8302784e1fb6b",
+   "exportStrings": "f6f5e77c762cc92745e32cfa96b49ebdb40329a9838b9351a7ec9055e3d9e991"
+  },
+  "eval/corpus-addendum/pairs/pair-nda-01/A.txt": {
+   "pipeline": "b5e508c538f709d89ae4edc0dd98c2a6852df103a4f7f86d72de67f02916e809",
+   "exportStrings": "0dcd99fdaebbba05bbe4fbf608b452ab8dd52a90d155c55d42cbd916942a7834"
+  },
+  "eval/corpus-addendum/pairs/pair-nda-01/B.txt": {
+   "pipeline": "906e574fcfd1c94406c53023b5502fc6104b037378eddbf41642aa9cdc63189d",
+   "exportStrings": "a8b58e675fdcc510893f8cf6648becd4cb771b5fa59df7e6264504f658080209"
+  },
+  "eval/corpus-addendum/pairs/pair-rental-01/A.txt": {
+   "pipeline": "d2f36f7bdfa11f3228414a5025d1973759e50fa88353f2604fd3ae1cc5d04df2",
+   "exportStrings": "95897d863f17d4d829bd0b366baeb42b6f01ef3f671a74a87587c00936ec4add"
+  },
+  "eval/corpus-addendum/pairs/pair-rental-01/B.txt": {
+   "pipeline": "d31c8bb4c2047f18ad9a40730aa3dbb70300f40e96661cdb62afaac26bb644dc",
+   "exportStrings": "6912b280bdc05d4747887ba4c6f4416c6f0f589de2d4788060e55010ed30ae69"
+  },
+  "eval/corpus-addendum/pairs/pair-rental-02/A.txt": {
+   "pipeline": "cea8f2d3bdd2c6c81d48bfceb308d6ce3c888d82469e8d344d87ee61232c6658",
+   "exportStrings": "e570ee00c63026efbd399bde581fba85e9ac3b3ae8b37752ea25378384cfebae"
+  },
+  "eval/corpus-addendum/pairs/pair-rental-02/B.txt": {
+   "pipeline": "88a76cc764f7fc387ea4ee1a79bb4973e9ebbaf44b5d3bf529c77689dffd1b57",
+   "exportStrings": "a2e1746a707e7e6037ec7573986119b0aac005977a380cc8b89dc1ce6b5ab05c"
+  },
+  "eval/corpus-addendum/pairs/pair-tos-01/A.txt": {
+   "pipeline": "2ea2f02209b8a14d49398ba2cacb5745dbf6096ad81b3206b21177f4d2f77030",
+   "exportStrings": "e52aa9131a7ed5fd05a05a0e95d1f4f7181773d207c2d9c25cd60ecb124a5b6d"
+  },
+  "eval/corpus-addendum/pairs/pair-tos-01/B.txt": {
+   "pipeline": "58f227bd1e3d43ac0b25bb080034d88a822da9442f67514b4813a6698a3c8cb2",
+   "exportStrings": "b073f984d66fafd24766997655e20d3b4d5020265a590242b7b9664f07266590"
+  },
+  "eval/corpus-addendum/pairs/pair-vendor-01/A.txt": {
+   "pipeline": "48708c036e10dddbb8cbb401247d502adab7a3912648566a48776bf47969eed4",
+   "exportStrings": "bbdf52148943f5fad7fdbe13a09d1077dc7da7da9e534860e28c42325f35631b"
+  },
+  "eval/corpus-addendum/pairs/pair-vendor-01/B.txt": {
+   "pipeline": "ed67aaeedf898fede685c9e58709683b475049a9041762f1e897585142065999",
+   "exportStrings": "51da08312c1011900fb8f13d24296d43fdcc9bc8bb6eeb6f0c3da35da835f53d"
+  },
+  "eval/corpus-addendum/vague/vague-01.txt": {
+   "pipeline": "e2e7cdfac60f94c8356b81a1dfa3ae085d964ac79b5dc0f1114a5fbe488c1005",
+   "exportStrings": "c02e3ba8f80dc8906624a3564c8139ddc9165884174b27b32cee3d85fbd85f8e"
+  },
+  "eval/corpus-addendum/vague/vague-02.txt": {
+   "pipeline": "73382073c1949ad3fb41747493f7ab4d2b9db053b406b6774914550396a1d90f",
+   "exportStrings": "0b1943bb669e160ef1dc56dd71e8f6cf5219070b33a51118dcd7b23901801015"
+  },
+  "eval/corpus-addendum/vague/vague-03.txt": {
+   "pipeline": "4821536bb05b5b39a292e68c8068952be35f815e46fcfd0daa3778dd28a8f844",
+   "exportStrings": "d80b133c3b862bb29f6f70c5d6c9484ee6e86dba8d2c681ada744c4c6dc7424f"
+  },
+  "eval/corpus-addendum/vague/vague-04.txt": {
+   "pipeline": "86d76ab7f305795a9ec3c31683a52fc5d52cbf87718a7237f36b1d4a191e7717",
+   "exportStrings": "d66ef296dbee07356218448291a27857e63a7b72aa5d2d3c1e0215a7a874d7ff"
+  },
+  "eval/corpus-addendum/vague/vague-05.txt": {
+   "pipeline": "381d9b043d2d97f2625317526c08cc490d7cceba0a507dbc5ca37b958a20ab28",
+   "exportStrings": "0f8813e9e07b13a10c527485211ee1957248339bb115a69461b9819c047ced04"
+  },
+  "eval/corpus-addendum/vague/vague-06.txt": {
+   "pipeline": "e4e28fac052f3149f3b156f8f0554f67f0f6d254ba76bdbea7ac9531d4081120",
+   "exportStrings": "6cefbc213f0264ea977a23ef0b3bd597b2800c543e6399f185d79ca9ac6329be"
+  },
+  "eval/corpus-addendum/vague/vague-07.txt": {
+   "pipeline": "82f72c828a0821dc5c66b62afc39c4574fef2b00939fdbe10a1a011ec955fc1b",
+   "exportStrings": "7ac92bea85f396f09ee6bcf54f0252ff7c59d935acb30c5f5dd31b233b781add"
+  },
+  "eval/corpus-addendum/vague/vague-08.txt": {
+   "pipeline": "5b79703ffdc5bfb1e0c780ec4fef5e4cf633ca3e2201bcf6aa403d1581e4e538",
+   "exportStrings": "9c1efdb2801293feadb00be76471cab94c51ead789df332c15632c72aa13b1b5"
+  },
+  "data/samples/card-emi.txt": {
+   "pipeline": "c46642bedc200655e5f88b80cc95adb523cde47eb1a2eeb91fc68b401915ca19",
+   "exportStrings": "3537699c10d18998310c09c4eb6045c53bc3affb3de973bf94b26aeb6a763806"
+  },
+  "data/samples/employment.txt": {
+   "pipeline": "3498fff7e53e2f592ff17cd5a1276a7d951c32b018bb6ac916fcd8af88a9febb",
+   "exportStrings": "feef42429a24489ff33d2ccccdba936e671a63c185db0c9cf56b524afb831c67"
+  },
+  "data/samples/insurance.txt": {
+   "pipeline": "c169c166a2afcdc12aa3abd31449c5d6a05ecf80ffdf5afe1a759933049f1de8",
+   "exportStrings": "18750744a4306c051fef6da180b288ec783fb5aa91baf1084e835a4ee2c5bf1b"
+  },
+  "data/samples/loan.txt": {
+   "pipeline": "8a91adcc1a0808dc6884bec6870b8d247fae87ae0f14fcc2dc4c8ce31aedaffb",
+   "exportStrings": "de55e49a6bb84181fab8be0926335588912c2885520b6d14745abeb7806c2dc8"
+  },
+  "data/samples/nda.txt": {
+   "pipeline": "11508d9d69b9de3706666bd018b9dbcb229f4769f4017e445a67ab84025f09b7",
+   "exportStrings": "3ad2ffdf78a72753c031bb57a0628eb14bf0a1c92489ec277e9926ee71d8981e"
+  },
+  "data/samples/rental.txt": {
+   "pipeline": "59093d342dceba7cadf49d82e9e250603d23b5fb94cc4b94e6fc50c5513469a4",
+   "exportStrings": "4af8caf8193d9a7adf752c51fc390d2a9d6377c0b6a2c50ae21ec64300a1138e"
+  },
+  "data/samples/rental-renewal.txt": {
+   "pipeline": "953ba7833e282320521dca5f3cdcee36663621d12229d06774543a4732a4fd29",
+   "exportStrings": "2b20d46036dec98ee36e52ea61baba0ce9e1507d93b23485b0d85f9c3cd551a9"
+  },
+  "data/samples/tos.txt": {
+   "pipeline": "0d89816158dbd40882e2910a7aec9477847a1a1437a94e7303dad6fed24a505b",
+   "exportStrings": "ea52399f40427e24dec8f750e107037975eeb570ab3cfa6bf06d28a60256a1a9"
+  },
+  "data/samples/vendor.txt": {
+   "pipeline": "702cf1c2bbf1499b380d5c39bde18fbb903f7b4a5009b3c1045443adffccbb03",
+   "exportStrings": "6d2f6bc304fe0d35fedfd7d17b5533efaca69d1be2c09394a96ee09c56cbe7b6"
+  }
+ }
+}

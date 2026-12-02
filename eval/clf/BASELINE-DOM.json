@@ -1,0 +1,63 @@
+{
+ "schemaVersion": 1,
+ "allowed": [
+  "[data-ext-tab=\"ask\"]",
+  "[data-ext=\"ask\"]"
+ ],
+ "samples": {
+  "rental": {
+   "results": "1ac173dab65b53be205ab7f506b546c5bc932423da08c15cbed762547b3bd685",
+   "doc": "d892f86f38074e0e93c9d088c891786d90fbb94c10b0bc2c207d5aa1ba76a50b",
+   "panels": {
+    "panel-balance": "75dd187fa6a27e7d49995ab65f681fe880bc18c1c96bdfe7bbc936c5905e0c79",
+    "panel-checklist": "0151b4a9c5cdcd9d76b4d126437268532bba5aaf8224f5302ab44985920f2b0c",
+    "panel-compare": "e4b71cd5cfce6241f267d8020e755ded12066887b56d01dbe558c05a2737382d",
+    "panel-costs": "0a78ff06e21a8eb58ec49c9649044aa29434536fcdf767670a2a2e772b3e4722",
+    "panel-export": "eb0a3a5cd705eceef95b38e56635a3541bf0fe758a0f08f3690eee9e5ff52af9",
+    "panel-law": "64934f1bb76f579a1b22d96151a2fb0b2b17e18f7be6b49ac4c9224b5c023d20",
+    "panel-questions": "4cd9033d9cd6481c33ab2a2fbb833c84b3eb94b5aed408e663e114dec1e519a7",
+    "panel-vague": "2930b0e6324822b0328271b0754dc8bdcf3f34705f4e4bf160d522be1672107a"
+   },
+   "lengths": {
+    "results": 16648,
+    "doc": 1129
+   }
+  },
+  "vendor": {
+   "results": "e5138bf373ea535f0deb6e3aac1cc752273fe25033e1710c433470d43031945b",
+   "doc": "2f4a4e75a17a996751576219c6e20885048a3670c95a1b5394de9ea14b6b4e79",
+   "panels": {
+    "panel-balance": "454890589bc1c6317182d17bce2c75acaba4f54e5b3fe497d4d21ae1920afaee",
+    "panel-checklist": "11b4e58c8bdfbd8d0504996d7e0afb7b9cf50849861a285543ff1db94906f1da",
+    "panel-compare": "e4b71cd5cfce6241f267d8020e755ded12066887b56d01dbe558c05a2737382d",
+    "panel-costs": "834f121a9fea7addb5e9ec7ab49dcf30d69dda71ac8e3f4af8740e8a7d8d9a40",
+    "panel-export": "0b1070677238e77ba0fa4475d218cd16debba1913355e2297de0f9c39cc1c6a5",
+    "panel-law": "64934f1bb76f579a1b22d96151a2fb0b2b17e18f7be6b49ac4c9224b5c023d20",
+    "panel-questions": "9f3896e53b0dfb872598ae6b82c4bb032ffa25baa7de623fc3d5ca4f572331a0",
+    "panel-vague": "ffa6684bb0d02e7154be8b59d19acbe25ac6c618b6c724ecdcbd51cf27472123"
+   },
+   "lengths": {
+    "results": 14243,
+    "doc": 1218
+   }
+  },
+  "tos": {
+   "results": "b1eeaa82d9dd2a39e1bb50af8ea29a6997da461e32e411030e9c1a9ef5f450c2",
+   "doc": "07e99e2506979080a8f197e2af512b2e207a4a72893a141a71f87b8bcec316cf",
+   "panels": {
+    "panel-balance": "510864f4045917234b3d08403f3b7b2e9043abfd63e6aed3d11718aa792e7e91",
+    "panel-checklist": "ae769fe755923fde2c6b32d50d3d827ee3d939f2bc5f1d5f0f774f035ebc1f6d",
+    "panel-compare": "e4b71cd5cfce6241f267d8020e755ded12066887b56d01dbe558c05a2737382d",
+    "panel-costs": "75c84b8e8ecf176b3cddc0aa03f856f8b43b4b178b336e54eb362aa739b7ab16",
+    "panel-export": "7404f3def6f79acce8aea39ff3640c00529512d6cef0c1976690083ac94fffe3",
+    "panel-law": "e7584edf4f551355e135124562f1c529bc102822bf490ee521aa3e27ee1c3260",
+    "panel-questions": "e0ef464803f399e28f0c45ebd976d21c59088465419cba87de2fe1ae1744237f",
+    "panel-vague": "b2d66ead68f4c61a3e020d5fd9b5c1986f48b069cf9604fd4b4a22d48ba1cd9d"
+   },
+   "lengths": {
+    "results": 10717,
+    "doc": 917
+   }
+  }
+ }
+}

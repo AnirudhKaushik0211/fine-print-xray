@@ -5,6 +5,7 @@ Source: eval/results-addendum/addendum-all-2026-12-01T11-02-03-455Z.json, one in
 Mode: node, rules-only (no embedding model), real redaction, pipeline, addendum modules and report builders. Compare therefore used lexical alignment; the shipping UI blends in model similarity when the model is available, so G21 to G21c are "rules-only", not the shipping runtime. Document type is the detected type (no manual pick) for G20 to G25; for G27 and G29 a document the detector leaves "unsure" gets its gold type, as a user picking the type would. The addendum held-out set is small (3 to 20 instances per gate), so intervals are wide. Caveat from feat-A2: the implementer had seen balance-04, balance-05, balance-06 and pair-loan-01 before this run (nothing was tuned on them).
 
 ## Verdicts (held-out is the verdict of record; G20 needs dev and held-out; G27 and G29 cover both splits)
+**Contaminated and superseded for G21, G21b, G21c, G25 and G25b.** This table was measured with balance-04, balance-05, balance-06 and pair-loan-01 included, four held-out documents the implementer had opened during feat-A2 calibration (GATES.md AMENDMENT 3). It is kept unchanged as the record of that run. For those five gates the verdict of record is the table in the section 'Uncontaminated re-measurement (2026-12-02)' at the end of this file. The other gates in this table did not use the four files and stand as measured.
 
 | Id | Verdict | Measured | Threshold |
 |---|---|---|---|
@@ -36,3 +37,14 @@ Mode: node, rules-only (no embedding model), real redaction, pipeline, addendum 
 ## Tier hide rule
 
 Every feature's unit tests pass at validation (360 of 360 at concurrency 1). No feature is hidden. Gate failures are not a hide condition under the rule.
+
+## Uncontaminated re-measurement (2026-12-02): balance and compare gates
+Source: eval/results-addendum/addendum-uncontaminated-2026-12-02T07-06-17-681Z.json, one invocation of `node eval/run-addendum.cjs --split uncontaminated --i-understand-single-run` on 2026-12-02 (GATES.md AMENDMENT 3, committed in 6880d6c before this run). Held-out set: the untouched originals (pair-rental-02, pair-tos-01) plus the fresh replacements (balance-07, balance-08, balance-09, pair-loan-02, commit c521ab8). Excluded, never read by the run: balance-04, balance-05, balance-06, pair-loan-01 (eval/lib/contaminated.json). Mode as before: node, rules-only, lexical compare alignment, detected document type. Thresholds are the AMENDMENT 1 thresholds, unchanged. The code is the current build (after the dev-only core fixes of fdb1e5b), not the feat-A3 build. Small set: 3 balance documents and 3 pairs, so intervals are wide.
+| Id | Verdict | Measured | Threshold |
+|---|---|---|---|
+| G21 | PASS | 1.000 [0.839, 1.000] (20/20 gold changes found) | at least 0.90 |
+| G21b | PASS | 1.000 [0.845, 1.000] (21/21) | at least 0.85 |
+| G21c | **FAIL** | decidable labels 0.917 [0.646, 0.985] (11/12) passes the 0.90 part; undecidable non-cosmetic changes read "changed - review" 6/8 against 100 percent | at least 0.90, and 100 percent of undecidable changes labelled "changed - review" |
+| G25 | PASS | identified 1.000 [0.439, 1.000] (3/3); cells 1.000 [0.824, 1.000] (18/18) | identified at least 0.90, cells at least 0.80 |
+| G25b | PASS | 1.000 [0.439, 1.000] (3/3); inversions 0 | at least 0.80 and exactly 0 inversions |
+Failures, in detail: G21c, pair-tos-01:c5 is gold unfavourable and decidable but reads "changed - review"; the two undecidable moved clauses pair-loan-02:c9 and pair-tos-01:c8 read "neutral" instead of "changed - review". The moved-clause mislabel is the same defect as in the feat-A3 run. G25 and G25b pass on 3 documents; with n = 3 the lower interval bound is 0.439, so this is weak evidence.

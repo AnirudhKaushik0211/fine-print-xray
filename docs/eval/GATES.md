@@ -185,3 +185,39 @@ Notes on run 2:
 ## AMENDMENT 4 (external benchmark on real public documents, pre-registered 2026-12-02, outside the frozen region)
 Status: written and committed BEFORE any external document was run through the tool. The frozen region, section 2, sections 6 and 7, and AMENDMENTS 1 to 3 are unchanged. eval/gates.json is unchanged.
 The full protocol (datasets and licences, label-to-item mapping, sample and seed in eval/external-benchmark/SAMPLE.json, dev slice, metrics, pass marks EXT-1 to EXT-4, single-run rule) is docs/eval/EXTERNAL-BENCHMARK-PROTOCOL.md. EXT-4 reuses the G6 thresholds (lift at least +0.10, rules-missed recall at least 0.25) as a third real-world data point. The benchmark runs once and nothing is tuned on its data.
+
+## AMENDMENT 5 (trained clause classifier, feature A, pre-registered, outside the frozen region)
+Status: written and committed BEFORE any measurement of the classifier, before any training run and before the tool ran on any document of the new CUAD held-out carve. The frozen region, sections 2 to 7 and AMENDMENTS 1 to 4 are unchanged. eval/gates.json is unchanged. Tool base: primary branch tip c9b1b906846c1da9b1e1c70b3a05d76bc5dec6bb (the rules-only baseline in eval/clf/BASELINE-RULES-ONLY.json was taken there).
+The full protocol is docs/eval/AI-FEATURES-PROTOCOL.md (sections 6.1 to 6.6): fresh held-out carve of CUAD (eval/clf/HELDOUT.json, at least 150 documents, disjoint from training and from eval/external-benchmark/SAMPLE.json), hand-written logistic-regression heads on the frozen MiniLM embedding, thresholds from out-of-fold training scores only. The machine copy is eval/ai-gates.json.
+One single held-out run, three modes (rules-only, rules+zero-shot, rules+classifier), pooled over the eight CUAD-mapped items, Wilson 95 percent intervals. Gates:
+| Id | Statement | Mark |
+|---|---|---|
+| A1 | recall(rules+classifier) - recall(rules-only) | at least 0.1 |
+| A2 | share of rules-missed gold-present units found by the classifier | at least 0.25 |
+| A3a | pooled precision of rules+classifier | at least 0.6 |
+| A3b | precision(rules+classifier) - precision(rules-only) | at least -0.05 |
+| A3c | model-added false detections per held-out document | at most 0.5 |
+| A4 | among detected gold-present units, share with an evidence span overlapping a gold span | at least 0.5 |
+| A5a | recall(rules+classifier) - recall(rules+zero-shot), pooled micro | at least -0.02 |
+| A5b | precision(rules+classifier) - precision(rules+zero-shot), pooled micro | at least -0.05 |
+Shipping rule: A3a, A3b, A3c, A5a and A5b all pass: the classifier ships behind Deeper scan (A1 and A2 may still fail, and the report says so). Any of those five fails: weights are not copied into data/ and the app keeps zero-shot. Thresholds are never changed after the held-out run. The run happens exactly once (eval/clf/run-heldout.cjs refuses a second run, a changed freeze or a changed held-out file). The pooled set is dominated by items the rules already catch, so A1 and A2 can fail because of the item mix; the weak-spot table is the primary evidence for whether the classifier helps where rules are weak.
+
+## AMENDMENT 6 (Ask your document, feature C, pre-registered, outside the frozen region)
+Status: written and committed BEFORE any Ask measurement. Same tool base (primary branch tip c9b1b906846c1da9b1e1c70b3a05d76bc5dec6bb). Protocol: docs/eval/AI-FEATURES-PROTOCOL.md section 7; questions: eval/ask/questions.json (36, wording final); machine copy: eval/ai-gates.json.
+Retrieval only, no generated text. Unit = (question, document) where the mapped CUAD label has gold in the document; hit = at least one of the top 3 clauses overlaps a gold span. Documents: the same held-out carve as A (C has no training, and the A run is frozen first). Baseline: BM25 (k1 1.2, b 0.75, eval/ask/stoplist.json), eval tooling only. Gates:
+| Id | Statement | Mark |
+|---|---|---|
+| C1 | top-3 hit rate, MiniLM retrieval, pooled over held-out units | at least 0.5 |
+| C2 | top-3 hit rate (MiniLM) minus top-3 hit rate (BM25), same units | at least 0 |
+Shipping rule: Ask ships behind Deeper scan whatever the result. If C1 or C2 fails, data/ask-note.json gets the sentence "Experimental: in our tests it found the right clause in the top 3 only X% of the time" with X from the report. The run happens exactly once.
+
+## AMENDMENT 7 (Highlight to simplify, feature D, pre-registered, outside the frozen region)
+Status: written and committed BEFORE any engine call. Same tool base (primary branch tip c9b1b906846c1da9b1e1c70b3a05d76bc5dec6bb). Protocol: docs/eval/AI-FEATURES-PROTOCOL.md section 8; highlights: eval/simplify/D-SET.json (36 highlights; the numeric-count shortfall against the planned 24 is recorded in the protocol facts); engine: the browser's built-in on-device AI only. Availability probe (docs/eval/BUILTIN-AI-PROBE.json) verdict: NOT RUN. If the verdict is NOT RUN, D's model evaluation is not run, the gates below stay committed, the report row reads "NOT RUN" with the probe reason, and no other model is substituted. Gates (only if a real engine is available):
+| Id | Statement | Mark |
+|---|---|---|
+| D1 | number, date, amount, percentage and duration preservation among displayed outputs (independent checker) | exactly 1 |
+| D2 | invented-term rate among displayed outputs | exactly 0 |
+| D3 | mean paired Flesch reading ease gain over displayed outputs | at least 10 |
+| D4 | share of the 36 highlights where an output is displayed | at least 0.5 |
+| D5 | share of displayed outputs rated "keeps the meaning" (and zero "changes meaning") | at least 0.9 |
+D5 is a one-rater judgement (the implementing agent session), not independent of the author, and is labelled so. The run happens exactly once.

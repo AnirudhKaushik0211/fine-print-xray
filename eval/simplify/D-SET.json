@@ -1,0 +1,598 @@
+{
+ "schemaVersion": 1,
+ "seed": 20261204,
+ "algorithm": "Buckets in fixed order: for each of the 8 document types sorted alphabetically, a dev bucket (eval/corpus/dev) then a heldout bucket (eval/corpus/heldout), with 2 dev + 1 heldout for types 1 to 4 and 1 dev + 2 heldout for types 5 to 8, then one CUAD bucket of 12 from the 25 cDev documents of eval/clf/HELDOUT.json. Candidates: segment() clauses of the redacted text, 120 to 600 characters, containing at least one glossary term or one document-defined term. Within a bucket candidates are sorted by (document id, start) and shuffled with mulberry32(20261204) (one stream, bucket by bucket in the fixed order, Fisher-Yates descending i). Slots 1 to 36 in bucket order; slot k needs a numeric candidate when k mod 3 != 0 and a non-numeric one when k mod 3 == 0 (24 numeric, 12 not). A slot takes the first unused candidate of its bucket with the required kind from a document that has supplied fewer than 2 highlights; else the first unused of the other kind (recorded as a swap); else the next bucket in the fixed order (recorded as a shortfall). Fewer than 24 numeric highlights: exit 1.",
+ "heldoutFileSha256": "051e61a08386c732852689fed41e603a4f70c6344197188335df3100f779b640",
+ "counts": {
+  "total": 36,
+  "numeric": 23,
+  "nonNumeric": 13,
+  "authoredDev": 10,
+  "authoredHeldout": 5,
+  "cuad": 21
+ },
+ "numericShortfall": "numeric highlights 23 of the 24 required; the authored corpus holds too few eligible clauses (120 to 600 characters with a glossary or defined term). Recorded in the protocol before commit; gate numbers unchanged.",
+ "swaps": [
+  {
+   "slot": 6,
+   "bucket": "nda:heldout",
+   "wantedNumeric": false
+  },
+  {
+   "slot": 8,
+   "bucket": "rental:dev",
+   "wantedNumeric": true
+  },
+  {
+   "slot": 10,
+   "bucket": "rental:dev",
+   "wantedNumeric": true
+  },
+  {
+   "slot": 14,
+   "bucket": "tos:dev",
+   "wantedNumeric": true
+  },
+  {
+   "slot": 15,
+   "bucket": "vendor:dev",
+   "wantedNumeric": false
+  }
+ ],
+ "shortfalls": [
+  {
+   "slot": 1,
+   "bucket": "card_emi:dev",
+   "takenFrom": "employment:dev"
+  },
+  {
+   "slot": 2,
+   "bucket": "card_emi:dev",
+   "takenFrom": "employment:heldout"
+  },
+  {
+   "slot": 3,
+   "bucket": "card_emi:heldout",
+   "takenFrom": "insurance:dev"
+  },
+  {
+   "slot": 4,
+   "bucket": "employment:dev",
+   "takenFrom": "insurance:heldout"
+  },
+  {
+   "slot": 5,
+   "bucket": "employment:dev",
+   "takenFrom": "nda:dev"
+  },
+  {
+   "slot": 6,
+   "bucket": "employment:heldout",
+   "takenFrom": "nda:heldout"
+  },
+  {
+   "slot": 7,
+   "bucket": "insurance:dev",
+   "takenFrom": "rental:dev"
+  },
+  {
+   "slot": 8,
+   "bucket": "insurance:dev",
+   "takenFrom": "rental:dev"
+  },
+  {
+   "slot": 9,
+   "bucket": "insurance:heldout",
+   "takenFrom": "rental:dev"
+  },
+  {
+   "slot": 10,
+   "bucket": "loan:dev",
+   "takenFrom": "rental:dev"
+  },
+  {
+   "slot": 11,
+   "bucket": "loan:dev",
+   "takenFrom": "rental:heldout"
+  },
+  {
+   "slot": 12,
+   "bucket": "loan:heldout",
+   "takenFrom": "rental:heldout"
+  },
+  {
+   "slot": 13,
+   "bucket": "nda:dev",
+   "takenFrom": "tos:dev"
+  },
+  {
+   "slot": 14,
+   "bucket": "nda:heldout",
+   "takenFrom": "tos:dev"
+  },
+  {
+   "slot": 15,
+   "bucket": "nda:heldout",
+   "takenFrom": "vendor:dev"
+  },
+  {
+   "slot": 16,
+   "bucket": "rental:dev",
+   "takenFrom": "cuad:cDev"
+  },
+  {
+   "slot": 17,
+   "bucket": "rental:heldout",
+   "takenFrom": "cuad:cDev"
+  },
+  {
+   "slot": 18,
+   "bucket": "rental:heldout",
+   "takenFrom": "cuad:cDev"
+  },
+  {
+   "slot": 19,
+   "bucket": "tos:dev",
+   "takenFrom": "cuad:cDev"
+  },
+  {
+   "slot": 20,
+   "bucket": "tos:heldout",
+   "takenFrom": "cuad:cDev"
+  },
+  {
+   "slot": 21,
+   "bucket": "tos:heldout",
+   "takenFrom": "cuad:cDev"
+  },
+  {
+   "slot": 22,
+   "bucket": "vendor:dev",
+   "takenFrom": "cuad:cDev"
+  },
+  {
+   "slot": 23,
+   "bucket": "vendor:heldout",
+   "takenFrom": "cuad:cDev"
+  },
+  {
+   "slot": 24,
+   "bucket": "vendor:heldout",
+   "takenFrom": "cuad:cDev"
+  }
+ ],
+ "highlights": [
+  {
+   "slot": 1,
+   "bucket": "employment:dev",
+   "source": "eval/corpus/dev",
+   "docId": "employment-03",
+   "docType": "employment",
+   "start": 824,
+   "end": 951,
+   "length": 127,
+   "numeric": true,
+   "sha256": "67873fe0d553131fd008405005b873e59149f176d6ff6d6ea920cc92dbe47480"
+  },
+  {
+   "slot": 2,
+   "bucket": "employment:heldout",
+   "source": "eval/corpus/heldout",
+   "docId": "employment-05",
+   "docType": "employment",
+   "start": 672,
+   "end": 840,
+   "length": 168,
+   "numeric": true,
+   "sha256": "5235d15fa976daabb9453d5bc82c1e9db45d128c03d8e14f51cfd8c98993f88e"
+  },
+  {
+   "slot": 3,
+   "bucket": "insurance:dev",
+   "source": "eval/corpus/dev",
+   "docId": "insurance-01",
+   "docType": "insurance",
+   "start": 458,
+   "end": 601,
+   "length": 143,
+   "numeric": false,
+   "sha256": "3ed0670d1ed27870140758a1938a275cdbf2f9e74143d147dd5af9467f2e6b6f"
+  },
+  {
+   "slot": 4,
+   "bucket": "insurance:heldout",
+   "source": "eval/corpus/heldout",
+   "docId": "insurance-04",
+   "docType": "insurance",
+   "start": 552,
+   "end": 685,
+   "length": 133,
+   "numeric": true,
+   "sha256": "e410c20d31fba427a1aa3f767a5d434fb3e2969ebe872b8a2b755ecd1e05868b"
+  },
+  {
+   "slot": 5,
+   "bucket": "nda:dev",
+   "source": "eval/corpus/dev",
+   "docId": "nda-01",
+   "docType": "nda",
+   "start": 500,
+   "end": 648,
+   "length": 148,
+   "numeric": true,
+   "sha256": "caa4dafe77995811f5815b892dc8805f7d00b3e70bb7a07d95ea8c8f703c3e23"
+  },
+  {
+   "slot": 6,
+   "bucket": "nda:heldout",
+   "source": "eval/corpus/heldout",
+   "docId": "nda-04",
+   "docType": "nda",
+   "start": 506,
+   "end": 652,
+   "length": 146,
+   "numeric": true,
+   "sha256": "1880c3be0873985bb63a9feb8a09d2580ad6d78ff08ea50ca5dedc48d6825dab"
+  },
+  {
+   "slot": 7,
+   "bucket": "rental:dev",
+   "source": "eval/corpus/dev",
+   "docId": "rental-01",
+   "docType": "rental",
+   "start": 704,
+   "end": 824,
+   "length": 120,
+   "numeric": true,
+   "sha256": "075ba73738ffe955fac9fa9e42676028dd3c72a2acb3acd5d2e2c628cb763766"
+  },
+  {
+   "slot": 8,
+   "bucket": "rental:dev",
+   "source": "eval/corpus/dev",
+   "docId": "rental-03",
+   "docType": "rental",
+   "start": 385,
+   "end": 565,
+   "length": 180,
+   "numeric": false,
+   "sha256": "aa7ad6709e7f81117870d96a721ff9a8e72c34fe6a39ce3d91d54d414d0a0ae3"
+  },
+  {
+   "slot": 9,
+   "bucket": "rental:dev",
+   "source": "eval/corpus/dev",
+   "docId": "rental-01",
+   "docType": "rental",
+   "start": 128,
+   "end": 337,
+   "length": 209,
+   "numeric": false,
+   "sha256": "11df729ab1a5495ec17d7712e2ffd7d5bf34e561337e75304a0ed92575858205"
+  },
+  {
+   "slot": 10,
+   "bucket": "rental:dev",
+   "source": "eval/corpus/dev",
+   "docId": "rental-03",
+   "docType": "rental",
+   "start": 1006,
+   "end": 1156,
+   "length": 150,
+   "numeric": false,
+   "sha256": "ed30e50be9fa0eed90d74834dadaf6ab73ddf17b584c88b08b781cb500156649"
+  },
+  {
+   "slot": 11,
+   "bucket": "rental:heldout",
+   "source": "eval/corpus/heldout",
+   "docId": "rental-05",
+   "docType": "rental",
+   "start": 678,
+   "end": 868,
+   "length": 190,
+   "numeric": true,
+   "sha256": "9eab873ccde00a92be9d7dd8193a273838b2bf3cf4c0589491913574aa671461"
+  },
+  {
+   "slot": 12,
+   "bucket": "rental:heldout",
+   "source": "eval/corpus/heldout",
+   "docId": "rental-05",
+   "docType": "rental",
+   "start": 485,
+   "end": 607,
+   "length": 122,
+   "numeric": false,
+   "sha256": "3d7daa149ec4bc9dcd157d69774149f30408ee5d68b1528b222d972f6871c4ea"
+  },
+  {
+   "slot": 13,
+   "bucket": "tos:dev",
+   "source": "eval/corpus/dev",
+   "docId": "tos-01",
+   "docType": "tos",
+   "start": 233,
+   "end": 379,
+   "length": 146,
+   "numeric": true,
+   "sha256": "8eb00b42e5a625588206aec62b248cce14e6698a69d4a1dafb5e83358858a769"
+  },
+  {
+   "slot": 14,
+   "bucket": "tos:dev",
+   "source": "eval/corpus/dev",
+   "docId": "tos-02",
+   "docType": "tos",
+   "start": 867,
+   "end": 1032,
+   "length": 165,
+   "numeric": false,
+   "sha256": "1c8130c5b022c96645252e3fcb1d53a48e0b0f8b9949ce8f8bbafce4b818cd6d"
+  },
+  {
+   "slot": 15,
+   "bucket": "vendor:dev",
+   "source": "eval/corpus/dev",
+   "docId": "vendor-01",
+   "docType": "vendor",
+   "start": 422,
+   "end": 551,
+   "length": 129,
+   "numeric": true,
+   "sha256": "f905e0f4be7d6d1606d5c559c232264f3088f7cbd01a173ec8f9b6033af36e12"
+  },
+  {
+   "slot": 16,
+   "bucket": "cuad:cDev",
+   "source": "CUAD cDev",
+   "docId": "KINGPHARMACEUTICALSINC_08_09_2006-EX-10.1-PROMOTION AGREEMENT",
+   "docType": "nda",
+   "start": 55347,
+   "end": 55741,
+   "length": 394,
+   "numeric": true,
+   "sha256": "f56c0a96718e80c36c1642ade027a8d88954213a811042df10cf4fde2b0216d7"
+  },
+  {
+   "slot": 17,
+   "bucket": "cuad:cDev",
+   "source": "CUAD cDev",
+   "docId": "KINGPHARMACEUTICALSINC_08_09_2006-EX-10.1-PROMOTION AGREEMENT",
+   "docType": "nda",
+   "start": 149804,
+   "end": 150049,
+   "length": 245,
+   "numeric": true,
+   "sha256": "c1c2ceef93ed35496d282233029eaf05d4460b28aebd8fe78938614618f4c972"
+  },
+  {
+   "slot": 18,
+   "bucket": "cuad:cDev",
+   "source": "CUAD cDev",
+   "docId": "FuseMedicalInc_20190321_10-K_EX-10.43_11575454_EX-10.43_Distributor Agreement",
+   "docType": "vendor",
+   "start": 21824,
+   "end": 22212,
+   "length": 388,
+   "numeric": false,
+   "sha256": "ee7202e073db6db2270d1cfa7517853c324655b2ff5f45394d48f61767ee8475"
+  },
+  {
+   "slot": 19,
+   "bucket": "cuad:cDev",
+   "source": "CUAD cDev",
+   "docId": "TELKOMSALTD_01_30_2003-EX-10-LICENCE AND MAINTENANCE AGREEMENT",
+   "docType": "tos",
+   "start": 105423,
+   "end": 105704,
+   "length": 281,
+   "numeric": true,
+   "sha256": "38b81dfe390c03f794547bbdcb049f73a0c7e4f2e6e7b107fbab0da82672eb5f"
+  },
+  {
+   "slot": 20,
+   "bucket": "cuad:cDev",
+   "source": "CUAD cDev",
+   "docId": "TELKOMSALTD_01_30_2003-EX-10-LICENCE AND MAINTENANCE AGREEMENT",
+   "docType": "tos",
+   "start": 11511,
+   "end": 11667,
+   "length": 156,
+   "numeric": true,
+   "sha256": "ea505c1c0baa454e4584c808fd2f7d5a4b8231732fc44a1b95a353b9ca9d7df1"
+  },
+  {
+   "slot": 21,
+   "bucket": "cuad:cDev",
+   "source": "CUAD cDev",
+   "docId": "AURASYSTEMSINC_06_16_2010-EX-10.25-STRATEGIC ALLIANCE AGREEMENT",
+   "docType": "nda",
+   "start": 18980,
+   "end": 19253,
+   "length": 273,
+   "numeric": false,
+   "sha256": "36ff8448bea1bc253d34c1102846018b4df66e556b6839a1d88bde1b911ccca0"
+  },
+  {
+   "slot": 22,
+   "bucket": "cuad:cDev",
+   "source": "CUAD cDev",
+   "docId": "AURASYSTEMSINC_06_16_2010-EX-10.25-STRATEGIC ALLIANCE AGREEMENT",
+   "docType": "nda",
+   "start": 26393,
+   "end": 26571,
+   "length": 178,
+   "numeric": true,
+   "sha256": "b83eab59e8b5a905272d0a8d1783effa2bb645e10fcbd731294a3d9ff7a1ae3e"
+  },
+  {
+   "slot": 23,
+   "bucket": "cuad:cDev",
+   "source": "CUAD cDev",
+   "docId": "StaarSurgicalCompany_20180801_10-Q_EX-10.37_11289449_EX-10.37_Distributor Agreement",
+   "docType": "vendor",
+   "start": 11389,
+   "end": 11603,
+   "length": 214,
+   "numeric": true,
+   "sha256": "f29d28f01bbd13a34b73783485323090603ab46468032d0588792fc8deefd4be"
+  },
+  {
+   "slot": 24,
+   "bucket": "cuad:cDev",
+   "source": "CUAD cDev",
+   "docId": "RevolutionMedicinesInc_20200117_S-1_EX-10.1_11948417_EX-10.1_Development Agreement",
+   "docType": "nda",
+   "start": 62218,
+   "end": 62422,
+   "length": 204,
+   "numeric": false,
+   "sha256": "1c48fe6ad063de699fb26d651b7837263fec87f2f6d005f7220b494525098a57"
+  },
+  {
+   "slot": 25,
+   "bucket": "cuad:cDev",
+   "source": "CUAD cDev",
+   "docId": "ASPIRITYHOLDINGSLLC_05_07_2012-EX-10.6-OUTSOURCING AGREEMENT",
+   "docType": "vendor",
+   "start": 53233,
+   "end": 53354,
+   "length": 121,
+   "numeric": true,
+   "sha256": "3ab3e0a31942005903230dc03c7d572e857715341c2c705c7b38fcdb078feba2"
+  },
+  {
+   "slot": 26,
+   "bucket": "cuad:cDev",
+   "source": "CUAD cDev",
+   "docId": "VirtuosoSurgicalInc_20191227_1-A_EX1A-6 MAT CTRCT_11933379_EX1A-6 MAT CTRCT_License Agreement",
+   "docType": "rental",
+   "start": 28417,
+   "end": 28644,
+   "length": 227,
+   "numeric": true,
+   "sha256": "1421095805afc1bf1dc90ad5ae7a85aa0218826b4c58b676b39ccef546df22a7"
+  },
+  {
+   "slot": 27,
+   "bucket": "cuad:cDev",
+   "source": "CUAD cDev",
+   "docId": "BloomEnergyCorp_20180321_DRSA (on S-1)_EX-10_11240356_EX-10_Maintenance Agreement",
+   "docType": "vendor",
+   "start": 21849,
+   "end": 22297,
+   "length": 448,
+   "numeric": false,
+   "sha256": "d5df8fc29b4b4b09b2e441dbf1b5e3d7f0b1ec1033c5d16db8a686ec6b2dd815"
+  },
+  {
+   "slot": 28,
+   "bucket": "cuad:cDev",
+   "source": "CUAD cDev",
+   "docId": "PareteumCorp_20081001_8-K_EX-99.1_2654808_EX-99.1_Hosting Agreement",
+   "docType": "vendor",
+   "start": 4026,
+   "end": 4183,
+   "length": 157,
+   "numeric": true,
+   "sha256": "9c5678f4758f54aa4bc22ccb7fcad1782175e22c532e4df8f9124c1e3ad049ce"
+  },
+  {
+   "slot": 29,
+   "bucket": "cuad:cDev",
+   "source": "CUAD cDev",
+   "docId": "PareteumCorp_20081001_8-K_EX-99.1_2654808_EX-99.1_Hosting Agreement",
+   "docType": "vendor",
+   "start": 65371,
+   "end": 65528,
+   "length": 157,
+   "numeric": true,
+   "sha256": "9c5678f4758f54aa4bc22ccb7fcad1782175e22c532e4df8f9124c1e3ad049ce"
+  },
+  {
+   "slot": 30,
+   "bucket": "cuad:cDev",
+   "source": "CUAD cDev",
+   "docId": "RevolutionMedicinesInc_20200117_S-1_EX-10.1_11948417_EX-10.1_Development Agreement",
+   "docType": "nda",
+   "start": 157074,
+   "end": 157282,
+   "length": 208,
+   "numeric": false,
+   "sha256": "71f169bbdeb4ef6d9da15b68fa774ec8802dd7a810607f300d553e761833db20"
+  },
+  {
+   "slot": 31,
+   "bucket": "cuad:cDev",
+   "source": "CUAD cDev",
+   "docId": "AMBASSADOREYEWEARGROUPINC_11_17_1997-EX-10.28-ENDORSEMENT AGREEMENT",
+   "docType": "insurance",
+   "start": 29291,
+   "end": 29740,
+   "length": 449,
+   "numeric": true,
+   "sha256": "97f6d3f21e6a46057c7cad4ea71d71e2226e801c3347fd6eb2ff9338ef1e31b5"
+  },
+  {
+   "slot": 32,
+   "bucket": "cuad:cDev",
+   "source": "CUAD cDev",
+   "docId": "BloomEnergyCorp_20180321_DRSA (on S-1)_EX-10_11240356_EX-10_Maintenance Agreement",
+   "docType": "vendor",
+   "start": 103121,
+   "end": 103372,
+   "length": 251,
+   "numeric": true,
+   "sha256": "c30ccc6133da764524a781de0a2e7783bd1e1f4fac292f59c0a588cfe6655f54"
+  },
+  {
+   "slot": 33,
+   "bucket": "cuad:cDev",
+   "source": "CUAD cDev",
+   "docId": "VALENCETECHNOLOGYINC_02_14_2003-EX-10-JOINT VENTURE CONTRACT",
+   "docType": "unsure",
+   "start": 67204,
+   "end": 67552,
+   "length": 348,
+   "numeric": false,
+   "sha256": "f6ac02719f67c04f308729a77f84a465d343e0c4383db7dfd797e8fc0466990b"
+  },
+  {
+   "slot": 34,
+   "bucket": "cuad:cDev",
+   "source": "CUAD cDev",
+   "docId": "VirtuosoSurgicalInc_20191227_1-A_EX1A-6 MAT CTRCT_11933379_EX1A-6 MAT CTRCT_License Agreement",
+   "docType": "rental",
+   "start": 18100,
+   "end": 18398,
+   "length": 298,
+   "numeric": true,
+   "sha256": "39174642a9c3eaa573ca434d323247fe8e5da644e97365ff5bab433f5fd28372"
+  },
+  {
+   "slot": 35,
+   "bucket": "cuad:cDev",
+   "source": "CUAD cDev",
+   "docId": "ZEBRATECHNOLOGIESCORP_04_16_2014-EX-10.1-INTELLECTUAL PROPERTY AGREEMENT",
+   "docType": "nda",
+   "start": 50731,
+   "end": 50967,
+   "length": 236,
+   "numeric": true,
+   "sha256": "f523ddf40fffd21f90fdd8955fdecd86ee37af43774a22adcbde6e5cf91d481a"
+  },
+  {
+   "slot": 36,
+   "bucket": "cuad:cDev",
+   "source": "CUAD cDev",
+   "docId": "ZEBRATECHNOLOGIESCORP_04_16_2014-EX-10.1-INTELLECTUAL PROPERTY AGREEMENT",
+   "docType": "nda",
+   "start": 106172,
+   "end": 106333,
+   "length": 161,
+   "numeric": false,
+   "sha256": "e96d52937543c954d8b9b01d7f98726f432f84d055b729a247e9fe346de67373"
+  }
+ ]
+}

@@ -1,4 +1,4 @@
-﻿'use strict';
+'use strict';
 // P0 baseline snapshot of rules-only output (design section 10, step 0).
 //   node eval/clf/baseline.cjs --write [--test-count N]   writes eval/clf/BASELINE-RULES-ONLY.json
 //   node eval/clf/baseline.cjs --check                    recomputes and compares (exit 1 on any difference)

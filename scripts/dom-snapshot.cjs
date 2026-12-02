@@ -1,4 +1,4 @@
-﻿'use strict';
+'use strict';
 // Default-view DOM snapshot (design section 10, step 0): proves that with Deeper scan off the rendered analysis is unchanged.
 //   node scripts/dom-snapshot.cjs --write    takes the snapshot into eval/clf/BASELINE-DOM.json (P0 only)
 //   node scripts/dom-snapshot.cjs --check    compares the current page with it (exit 1 on any difference)

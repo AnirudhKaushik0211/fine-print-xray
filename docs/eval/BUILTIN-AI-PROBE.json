@@ -1,0 +1,679 @@
+{
+  "schemaVersion": 1,
+  "ranAt": "2026-12-02T14:11:51.227Z",
+  "machine": {
+    "platform": "win32 10.0.26200",
+    "ramGb": 31.43,
+    "freeDiskGbAtStart": 14.76,
+    "freeDiskGbAtEnd": 14.72,
+    "minFreeGbForDownload": 22,
+    "allowLowDisk": false
+  },
+  "browsers": [
+    {
+      "browser": "chrome",
+      "exe": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "profile": "%USERPROFILE%\\AppData\\Local\\fpx-probe-profile-chrome",
+      "configs": [
+        {
+          "id": "default-flags",
+          "flags": [],
+          "page": {
+            "secureContext": true,
+            "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+            "types": {
+              "LanguageModel": "function",
+              "Rewriter": "undefined",
+              "Summarizer": "function",
+              "Writer": "undefined",
+              "Translator": "function"
+            },
+            "availability": {
+              "LanguageModel": {
+                "present": true,
+                "tries": [
+                  {
+                    "withOptions": true,
+                    "state": "unavailable"
+                  },
+                  {
+                    "withOptions": false,
+                    "state": "unavailable"
+                  }
+                ]
+              },
+              "Rewriter": {
+                "present": false
+              },
+              "Summarizer": {
+                "present": true,
+                "tries": [
+                  {
+                    "withOptions": false,
+                    "state": "unavailable"
+                  }
+                ]
+              }
+            },
+            "states": [
+              {
+                "api": "LanguageModel",
+                "state": "unavailable"
+              },
+              {
+                "api": "LanguageModel",
+                "state": "unavailable"
+              },
+              {
+                "api": "Summarizer",
+                "state": "unavailable"
+              }
+            ],
+            "anyAvailable": false,
+            "anyDownloadable": false
+          },
+          "onDeviceInternals": "Internal debugging pages are currently disabled.\nThese pages are intended for use by Chrome developers, and may not be actively maintained or tested. To enable them, navigate to\nchrome://chrome-urls\n, click the button to enable debug pages, and then navigate to this page again.",
+          "download": {
+            "attempted": false,
+            "reason": "no API reported downloadable"
+          }
+        },
+        {
+          "id": "ai-flags-enabled",
+          "flags": [
+            "omnibox-on-device-head-suggestions@1",
+            "omnibox-on-device-head-suggestions-incognito@1",
+            "omnibox-on-device-tail-suggestions@1",
+            "optimization-guide-debug-logs@1",
+            "stylus-handwriting-win@1",
+            "use-angle@1",
+            "skia-graphite@1",
+            "cws-review-prompting-native-ui@1",
+            "optimization-guide-enable-dogfood-logging@1",
+            "prompt-api@1",
+            "prompt-api-multimodal-input@1",
+            "prompt-api-tool-use@1",
+            "prompt-api-sampling-mode@1",
+            "writer-api@1",
+            "rewriter-api@1",
+            "proofreader-api@1",
+            "summarizer-api-performance-preference@1",
+            "summarizer-api@1",
+            "on-device-category-classifier@1",
+            "web-speech-on-device-small-expert-model@1",
+            "glic-horizontal-tab-toolbar-button@1",
+            "default-browser-prompt-surfaces@1",
+            "startup-launch-infobar@1",
+            "autofill-enable-card-on-device-verification-enforcement@1"
+          ],
+          "flagsSource": "flags page",
+          "page": {
+            "secureContext": true,
+            "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+            "types": {
+              "LanguageModel": "function",
+              "Rewriter": "function",
+              "Summarizer": "function",
+              "Writer": "function",
+              "Translator": "function"
+            },
+            "availability": {
+              "LanguageModel": {
+                "present": true,
+                "tries": [
+                  {
+                    "withOptions": true,
+                    "state": "unavailable"
+                  },
+                  {
+                    "withOptions": false,
+                    "state": "unavailable"
+                  }
+                ]
+              },
+              "Rewriter": {
+                "present": true,
+                "tries": [
+                  {
+                    "withOptions": true,
+                    "state": "unavailable"
+                  },
+                  {
+                    "withOptions": false,
+                    "state": "unavailable"
+                  }
+                ]
+              },
+              "Summarizer": {
+                "present": true,
+                "tries": [
+                  {
+                    "withOptions": false,
+                    "state": "unavailable"
+                  }
+                ]
+              }
+            },
+            "states": [
+              {
+                "api": "LanguageModel",
+                "state": "unavailable"
+              },
+              {
+                "api": "LanguageModel",
+                "state": "unavailable"
+              },
+              {
+                "api": "Rewriter",
+                "state": "unavailable"
+              },
+              {
+                "api": "Rewriter",
+                "state": "unavailable"
+              },
+              {
+                "api": "Summarizer",
+                "state": "unavailable"
+              }
+            ],
+            "anyAvailable": false,
+            "anyDownloadable": false
+          },
+          "onDeviceInternals": "Internal debugging pages are currently disabled.\nThese pages are intended for use by Chrome developers, and may not be actively maintained or tested. To enable them, navigate to\nchrome://chrome-urls\n, click the button to enable debug pages, and then navigate to this page again.",
+          "download": {
+            "attempted": false,
+            "reason": "no API reported downloadable"
+          }
+        }
+      ],
+      "errors": [],
+      "version": "Chrome/158.0.8127.88",
+      "flagsPageExperiments": 695,
+      "flagCandidates": [
+        {
+          "id": "omnibox-on-device-head-suggestions",
+          "name": "Omnibox on device head suggestions (non-incognito only)",
+          "options": [
+            "Default",
+            "Enabled",
+            "Disabled"
+          ],
+          "selected": 0
+        },
+        {
+          "id": "omnibox-on-device-head-suggestions-incognito",
+          "name": "Omnibox on device head suggestions (incognito only)",
+          "options": [
+            "Default",
+            "Enabled",
+            "Disabled"
+          ],
+          "selected": 0
+        },
+        {
+          "id": "omnibox-on-device-tail-suggestions",
+          "name": "Omnibox on device tail suggestions",
+          "options": [
+            "Default",
+            "Enabled",
+            "Disabled"
+          ],
+          "selected": 0
+        },
+        {
+          "id": "optimization-guide-debug-logs",
+          "name": "Enable optimization guide debug logs",
+          "options": [
+            "Disabled",
+            "Enabled"
+          ],
+          "selected": 0
+        },
+        {
+          "id": "stylus-handwriting-win",
+          "name": "Stylus Handwriting for Windows.",
+          "options": [
+            "Default",
+            "Enabled",
+            "Disabled"
+          ],
+          "selected": 0
+        },
+        {
+          "id": "use-angle",
+          "name": "Choose ANGLE graphics backend",
+          "options": [
+            "Default",
+            "D3D11",
+            "D3D11 WARP"
+          ],
+          "selected": 0
+        },
+        {
+          "id": "skia-graphite",
+          "name": "Skia Graphite",
+          "options": [
+            "Default",
+            "Enabled",
+            "Enabled dawn frontend validation enabled",
+            "Enabled dawn frontend validation disabled",
+            "Enabled dawn debug labels enabled",
+            "Disabled"
+          ],
+          "selected": 0
+        },
+        {
+          "id": "cws-review-prompting-native-ui",
+          "name": "CWS Review Prompting Native UI",
+          "options": [
+            "Default",
+            "Enabled",
+            "Disabled"
+          ],
+          "selected": 0
+        },
+        {
+          "id": "optimization-guide-enable-dogfood-logging",
+          "name": "Enable optimization guide dogfood logging",
+          "options": [
+            "Disabled",
+            "Enabled"
+          ],
+          "selected": 0
+        },
+        {
+          "id": "prompt-api",
+          "name": "Prompt API",
+          "options": [
+            "Default",
+            "Enabled",
+            "Enabled Multilingual",
+            "Disabled"
+          ],
+          "selected": 0
+        },
+        {
+          "id": "prompt-api-multimodal-input",
+          "name": "Prompt API Multimodal Input",
+          "options": [
+            "Default",
+            "Enabled",
+            "Disabled"
+          ],
+          "selected": 0
+        },
+        {
+          "id": "prompt-api-tool-use",
+          "name": "Prompt API Tool Use",
+          "options": [
+            "Default",
+            "Enabled"
+          ],
+          "selected": 0
+        },
+        {
+          "id": "prompt-api-sampling-mode",
+          "name": "Prompt API Sampling Mode",
+          "options": [
+            "Default",
+            "Enabled",
+            "Disabled"
+          ],
+          "selected": 0
+        },
+        {
+          "id": "writer-api",
+          "name": "Writer API",
+          "options": [
+            "Default",
+            "Enabled",
+            "Enabled Multilingual",
+            "Disabled"
+          ],
+          "selected": 0
+        },
+        {
+          "id": "rewriter-api",
+          "name": "Rewriter API",
+          "options": [
+            "Default",
+            "Enabled",
+            "Enabled Multilingual",
+            "Disabled"
+          ],
+          "selected": 0
+        },
+        {
+          "id": "proofreader-api",
+          "name": "Proofreader API",
+          "options": [
+            "Default",
+            "Enabled"
+          ],
+          "selected": 0
+        },
+        {
+          "id": "summarizer-api-performance-preference",
+          "name": "Summarizer API Performance Preference",
+          "options": [
+            "Default",
+            "Enabled"
+          ],
+          "selected": 0
+        },
+        {
+          "id": "summarizer-api",
+          "name": "Summarizer API",
+          "options": [
+            "Default",
+            "Enabled",
+            "Enabled Multilingual",
+            "Disabled"
+          ],
+          "selected": 0
+        },
+        {
+          "id": "on-device-category-classifier",
+          "name": "On-device category classifier",
+          "options": [
+            "Default",
+            "Enabled",
+            "Disabled"
+          ],
+          "selected": 0
+        },
+        {
+          "id": "web-speech-on-device-small-expert-model",
+          "name": "Web Speech API On-Device Small Expert Model",
+          "options": [
+            "Default",
+            "Enabled"
+          ],
+          "selected": 0
+        },
+        {
+          "id": "glic-horizontal-tab-toolbar-button",
+          "name": "Enable toolbar Gemini button on horizontal tab strip",
+          "options": [
+            "Default",
+            "Enabled",
+            "Disabled"
+          ],
+          "selected": 0
+        },
+        {
+          "id": "default-browser-prompt-surfaces",
+          "name": "Default Browser Prompt Surfaces",
+          "options": [
+            "Default",
+            "Enabled",
+            "Enabled with Infobar",
+            "Enabled with Bubble Dialog",
+            "Enabled with Modal Dialog with Settings Illustration",
+            "Enabled with Modal Dialog without Settings Illustration",
+            "Disabled"
+          ],
+          "selected": 0
+        },
+        {
+          "id": "startup-launch-infobar",
+          "name": "Enable Launch Chrome on Startup prompt",
+          "options": [
+            "Default",
+            "Enabled",
+            "Disabled"
+          ],
+          "selected": 0
+        },
+        {
+          "id": "autofill-enable-card-on-device-verification-enforcement",
+          "name": "Enable Card-on-Device Verification Enforcement for Payments Autofill",
+          "options": [
+            "Default",
+            "Enabled",
+            "Disabled"
+          ],
+          "selected": 0
+        }
+      ]
+    },
+    {
+      "browser": "edge",
+      "exe": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+      "profile": "%USERPROFILE%\\AppData\\Local\\fpx-probe-profile-edge",
+      "configs": [
+        {
+          "id": "default-flags",
+          "flags": [],
+          "page": {
+            "secureContext": true,
+            "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+            "types": {
+              "LanguageModel": "undefined",
+              "Rewriter": "undefined",
+              "Summarizer": "function",
+              "Writer": "undefined",
+              "Translator": "function"
+            },
+            "availability": {
+              "LanguageModel": {
+                "present": false
+              },
+              "Rewriter": {
+                "present": false
+              },
+              "Summarizer": {
+                "present": true,
+                "tries": [
+                  {
+                    "withOptions": false,
+                    "state": "unavailable"
+                  }
+                ]
+              }
+            },
+            "states": [
+              {
+                "api": "Summarizer",
+                "state": "unavailable"
+              }
+            ],
+            "anyAvailable": false,
+            "anyDownloadable": false
+          },
+          "onDeviceInternals": "On-Device Internals\nTools\nEvent Logs\nBroker State\nDevice performance class:\nLoading...\nModel directory\nLoad\nLoad Default\nUse ChromeOS Platform Model\nHighest Quality\nFastest Inference\nContext options (current size:\n0\nwords)\nContext\nAdd\nNew session\nTop K\nTemperature\nInput\nAdd image\nAdd audio\nExecute\nCancel\nEvent Logs\nDump\nTime\nSource Location\nLog Message\n7:41:37 PM\n..\\..\\components\\segmentation_platform\\internal\\segmentation_platform_service_impl.cc(767)\nSegmentation model MSEDGE_OPTIMIZATION_TARGET_DO_NOT_DISTURB: does not meet min signal collection requirements\n7:41:37 PM\n..\\..\\components\\segmentation_platform\\internal\\segmentation_platform_service_impl.cc(767)\nSegmentation model MSEDGE_OPTIMIZATION_TARGET_NTP_INTERACTION: does not meet min signal collection requirements\nBroker Properties\nBroker Type\nManifestBrokerState\nPerformance Class\nNot available yet\nManifest Path\nN/A\nManifest Loaded\ntrue\nModel crash count (current/maximum):\n0\n/\n3\nReset\nView global crash reports (edge://crashes)\nManifest Criteria\nEnabled by feature flag\ntrue\nEnabled by enterprise policy\nfalse\nEnabled by user setting\ntrue\nEnough disk space to install\nfalse (15084 MiB available, 20480 MiB required)\nEnough disk space to retain\ntrue (15084 MiB available, 5120 MiB required)\nAssets\nName\nVersion\nState\nProgress\nError\nUse Cases\nName\nRequested\nUnavailable Reason\ncompose\nNot Supported\nhistory_query_intent\nNot Supported\nhistory_search\nNot Supported\npermissions_ai\nNot Supported\nprompt_api\nNot Supported\nproofreader_api\nNot Supported\nscam_detection\nNot Supported\nspeech_recognition\nNot Supported\nspeech_recognition_small_expert_model\nNot Supported\nsummarizer_api\nNot Supported\ntest\nNot Supported\nwriting_assistance_api\nNot Supported\nModels\nName\nFolder Size\nWeights Path\nBackend Type\nUninstall Models",
+          "download": {
+            "attempted": false,
+            "reason": "no API reported downloadable"
+          }
+        },
+        {
+          "id": "ai-flags-enabled",
+          "flags": [
+            "use-angle@1",
+            "edge-prompt-api@1",
+            "edge-summarizer-api@1",
+            "edge-writer-api@1",
+            "edge-rewriter-api@1",
+            "edge-llm-on-device-model-debug-logs@1",
+            "edge-llm-on-device-model-performance-param@2",
+            "skia-graphite@1"
+          ],
+          "flagsSource": "flags page",
+          "page": {
+            "secureContext": true,
+            "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+            "types": {
+              "LanguageModel": "function",
+              "Rewriter": "function",
+              "Summarizer": "function",
+              "Writer": "function",
+              "Translator": "function"
+            },
+            "availability": {
+              "LanguageModel": {
+                "present": true,
+                "tries": [
+                  {
+                    "withOptions": true,
+                    "state": "unavailable"
+                  },
+                  {
+                    "withOptions": false,
+                    "state": "unavailable"
+                  }
+                ]
+              },
+              "Rewriter": {
+                "present": true,
+                "tries": [
+                  {
+                    "withOptions": true,
+                    "state": "unavailable"
+                  },
+                  {
+                    "withOptions": false,
+                    "state": "unavailable"
+                  }
+                ]
+              },
+              "Summarizer": {
+                "present": true,
+                "tries": [
+                  {
+                    "withOptions": false,
+                    "state": "unavailable"
+                  }
+                ]
+              }
+            },
+            "states": [
+              {
+                "api": "LanguageModel",
+                "state": "unavailable"
+              },
+              {
+                "api": "LanguageModel",
+                "state": "unavailable"
+              },
+              {
+                "api": "Rewriter",
+                "state": "unavailable"
+              },
+              {
+                "api": "Rewriter",
+                "state": "unavailable"
+              },
+              {
+                "api": "Summarizer",
+                "state": "unavailable"
+              }
+            ],
+            "anyAvailable": false,
+            "anyDownloadable": false
+          },
+          "onDeviceInternals": "On-Device Internals\nTools\nEvent Logs\nBroker State\nDevice performance class:\nLoading...\nModel directory\nLoad\nLoad Default\nUse ChromeOS Platform Model\nHighest Quality\nFastest Inference\nContext options (current size:\n0\nwords)\nContext\nAdd\nNew session\nTop K\nTemperature\nInput\nAdd image\nAdd audio\nExecute\nCancel\nEvent Logs\nDump\nTime\nSource Location\nLog Message\nBroker Properties\nManifest Criteria\nAssets\nName\nVersion\nState\nProgress\nError\nUse Cases\nName\nRequested\nUnavailable Reason\nModels\nName\nFolder Size\nWeights Path\nBackend Type\nUninstall Models",
+          "download": {
+            "attempted": false,
+            "reason": "no API reported downloadable"
+          }
+        }
+      ],
+      "errors": [],
+      "version": "Edg/158.0.4370.45",
+      "flagsPageExperiments": 204,
+      "flagCandidates": [
+        {
+          "id": "use-angle",
+          "name": "Choose ANGLE graphics backend",
+          "options": [
+            "Default",
+            "D3D11",
+            "D3D11 WARP"
+          ],
+          "selected": 0
+        },
+        {
+          "id": "edge-prompt-api",
+          "name": "Prompt API",
+          "options": [
+            "Default",
+            "Enabled",
+            "Disabled"
+          ],
+          "selected": 0
+        },
+        {
+          "id": "edge-summarizer-api",
+          "name": "Summarizer API",
+          "options": [
+            "Default",
+            "Enabled",
+            "Disabled"
+          ],
+          "selected": 0
+        },
+        {
+          "id": "edge-writer-api",
+          "name": "Writer API",
+          "options": [
+            "Default",
+            "Enabled",
+            "Disabled"
+          ],
+          "selected": 0
+        },
+        {
+          "id": "edge-rewriter-api",
+          "name": "Rewriter API",
+          "options": [
+            "Default",
+            "Enabled",
+            "Disabled"
+          ],
+          "selected": 0
+        },
+        {
+          "id": "edge-llm-on-device-model-debug-logs",
+          "name": "Enable on device AI model debug logs",
+          "options": [
+            "Disabled",
+            "Enabled"
+          ],
+          "selected": 0
+        },
+        {
+          "id": "edge-llm-on-device-model-performance-param",
+          "name": "Enable on device AI model performance parameters override",
+          "options": [
+            "Default",
+            "Enabled",
+            "Enabled BypassPerfRequirement",
+            "Disabled"
+          ],
+          "selected": 0
+        },
+        {
+          "id": "skia-graphite",
+          "name": "Skia Graphite",
+          "options": [
+            "Default",
+            "Enabled",
+            "Enabled dawn frontend validation enabled",
+            "Enabled dawn frontend validation disabled",
+            "Enabled dawn debug labels enabled",
+            "Disabled"
+          ],
+          "selected": 0
+        }
+      ]
+    }
+  ],
+  "samplingOptions": "untested",
+  "verdict": {
+    "decision": "NOT RUN",
+    "availableIn": [],
+    "reason": "no browser config reports an available built-in model: chrome / default-flags: LanguageModel=unavailable, LanguageModel=unavailable, Summarizer=unavailable; chrome / ai-flags-enabled: LanguageModel=unavailable, LanguageModel=unavailable, Rewriter=unavailable, Rewriter=unavailable, Summarizer=unavailable; edge / default-flags: Summarizer=unavailable; edge / ai-flags-enabled: LanguageModel=unavailable, LanguageModel=unavailable, Rewriter=unavailable, Rewriter=unavailable, Summarizer=unavailable"
+  },
+  "redaction": "the user name in local paths was replaced by %USERPROFILE% after the run; nothing else was edited"
+}

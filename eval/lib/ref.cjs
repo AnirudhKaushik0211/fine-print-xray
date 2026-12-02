@@ -1,4 +1,4 @@
-﻿'use strict';
+'use strict';
 // Resolve a pre-registration tag line (FPX-*) to the single commit whose message holds that line on a line of its own.
 //   node eval/lib/ref.cjs FPX-P2-FREEZE        prints the SHA, exits 1 unless exactly one commit on HEAD's history matches
 // Tags are never stored as SHAs, so a rebase does not break any check that uses them.

@@ -1,4 +1,4 @@
-﻿'use strict';
+'use strict';
 // Rules-only output must stay byte-identical to the P0 baseline (design section 10, step 0). Deeper scan off, embedder null.
 // Reads consumed held-out splits as plain text on purpose: this test does not install eval/lib/heldout-guard.cjs.
 const test = require('node:test');

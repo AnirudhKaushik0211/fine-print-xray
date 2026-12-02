@@ -1,4 +1,4 @@
-﻿'use strict';
+'use strict';
 // Commit identity assertion shared by every script and runner that commits.
 const path = require('path');
 const { execFileSync } = require('child_process');

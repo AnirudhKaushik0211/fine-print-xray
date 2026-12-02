@@ -1,0 +1,193 @@
+{
+ "schemaVersion": 1,
+ "note": "36 fixed questions, wording final (docs/eval/AI-FEATURES-PROTOCOL.md section 7). Gold text for each question comes from the named CUAD label, never from the tool.",
+ "excludedLabels": [
+  "Document Name",
+  "Parties",
+  "Agreement Date",
+  "Competitive Restriction Exception",
+  "Unlimited/All-You-Can-Eat-License"
+ ],
+ "questions": [
+  {
+   "n": 1,
+   "label": "Effective Date",
+   "text": "When does this agreement start?"
+  },
+  {
+   "n": 2,
+   "label": "Expiration Date",
+   "text": "When does this agreement end or expire?"
+  },
+  {
+   "n": 3,
+   "label": "Renewal Term",
+   "text": "Does the agreement renew, and for how long?"
+  },
+  {
+   "n": 4,
+   "label": "Notice Period To Terminate Renewal",
+   "text": "How much notice do I have to give to stop it renewing?"
+  },
+  {
+   "n": 5,
+   "label": "Governing Law",
+   "text": "Which law governs this contract?"
+  },
+  {
+   "n": 6,
+   "label": "Most Favored Nation",
+   "text": "Is one side promised prices or terms as good as anyone else gets?"
+  },
+  {
+   "n": 7,
+   "label": "Non-Compete",
+   "text": "Am I stopped from working for a competitor or starting a competing business?"
+  },
+  {
+   "n": 8,
+   "label": "Exclusivity",
+   "text": "Do I have to deal only with this one party?"
+  },
+  {
+   "n": 9,
+   "label": "No-Solicit Of Customers",
+   "text": "Am I barred from approaching the other side's customers?"
+  },
+  {
+   "n": 10,
+   "label": "No-Solicit Of Employees",
+   "text": "Am I barred from hiring the other side's employees?"
+  },
+  {
+   "n": 11,
+   "label": "Non-Disparagement",
+   "text": "Am I barred from saying negative things about the other side?"
+  },
+  {
+   "n": 12,
+   "label": "Termination For Convenience",
+   "text": "Can either side end the contract without giving a reason?"
+  },
+  {
+   "n": 13,
+   "label": "Rofr/Rofo/Rofn",
+   "text": "Does anyone get a first right to buy, offer or negotiate before others?"
+  },
+  {
+   "n": 14,
+   "label": "Change Of Control",
+   "text": "What happens if one side is bought or changes ownership?"
+  },
+  {
+   "n": 15,
+   "label": "Anti-Assignment",
+   "text": "Can the contract be passed to someone else without consent?"
+  },
+  {
+   "n": 16,
+   "label": "Revenue/Profit Sharing",
+   "text": "Do the parties share revenue or profits?"
+  },
+  {
+   "n": 17,
+   "label": "Price Restrictions",
+   "text": "Are there limits on changing prices?"
+  },
+  {
+   "n": 18,
+   "label": "Minimum Commitment",
+   "text": "Is there a minimum amount I must buy or pay?"
+  },
+  {
+   "n": 19,
+   "label": "Volume Restriction",
+   "text": "Is there a cap on the quantity that can be bought or sold?"
+  },
+  {
+   "n": 20,
+   "label": "Ip Ownership Assignment",
+   "text": "Who owns the intellectual property created under this contract?"
+  },
+  {
+   "n": 21,
+   "label": "Joint Ip Ownership",
+   "text": "Is any intellectual property owned jointly?"
+  },
+  {
+   "n": 22,
+   "label": "License Grant",
+   "text": "What licence is being granted?"
+  },
+  {
+   "n": 23,
+   "label": "Non-Transferable License",
+   "text": "Is the licence non-transferable?"
+  },
+  {
+   "n": 24,
+   "label": "Irrevocable Or Perpetual License",
+   "text": "Is any licence permanent or impossible to revoke?"
+  },
+  {
+   "n": 25,
+   "label": "Source Code Escrow",
+   "text": "Is source code held in escrow?"
+  },
+  {
+   "n": 26,
+   "label": "Post-Termination Services",
+   "text": "What must be provided after the contract ends?"
+  },
+  {
+   "n": 27,
+   "label": "Audit Rights",
+   "text": "Can one side inspect or audit the other side's records?"
+  },
+  {
+   "n": 28,
+   "label": "Uncapped Liability",
+   "text": "Is any liability unlimited?"
+  },
+  {
+   "n": 29,
+   "label": "Cap On Liability",
+   "text": "Is there a maximum amount one side can be liable for?"
+  },
+  {
+   "n": 30,
+   "label": "Liquidated Damages",
+   "text": "Are there fixed penalties or damages for breaking the contract?"
+  },
+  {
+   "n": 31,
+   "label": "Warranty Duration",
+   "text": "How long does the warranty last?"
+  },
+  {
+   "n": 32,
+   "label": "Insurance",
+   "text": "Must either side carry insurance?"
+  },
+  {
+   "n": 33,
+   "label": "Covenant Not To Sue",
+   "text": "Has anyone agreed not to sue over certain things?"
+  },
+  {
+   "n": 34,
+   "label": "Third Party Beneficiary",
+   "text": "Can someone who is not a party enforce this contract?"
+  },
+  {
+   "n": 35,
+   "label": "Affiliate License-Licensor",
+   "text": "Does the licence cover intellectual property owned by the licensor's affiliates?"
+  },
+  {
+   "n": 36,
+   "label": "Affiliate License-Licensee",
+   "text": "Can the licensee's affiliates use the licence?"
+  }
+ ]
+}

@@ -1,0 +1,256 @@
+{
+ "schemaVersion": 1,
+ "note": "Pre-registered before any measurement. Machine copy of the gates in docs/eval/AI-FEATURES-PROTOCOL.md sections 6.5, 7.3 and 8.6 and of the per-runner guard sets in 6.6. Never changed after the P1 commit.",
+ "provenance": {
+  "baseCommit": "c9b1b906846c1da9b1e1c70b3a05d76bc5dec6bb",
+  "masterSha": "c9b1b906846c1da9b1e1c70b3a05d76bc5dec6bb",
+  "originMasterSha": "962606870df31b0328d9dd4a6699aa6274c56561",
+  "originMasterShaAtP1Commit": "c9b1b906846c1da9b1e1c70b3a05d76bc5dec6bb",
+  "originNote": "originMasterSha is origin/master when the P-1 rebase ran. Before the P0 commit, origin/master moved to masterSha through a push made outside this work (reflog: \"update by push\"); this work never pushes. The final no-push assertion compares against originMasterShaAtP1Commit."
+ },
+ "inputs": {
+  "heldoutFile": {
+   "path": "eval/clf/HELDOUT.json",
+   "sha256": "051e61a08386c732852689fed41e603a4f70c6344197188335df3100f779b640"
+  },
+  "sampleFile": {
+   "path": "eval/external-benchmark/SAMPLE.json",
+   "sha256": "afeae01d661f01aa66aba425ebc5c5ca96920dacf97a8afbee0fb08172b9c95f"
+  },
+  "questionsFile": {
+   "path": "eval/ask/questions.json",
+   "sha256": "3d5d870c8e13af374624ae95f24b9c8e98ca2a246342364dad8c6590df7a289b"
+  },
+  "dSetFile": {
+   "path": "eval/simplify/D-SET.json",
+   "sha256": "8c28141a5b8a291c0e4fe55f57352f8240240908cce5beec3f0e125d8cdc756b"
+  },
+  "modelSha256": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1"
+ },
+ "A": {
+  "unit": "(document, docType, item), pooled micro over the eight mapped items; Wilson 95% intervals next to every proportion",
+  "modes": [
+   "rules-only",
+   "rules+zero-shot",
+   "rules+classifier"
+  ],
+  "gates": [
+   {
+    "id": "A1",
+    "statement": "recall(rules+classifier) - recall(rules-only)",
+    "rule": {
+     "op": ">=",
+     "value": 0.1
+    }
+   },
+   {
+    "id": "A2",
+    "statement": "share of rules-missed gold-present units found by the classifier",
+    "rule": {
+     "op": ">=",
+     "value": 0.25
+    }
+   },
+   {
+    "id": "A3a",
+    "statement": "pooled precision of rules+classifier",
+    "rule": {
+     "op": ">=",
+     "value": 0.6
+    }
+   },
+   {
+    "id": "A3b",
+    "statement": "precision(rules+classifier) - precision(rules-only)",
+    "rule": {
+     "op": ">=",
+     "value": -0.05
+    }
+   },
+   {
+    "id": "A3c",
+    "statement": "model-added false detections per held-out document",
+    "rule": {
+     "op": "<=",
+     "value": 0.5
+    }
+   },
+   {
+    "id": "A4",
+    "statement": "among detected gold-present units, share with an evidence span overlapping a gold span",
+    "rule": {
+     "op": ">=",
+     "value": 0.5
+    }
+   },
+   {
+    "id": "A5a",
+    "statement": "recall(rules+classifier) - recall(rules+zero-shot), pooled micro",
+    "rule": {
+     "op": ">=",
+     "value": -0.02
+    }
+   },
+   {
+    "id": "A5b",
+    "statement": "precision(rules+classifier) - precision(rules+zero-shot), pooled micro",
+    "rule": {
+     "op": ">=",
+     "value": -0.05
+    }
+   }
+  ],
+  "shipRequires": [
+   "A3a",
+   "A3b",
+   "A3c",
+   "A5a",
+   "A5b"
+  ],
+  "shipNote": "If A1 or A2 fail but every shipRequires gate passes, the classifier ships and the report says it did not reach the lift mark.",
+  "inconclusiveBelowGoldPresentUnits": 20,
+  "heads": [
+   "vendor.term_and_start",
+   "vendor.auto_renewal",
+   "vendor.liability_cap",
+   "vendor.arbitration_jurisdiction",
+   "vendor.termination_kill_fee",
+   "vendor.ip_deliverables",
+   "employment.non_compete",
+   "employment.non_solicit"
+  ],
+  "training": {
+   "model": "L2 logistic regression, Adam lr 0.05, 400 full-batch steps, positive weight min(10, sqrt(Nneg/Npos)), lambda in [0.001,0.01,0.1,1], 5-fold grouped CV, threshold grid 0.05..0.95 step 0.05, lowest tau with model-added precision >= 0.60 and >= 10 detections, else head disabled",
+   "trainingHoursCap": 4,
+   "reducedTrainingDocs": 200
+  },
+  "confidence": "p >= tau+0.5*(1-tau) high; p >= tau+0.25*(1-tau) medium; else low"
+ },
+ "C": {
+  "unit": "(question, document) where the mapped CUAD label has gold in the document; hit = at least one of the top 3 clauses overlaps a gold span by 1 character",
+  "askFloor": 0.25,
+  "labels": {
+   "strong": 0.5,
+   "possible": 0.35
+  },
+  "baseline": {
+   "name": "BM25",
+   "k1": 1.2,
+   "b": 0.75,
+   "stoplist": "eval/ask/stoplist.json"
+  },
+  "gates": [
+   {
+    "id": "C1",
+    "statement": "top-3 hit rate, MiniLM retrieval, pooled over held-out units",
+    "rule": {
+     "op": ">=",
+     "value": 0.5
+    }
+   },
+   {
+    "id": "C2",
+    "statement": "top-3 hit rate (MiniLM) minus top-3 hit rate (BM25), same units",
+    "rule": {
+     "op": ">=",
+     "value": 0
+    }
+   }
+  ],
+  "shipRule": "Ask ships whatever the result; if C1 or C2 fails data/ask-note.json gets the caveat sentence with the measured percentage."
+ },
+ "D": {
+  "unit": "36 highlights in eval/simplify/D-SET.json, one run, one rater",
+  "gates": [
+   {
+    "id": "D1",
+    "statement": "number, date, amount, percentage and duration preservation among displayed outputs (independent checker)",
+    "rule": {
+     "op": "==",
+     "value": 1
+    }
+   },
+   {
+    "id": "D2",
+    "statement": "invented-term rate among displayed outputs",
+    "rule": {
+     "op": "==",
+     "value": 0
+    }
+   },
+   {
+    "id": "D3",
+    "statement": "mean paired Flesch reading ease gain over displayed outputs",
+    "rule": {
+     "op": ">=",
+     "value": 10
+    }
+   },
+   {
+    "id": "D4",
+    "statement": "share of the 36 highlights where an output is displayed",
+    "rule": {
+     "op": ">=",
+     "value": 0.5
+    }
+   },
+   {
+    "id": "D5",
+    "statement": "share of displayed outputs rated \"keeps the meaning\" (and zero \"changes meaning\")",
+    "rule": {
+     "op": ">=",
+     "value": 0.9
+    },
+    "alsoRequires": "zero changes-meaning ratings"
+   }
+  ],
+  "runsOnlyIf": "docs/eval/BUILTIN-AI-PROBE.json verdict.decision == RUN; otherwise the row reads NOT RUN with the probe reason",
+  "probeDecision": "NOT RUN"
+ },
+ "guards": {
+  "note": "Each runner refuses when git diff --name-only <ref> HEAD -- <set> is non-empty. Refs are tag lines resolved by eval/lib/ref.cjs, never stored SHAs.",
+  "A": {
+   "ref": "FPX-P2-FREEZE",
+   "set": [
+    "js",
+    "data"
+   ]
+  },
+  "C": {
+   "ref": "FPX-A-SHIP if the classifier shipped, else FPX-P2-FREEZE",
+   "set": [
+    "js/analysis/ask.js",
+    "js/analysis/embed.js",
+    "js/analysis/embed-worker.js",
+    "js/analysis/segment.js",
+    "js/ui/view-ask.js",
+    "data/model-params.json",
+    "eval/ask"
+   ],
+   "notGuarded": [
+    "data/clf-weights.json",
+    "data/ask-note.json"
+   ]
+  },
+  "D": {
+   "ref": "FPX-A-SHIP if the classifier shipped, else FPX-P2-FREEZE",
+   "set": [
+    "js/simplify",
+    "data/glossary.json",
+    "data/common-words.txt",
+    "eval-simplify.html",
+    "eval/simplify"
+   ]
+  }
+ },
+ "tags": [
+  "FPX-P0-BASELINE",
+  "FPX-P1A-PROBE",
+  "FPX-P1-PREREG",
+  "FPX-P2-FREEZE",
+  "FPX-A-SHIP",
+  "FPX-RESULT-A",
+  "FPX-RESULT-C",
+  "FPX-RESULT-D"
+ ]
+}

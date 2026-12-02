@@ -91,6 +91,7 @@ Exports are built from the redacted text only, so originals are never in the str
 Redaction recall is not perfect. See Limitations.
 
 ## Evaluation
+Note, 2026-12-02: the rules changed after an informal field test on 21 real public documents (see [docs/FIELD-TEST-SUMMARY.md](docs/FIELD-TEST-SUMMARY.md)). The evaluation results below were measured on the earlier version (commit 9626068). They were not re-measured on the changed rules, and the held-out sets were not run again.
 
 The gates were written down and frozen before any measurement (docs/eval/GATES.md). The corpus is eight document types of invented documents, split into dev (tuned on, not evidence) and held-out (measured once). The same person wrote the rules and the documents, so independence is limited. Held-out sets are 16 documents with about 110 to 120 gold clauses, so every interval is wide.
 

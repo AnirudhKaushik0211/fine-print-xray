@@ -1,6 +1,7 @@
 # Fine Print X-ray: evaluation report
 
 All numbers are copied from docs/eval/GATES.md (sections 6 and 7), docs/eval/ADDENDUM-RESULTS.md and eval/HISTORY.md. Nothing here was re-measured. Gates and thresholds were frozen before any measurement (GATES.md). The corpus is invented and was written by the same person who wrote the rules, so independence is limited. Held-out sets have 16 documents and about 110 to 120 gold clauses, so every interval is wide.
+Note, 2026-12-02: the rules changed after an informal field test on 21 real public documents (see [FIELD-TEST-SUMMARY.md](FIELD-TEST-SUMMARY.md)). Every evaluation result in this report was measured on the earlier version (commit 9626068). Nothing was re-measured on the changed rules and no held-out set was run again. A dev-split comparison of the old and new rules-only output is in FIELD-TEST-SUMMARY.md; dev is tuned data, so it is not evidence.
 
 ## 1. Dev results (tuned on this data, not evidence)
 

@@ -76,7 +76,7 @@
     <div id="deeper-box" class="row">
       <label for="deeper-scan"><input id="deeper-scan" type="checkbox"> Deeper scan (experimental, downloads ~46 MB once)</label>
     </div>
-    <p id="deeper-note" class="muted">Deeper scan adds an in-browser language model that can catch some extra clauses, for example liability caps, but it may also add false flags. Rules-only is the tested default and needs no download.</p>
+    <p id="deeper-note" class="muted">Deeper scan adds an in-browser language model that can catch some extra clauses, for example liability caps, but it may also add false flags. Rules-only is the tested default and needs no download. It also turns on a small trained classifier for some vendor and employment clauses, when one is available, and the Ask tab.</p>
     <p id="rules-only-banner" class="warn" role="status" hidden></p>
     <p id="analysis-note" class="muted" role="status" hidden></p>
     <div id="type-picker" class="warn" hidden>
@@ -177,6 +177,7 @@
 <script src="js/analysis/rules.js"></script>
 <script src="js/analysis/checklist.js"></script>
 <script src="js/analysis/doctype.js"></script>
+<script src="js/analysis/classify.js"></script>
 <script src="js/analysis/match.js"></script>
 <script src="js/analysis/missing.js"></script>
 <script src="js/analysis/cost.js"></script>

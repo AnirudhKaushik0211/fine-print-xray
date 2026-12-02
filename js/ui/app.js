@@ -21,6 +21,8 @@
   var state = null;
   var cachedSel = null;
   var deeper = null;
+  // Trained clause classifier (data/clf-weights.json). status: idle | loading | ready | none (valid file with zero heads) | failed.
+  var clf = { status: 'idle', weights: null, promise: null };
 
   function freshState() {
     return { phase: 'idle', original: null, set: null, doc: null, result: null, stage1: null, runId: 0, user: {}, showOriginal: false,
@@ -78,7 +80,7 @@
     if (!deeper.enabled) return 'Model: off (rules only)';
     if (!rawEmbedder || rawEmbedder.status === 'idle') return 'Model: starting';
     if (rawEmbedder.status === 'loading') return 'Model: downloading ' + Math.round((rawEmbedder.progress || 0) * 100) + '% (rules results already shown)';
-    if (rawEmbedder.status === 'ready') return 'Model: ready';
+    if (rawEmbedder.status === 'ready') return clf.status === 'failed' ? 'Model: ready (classifier unavailable, using standard Deeper scan)' : 'Model: ready';
     return 'Model: unavailable (' + (rawEmbedder.reason || 'unknown') + ')';
   }
   function updateModelUi() {
@@ -94,6 +96,23 @@
     if (unavailable) banner.textContent = 'Rules only: the model is unavailable (' + (REASON_TEXT[rawEmbedder.reason] || rawEmbedder.reason) + '). Findings come from keyword rules, so unusual wording can be missed.';
     show($('model-retry'), st === 'unavailable' && location.protocol !== 'file:');
   }
+  // Loads and validates the classifier once. Never rejects: a failure leaves weights null (standard Deeper scan) and logs a code only.
+  function loadClassifier() {
+    if (clf.promise) return clf.promise;
+    clf.status = 'loading';
+    clf.promise = Promise.all([fetchText('data/clf-weights.json'), data.params && data.params.modelSha256 ? Promise.resolve(data.params.modelSha256) : Promise.reject(new Error('no model hash'))]).then(function (r) {
+      var w;
+      try {
+        if (r[0].length >= 100000) throw new Error('too large');
+        w = FPX.classify.validate(JSON.parse(r[0]), r[1]);
+      } catch (e) { warn('CLF_INVALID'); clf.status = 'failed'; return null; }
+      if (!FPX.classify.headCount(w)) { clf.status = 'none'; return null; }
+      clf.status = 'ready';
+      clf.weights = w;
+      return w;
+    }, function () { warn('CLF_LOAD'); clf.status = 'failed'; return null; }).then(function (w) { updateModelUi(); return w; });
+    return clf.promise;
+  }
   function onModelChange() {
     if (!deeper) return;
     updateModelUi();
@@ -101,7 +120,10 @@
     if (!deeper.enabled || !state || !state.doc || !rawEmbedder) return;
     if (rawEmbedder.status === 'ready' && state.stage1 && state.result && state.result.stage === 1 && !state.result.needsTypePick) {
       var myRun = state.runId;
-      FPX.pipeline.runStage2(state.stage1).then(function (out) {
+      var s1 = state.stage1;
+      loadClassifier().then(function (w) {
+        return FPX.pipeline.runStage2(s1, Object.assign({}, s1._base.opts, { classifier: w }));
+      }).then(function (out) {
         if (!state || myRun !== state.runId) return;
         state.result = out;
         renderResults();
@@ -366,7 +388,7 @@
     var my = ++state.runId;
     var note = $('analysis-note');
     if (!state.result) { note.textContent = note.textContent || 'Analysing...'; show(note, true); }
-    var opts = { redactedDoc: state.doc.text, checklists: data.checklists, doctypes: data.doctypes, params: data.params, user: state.user, embedder: deeper.embedder(),
+    var opts = { redactedDoc: state.doc.text, checklists: data.checklists, doctypes: data.doctypes, params: data.params, user: state.user, embedder: deeper.embedder(), classifier: deeper.enabled ? clf.weights : null,
       runId: my, docTypeOverride: state.typeOverride || undefined,
       onStage: function (r) {
         if (!state || my !== state.runId) return;
@@ -375,7 +397,10 @@
         renderResults();
         updatePhase();
       } };
-    FPX.pipeline.run(opts).then(function (final) {
+    var raw = deeper.raw();
+    var wait = deeper.enabled && raw && raw.status === 'ready' && (clf.status === 'idle' || clf.status === 'loading');
+    // With the model already ready, the classifier is fetched before the run so stage 2 sees it; otherwise the run starts at once as before.
+    (wait ? loadClassifier().then(function (w) { opts.classifier = w; return FPX.pipeline.run(opts); }) : FPX.pipeline.run(opts)).then(function (final) {
       if (!state || my !== state.runId) return;
       state.result = final;
       if (final.stage === 1) state.stage1 = final;
@@ -479,5 +504,7 @@
     loadData().then(function () { document.body.setAttribute('data-ready', 'true'); }, function () { showInputError({ message: 'The checklists could not be loaded. Serve this folder over http.' }); });
     updateModelUi();
   }
+  // Read-only accessor for the browser smoke test: a number (heads loaded) or null. No document data.
+  root.FPX.app = { state: function () { return { classifierHeads: clf.weights ? FPX.classify.headCount(clf.weights) : null }; } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })(typeof self !== 'undefined' ? self : this);

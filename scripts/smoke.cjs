@@ -19,6 +19,13 @@ function leaks(s) { return PLANTED.filter((p) => String(s).indexOf(p) >= 0); }
 const PRELOAD = `(function(){ var top = window.top; top.__fpxPrints = top.__fpxPrints || []; top.__fpxViolations = top.__fpxViolations || [];
   window.print = function(){ top.__fpxPrints.push(location.href); };
   document.addEventListener('securitypolicyviolation', function(e){ top.__fpxViolations.push(e.violatedDirective + ' ' + e.blockedURI); }); })();`;
+// Test-only classifier file, served to the page in place of data/clf-weights.json (the shipped file stays untouched): one tiny head.
+// The preload also counts how often the page asked for it, so the Deeper-off path can be shown to make no request.
+const TEST_WEIGHTS = JSON.stringify({ schemaVersion: 1, modelSha256: JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'model-params.json'), 'utf8')).modelSha256,
+  heads: { 'vendor.liability_cap': { tau: 0.5, bias: 0, w: new Array(384).fill(0) } } });
+const CLF_PRELOAD = `(function(){ if (window !== window.top) return; var orig = window.fetch; window.__fpxClfFetches = 0;
+  window.fetch = function(u){ if (/data\\/clf-weights\\.json$/.test(String(u))) { window.__fpxClfFetches++; return Promise.resolve(new Response(${JSON.stringify(TEST_WEIGHTS)}, { status: 200, headers: { 'Content-Type': 'application/json' } })); }
+    return orig.apply(this, arguments); }; })();`;
 function sampleText() {
   let t = fs.readFileSync(path.join(ROOT, 'data', 'samples', 'rental.txt'), 'utf8');
   // Put a name inside a finding clause so quotes carry placeholders into the export.
@@ -39,6 +46,7 @@ async function mainRun(srv) {
   const b = await openEdge({ downloadDir: dl });
   try {
     await b.addPreload(PRELOAD);
+    await b.addPreload(CLF_PRELOAD);
     await b.goto(srv.url + 'index.html');
     await until(b, 'document.body.getAttribute("data-ready") === "true"', 20000, 'page ready');
     check('page loads without console errors', b.errors.length === 0, b.errors.join(' | '));
@@ -99,11 +107,17 @@ async function mainRun(srv) {
     check('aha link focuses the highlighted span', /^finding-/.test(link) || link === 'none', link);
 
     check('model is off and not requested by default', await b.evaluate('document.getElementById("deeper-scan").checked === false && document.getElementById("model-status").getAttribute("data-status") === "off"') && !b.requests.some((u) => /vendor\/(models|ort|transformers)\//.test(u)), b.requests.filter((u) => /vendor\/(models|ort|transformers)\//.test(u)).join(' '));
+    check('AI-A: with Deeper off the classifier is not requested and no heads are loaded', await b.evaluate('window.__fpxClfFetches === 0 && FPX.app.state().classifierHeads === null'));
     if (!process.argv.includes('--skip-model-wait')) {
     await b.evaluate('(() => { const c = document.getElementById("deeper-scan"); c.checked = true; c.dispatchEvent(new Event("change")); return true; })()');
       await until(b, 'document.getElementById("model-status").getAttribute("data-status") === "ready"', 150000, 'model ready');
       await until(b, 'document.getElementById("results").getAttribute("data-stage") === "2"', 30000, 'stage 2');
       check('model ready and stage 2 results shown', await b.evaluate('document.body.getAttribute("data-state") === "analysed_model"'));
+      const clfState = JSON.parse(await b.evaluate('JSON.stringify({ heads: FPX.app.state().classifierHeads, fetches: window.__fpxClfFetches, chip: document.getElementById("model-status").textContent, vio: (window.__fpxViolations || []).length, keys: Object.keys(FPX.app.state()) })'));
+      check('AI-A: classifier file fetched once after the model is ready; classifierHeads equals the test file head count (1)', clfState.heads === 1 && clfState.fetches === 1, JSON.stringify(clfState));
+      check('AI-A: the model chip does not say the classifier is unavailable', !/classifier unavailable/.test(clfState.chip), clfState.chip);
+      check('AI-A: app.state() exposes only classifierHeads', clfState.keys.length === 1 && clfState.keys[0] === 'classifierHeads', clfState.keys.join(','));
+      check('AI-A: no securitypolicyviolation while the model and classifier load', clfState.vio === 0, String(clfState.vio));
     }
 
     // ---- show original toggle ----

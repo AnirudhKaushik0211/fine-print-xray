@@ -2,7 +2,7 @@
 (function (root, factory) {
   'use strict';
   var isNode = typeof module === 'object' && module && module.exports;
-  var deps = isNode ? { embed: require('./embed.js'), segment: require('./segment.js') } : { embed: root.FPX.embed, segment: root.FPX.segment };
+  var deps = isNode ? { embed: require('./embed.js'), segment: require('./segment.js'), classify: require('./classify.js') } : { embed: root.FPX.embed, segment: root.FPX.segment, classify: root.FPX.classify };
   var api = factory(deps);
   if (isNode) module.exports = api;
   else { root.FPX = root.FPX || {}; root.FPX.match = api; }
@@ -65,7 +65,9 @@
     });
     return { candidates: candidates, closest: closest };
   }  // Async: embeds exemplars (per item of the active type) and clauses (at least 25 letters, first 1,500).
-  function run(text, clauses, checklist, ruleItemIds, embedder, params) {
+  // classifier (optional, a validated weights object): items with an enabled head are scored by classify.score instead of the zero-shot rule above.
+  // Zero-shot scoring still sees every item, so the other items keep exactly today's margins and z-scores; its output for head items is dropped.
+  function run(text, clauses, checklist, ruleItemIds, embedder, params, classifier) {
     var limited = deps.segment.limitForEmbedding(clauses);
     var usable = limited.clauses.filter(function (c) { return letters(text.slice(c.start, c.end)) >= MIN_LETTERS; });
     var exTexts = [];
@@ -76,6 +78,15 @@
       Object.keys(spans).forEach(function (id) { exVecs[id] = res[0].slice(spans[id][0], spans[id][0] + spans[id][1]); });
       var cvs = usable.map(function (c, i) { return { clause: c, vec: res[1][i] }; });
       var out = scoreVectors(cvs, exVecs, ruleItemIds || {}, params);
+      if (classifier && deps.classify.headCount(classifier)) {
+        var ids = checklist.items.map(function (it) { return it.id; });
+        var cl = deps.classify.score(cvs, classifier, checklist.docType, ids, ruleItemIds || {});
+        var isHead = {};
+        cl.used.forEach(function (id) { isHead[id] = true; });
+        var kept = {};
+        Object.keys(out.closest).forEach(function (id) { if (!isHead[id]) kept[id] = out.closest[id]; });
+        out = { candidates: out.candidates.filter(function (c) { return !isHead[c.itemId]; }).concat(cl.candidates), closest: kept };
+      }
       out.truncated = limited.truncated;
       return out;
     });

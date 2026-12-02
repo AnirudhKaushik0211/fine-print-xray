@@ -290,6 +290,7 @@
     });
   }
   // Stage 2: needs a ready embedder. Adds model findings for items with no rule candidate; never switches the type by itself.
+  // o.classifier (optional validated weights) replaces zero-shot matching for items that have a trained head.
   function runStage2(stage1, opts) {
     var o = opts || stage1._base.opts;
     var embedder = o.embedder;
@@ -304,7 +305,7 @@
         return null;
       }, function () { return null; });
     }
-    return Promise.all([suggestionP, deps.match.run(base.text, base.clauses, base.checklist, ruleItems, embedder, o.params)]).then(function (res) {
+    return Promise.all([suggestionP, deps.match.run(base.text, base.clauses, base.checklist, ruleItems, embedder, o.params, o.classifier || null)]).then(function (res) {
       var m = res[1];
       var modelFindings = buildFindings(base.analysis, base.checklist, m.candidates, base.refs);
       var merged = stage1.findings.concat(modelFindings);

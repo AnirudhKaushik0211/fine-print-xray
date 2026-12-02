@@ -148,3 +148,37 @@ What happened: during feat-A2 calibration of the balance meter and compare mode 
 Consequence: those four documents are no longer unseen and are excluded from scoring of every addendum gate from now on. They are listed by id in eval/lib/contaminated.json; eval/run-addendum.cjs drops them from every listing (EXCLUDED) and refuses to read them; eval/lib/heldout-guard.cjs refuses any read of them outside an explicit single held-out run. The files themselves are kept unchanged.
 Replacements: four fresh held-out documents with new wording and invented data, written in a separate pass and not opened afterwards: balance-07, balance-08, balance-09 (balance meter) and pair-loan-02 (loan version pair), committed in c521ab8 as new files only (eval/corpus-addendum/split-replacements.json, MANIFEST-replacements.json). No existing addendum file was modified or deleted.
 Measurement: the balance and compare gates (G21, G21b, G21c, G25, G25b) are measured once more, only on the uncontaminated held-out set (the untouched originals plus the replacements), with `node eval/run-addendum.cjs --split uncontaminated --i-understand-single-run`, with the AMENDMENT 1 thresholds unchanged. The earlier feat-A3 table in docs/eval/ADDENDUM-RESULTS.md, which included the contaminated files, stays in place and is labelled contaminated and superseded. No other addendum gate is re-measured.
+
+## 7. Run 2 verdict table (heldout-v2, filled after the single run 2; AMENDMENT 2)
+Source: eval/results/heldout-v2-both-browser-2026-12-02T07-05-02-922Z.json, one invocation of `node eval/run.cjs --split heldout-v2 --i-understand-single-run` on 2026-12-02 (commit cfce4d6 records it), after AMENDMENT 2 was committed (6880d6c). Browser runtime (headless Edge, WASM), rules and model modes, 16 documents, model SHA-256 afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1. Frozen parameters from fdb1e5b: T 0.625, M 0.03, Z 2, U 0.65, W_RULES 0.4, ACCEPT_BLENDED 0.4, ACCEPT_RULES_ONLY 0.125, MARGIN_RATIO 1.1. Same gates and thresholds as section 5. The run did not crash and was not repeated. Nothing was changed after seeing these numbers. The run-1 table in section 6 is unchanged.
+| Id | Run 1 (section 6) | Run 2 verdict | Run 2 measured value (Wilson 95 percent interval where a proportion) | Threshold |
+|---|---|---|---|---|
+| G1 | PASS | PASS | 124/124 and 133/133 checked items grounded | 100 percent |
+| G2 | FAIL 0.602 | FAIL | 0.542 [0.453, 0.630] (64/118) | at least 0.80 |
+| G3 | PASS 0.930 | PASS | 0.889 [0.796, 0.943] (64/72) | at least 0.85 |
+| G4 | FAIL 0.875 | FAIL | 0.881 [0.782, 0.938] (59/67) | at least 0.90 |
+| G5 | PASS 0.639 | PASS | 0.500 [0.411, 0.589] (59/118) | at least 0.50 |
+| G6 | FAIL lift -0.037, 2/39 | FAIL | lift +0.042 (need >= 0.10); model recall on rules-missed 0.085 [0.037, 0.184] (5/59) (need >= 0.25). Rules suffice. | at least +0.10, and at least 0.25 on the rules-missed subset |
+| G7 | FAIL 2/3 | PASS | 1.000 [0.510, 1.000] (4/4) | at least 0.75 |
+| G8 | FAIL 0.818 | FAIL | 0.346 [0.194, 0.538] (9/26) | at least 0.85 |
+| G9 | FAIL 0.540 | FAIL | 0.290 [0.161, 0.466] (9/31) | at least 0.85 |
+| G10 | FAIL 0.813 | FAIL | 0.625 [0.386, 0.815] (10/16) | at least 0.90 |
+| G10b | PASS 0.813 | FAIL | 0.563 [0.332, 0.769] (9/16) | at least 0.80 |
+| G11a | PASS | PASS | recall 1.000 [0.910, 1.000] (39/39); leaks 0 | recall = 1.00 and exactly 0 leaks |
+| G11b | FAIL (ADDRESS 3/4) | PASS | NAME 0.944 [0.742, 0.990] (17/18); ADDRESS 1.000 (6/6); DOB 1.000 (1/1); ID_NUMBER 1.000 (5/5); honorific/labelled NAME leaks 0 of 18 | at least 0.90 per type; zero leaks for honorific/labelled NAME |
+| G11c | REPORT ONLY | REPORT ONLY | 4 planted known-miss values: 2 redacted (bare bank account, unlabelled DOB), 2 not redacted (bare name, unlabelled address), 0 leaked | report only |
+| G12 | PASS | PASS | 0 of 106 protected spans redacted; non-PII false positives 0.06 per document | exactly 0; at most 2 per document |
+| G13 | FAIL 0.556 | FAIL | 0.613 [0.511, 0.706] (57/93); extra numbers 1 | at least 0.95 |
+| G14 | FAIL 6/13 | FAIL | 0.909 [0.623, 0.984] (10/11) | 100 percent |
+| G15 | FAIL 6/7 | FAIL | 0.417 [0.193, 0.680] (5/12) | 100 percent |
+| G16 | NOT MEASURED | PASS | scripts/smoke.cjs, 2026-12-02: Markdown, HTML and summary exports contain placeholders and no planted originals (string check and leak check), export DOM and the downloaded file hold no planted originals; 49 of 49 smoke checks passed | pass |
+| G17 | NOT MEASURED | PASS | same smoke run: only 127.0.0.1 requests from page and worker; no document text in storage, cookies, caches or IndexedDB | pass |
+| G19 | PASS | PASS | npm test (default parallel run) 388 of 388 pass, including the number-format, cost, missing-clause, grounding and redaction tests | all pass |
+Notes on run 2:
+- G6 FAIL again. With the model on, recall rose by 0.042 and the model found 5 of the 59 clauses the rules missed. The honest conclusion stays: rules suffice. On dev the same parameters gave lift +0.254 (tuned on this data, not evidence).
+- G10 and G10b FAIL, and they drive most other failures. Type detection left nda-05, tos-06 and vendor-06 unsure in both modes, read loan-06 as vendor in both modes, and in rules-only mode read card_emi-06 and insurance-06 as tos and left employment-07 unsure (model mode got employment-07 right and left card_emi-06 and insurance-06 unsure). A document with a wrong or unsure type gets no findings for its own checklist, no missing list and no cost results. This explains most of G2, G8, G9 and G15: all 7 cannot-compute cases scored as fails (of 12) were never run because the type was unsure or wrong; on the 10 documents typed correctly in model mode, missing-clause recall is 9/9 and precision 9/18, and clause recall is 64/85. These are diagnostic breakdowns, not gate values.
+- G7 PASS rests on only 4 model-sourced findings (interval [0.510, 1.000]).
+- G11b PASS: the single NAME miss is the labelled name in tos-06 ("Rider: ...").
+- G14: 10 of 11 computable costs matched; the miss is rental-07 deposit_locked (deposit written as a multiple of rent; the calculator could not compute).
+- G13 FAIL: 57 of 93 gold numbers. Many misses come from the mistyped documents, which produce no numbers at all.
+- Compared with run 1, run 2 improved G7, G11b, G13 and G14 and kept G1, G3, G5, G11a and G12, but G10b, G8, G9 and G15 are worse. The fixes made on dev did not transfer well to a new wording bank, which matches the run-1 lesson about fitting dev.

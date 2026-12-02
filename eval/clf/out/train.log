@@ -1,0 +1,10 @@
+dataset: {"docs":305,"clauses":74537,"droppedUnmapped":0} in 34 s
+head vendor.termination_kill_fee disabled (no threshold reaches model-added precision 0.6 with 10 detections)
+head vendor.ip_deliverables disabled (no threshold reaches model-added precision 0.6 with 10 detections)
+head employment.non_compete disabled (no threshold reaches model-added precision 0.6 with 10 detections)
+head employment.non_solicit disabled (no threshold reaches model-added precision 0.6 with 10 detections)
+head vendor.term_and_start enabled lambda 0.001 tau 0.05
+head vendor.liability_cap enabled lambda 0.001 tau 0.35
+head vendor.auto_renewal enabled lambda 0.001 tau 0.35
+head vendor.arbitration_jurisdiction enabled lambda 0.001 tau 0.05
+enabled heads: 4 weights sha256 64e7d8d93e0fd6726735263128ce6e854844426fd70f75b807e04dfae08d4213 bytes 11689

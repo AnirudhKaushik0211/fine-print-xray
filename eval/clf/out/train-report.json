@@ -1,0 +1,1169 @@
+{
+ "schemaVersion": 1,
+ "note": "Training documents only. OOF = out-of-fold. Precision and recall are unit level: a model-added detection is a (document, head) unit the rules did not detect where some clause has p >= tau; recall is model-added true positives over rules-missed gold-present units.",
+ "heldoutSha256": "051e61a08386c732852689fed41e603a4f70c6344197188335df3100f779b640",
+ "mappingSha256": "aa00821c505e997d29ffc73f973cb8d86ef580ad85c5b261df4fdaa6a59a823c",
+ "modelSha256": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1",
+ "weightsFile": "eval/clf/out/clf-weights.candidate.json",
+ "weightsSha256": "64e7d8d93e0fd6726735263128ce6e854844426fd70f75b807e04dfae08d4213",
+ "weightsBytes": 11689,
+ "config": {
+  "steps": 400,
+  "lr": 0.05,
+  "lambdas": [
+   0.001,
+   0.01,
+   0.1,
+   1
+  ],
+  "folds": 5,
+  "grid": [
+   0.05,
+   0.1,
+   0.15,
+   0.2,
+   0.25,
+   0.3,
+   0.35,
+   0.4,
+   0.45,
+   0.5,
+   0.55,
+   0.6,
+   0.65,
+   0.7,
+   0.75,
+   0.8,
+   0.85,
+   0.9,
+   0.95
+  ],
+  "minPrecision": 0.6,
+  "minDetections": 10,
+  "positiveWeight": "min(10, sqrt(Nneg/Npos))",
+  "apMean": "mean over folds of the clause-level AP of that fold"
+ },
+ "dataset": {
+  "trainDocs": 305,
+  "reducedTrainingSet": false,
+  "guard": {
+   "guardDocs": 20,
+   "secondsForGuardDocs": 444,
+   "embeddedInGuard": 6247,
+   "avgClausesPerDoc": 322,
+   "projectedHoursAllTrain": 1.94,
+   "limitHours": 4,
+   "reduced": false
+  },
+  "docs": 305,
+  "clauses": 74537,
+  "droppedUnmapped": 0
+ },
+ "enabledHeads": [
+  "vendor.term_and_start",
+  "vendor.auto_renewal",
+  "vendor.liability_cap",
+  "vendor.arbitration_jurisdiction"
+ ],
+ "disabledHeads": [
+  {
+   "key": "vendor.termination_kill_fee",
+   "reason": "no threshold reaches model-added precision 0.6 with 10 detections"
+  },
+  {
+   "key": "vendor.ip_deliverables",
+   "reason": "no threshold reaches model-added precision 0.6 with 10 detections"
+  },
+  {
+   "key": "employment.non_compete",
+   "reason": "no threshold reaches model-added precision 0.6 with 10 detections"
+  },
+  {
+   "key": "employment.non_solicit",
+   "reason": "no threshold reaches model-added precision 0.6 with 10 detections"
+  }
+ ],
+ "heads": [
+  {
+   "key": "vendor.term_and_start",
+   "rows": 74537,
+   "positives": 525,
+   "apByLambda": {
+    "1": 0.4663321361105794,
+    "0.001": 0.5601141426317692,
+    "0.01": 0.48072641973973135,
+    "0.1": 0.46744357903623956
+   },
+   "lambda": 0.001,
+   "tau": 0.05,
+   "enabled": true,
+   "reason": null,
+   "thresholdTable": [
+    {
+     "tau": 0.05,
+     "detections": 51,
+     "tp": 31,
+     "precision": 0.6078431372549019
+    },
+    {
+     "tau": 0.1,
+     "detections": 48,
+     "tp": 31,
+     "precision": 0.6458333333333334
+    },
+    {
+     "tau": 0.15,
+     "detections": 45,
+     "tp": 31,
+     "precision": 0.6888888888888889
+    },
+    {
+     "tau": 0.2,
+     "detections": 40,
+     "tp": 30,
+     "precision": 0.75
+    },
+    {
+     "tau": 0.25,
+     "detections": 30,
+     "tp": 25,
+     "precision": 0.8333333333333334
+    },
+    {
+     "tau": 0.3,
+     "detections": 28,
+     "tp": 25,
+     "precision": 0.8928571428571429
+    },
+    {
+     "tau": 0.35,
+     "detections": 19,
+     "tp": 17,
+     "precision": 0.8947368421052632
+    },
+    {
+     "tau": 0.4,
+     "detections": 16,
+     "tp": 16,
+     "precision": 1
+    },
+    {
+     "tau": 0.45,
+     "detections": 14,
+     "tp": 14,
+     "precision": 1
+    },
+    {
+     "tau": 0.5,
+     "detections": 11,
+     "tp": 11,
+     "precision": 1
+    },
+    {
+     "tau": 0.55,
+     "detections": 7,
+     "tp": 7,
+     "precision": 1
+    },
+    {
+     "tau": 0.6,
+     "detections": 7,
+     "tp": 7,
+     "precision": 1
+    },
+    {
+     "tau": 0.65,
+     "detections": 5,
+     "tp": 5,
+     "precision": 1
+    },
+    {
+     "tau": 0.7,
+     "detections": 2,
+     "tp": 2,
+     "precision": 1
+    },
+    {
+     "tau": 0.75,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.8,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.85,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.9,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.95,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    }
+   ],
+   "rulesMissedGoldPresent": 31,
+   "oof": {
+    "detections": 51,
+    "tp": 31,
+    "precision": 0.6078431372549019,
+    "recall": 1
+   }
+  },
+  {
+   "key": "vendor.auto_renewal",
+   "rows": 74537,
+   "positives": 180,
+   "apByLambda": {
+    "1": 0.5937585853912137,
+    "0.001": 0.6077238959183581,
+    "0.01": 0.5946423581097221,
+    "0.1": 0.5936334664525857
+   },
+   "lambda": 0.001,
+   "tau": 0.35,
+   "enabled": true,
+   "reason": null,
+   "thresholdTable": [
+    {
+     "tau": 0.05,
+     "detections": 207,
+     "tp": 36,
+     "precision": 0.17391304347826086
+    },
+    {
+     "tau": 0.1,
+     "detections": 163,
+     "tp": 34,
+     "precision": 0.2085889570552147
+    },
+    {
+     "tau": 0.15,
+     "detections": 114,
+     "tp": 32,
+     "precision": 0.2807017543859649
+    },
+    {
+     "tau": 0.2,
+     "detections": 70,
+     "tp": 28,
+     "precision": 0.4
+    },
+    {
+     "tau": 0.25,
+     "detections": 43,
+     "tp": 21,
+     "precision": 0.4883720930232558
+    },
+    {
+     "tau": 0.3,
+     "detections": 23,
+     "tp": 13,
+     "precision": 0.5652173913043478
+    },
+    {
+     "tau": 0.35,
+     "detections": 11,
+     "tp": 9,
+     "precision": 0.8181818181818182
+    },
+    {
+     "tau": 0.4,
+     "detections": 6,
+     "tp": 6,
+     "precision": 1
+    },
+    {
+     "tau": 0.45,
+     "detections": 5,
+     "tp": 5,
+     "precision": 1
+    },
+    {
+     "tau": 0.5,
+     "detections": 2,
+     "tp": 2,
+     "precision": 1
+    },
+    {
+     "tau": 0.55,
+     "detections": 1,
+     "tp": 1,
+     "precision": 1
+    },
+    {
+     "tau": 0.6,
+     "detections": 1,
+     "tp": 1,
+     "precision": 1
+    },
+    {
+     "tau": 0.65,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.7,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.75,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.8,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.85,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.9,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.95,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    }
+   ],
+   "rulesMissedGoldPresent": 36,
+   "oof": {
+    "detections": 11,
+    "tp": 9,
+    "precision": 0.8181818181818182,
+    "recall": 0.25
+   }
+  },
+  {
+   "key": "vendor.liability_cap",
+   "rows": 74537,
+   "positives": 620,
+   "apByLambda": {
+    "1": 0.42798433116359125,
+    "0.001": 0.4517995891200644,
+    "0.01": 0.43222095571135544,
+    "0.1": 0.42794794023200594
+   },
+   "lambda": 0.001,
+   "tau": 0.35,
+   "enabled": true,
+   "reason": null,
+   "thresholdTable": [
+    {
+     "tau": 0.05,
+     "detections": 164,
+     "tp": 64,
+     "precision": 0.3902439024390244
+    },
+    {
+     "tau": 0.1,
+     "detections": 153,
+     "tp": 64,
+     "precision": 0.41830065359477125
+    },
+    {
+     "tau": 0.15,
+     "detections": 142,
+     "tp": 63,
+     "precision": 0.44366197183098594
+    },
+    {
+     "tau": 0.2,
+     "detections": 131,
+     "tp": 63,
+     "precision": 0.48091603053435117
+    },
+    {
+     "tau": 0.25,
+     "detections": 120,
+     "tp": 62,
+     "precision": 0.5166666666666667
+    },
+    {
+     "tau": 0.3,
+     "detections": 111,
+     "tp": 62,
+     "precision": 0.5585585585585585
+    },
+    {
+     "tau": 0.35,
+     "detections": 99,
+     "tp": 62,
+     "precision": 0.6262626262626263
+    },
+    {
+     "tau": 0.4,
+     "detections": 87,
+     "tp": 61,
+     "precision": 0.7011494252873564
+    },
+    {
+     "tau": 0.45,
+     "detections": 79,
+     "tp": 59,
+     "precision": 0.7468354430379747
+    },
+    {
+     "tau": 0.5,
+     "detections": 67,
+     "tp": 54,
+     "precision": 0.8059701492537313
+    },
+    {
+     "tau": 0.55,
+     "detections": 58,
+     "tp": 49,
+     "precision": 0.8448275862068966
+    },
+    {
+     "tau": 0.6,
+     "detections": 55,
+     "tp": 47,
+     "precision": 0.8545454545454545
+    },
+    {
+     "tau": 0.65,
+     "detections": 42,
+     "tp": 39,
+     "precision": 0.9285714285714286
+    },
+    {
+     "tau": 0.7,
+     "detections": 33,
+     "tp": 31,
+     "precision": 0.9393939393939394
+    },
+    {
+     "tau": 0.75,
+     "detections": 20,
+     "tp": 19,
+     "precision": 0.95
+    },
+    {
+     "tau": 0.8,
+     "detections": 7,
+     "tp": 7,
+     "precision": 1
+    },
+    {
+     "tau": 0.85,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.9,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.95,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    }
+   ],
+   "rulesMissedGoldPresent": 64,
+   "oof": {
+    "detections": 99,
+    "tp": 62,
+    "precision": 0.6262626262626263,
+    "recall": 0.96875
+   }
+  },
+  {
+   "key": "vendor.arbitration_jurisdiction",
+   "rows": 74537,
+   "positives": 296,
+   "apByLambda": {
+    "1": 0.8035547710964372,
+    "0.001": 0.8170386372306272,
+    "0.01": 0.8078249021105612,
+    "0.1": 0.8044326437580533
+   },
+   "lambda": 0.001,
+   "tau": 0.05,
+   "enabled": true,
+   "reason": null,
+   "thresholdTable": [
+    {
+     "tau": 0.05,
+     "detections": 82,
+     "tp": 55,
+     "precision": 0.6707317073170732
+    },
+    {
+     "tau": 0.1,
+     "detections": 69,
+     "tp": 55,
+     "precision": 0.7971014492753623
+    },
+    {
+     "tau": 0.15,
+     "detections": 56,
+     "tp": 52,
+     "precision": 0.9285714285714286
+    },
+    {
+     "tau": 0.2,
+     "detections": 52,
+     "tp": 49,
+     "precision": 0.9423076923076923
+    },
+    {
+     "tau": 0.25,
+     "detections": 47,
+     "tp": 45,
+     "precision": 0.9574468085106383
+    },
+    {
+     "tau": 0.3,
+     "detections": 41,
+     "tp": 40,
+     "precision": 0.975609756097561
+    },
+    {
+     "tau": 0.35,
+     "detections": 34,
+     "tp": 33,
+     "precision": 0.9705882352941176
+    },
+    {
+     "tau": 0.4,
+     "detections": 31,
+     "tp": 30,
+     "precision": 0.967741935483871
+    },
+    {
+     "tau": 0.45,
+     "detections": 24,
+     "tp": 24,
+     "precision": 1
+    },
+    {
+     "tau": 0.5,
+     "detections": 20,
+     "tp": 20,
+     "precision": 1
+    },
+    {
+     "tau": 0.55,
+     "detections": 15,
+     "tp": 15,
+     "precision": 1
+    },
+    {
+     "tau": 0.6,
+     "detections": 10,
+     "tp": 10,
+     "precision": 1
+    },
+    {
+     "tau": 0.65,
+     "detections": 8,
+     "tp": 8,
+     "precision": 1
+    },
+    {
+     "tau": 0.7,
+     "detections": 2,
+     "tp": 2,
+     "precision": 1
+    },
+    {
+     "tau": 0.75,
+     "detections": 2,
+     "tp": 2,
+     "precision": 1
+    },
+    {
+     "tau": 0.8,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.85,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.9,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.95,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    }
+   ],
+   "rulesMissedGoldPresent": 55,
+   "oof": {
+    "detections": 82,
+    "tp": 55,
+    "precision": 0.6707317073170732,
+    "recall": 1
+   }
+  },
+  {
+   "key": "vendor.termination_kill_fee",
+   "rows": 74537,
+   "positives": 176,
+   "apByLambda": {
+    "1": 0.21092980726427107,
+    "0.001": 0.23005078337601495,
+    "0.01": 0.21315462993126885,
+    "0.1": 0.21038225137298955
+   },
+   "lambda": 0.001,
+   "tau": null,
+   "enabled": false,
+   "reason": "no threshold reaches model-added precision 0.6 with 10 detections",
+   "thresholdTable": [
+    {
+     "tau": 0.05,
+     "detections": 78,
+     "tp": 15,
+     "precision": 0.19230769230769232
+    },
+    {
+     "tau": 0.1,
+     "detections": 62,
+     "tp": 14,
+     "precision": 0.22580645161290322
+    },
+    {
+     "tau": 0.15,
+     "detections": 47,
+     "tp": 13,
+     "precision": 0.2765957446808511
+    },
+    {
+     "tau": 0.2,
+     "detections": 27,
+     "tp": 10,
+     "precision": 0.37037037037037035
+    },
+    {
+     "tau": 0.25,
+     "detections": 13,
+     "tp": 6,
+     "precision": 0.46153846153846156
+    },
+    {
+     "tau": 0.3,
+     "detections": 3,
+     "tp": 3,
+     "precision": 1
+    },
+    {
+     "tau": 0.35,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.4,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.45,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.5,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.55,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.6,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.65,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.7,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.75,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.8,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.85,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.9,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.95,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    }
+   ],
+   "rulesMissedGoldPresent": 16
+  },
+  {
+   "key": "vendor.ip_deliverables",
+   "rows": 74537,
+   "positives": 262,
+   "apByLambda": {
+    "1": 0.1155845337095269,
+    "0.001": 0.15478717086381788,
+    "0.01": 0.11937586450844147,
+    "0.1": 0.1140631949622648
+   },
+   "lambda": 0.001,
+   "tau": null,
+   "enabled": false,
+   "reason": "no threshold reaches model-added precision 0.6 with 10 detections",
+   "thresholdTable": [
+    {
+     "tau": 0.05,
+     "detections": 223,
+     "tp": 37,
+     "precision": 0.16591928251121077
+    },
+    {
+     "tau": 0.1,
+     "detections": 145,
+     "tp": 37,
+     "precision": 0.25517241379310346
+    },
+    {
+     "tau": 0.15,
+     "detections": 88,
+     "tp": 31,
+     "precision": 0.3522727272727273
+    },
+    {
+     "tau": 0.2,
+     "detections": 49,
+     "tp": 22,
+     "precision": 0.4489795918367347
+    },
+    {
+     "tau": 0.25,
+     "detections": 23,
+     "tp": 10,
+     "precision": 0.43478260869565216
+    },
+    {
+     "tau": 0.3,
+     "detections": 9,
+     "tp": 4,
+     "precision": 0.4444444444444444
+    },
+    {
+     "tau": 0.35,
+     "detections": 1,
+     "tp": 1,
+     "precision": 1
+    },
+    {
+     "tau": 0.4,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.45,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.5,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.55,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.6,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.65,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.7,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.75,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.8,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.85,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.9,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.95,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    }
+   ],
+   "rulesMissedGoldPresent": 37
+  },
+  {
+   "key": "employment.non_compete",
+   "rows": 74537,
+   "positives": 237,
+   "apByLambda": {
+    "1": 0.11147310302388333,
+    "0.001": 0.13623524978863835,
+    "0.01": 0.1160521531413264,
+    "0.1": 0.11329036412446739
+   },
+   "lambda": 0.001,
+   "tau": null,
+   "enabled": false,
+   "reason": "no threshold reaches model-added precision 0.6 with 10 detections",
+   "thresholdTable": [
+    {
+     "tau": 0.05,
+     "detections": 265,
+     "tp": 51,
+     "precision": 0.19245283018867926
+    },
+    {
+     "tau": 0.1,
+     "detections": 153,
+     "tp": 43,
+     "precision": 0.28104575163398693
+    },
+    {
+     "tau": 0.15,
+     "detections": 39,
+     "tp": 21,
+     "precision": 0.5384615384615384
+    },
+    {
+     "tau": 0.2,
+     "detections": 9,
+     "tp": 8,
+     "precision": 0.8888888888888888
+    },
+    {
+     "tau": 0.25,
+     "detections": 1,
+     "tp": 1,
+     "precision": 1
+    },
+    {
+     "tau": 0.3,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.35,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.4,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.45,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.5,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.55,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.6,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.65,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.7,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.75,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.8,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.85,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.9,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.95,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    }
+   ],
+   "rulesMissedGoldPresent": 51
+  },
+  {
+   "key": "employment.non_solicit",
+   "rows": 74537,
+   "positives": 113,
+   "apByLambda": {
+    "1": 0.4708209437463589,
+    "0.001": 0.4367782263829222,
+    "0.01": 0.473639564176461,
+    "0.1": 0.47193636721916965
+   },
+   "lambda": 0.01,
+   "tau": null,
+   "enabled": false,
+   "reason": "no threshold reaches model-added precision 0.6 with 10 detections",
+   "thresholdTable": [
+    {
+     "tau": 0.05,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.1,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.15,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.2,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.25,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.3,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.35,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.4,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.45,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.5,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.55,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.6,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.65,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.7,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.75,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.8,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.85,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.9,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    },
+    {
+     "tau": 0.95,
+     "detections": 0,
+     "tp": 0,
+     "precision": null
+    }
+   ],
+   "rulesMissedGoldPresent": 17
+  }
+ ],
+ "trainSeconds": 1378
+}

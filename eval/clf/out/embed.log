@@ -1,0 +1,30 @@
+timing guard {"guardDocs":20,"secondsForGuardDocs":444,"embeddedInGuard":6247,"avgClausesPerDoc":322,"projectedHoursAllTrain":1.94,"limitHours":4}
+docs 30/305 clauses 8396 elapsed 9 min
+docs 40/305 clauses 10553 elapsed 11 min
+docs 50/305 clauses 12622 elapsed 14 min
+docs 60/305 clauses 14424 elapsed 18 min
+docs 70/305 clauses 16393 elapsed 26 min
+docs 80/305 clauses 18335 elapsed 28 min
+docs 90/305 clauses 20707 elapsed 31 min
+docs 100/305 clauses 22771 elapsed 33 min
+docs 110/305 clauses 25363 elapsed 36 min
+docs 120/305 clauses 28771 elapsed 39 min
+docs 130/305 clauses 31432 elapsed 41 min
+docs 140/305 clauses 33850 elapsed 43 min
+docs 150/305 clauses 36399 elapsed 46 min
+docs 160/305 clauses 38092 elapsed 47 min
+docs 170/305 clauses 39835 elapsed 49 min
+docs 180/305 clauses 43025 elapsed 52 min
+docs 190/305 clauses 44746 elapsed 53 min
+docs 200/305 clauses 48621 elapsed 57 min
+docs 210/305 clauses 52817 elapsed 61 min
+docs 220/305 clauses 56292 elapsed 64 min
+docs 230/305 clauses 58541 elapsed 66 min
+docs 240/305 clauses 60558 elapsed 68 min
+docs 250/305 clauses 62378 elapsed 70 min
+docs 260/305 clauses 64612 elapsed 72 min
+docs 270/305 clauses 66847 elapsed 74 min
+docs 280/305 clauses 68560 elapsed 76 min
+docs 290/305 clauses 71765 elapsed 79 min
+docs 300/305 clauses 72973 elapsed 80 min
+train-set.json written: 305 documents

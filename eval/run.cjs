@@ -1,6 +1,6 @@
 'use strict';
 // Eval runner (design 16.3). Usage:
-//   node eval/run.cjs --split dev|heldout [--model on|off] [--runtime browser|node] [--i-understand-single-run]
+//   node eval/run.cjs --split dev|heldout|heldout-v2 [--model on|off] [--runtime browser|node] [--i-understand-single-run]
 // preflight runs first. Writes eval/results/<split>-<mode>-<runtime>-<timestamp>.json. Prints no document text.
 const fs = require('fs');
 const path = require('path');
@@ -30,7 +30,13 @@ function loadData() {
   return { checklists: checklistLib.loadAll(checklists, {}), doctypes: readJson('data/doctypes.json'), params: readJson('data/model-params.json') };
 }
 // Reads ONLY the documents of the named split (the held-out files are read only when split is heldout).
+// heldout-v2 lives in its own folder with its own split table (GATES.md AMENDMENT 2).
 function loadCorpus(split) {
+  if (split === 'heldout-v2') {
+    const dir2 = path.join(ROOT, 'eval', 'corpus-heldout-v2');
+    const t2 = JSON.parse(fs.readFileSync(path.join(dir2, 'split.json'), 'utf8'));
+    return Object.keys(t2).sort().map((id) => ({ id, text: fs.readFileSync(path.join(dir2, id + '.txt'), 'utf8'), gold: JSON.parse(fs.readFileSync(path.join(dir2, id + '.gold.json'), 'utf8')) }));
+  }
   const table = readJson('eval/corpus/split.json');
   return Object.keys(table).filter((id) => table[id] === split).sort().map((id) => {
     const dir = path.join(ROOT, 'eval', 'corpus', split);
@@ -122,8 +128,8 @@ async function main() {
   const split = arg(a, '--split');
   const modelFlag = arg(a, '--model') || 'on';
   const runtime = arg(a, '--runtime') || 'browser';
-  if (['dev', 'heldout'].indexOf(split) < 0 || ['on', 'off'].indexOf(modelFlag) < 0 || ['browser', 'node'].indexOf(runtime) < 0) {
-    console.error('usage: node eval/run.cjs --split dev|heldout [--model on|off] [--runtime browser|node] [--i-understand-single-run]');
+  if (['dev', 'heldout', 'heldout-v2'].indexOf(split) < 0 || ['on', 'off'].indexOf(modelFlag) < 0 || ['browser', 'node'].indexOf(runtime) < 0) {
+    console.error('usage: node eval/run.cjs --split dev|heldout|heldout-v2 [--model on|off] [--runtime browser|node] [--i-understand-single-run]');
     process.exit(2);
   }
   const pf = preflight(ROOT, { split, singleRunFlag: a.indexOf('--i-understand-single-run') >= 0 });
@@ -155,7 +161,7 @@ async function main() {
   fs.writeFileSync(file, JSON.stringify(result, null, 2) + '\n');
   const gate = require('./gate.cjs');
   const gates = readJson('eval/gates.json');
-  console.log((split === 'dev' ? 'DEV numbers (tuned on this data, not evidence)' : 'HELD-OUT numbers (single run)') + '; runtime ' + meta.runtime + '; ' + docsOut.length + ' documents');
+  console.log((split === 'dev' ? 'DEV numbers (tuned on this data, not evidence)' : split === 'heldout-v2' ? 'HELDOUT-V2 numbers (run 2, single run)' : 'HELD-OUT numbers (single run)') + '; runtime ' + meta.runtime + '; ' + docsOut.length + ' documents');
   gate.evaluate(metrics, gates, { statics: {}, runtimeLabel: runtime === 'node' && withModel ? 'node-ort, not the shipping runtime' : '' })
     .forEach((x) => console.log(x.id + '\t' + x.verdict + '\t' + x.value));
   console.log('wrote ' + path.relative(ROOT, file).split(path.sep).join('/'));

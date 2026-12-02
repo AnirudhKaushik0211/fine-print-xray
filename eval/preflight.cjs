@@ -111,8 +111,33 @@ function preflight(repo, opts) {
     const resDir = path.join(repo, 'eval', 'results');
     if (fs.existsSync(resDir) && fs.readdirSync(resDir).some((f) => /^heldout-/.test(f))) fail('a held-out result file already exists (one run only)');
     if (!o.singleRunFlag) fail('the flag --i-understand-single-run is required for the held-out split');
+  } else if (o.split === 'heldout-v2') {
+    // Run 2 (GATES.md AMENDMENT 2): same gates and thresholds; its own corpus folder and manifest; exactly one run.
+    const mp = 'data/model-params.json';
+    if (git(repo, ['ls-files', '--error-unmatch', mp], { allowFail: true }) === null) fail('data/model-params.json is not committed');
+    else if (git(repo, ['status', '--porcelain', '--', mp], { allowFail: true })) fail('data/model-params.json is modified');
+    const V2 = 'eval/corpus-heldout-v2';
+    if (git(repo, ['status', '--porcelain', '--', V2], { allowFail: true })) fail('eval/corpus-heldout-v2 is uncommitted or modified');
+    const manPath = path.join(repo, V2, 'MANIFEST.json');
+    if (!fs.existsSync(manPath)) fail('eval/corpus-heldout-v2/MANIFEST.json is missing');
+    else {
+      const man = JSON.parse(fs.readFileSync(manPath, 'utf8')).files;
+      Object.keys(man).forEach((f) => { const p = path.join(repo, V2, f); if (!fs.existsSync(p)) fail('heldout-v2 file missing: ' + f); else if (guard.sha256File(p) !== man[f]) fail('heldout-v2 file hash differs: ' + f); });
+      walk(path.join(repo, V2), path.join(repo, V2), []).forEach((f) => { if (f !== 'MANIFEST.json' && !man[f]) fail('heldout-v2 file not in manifest: ' + f); });
+    }
+    const docText = fs.existsSync(docPath) ? fs.readFileSync(docPath, 'utf8') : '';
+    if (docText.indexOf('## AMENDMENT 2') < 0) fail('GATES.md has no AMENDMENT 2 (run 2 pre-registration)');
+    if (git(repo, ['status', '--porcelain', '--', GATES_DOC], { allowFail: true })) fail('GATES.md is uncommitted or modified');
+    const v2Adds = commitsAdding(repo, V2 + '/MANIFEST.json');
+    const amend = git(repo, ['log', '-S', '## AMENDMENT 2', '--format=%H', '--', GATES_DOC], { allowFail: true });
+    const amendC = amend ? amend.split(/\r?\n/).filter(Boolean).pop() : null;
+    if (!amendC) fail('the AMENDMENT 2 commit was not found');
+    else if (!v2Adds.length || !isAncestor(repo, v2Adds[v2Adds.length - 1], amendC)) fail('heldout-v2 must be committed before AMENDMENT 2');
+    const resDir = path.join(repo, 'eval', 'results');
+    if (fs.existsSync(resDir) && fs.readdirSync(resDir).some((f) => /^heldout-v2-/.test(f))) fail('a heldout-v2 result file already exists (one run only)');
+    if (!o.singleRunFlag) fail('the flag --i-understand-single-run is required for the heldout-v2 split');
   } else if (o.split !== 'dev') {
-    fail('split must be dev or heldout');
+    fail('split must be dev, heldout or heldout-v2');
   }
   return { ok: errors.length === 0, errors, gatesCommit: C };
 }

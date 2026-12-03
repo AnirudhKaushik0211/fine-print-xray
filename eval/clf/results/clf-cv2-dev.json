@@ -1,0 +1,210 @@
+{
+ "schemaVersion": 1,
+ "note": "Development data only: for each outer fold, its four development folds, with inner 4-fold out-of-fold scores. No outer test fold, run-1 held-out document or SAMPLE.json document was read.",
+ "rule": "docs/eval/GATES.md AMENDMENT 8 selection rule, unchanged",
+ "maxPrecisionDrop": 0.03,
+ "grid": [
+  0.05,
+  0.1,
+  0.15,
+  0.2,
+  0.25,
+  0.3,
+  0.35,
+  0.4,
+  0.45,
+  0.5,
+  0.55,
+  0.6,
+  0.65,
+  0.7,
+  0.75,
+  0.8,
+  0.85,
+  0.9,
+  0.95,
+  "off"
+ ],
+ "lambda": 0.001,
+ "dataset": {
+  "docs": 305,
+  "clauses": 74537,
+  "droppedUnmapped": 0
+ },
+ "foldsSha256": "35b6fb3e9d76aef4cbc9624ec6335352dae230e7f360076d1fca72c9007d33f9",
+ "scriptSha256": "58f0fa3a6391b52f8a5a082ad6ee01cd921f638385ee0a2171642e1bb9a415d7",
+ "node": "v24.19.0",
+ "seconds": 1032,
+ "perFold": [
+  {
+   "outerFold": 0,
+   "devFolds": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "devDocuments": 240,
+   "thresholds": {
+    "term_and_start": 0.15,
+    "auto_renewal": 0.25,
+    "liability_cap": 0.35,
+    "arbitration_jurisdiction": 0.1
+   },
+   "offHeads": [],
+   "candidates": 160000,
+   "feasibleCandidates": 106812,
+   "devMetrics": {
+    "units": 1920,
+    "goldPresentUnits": 897,
+    "rulesDetections": 805,
+    "rulesTrueDetections": 653,
+    "modelAddedDetections": 207,
+    "modelAddedTrue": 140,
+    "rulesOnlyPrecision": 0.8111801242236025,
+    "classifierPrecision": 0.7835968379446641,
+    "precisionChange": -0.027583286278938468,
+    "rulesOnlyRecall": 0.7279821627647715,
+    "classifierRecall": 0.8840579710144928,
+    "recallLift": 0.15607580824972134
+   },
+   "modelSha256": "f2a554fe936e3d60675128401712b440b42ac405376e1222e965e1583a9d4df7"
+  },
+  {
+   "outerFold": 1,
+   "devFolds": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "devDocuments": 243,
+   "thresholds": {
+    "term_and_start": 0.15,
+    "auto_renewal": 0.2,
+    "liability_cap": 0.45,
+    "arbitration_jurisdiction": 0.1
+   },
+   "offHeads": [],
+   "candidates": 160000,
+   "feasibleCandidates": 104945,
+   "devMetrics": {
+    "units": 1944,
+    "goldPresentUnits": 905,
+    "rulesDetections": 817,
+    "rulesTrueDetections": 657,
+    "modelAddedDetections": 203,
+    "modelAddedTrue": 136,
+    "rulesOnlyPrecision": 0.8041615667074663,
+    "classifierPrecision": 0.7774509803921569,
+    "precisionChange": -0.026710586315309426,
+    "rulesOnlyRecall": 0.7259668508287292,
+    "classifierRecall": 0.876243093922652,
+    "recallLift": 0.15027624309392273
+   },
+   "modelSha256": "535a39dfbfce3fd1eea32f0a000a91fabf937dc995626533f6bfbd05c82aff37"
+  },
+  {
+   "outerFold": 2,
+   "devFolds": [
+    0,
+    1,
+    3,
+    4
+   ],
+   "devDocuments": 245,
+   "thresholds": {
+    "term_and_start": 0.15,
+    "auto_renewal": 0.2,
+    "liability_cap": 0.45,
+    "arbitration_jurisdiction": 0.15
+   },
+   "offHeads": [],
+   "candidates": 160000,
+   "feasibleCandidates": 99934,
+   "devMetrics": {
+    "units": 1960,
+    "goldPresentUnits": 906,
+    "rulesDetections": 811,
+    "rulesTrueDetections": 661,
+    "modelAddedDetections": 205,
+    "modelAddedTrue": 137,
+    "rulesOnlyPrecision": 0.815043156596794,
+    "classifierPrecision": 0.7854330708661418,
+    "precisionChange": -0.02961008573065227,
+    "rulesOnlyRecall": 0.7295805739514348,
+    "classifierRecall": 0.8807947019867549,
+    "recallLift": 0.15121412803532008
+   },
+   "modelSha256": "48ccb08609b67b4a0f820234d2ed8ad4a1f0d66af5d243a37876a6ec263abbb2"
+  },
+  {
+   "outerFold": 3,
+   "devFolds": [
+    0,
+    1,
+    2,
+    4
+   ],
+   "devDocuments": 248,
+   "thresholds": {
+    "term_and_start": 0.2,
+    "auto_renewal": 0.25,
+    "liability_cap": 0.35,
+    "arbitration_jurisdiction": 0.1
+   },
+   "offHeads": [],
+   "candidates": 160000,
+   "feasibleCandidates": 101627,
+   "devMetrics": {
+    "units": 1984,
+    "goldPresentUnits": 906,
+    "rulesDetections": 815,
+    "rulesTrueDetections": 655,
+    "modelAddedDetections": 208,
+    "modelAddedTrue": 137,
+    "rulesOnlyPrecision": 0.803680981595092,
+    "classifierPrecision": 0.7741935483870968,
+    "precisionChange": -0.029487433207995295,
+    "rulesOnlyRecall": 0.7229580573951435,
+    "classifierRecall": 0.8741721854304636,
+    "recallLift": 0.15121412803532008
+   },
+   "modelSha256": "1767285f0adf1a0482dac6b81c0776320ea936207d693c0a4655f78566d1b122"
+  },
+  {
+   "outerFold": 4,
+   "devFolds": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "devDocuments": 244,
+   "thresholds": {
+    "term_and_start": 0.15,
+    "auto_renewal": 0.2,
+    "liability_cap": 0.4,
+    "arbitration_jurisdiction": 0.1
+   },
+   "offHeads": [],
+   "candidates": 160000,
+   "feasibleCandidates": 105845,
+   "devMetrics": {
+    "units": 1952,
+    "goldPresentUnits": 902,
+    "rulesDetections": 820,
+    "rulesTrueDetections": 662,
+    "modelAddedDetections": 202,
+    "modelAddedTrue": 133,
+    "rulesOnlyPrecision": 0.8073170731707318,
+    "classifierPrecision": 0.7778864970645792,
+    "precisionChange": -0.029430576106152517,
+    "rulesOnlyRecall": 0.7339246119733924,
+    "classifierRecall": 0.8813747228381374,
+    "recallLift": 0.14745011086474502
+   },
+   "modelSha256": "257d1a78a1a475f1decd26401f00bf4f8a4aac22723d8c3bf495c62c95653af6"
+  }
+ ]
+}

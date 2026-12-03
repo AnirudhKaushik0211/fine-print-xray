@@ -1,0 +1,73 @@
+{
+ "schemaVersion": 1,
+ "amendment": "docs/eval/GATES.md AMENDMENT 8",
+ "headOrder": [
+  "term_and_start",
+  "auto_renewal",
+  "liability_cap",
+  "arbitration_jurisdiction"
+ ],
+ "lambda": 0.001,
+ "foldsFile": "eval/clf/CV-FOLDS-V2.json",
+ "foldsSha256": "35b6fb3e9d76aef4cbc9624ec6335352dae230e7f360076d1fca72c9007d33f9",
+ "scriptSha256": "58f0fa3a6391b52f8a5a082ad6ee01cd921f638385ee0a2171642e1bb9a415d7",
+ "mappingSha256": "aa00821c505e997d29ffc73f973cb8d86ef580ad85c5b261df4fdaa6a59a823c",
+ "modelSha256": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1",
+ "folds": [
+  {
+   "outerFold": 0,
+   "thresholds": {
+    "term_and_start": 0.15,
+    "auto_renewal": 0.25,
+    "liability_cap": 0.35,
+    "arbitration_jurisdiction": 0.1
+   },
+   "modelFile": "eval/clf/cv2-models/fold-0.json",
+   "modelSha256": "f2a554fe936e3d60675128401712b440b42ac405376e1222e965e1583a9d4df7"
+  },
+  {
+   "outerFold": 1,
+   "thresholds": {
+    "term_and_start": 0.15,
+    "auto_renewal": 0.2,
+    "liability_cap": 0.45,
+    "arbitration_jurisdiction": 0.1
+   },
+   "modelFile": "eval/clf/cv2-models/fold-1.json",
+   "modelSha256": "535a39dfbfce3fd1eea32f0a000a91fabf937dc995626533f6bfbd05c82aff37"
+  },
+  {
+   "outerFold": 2,
+   "thresholds": {
+    "term_and_start": 0.15,
+    "auto_renewal": 0.2,
+    "liability_cap": 0.45,
+    "arbitration_jurisdiction": 0.15
+   },
+   "modelFile": "eval/clf/cv2-models/fold-2.json",
+   "modelSha256": "48ccb08609b67b4a0f820234d2ed8ad4a1f0d66af5d243a37876a6ec263abbb2"
+  },
+  {
+   "outerFold": 3,
+   "thresholds": {
+    "term_and_start": 0.2,
+    "auto_renewal": 0.25,
+    "liability_cap": 0.35,
+    "arbitration_jurisdiction": 0.1
+   },
+   "modelFile": "eval/clf/cv2-models/fold-3.json",
+   "modelSha256": "1767285f0adf1a0482dac6b81c0776320ea936207d693c0a4655f78566d1b122"
+  },
+  {
+   "outerFold": 4,
+   "thresholds": {
+    "term_and_start": 0.15,
+    "auto_renewal": 0.2,
+    "liability_cap": 0.4,
+    "arbitration_jurisdiction": 0.1
+   },
+   "modelFile": "eval/clf/cv2-models/fold-4.json",
+   "modelSha256": "257d1a78a1a475f1decd26401f00bf4f8a4aac22723d8c3bf495c62c95653af6"
+  }
+ ]
+}

@@ -137,6 +137,6 @@ test('run-heldout requires the explicit single-run flags and leaves exactly one 
   const r = spawnSync(process.execPath, [path.join(__dirname, '..', 'eval', 'clf', 'run-heldout.cjs')], { encoding: 'utf8' });
   assert.equal(r.status, 2);
   assert.match(r.stderr, /usage/);
-  assert.deepEqual(fs.readdirSync(path.join(__dirname, '..', 'eval', 'clf', 'results')).filter((f) => f !== 'clf-cv2-dev.json'), ['clf-heldout.json']); // run 2 dev-tuning output (AMENDMENT 8) is allowed
+  assert.deepEqual(fs.readdirSync(path.join(__dirname, '..', 'eval', 'clf', 'results')).filter((f) => ['clf-cv2-dev.json', 'clf-cv2.json', 'clf-cv2.lock'].indexOf(f) < 0), ['clf-heldout.json']); // run 2 outputs (AMENDMENT 8: dev tuning, scoring result, single-run marker) are allowed
   assert.equal(fs.existsSync(R.OUT_FILE), true);
 });

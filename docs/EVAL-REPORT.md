@@ -140,3 +140,7 @@ The embedding model was tested three times: held-out run 1 (lift -0.037, 2 of 39
 Owner decision: rules-only is the default. The model is an opt-in "Deeper scan", off by default. On the real-contract benchmark it helped most on liability caps (0.64 to 0.89), terms-of-service unilateral changes (0.50 to 0.61) and the NDA confidentiality term (0.54 to 0.69), at some precision cost. The evaluation runners still run both modes. With the toggle off the app uses the same pipeline call as the rules-only evaluation (embedder null); a test checks the dev-corpus output byte for byte.
 
 First-visit download, measured: about 47.3 MB before, about 1.1 MB now (Deeper scan off). Ticking Deeper scan adds about 46 MB.
+
+## 8. AI features A, C and D (AMENDMENTS 5 to 7)
+
+Source: eval/clf/results/clf-heldout.json, eval/ask/results/ask-heldout.json, eval/simplify/results/d-result.json. Each runner ran once, in FEAT-005, after the gates were committed. The full tables, the per-category table, the Wilson and McNemar figures, the sizes added and the limits are in README.md, section "AI features: classifier, Ask your document, Highlight to simplify". Summary: A does not ship (A3b -0.0504 against a mark of -0.05; recall 0.744 to 0.876, precision 0.804 to 0.754); C1 fails at 0.491 against 0.5, C2 passes (+0.153, McNemar p 2.2e-25), Ask ships behind Deeper scan with the caveat sentence; D evaluation NOT RUN because the probe found no built-in AI, 49 safeguard and service unit tests pass. Limits: one author, one rater, small sets, units within a contract not independent.

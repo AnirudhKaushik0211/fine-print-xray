@@ -22,6 +22,8 @@ All screenshots use the bundled sample documents (invented people and numbers). 
 | Balance meter | docs/screenshots/04-balance-meter.png |
 | Renewal deadline card with "Add to calendar (.ics)" | docs/screenshots/05-deadline-ics.png |
 | Compare two versions | docs/screenshots/06-compare-view.png |
+| Ask your document | docs/screenshots/07-ask-document.png |
+| Simplify panel (stub engine) | docs/screenshots/08-simplify-panel.png |
 
 ![Redacted view](docs/screenshots/01-redacted-view.png)
 ![Results and aha view](docs/screenshots/02-results-aha.png)
@@ -205,10 +207,78 @@ On dev data the same parameters gave large lifts (+0.254 for run 2), which shows
 
 One pre-registered run on public real contracts (CUAD, ContractNLI) and terms of service (CLAUDETTE): 8 of 9 pass marks met, the model-lift mark (EXT-4) failed with lift +0.056. Recall 0.74 to 0.79, CUAD precision 0.78. Datasets are not in the repo. Details, licences and misses: [docs/eval/REAL-CONTRACT-BENCHMARK.md](docs/eval/REAL-CONTRACT-BENCHMARK.md).
 
+## AI features: classifier, Ask your document, Highlight to simplify
+
+Three features were added on top of the rules, each with gates written before any measurement (docs/eval/GATES.md AMENDMENTS 5, 6 and 7, committed before any run). Each held-out runner ran exactly once, on the CUAD-derived held-out carve (150 contracts, sha256 051e61a0...), with the shipping runtime (headless Edge, WASM, all-MiniLM-L6-v2). Results files: eval/clf/results/clf-heldout.json, eval/ask/results/ask-heldout.json, eval/simplify/results/d-result.json. The numbers below are copied from those files.
+
+### A. Trained clause classifier (does not ship)
+
+A small logistic head per clause type sits on the MiniLM sentence vectors and adds findings the rules missed. Four heads trained (vendor term and start, auto-renewal, liability cap, arbitration and jurisdiction); four were disabled at training time (vendor termination kill fee, vendor IP deliverables, employment non-compete, employment non-solicit). Held-out: 150 documents, 1,200 units, 524 where the gold label is present.
+
+| Gate | Measured | Pre-registered mark | Verdict |
+|---|---|---|---|
+| A1 recall lift over rules-only | +0.132 | at least +0.10 | PASS |
+| A2 share of rules-missed units found | 0.515 (69/134) | at least 0.25 | PASS |
+| A3a precision, rules + classifier | 0.754 (459/609) | at least 0.60 | PASS |
+| A3b precision change vs rules-only | -0.0504 | at least -0.05 | FAIL (by 0.0004) |
+| A3c model-added false detections per document | 0.367 | at most 0.5 | PASS |
+| A4 evidence span overlaps a gold span | 0.664 (305/459) | at least 0.5 | PASS |
+| A5a recall vs rules + zero-shot | +0.057 | at least -0.02 | PASS |
+| A5b precision vs rules + zero-shot | -0.033 | at least -0.05 | PASS |
+
+Pooled recall: rules-only 0.744 (390/524), rules + zero-shot 0.819, rules + classifier 0.876 (459/524, Wilson 95 percent 0.845 to 0.901). Pooled precision: 0.804, 0.787, 0.754. Because A3b failed, the pre-registered rule says the classifier does not ship: data/clf-weights.json stays a zero-head file (112 bytes) and the app behaves as before. The candidate weights (eval/clf/out/clf-weights.candidate.json, 11,689 bytes) are not served. The result is a near miss that was not rescued by changing the mark.
+
+Per category (recall and precision, rules-only then rules + classifier; Wilson intervals are in the results file):
+
+| Category | Gold-present units | Recall rules, clf | Precision rules, clf | Note |
+|---|---|---|---|---|
+| vendor / term and start | 134 | 0.903, 1.000 | 0.976, 0.899 | |
+| vendor / liability cap | 71 | 0.676, 0.986 | 0.727, 0.686 | weak spot |
+| vendor / arbitration and jurisdiction | 123 | 0.821, 1.000 | 0.953, 0.848 | weak label mapping |
+| vendor / auto-renewal | 52 | 0.654, 0.788 | 0.919, 0.854 | |
+| vendor / IP deliverables | 34 | 0.559, 0.559 | 0.679, 0.679 | weak spot, head disabled |
+| vendor / termination kill fee | 55 | 0.800, 0.800 | 0.484, 0.478 | weak spot, weak label mapping, head disabled |
+| employment / non-compete | 33 | 0.333, 0.394 | 0.550, 0.591 | weak spot, head disabled |
+| employment / non-solicit | 22 | 0.545, 0.682 | 0.923, 0.652 | weak spot, head disabled |
+
+No category is labelled INCONCLUSIVE by the runner (the smallest has 22 gold-present units), but the intervals for the four weak spots are wide (for example non-compete rules recall 0.333, interval 0.198 to 0.504). The recall gains concentrate in liability cap and arbitration; the precision cost is spread over all four active heads.
+
+### C. Ask your document (ships behind Deeper scan, with a caveat)
+
+Ask embeds a typed question with MiniLM and quotes the 1 to 3 closest clauses of the redacted document, with a Strong, Possible or Weak label. It writes no answer text. Held-out: the 36 pre-registered CUAD question types over 150 documents, 5,400 units, 1,455 with the gold clause present.
+
+| Measure | MiniLM | BM25 (keyword baseline) |
+|---|---|---|
+| Top-3 hit rate | 0.491 (715/1,455), Wilson 0.466 to 0.517 | 0.338 (492/1,455), Wilson 0.314 to 0.363 |
+| Top-1 hit rate | 0.302 (439/1,455) | 0.208 (302/1,455) |
+
+McNemar on top-3, paired: 348 units only MiniLM hit, 125 only BM25, 367 both, 615 neither; p = 2.2e-25. C2 (MiniLM minus BM25 at least 0) passes with +0.153. C1 (top-3 hit rate at least 0.5) fails at 0.491. The pre-registered shipping rule says Ask still ships behind Deeper scan, and data/ask-note.json carries the caveat that is shown above the question box: "Experimental: in our tests it found the right clause in the top 3 only 49% of the time". Exclusivity scored 0 of 55 for both methods. Questions that name an unusual concept, and units where no clause exists, are where it does worst: with a similarity floor of 0.25, 437 of 3,945 gold-absent units (11.1 percent) still return a match under the floor, and 15 of 1,455 gold-present units (1.0 percent) fall below it.
+
+### D. Highlight to simplify (code and safeguards only; evaluation NOT RUN)
+
+The user highlights text in the redacted view; the page retrieves jargon definitions from the existing glossary and asks the browser's built-in AI (Prompt API LanguageModel, else Rewriter) to restate the passage in plain words. Only redacted text is sent, nothing leaves the device, one session per click, 30 second limit. Safeguards run on every output before it is shown: numbers, dates, amounts, percentages and durations must be preserved, no invented defined terms, a length bound, and a fixed label "AI simplification - check against the original. Not legal advice." These have 49 unit tests (test/simplify-safeguards.test.cjs, simplify-service.test.cjs, simplify-view-eval.test.cjs, all pass), using a fake engine.
+
+The pre-registered evaluation (D1 to D5 in AMENDMENT 7) is **NOT RUN**. The availability probe (docs/eval/BUILTIN-AI-PROBE.json) found no built-in model in Chrome or Edge on the author's machine, in default or AI-flags-enabled configurations (LanguageModel, Rewriter and Summarizer all "unavailable"). No other model was substituted. The unit tests are the only evidence for D; nobody has measured output quality. The feature shows its own "needs a recent Chrome or Edge with that feature turned on" note and does nothing otherwise.
+
+### Size added
+
+First visit with Deeper scan off: 1,175,561 bytes (measured with scripts/measure-firstload.cjs; it was 1,082,248 before these features, so the three features add 93,313 bytes of code, styles and the two small data files). Deeper scan still adds the roughly 46 MB model download; the classifier file is 112 bytes because no head shipped. Default (Deeper off) analysis output is byte-identical to the earlier rules-only output (checked by test/rules-only-identical.test.cjs).
+
+### Limits of this evidence
+
+One author wrote the rules, the question set, the highlight set and the label mappings, and one rater (the author) made every label judgement. The held-out carve is 150 contracts, but the units within a contract are not independent, so the Wilson intervals and the McNemar p-value are too narrow; the effective sample is closer to the document count. CUAD labels are mapped onto our checklist items by hand, and the mapping is marked weak for two items. Ask and the classifier were tested on English commercial contracts only, not on the consumer documents (rental, loan, card) that are the app's main use. The D evaluation did not run. Screenshots 07 and 08 below are real for Ask (real model, bundled sample) and a stub for Simplify.
+
+| View | File |
+|---|---|
+| Ask your document (real model on a bundled sample, with the experimental caveat) | docs/screenshots/07-ask-document.png |
+| Simplify panel. The output is from a stub LanguageModel that echoes the highlight, not from a real model | docs/screenshots/08-simplify-panel.png |
+
+![Ask your document](docs/screenshots/07-ask-document.png)
+![Simplify panel, stub engine output](docs/screenshots/08-simplify-panel.png)
 ## Privacy
 
 - Your document is never sent anywhere. The page has no upload endpoint and no server component.
-- Only static files are downloaded, from the same site as the page. The first visit downloads about 1.1 MB (measured with scripts/measure-firstload.cjs: 1,082,248 bytes of pages, scripts, rules data and the PDF reader, with the Deeper scan off; it was about 47.3 MB before the model became opt-in). Ticking Deeper scan downloads about 46 MB more (model, tokenizer and WebAssembly runtime; 46,216,937 bytes measured). vendor/MANIFEST.json totals 47,757,917 bytes for everything vendored. Later visits ask the server whether the files changed and reuse your browser's copy when they did not (revalidated, not re-downloaded). The smoke test does not prove skipped requests, so "downloaded once" is not claimed.
+- Only static files are downloaded, from the same site as the page. The first visit downloads about 1.1 MB (measured with scripts/measure-firstload.cjs: 1,175,561 bytes of pages, scripts, rules data and the PDF reader, with the Deeper scan off; it was 1,082,248 bytes before the AI features and about 47.3 MB before the model became opt-in). Ticking Deeper scan downloads about 46 MB more (model, tokenizer and WebAssembly runtime; 46,216,937 bytes measured). vendor/MANIFEST.json totals 47,757,917 bytes for everything vendored. Later visits ask the server whether the files changed and reuse your browser's copy when they did not (revalidated, not re-downloaded). The smoke test does not prove skipped requests, so "downloaded once" is not claimed.
 - A Content-Security-Policy in index.html allows scripts, workers, connections and frames from the page's own origin only (`connect-src 'self'`, `worker-src 'self'`, `default-src 'none'`). The worker also wraps fetch and XMLHttpRequest and refuses any other origin.
 - No localStorage, sessionStorage, IndexedDB, cookies or Cache API entries hold document text (smoke test G17). The browser's normal HTTP cache holds only public static files (and the model files if you used Deeper scan).
 - Model weights are vendored in vendor/ with a SHA-256 manifest that a test verifies. No CDN and no API key.

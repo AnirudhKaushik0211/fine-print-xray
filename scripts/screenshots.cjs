@@ -98,6 +98,42 @@ async function main(srv) {
     check('DOM: export preview has placeholders and no planted originals', /\[NAME_\d+\]/.test(ex.pre) && leaks(ex.pre).length === 0 && leaks(ex.body).length === 0, leaks(ex.pre).join(','));
     check('DOM: export leak check passes', ex.ok === 'true');
     await shot(b, '03-export-preview.png', '#panel-export');
+    // Ask your document: needs the real in-browser model (Deeper scan on), served from this repository. Not a stub.
+    await b.goto(srv.url + 'index.html');
+    await until(b, 'document.body.getAttribute("data-ready") === "true"', 20000, 'page ready');
+    await paste(b, text);
+    await until(b, '/^analysed_/.test(document.body.getAttribute("data-state"))', 30000, 'analysis');
+    await b.evaluate('(() => { const c = document.getElementById("deeper-scan"); c.checked = true; c.dispatchEvent(new Event("change")); return true; })()');
+    await until(b, 'document.getElementById("model-status").getAttribute("data-status") === "ready"', 150000, 'model ready');
+    await until(b, 'document.body.getAttribute("data-state") === "analysed_model"', 60000, 'stage 2 results');
+    await tab(b, 'tab-ask');
+    await until(b, '!!document.getElementById("ask-input")', 5000, 'ask input');
+    await b.evaluate('(() => { const i = document.getElementById("ask-input"); i.value = "How much notice do I have to give to cancel?"; document.getElementById("ask-go").click(); return true; })()');
+    await until(b, 'document.querySelectorAll("#panel-ask .ask-result").length > 0', 30000, 'ask results');
+    const askBody = await b.evaluate('document.body.innerText');
+    check('DOM: no planted original on screen in the Ask tab', leaks(askBody).length === 0, leaks(askBody).join(','));
+    await shot(b, '07-ask-document.png', '#panel-ask');
+    // Simplify: a stub LanguageModel (no real model is available here), injected before the page scripts. The stub echoes the highlight.
+    const LM_STUB = `(function(){ if (window !== window.top) return; window.LanguageModel = { availability: function(){ return Promise.resolve('available'); },
+      create: function(){ return Promise.resolve({ prompt: function(p){ var i = p.lastIndexOf('HIGHLIGHT:\\n'); return Promise.resolve(p.slice(i + 11)); }, destroy: function(){} }); } }; })();`;
+    await b.addPreload(LM_STUB);
+    await b.goto(srv.url + 'index.html');
+    await until(b, 'document.body.getAttribute("data-ready") === "true"', 20000, 'page ready');
+    await paste(b, text);
+    await until(b, '/^analysed_/.test(document.body.getAttribute("data-state"))', 30000, 'analysis');
+    await b.evaluate('(() => { const c = document.getElementById("simplify-on"); c.checked = true; c.dispatchEvent(new Event("change")); return true; })()');
+    await until(b, '(() => { const g = document.getElementById("simplify-go"); return !!g && !g.disabled; })()', 8000, 'simplify button enabled');
+    const len = Number(await b.evaluate('document.getElementById("doc-view").textContent.length'));
+    const a0 = Math.floor(len / 3);
+    await b.evaluate('(() => { const v = document.getElementById("doc-view"); const w = document.createTreeWalker(v, NodeFilter.SHOW_TEXT); let n; let tot = 0; let started = false; const r = document.createRange(); const a = ' + a0 + ', e = ' + (a0 + 160) + ';' +
+      ' while ((n = w.nextNode())) { const l = n.nodeValue.length; if (!started && a <= tot + l) { r.setStart(n, a - tot); started = true; } if (started && e <= tot + l) { r.setEnd(n, e - tot); break; } tot += l; }' +
+      ' const s = getSelection(); s.removeAllRanges(); s.addRange(r); return s.toString(); })()');
+    await until(b, 'FPX.simplifyUi.state().hasSelection', 5000, 'selection seen');
+    await b.evaluate('document.getElementById("simplify-go").click()');
+    await until(b, '!!document.querySelector("#simplify-result .simplify-output")', 15000, 'simplify result');
+    const simBody = await b.evaluate('document.body.innerText');
+    check('DOM: no planted original on screen in the Simplify panel', leaks(simBody).length === 0, leaks(simBody).join(','));
+    await shot(b, '08-simplify-panel.png', '#simplify-box');
     const vio = await b.evaluate('(window.__fpxViolations || []).length');
     check('no CSP violation and no console errors', vio === 0 && b.errors.length === 0, vio + ' ' + b.errors.slice(0, 2).join(' | '));
     const bad = b.requests.filter((u) => !u.startsWith(srv.url));

@@ -1,0 +1,18 @@
+{
+ "meta": {
+  "startedAt": "2026-12-02T18:46:11.659Z",
+  "node": "v24.19.0",
+  "head": "892d10440ea2a062ebda5504dc517cbe90478873",
+  "guardTag": "FPX-P2-FREEZE",
+  "dSetSha256": "8c28141a5b8a291c0e4fe55f57352f8240240908cce5beec3f0e125d8cdc756b",
+  "probeSha256": "801c6826f995bd5c7b518cf09e1ea2df58890fb09d9bbfd288d6d76e609f897e",
+  "probeDecision": "NOT RUN"
+ },
+ "record": {
+  "status": "NOT RUN",
+  "reason": "no browser config reports an available built-in model: chrome / default-flags: LanguageModel=unavailable, LanguageModel=unavailable, Summarizer=unavailable; chrome / ai-flags-enabled: LanguageModel=unavailable, LanguageModel=unavailable, Rewriter=unavailable, Rewriter=unavailable, Summarizer=unavailable; edge / default-flags: Summarizer=unavailable; edge / ai-flags-enabled: LanguageModel=unavailable, LanguageModel=unavailable, Rewriter=unavailable, Rewriter=unavailable, Summarizer=unavailable",
+  "probeFile": "docs/eval/BUILTIN-AI-PROBE.json",
+  "probeSha256": "801c6826f995bd5c7b518cf09e1ea2df58890fb09d9bbfd288d6d76e609f897e",
+  "note": "No other model was substituted. The unit tests with a fake engine are the only D evidence."
+ }
+}

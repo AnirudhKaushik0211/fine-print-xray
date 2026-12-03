@@ -132,11 +132,11 @@ test('run-heldout refuses on each pre-registered condition and passes when none 
   });
   assert.equal(R.refusals(Object.assign(okCtx(), { resultsExists: true, heldoutSha: 'x', changedFiles: ['a'] })).length, 3);
 });
-test('run-heldout requires the explicit single-run flags and has no results file in the tree', () => {
+test('run-heldout requires the explicit single-run flags and leaves exactly one results file in the tree', () => {
   const { spawnSync } = require('node:child_process');
   const r = spawnSync(process.execPath, [path.join(__dirname, '..', 'eval', 'clf', 'run-heldout.cjs')], { encoding: 'utf8' });
   assert.equal(r.status, 2);
   assert.match(r.stderr, /usage/);
-  assert.equal(fs.existsSync(path.join(__dirname, '..', 'eval', 'clf', 'results')), false);
-  assert.equal(fs.existsSync(R.OUT_FILE), false);
+  assert.deepEqual(fs.readdirSync(path.join(__dirname, '..', 'eval', 'clf', 'results')), ['clf-heldout.json']);
+  assert.equal(fs.existsSync(R.OUT_FILE), true);
 });

@@ -195,7 +195,7 @@ test('view-ask: reads data/ask-note.json at run time for the caveat', async () =
   assert.equal(p.fetched, 'data/ask-note.json');
   assert.ok(/only 41% of the time/.test(p.mount.querySelector('.ask-caveat').textContent));
   const shipped = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'ask-note.json'), 'utf8'));
-  assert.equal(shipped.caveat, null);
+  assert.equal(shipped.caveat, 'Experimental: in our tests it found the right clause in the top 3 only 49% of the time'); // set after the C run (C1 failed)
 });
 test('view-ask and ask.js never use innerHTML and never log or store the question', () => {
   ['js/ui/view-ask.js', 'js/analysis/ask.js'].forEach((f) => {
@@ -280,7 +280,7 @@ test('scoreDoc and summarise: hits by overlap, floor shares, gates and the cavea
   assert.equal(s.caveatNeeded, false);
   assert.equal(s.perQuestion.length, 3);
 });
-test('no eval/ask results file exists in the working tree (held-out runs only in the results step)', () => {
-  assert.equal(fs.existsSync(run.OUT_FILE), false);
-  assert.equal(fs.existsSync(path.join(ROOT, 'eval', 'ask', 'results')), false);
+test('exactly one eval/ask results file exists (the single held-out run is done)', () => {
+  assert.equal(fs.existsSync(run.OUT_FILE), true);
+  assert.deepEqual(fs.readdirSync(path.join(ROOT, 'eval', 'ask', 'results')), ['ask-heldout.json']);
 });

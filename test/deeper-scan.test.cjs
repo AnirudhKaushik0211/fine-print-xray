@@ -103,7 +103,10 @@ test('(c) rules-only output on the dev corpus is byte-identical to before the ch
   // Updated 2026-12-03 for full-test-3 (M2): the loan and card checklists gained a per-month stated-rate spec and the found text now says
   // "a year" or "a month" after the rate, so the 4 dev card/loan results change. Figures, findings and not-found lists are unchanged.
   // This digest is a test constant only; it is not quoted in docs/eval or eval/. The previous digest was 3f6165be1093b4cb702217f652024a4e108a354c91b89ff06cf9fb4268894dcf.
-  assert.equal(h.digest('hex'), '4614b3ac03e4a4d6198955b0279b0c32bd742d35bd4a4af67f9879f80a8069be');
+  // Updated 2026-12-03 for B5/B6/B7 (fix/b5-b7): the insurance checklist gained two waiting-period rules, so the checklist inside the result changes for the
+  // 2 insurance dev documents. Findings on the dev corpus are unchanged (no document lost or gained a finding; checked by comparing findings before and after).
+  // The previous digest was 4614b3ac03e4a4d6198955b0279b0c32bd742d35bd4a4af67f9879f80a8069be.
+  assert.equal(h.digest('hex'), 'f7f8d4dc3f032f998f6370390b0b8cd2aa35b50e34c9973b5e358475b7726dc4');
 });
 
 test('selfscan and the repo ignore file skip .worktrees', () => {

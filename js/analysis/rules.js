@@ -8,6 +8,9 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
   var CAP_PER_ITEM = 3;
+  // A policy states several different waits (initial, specified illnesses, pre-existing diseases), so this item may show more clauses (B6).
+  var CAP_BY_ITEM = { waiting_period: 5 };
+  function capFor(itemId) { return CAP_BY_ITEM[itemId] || CAP_PER_ITEM; }
   var cache = new Map();
   function compile(pattern, flags) {
     var k = (flags || '') + '/' + pattern;
@@ -32,9 +35,44 @@
       else if (into[k] !== set[k]) into[k] = 'conflict';
     });
   }
+  // Page furniture and bare headings are not evidence (B5). The Ask filter is reused when it is loaded; without it nothing is filtered.
+  function askLib() {
+    if (typeof module === 'object' && module && module.exports) { try { return require('./ask.js'); } catch (e) { return null; } }
+    return typeof self !== 'undefined' && self.FPX ? self.FPX.ask || null : null;
+  }
+  // A one-line clause is boilerplate by the Ask rule. A clause of several lines (PDF text often runs a page footer into the clause before it) is boilerplate
+  // only when more than half of its characters are on boilerplate lines, so a real table or clause that carries a footer line is kept.
+  function isBoilerplateText(s) {
+    var a = askLib();
+    if (!a) return false;
+    var lines = String(s).split(/\n+/).map(function (l) { return l.trim(); }).filter(Boolean);
+    if (lines.length <= 1) return a.isBoilerplate(s);
+    var bad = 0, all = 0;
+    lines.forEach(function (l) { all += l.length; if (a.isBoilerplate(l)) bad += l.length; });
+    return bad * 2 > all;
+  }
+  // A heading by the Ask rule, or a short label such as "7 Waiting period" or "ii. Co-payment": at most 3 words after the list marker, no figure, no closing punctuation.
+  function isHeadingText(s) {
+    var a = askLib();
+    if (!a) return false;
+    // A label row that carries a figure ("9 Annual Percentage Rate (APR) (%) 68.40%") is a data row, not a heading.
+    if (/\d+(?:\.\d+)?\s*%|(?:Rs\.?|INR|\u20B9)\s*\d|\d+\s*(?:days?|months?|years?)\b|\d[\d,]*\.\d{2}\b/i.test(s)) return false;
+    if (a.isHeading(s)) return true;
+    var t = String(s).replace(/\s+/g, ' ').trim().replace(/^\(?(?:\d{1,3}|[ivx]{1,4}|[a-z])[.)]?\s+/i, '');
+    return t.length > 0 && t.length <= 40 && t.split(' ').length <= 3 && !/\d/.test(t) && !/[.!?;,:)]$/.test(t);
+  }
+  // Drops page headers, footers and boilerplate lines. A bare heading is dropped only when the item has a body clause as well, so an item
+  // that is stated only under a heading keeps that heading as its evidence.
+  function usable(found, text, clauseOf) {
+    var kept = found.filter(function (f) { var c = clauseOf[f.clauseId]; return !(c && isBoilerplateText(text.slice(c.start, c.end))); });
+    var body = kept.filter(function (f) { var c = clauseOf[f.clauseId]; return !(c && isHeadingText(text.slice(c.start, c.end))); });
+    return body.length ? body : kept;
+  }
   // Returns Candidate[]: { itemId, clauseId, source:'rule', ruleId, score, matchSpan:{start,end} (offsets in R), facts }
   function run(text, clauses, checklist) {
     var out = [];
+    var clauseOf = {};
+    clauses.forEach(function (c) { clauseOf[c.id] = c; });
     checklist.items.forEach(function (item) {
       var found = [];
       if (!item.rules || !item.rules.length) return;
@@ -53,8 +91,9 @@
         });
         if (best) { best.facts = facts; found.push(best); }
       });
+      found = usable(found, text, clauseOf);
       found.sort(function (a, b) { return b.score - a.score || a.clauseId - b.clauseId; });
-      found.slice(0, CAP_PER_ITEM).forEach(function (c) { out.push(c); });
+      found.slice(0, capFor(item.id)).forEach(function (c) { out.push(c); });
     });
     return out;
   }
@@ -118,7 +157,7 @@
         while (count < CAP_PER_ITEM && (m = re.exec(text))) {
           var cl = clauseAt(clauses, m.index + m[0].length - 1);
           if (m[0].length === 0) re.lastIndex++;
-          if (!cl || seen[cl.id]) continue;
+          if (!cl || seen[cl.id] || isBoilerplateText(text.slice(cl.start, cl.end))) continue;
           seen[cl.id] = true;
           count++;
           candidates.push({ itemId: item.id, clauseId: cl.id, source: 'rule', ruleId: item.id + '.family' + (di + 1), score: FAMILY_SCORE,
@@ -135,5 +174,5 @@
     });
     return { candidates: candidates, checks: checks };
   }
-  return { run: run, runFamily: runFamily, matchRule: matchRule, CAP_PER_ITEM: CAP_PER_ITEM, FAMILY_SCORE: FAMILY_SCORE };
+  return { run: run, runFamily: runFamily, matchRule: matchRule, usable: usable, isBoilerplateClause: isBoilerplateText, CAP_PER_ITEM: CAP_PER_ITEM, FAMILY_SCORE: FAMILY_SCORE };
 });

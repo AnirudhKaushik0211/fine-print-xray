@@ -227,6 +227,31 @@
     }
     return out(REVIEW, 'No checklist rule can tell whether this helps you. Read both versions.', 'none');
   }
+  // B7: a change involves numbers when the figures (rates, fees, amounts, durations, dates) of the two versions differ. Spacing, commas, ordinal endings
+  // (2 nd / 2nd), currency marks and list markers such as "7." are not figures, so a re-typeset clause is not a number change.
+  function figuresOf(t) { return (t.replace(/(\d),(?=\d{2,3}(?!\d))/g, '$1').match(/\d+(?:\.\d+)?/g) || []); }
+  function stripMark(t) { return t.replace(/^\s*\(?\d{1,3}[.)]\s+/, ''); }
+  function sameFigures(x, y) { return figuresOf(x).sort().join(' ') === figuresOf(y).sort().join(' '); }
+  // Returns { numeric, swap, pairs: ["3.35% -> 3.75%"] } for one change. swap: a figure was replaced by another figure.
+  function numberInfo(ch, ta, tb) {
+    var pairs = [];
+    if (ch.kind === 'added' || ch.kind === 'removed') return { numeric: figuresOf(stripMark(ch.kind === 'added' ? tb : ta)).length > 0, swap: false, pairs: pairs };
+    if (ch.kind !== 'changed') return { numeric: false, swap: false, pairs: pairs };
+    var numeric = !sameFigures(stripMark(ta), stripMark(tb));
+    var swap = false;
+    if (numeric && ch.wordDiff) {
+      var d = ch.wordDiff;
+      for (var i = 0; i < d.length; i++) {
+        if (d[i].op === 'same') continue;
+        var nx = d[i + 1];
+        if (d[i].op === 'del' && nx && nx.op === 'ins') {
+          if (!sameFigures(d[i].text, nx.text)) { pairs.push(d[i].text + ' -> ' + nx.text); if (figuresOf(d[i].text).length && figuresOf(nx.text).length) swap = true; }
+          i++;
+        } else if (figuresOf(d[i].text).length) pairs.push(d[i].op === 'del' ? d[i].text + ' -> (removed)' : '(added) -> ' + d[i].text);
+      }
+    }
+    return { numeric: numeric, swap: swap, pairs: pairs.slice(0, 3) };
+  }
   function sameText(a, b) { return a.replace(/\s+/g, ' ').trim() === b.replace(/\s+/g, ' ').trim(); }
   // Builds the change list from an alignment. A, B pipeline results; side: role id; data: compare.json.
   function buildChanges(al, A, B, side, data, rolesData) {
@@ -264,8 +289,17 @@
       ch.id = 'chg-' + (k + 1);
       ch.label = l.label; ch.reason = l.reason; ch.rule = l.rule;
       ch.decided = l.label !== REVIEW;
+      var ni = numberInfo(ch, ch.aSpan ? A.text.slice(ch.aSpan.start, ch.aSpan.end) : '', ch.bSpan ? B.text.slice(ch.bSpan.start, ch.bSpan.end) : '');
+      ch.numeric = ni.numeric;
+      ch.numberRank = !ni.numeric ? 3 : ch.decided ? 0 : ni.swap ? 1 : 2;
+      if (ni.pairs.length) ch.numberChanges = ni.pairs;
       delete ch.pos;
     });
+    // B7: changes involving numbers come first, in this order: decided by a rule, a figure replaced by another figure (3.35% -> 3.75%), any other
+    // change with a figure; then the rest. Document order inside each group. Every change stays in the list; ids keep the document order.
+    changes = changes.map(function (ch, i) { return { ch: ch, i: i }; }).sort(function (p, q) { return p.ch.numberRank - q.ch.numberRank || p.i - q.i; })
+      .map(function (x) { return x.ch; });
+    changes.forEach(function (ch) { delete ch.numberRank; });
     return { changes: changes, unchanged: unchanged, roleIds: roleIds, roleLabels: detA ? detA.roles.map(function (r) { return { id: r.id, label: r.label }; }) : [] };
   }
   function embedAll(embedder, texts) {
@@ -309,10 +343,11 @@
     var built = buildChanges(al, A, B, side, opts.data, opts.roles);
     if (built.roleIds.indexOf(side) < 0) side = built.roleIds[0] || side;
     if (side !== opts.side) built = buildChanges(al, A, B, side, opts.data, opts.roles);
-    var counts = { favourable: 0, unfavourable: 0, neutral: 0, review: 0, added: 0, removed: 0, changed: 0, moved: 0, cosmetic: 0, unchanged: built.unchanged };
+    var counts = { favourable: 0, unfavourable: 0, neutral: 0, review: 0, added: 0, removed: 0, changed: 0, moved: 0, cosmetic: 0, numeric: 0, unchanged: built.unchanged };
     built.changes.forEach(function (c) {
       counts[c.label === REVIEW ? 'review' : c.label]++;
       counts[c.kind]++;
+      if (c.numeric) counts.numeric++;
     });
     var label = (built.roleLabels.filter(function (r) { return r.id === side; })[0] || {}).label || side;
     return {

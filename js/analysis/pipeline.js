@@ -5,11 +5,11 @@
   var deps = isNode ? {
     segment: require('./segment.js'), numbers: require('./numbers.js'), dates: require('../core/dates.js'), rules: require('./rules.js'),
     doctype: require('./doctype.js'), match: require('./match.js'), grounding: require('./grounding.js'), missing: require('./missing.js'),
-    cost: require('./cost.js'), summary: require('./summary.js'), checklist: require('./checklist.js')
+    cost: require('./cost.js'), summary: require('./summary.js'), checklist: require('./checklist.js'), ask: require('./ask.js')
   } : {
     segment: root.FPX.segment, numbers: root.FPX.numbers, dates: root.FPX.dates, rules: root.FPX.rules, doctype: root.FPX.doctype,
     match: root.FPX.match, grounding: root.FPX.grounding, missing: root.FPX.missing, cost: root.FPX.cost, summary: root.FPX.summary,
-    checklist: root.FPX.checklist
+    checklist: root.FPX.checklist, ask: root.FPX.ask
   };
   var api = factory(deps);
   if (isNode) module.exports = api;
@@ -168,6 +168,47 @@
   }
   function ruleConfidence(score) { return score >= 0.9 ? 'high' : score >= 0.8 ? 'medium' : 'low'; }
 
+  // ---- quote vetting for model candidates (B5) ----
+  // A model match is a similarity score, not proof that the clause is about the item. Before it is shown as a finding:
+  //   1. a page header, footer or boilerplate line is never a finding;
+  //   2. a low or medium confidence clause must contain a term of the item's keyword family (its title words and the keywords of its number specs);
+  //   3. a low confidence clause that would be the item's only finding is dropped, so the item stays on the missing list (its closest passage is still offered).
+  // High confidence model matches are exempt from rule 2 because they are the paraphrases the keyword family cannot see. Rules-only runs are unaffected.
+  var TERM_SKIP = { terms: 1, with: 1, from: 1, this: 1, that: 1, clause: 1, first: 1, after: 1, until: 1, begin: 1, start: 1, only: 1, once: 1, within: 1, before: 1, period: 1, other: 1, your: 1, their: 1 };
+  var termCache = {};
+  function itemTermRe(item) {
+    var key = item.id;
+    if (termCache[key] && termCache[key].src === item) return termCache[key].re;
+    var words = {};
+    function add(w) { w = w.toLowerCase(); if (w.length >= 4 && !TERM_SKIP[w]) words[w.replace(/(?:ing|ed|es|s|al|ation)$/, '').slice(0, 8)] = true; }
+    (String(item.title).match(/[A-Za-z]+/g) || []).forEach(add);
+    (item.numbers || []).forEach(function (n) { if (n.near) (String(n.near).replace(/\\./g, ' ').match(/[A-Za-z]{4,}/g) || []).forEach(add); });
+    var list = Object.keys(words).filter(function (w) { return w.length >= 3; });
+    var re = list.length ? new RegExp('\\b(?:' + list.map(function (w) { return w.replace(/[^a-z]/g, ''); }).join('|') + ')', 'i') : null;
+    termCache[key] = { src: item, re: re };
+    return re;
+  }
+  function hasItemTerm(item, ctext) { var re = itemTermRe(item); return re ? re.test(ctext) : true; }
+  function isBoilerplateClause(ctext) { return deps.rules.isBoilerplateClause(ctext); }
+  // candidates: model candidates (source 'model'); haveRule: itemIds with rule findings. Returns the candidates that may become findings.
+  function vetModelCandidates(analysis, checklist, candidates, haveRule) {
+    var itemMap = {};
+    checklist.items.forEach(function (it) { itemMap[it.id] = it; });
+    var clauseMap = {};
+    analysis.clauses.forEach(function (c) { clauseMap[c.id] = c; });
+    var kept = candidates.filter(function (c) {
+      var item = itemMap[c.itemId];
+      var clause = clauseMap[c.clauseId];
+      if (!item || !clause) return true; // buildFindings drops it
+      var ctext = analysis.text.slice(clause.start, clause.end);
+      if (isBoilerplateClause(ctext)) return false;
+      if (c.confidence === 'high') return true;
+      return hasItemTerm(item, ctext);
+    });
+    var strong = {};
+    kept.forEach(function (c) { if (c.confidence !== 'low') strong[c.itemId] = true; });
+    return kept.filter(function (c) { return c.confidence !== 'low' || strong[c.itemId] || (haveRule && haveRule[c.itemId]); });
+  }
   // Builds frozen Findings from candidates. A candidate that violates grounding is dropped with a warning.
   function buildFindings(analysis, checklist, candidates, refs) {
     var out = [];
@@ -307,7 +348,9 @@
     }
     return Promise.all([suggestionP, deps.match.run(base.text, base.clauses, base.checklist, ruleItems, embedder, o.params, o.classifier || null)]).then(function (res) {
       var m = res[1];
-      var modelFindings = buildFindings(base.analysis, base.checklist, m.candidates, base.refs);
+      var vetted = vetModelCandidates(base.analysis, base.checklist, m.candidates.filter(function (c) { return c.source === 'model'; }), ruleItems)
+        .concat(m.candidates.filter(function (c) { return c.source !== 'model'; }));
+      var modelFindings = buildFindings(base.analysis, base.checklist, vetted, base.refs);
       var merged = stage1.findings.concat(modelFindings);
       merged.sort(function (a, b) { return a.span.start - b.span.start || (a.itemId < b.itemId ? -1 : 1); });
       var out = assemble(base, merged, 'rules+model', modelState(embedder, true), closestWithSpans(m.closest, base.clauses), 2,
@@ -330,5 +373,5 @@
       });
     });
   }
-  return { run: run, runStage1: runStage1, runStage2: runStage2, selectNumber: selectNumber, evalFlags: evalFlags };
+  return { run: run, runStage1: runStage1, runStage2: runStage2, vetModelCandidates: vetModelCandidates, hasItemTerm: hasItemTerm, selectNumber: selectNumber, evalFlags: evalFlags };
 });

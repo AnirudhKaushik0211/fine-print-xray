@@ -118,8 +118,10 @@
     h.appendChild(el('strong', null, ch.kind.charAt(0).toUpperCase() + ch.kind.slice(1) + (ch.moved ? ' and moved' : '')));
     h.appendChild(el('span', 'badge label-' + ch.label.replace(/\W+/g, '-'), ch.label));
     h.appendChild(el('span', 'badge badge-rule', ch.decided ? 'Decided by a checklist rule' : 'Not decided by a rule'));
+    if (ch.numeric) h.appendChild(el('span', 'badge badge-rule', 'Involves numbers'));
     card.appendChild(h);
     card.appendChild(el('p', null, ch.reason));
+    if (ch.numberChanges) card.appendChild(el('p', 'flag', 'Numbers changed: ' + ch.numberChanges.join('; ')));
     if (ch.wordDiff) card.appendChild(diffNode(ch.wordDiff));
     if (ch.aSpan) { card.appendChild(el('p', 'muted', 'Version A:')); card.appendChild(el('blockquote', 'quote', A.text.slice(ch.aSpan.start, ch.aSpan.end))); }
     if (ch.bSpan) { card.appendChild(el('p', 'muted', 'Version B:')); card.appendChild(el('blockquote', 'quote', B.text.slice(ch.bSpan.start, ch.bSpan.end))); }
@@ -206,6 +208,7 @@
     var B = S.result;
     var list = el('section', 'addendum-section');
     list.appendChild(el('h4', null, 'Changes (' + c.changes.length + ')'));
+    if (k.numeric) list.appendChild(el('p', 'muted', k.numeric + ' of these involve numbers (rates, fees, amounts, durations or dates) and are listed first.'));
     c.changes.forEach(function (ch) { list.appendChild(changeCard(ch, a, B)); });
     node.appendChild(list);
     var panes = el('div', 'compare-panes');

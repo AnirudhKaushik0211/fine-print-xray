@@ -45,7 +45,8 @@
         var score = w * (flagged ? 1.0 : 0.3) * (best.source === 'model' && best.confidence === 'low' ? 0.6 : 1);
         var flagText = flagged ? (it.flags || []).filter(function (f) { return best.flags.indexOf(f.id) >= 0; })[0] : null;
         cands.push({ itemId: it.id, title: it.title, kind: 'found', score: score, rank: it.missingRank, order: order,
-          text: foundText(it, numberValues(fs)), flagText: flagText ? flagText.text : null,
+          // The figure comes from the same finding as the warning shown with it (the one with a flag), then from the others in document order.
+          text: foundText(it, numberValues([best].concat(fs.filter(function (x) { return x !== best; })))), flagText: flagText ? flagText.text : null,
           source: best.source, modelScore: best.source === 'model' ? best.score : null, findingId: best.id, link: '#finding-' + best.id });
       } else if (it.mustState && it.kind !== 'riskOnly' && opts.missing.items.some(function (m) { return m.itemId === it.id; })) {
         cands.push({ itemId: it.id, title: it.title, kind: 'missing', score: w * 1.0, rank: it.missingRank, order: order, text: it.text.missing,

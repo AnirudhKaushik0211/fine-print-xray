@@ -105,6 +105,18 @@
           "pattern": "\\b(no\\s+claim|claims?)\\b[^.]{0,60}\\b(first|initial)\\s+(\\d+|thirty|ninety)\\s*(days?|months?|years?)\\b",
           "flags": "i",
           "confidence": 0.85
+        },
+        {
+          "id": "waiting_period.r3",
+          "pattern": "\\b(?:until|after)\\s+(?:the\\s+)?(?:expiry|completion|end)\\s+of\\s+(?:\\d+|twelve|twenty[- ]four|thirty[- ]six|forty[- ]eight|sixty)\\s*(?:months?|years?)\\b",
+          "flags": "i",
+          "confidence": 0.97
+        },
+        {
+          "id": "waiting_period.r4",
+          "pattern": "\\bpre[- ]?existing\\b[^.]{0,80}\\b(?:covered|payable|waiting)\\b[^.]{0,40}\\bafter\\b[^.]{0,20}\\b(?:\\d+|twelve|twenty[- ]four|thirty[- ]six|forty[- ]eight)\\s*(?:months?|years?)\\b",
+          "flags": "i",
+          "confidence": 0.97
         }
       ],
       "exemplars": [

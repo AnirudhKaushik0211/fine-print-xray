@@ -8,6 +8,15 @@ const path = require('path');
 const { start } = require('./serve.cjs');
 const { openEdge } = require('./browser.cjs');
 const ROOT = path.resolve(__dirname, '..');
+// Size of the file as GitHub Pages serves it. The repository stores text files with LF line endings (git converts to CRLF in a Windows checkout), so a
+// CR before LF is not counted. Files under vendor/ and js/pii/vendor/ are marked -text in .gitattributes and are counted as stored.
+function servedSize(p) {
+  const buf = fs.readFileSync(path.join(ROOT, p));
+  if (/^(?:vendor\/|js\/pii\/vendor\/)/.test(p) || !/\.(?:html|js|css|json|txt|md|cjs|svg|webmanifest)$/i.test(p)) return buf.length;
+  let cr = 0;
+  for (let i = 0; i < buf.length - 1; i++) if (buf[i] === 13 && buf[i + 1] === 10) cr++;
+  return buf.length - cr;
+}
 async function until(b, expr, ms, label) {
   const r = await b.waitFor(async () => { try { return await b.evaluate(expr); } catch (e) { return false; } }, ms, 150);
   if (!r) throw new Error('timeout waiting for ' + label);
@@ -34,7 +43,7 @@ async function until(b, expr, ms, label) {
     const rows = urls.map((u) => {
       const p = decodeURIComponent(new URL(u).pathname).replace(/^\//, '') || 'index.html';
       let n = 0;
-      try { n = fs.statSync(path.join(ROOT, p)).size; } catch (e) { n = 0; }
+      try { n = servedSize(p); } catch (e) { n = 0; }
       total += n;
       if (before.has(u)) atLoad += n;
       return { p, n };

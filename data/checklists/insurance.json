@@ -151,7 +151,7 @@
         }
       ],
       "text": {
-        "found": "A waiting period applies{waiting_months? of {waiting_months}}.",
+        "found": "A waiting period applies{waiting_months? for {waiting_months}}.",
         "missing": "The document does not state a waiting period. Ask when cover starts for each condition.",
         "whyMatters": "It decides when you can first claim."
       },

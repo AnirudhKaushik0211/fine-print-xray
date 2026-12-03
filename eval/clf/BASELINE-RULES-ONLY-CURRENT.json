@@ -7,7 +7,7 @@
   "baseCommit": "c9b1b906846c1da9b1e1c70b3a05d76bc5dec6bb"
  },
  "changedAt": "2026-12-03",
- "reason": "B5/B6 waiting-period rules for pre-existing and specified-illness waits, header/footer and heading filter on rule quotes, Aha figure from the flagged finding (b5-b7); only insurance results changed",
+ "reason": "B5/B6 waiting-period rules for pre-existing and specified-illness waits, header/footer and heading filter on rule quotes, Aha figure from the flagged finding (b5-b7); only insurance results changed; waiting-period wording: 'applies of' -> 'applies for'",
  "testCount": 604,
  "counts": {
   "eval/corpus/dev": 18,
@@ -46,8 +46,8 @@
     "exportStrings": "dafa3844f26b9b33ac137eecc6f6858b700c2e92aaf113676b4d5dfce1a547a4"
    },
    "new": {
-    "pipeline": "67952f1323fa0d461782b0f734a2f3f2a3b936483d362e971d5aa13759d1e85a",
-    "exportStrings": "dafa3844f26b9b33ac137eecc6f6858b700c2e92aaf113676b4d5dfce1a547a4"
+    "pipeline": "8c2ad2b740396d03dde206cf2e56fb33af63fdb0edaf44d31f196ee4bc49d0c0",
+    "exportStrings": "628bad6c12d7105eab9750fe5b541e5f3b8e3e916d3aa8d34921768286abc459"
    }
   },
   {
@@ -57,7 +57,7 @@
     "exportStrings": "552944b654de6ef0a1ada528172d1c1e21398efb476e6627e1e0e7597f77be3f"
    },
    "new": {
-    "pipeline": "9158bc4e017e6d0022ba3f1f9bc963195991f862ba79d7a43dc70bfc367531cd",
+    "pipeline": "7372be0ec88af4ec8aaf5be87b5ac6c801a9d76aed26210deb90ce8913f240fc",
     "exportStrings": "552944b654de6ef0a1ada528172d1c1e21398efb476e6627e1e0e7597f77be3f"
    }
   },
@@ -112,7 +112,7 @@
     "exportStrings": "dab4283e518b82e79fd3adadec68ae1683f473e2b4562b480ac851388b7ce959"
    },
    "new": {
-    "pipeline": "6a747846dcb7d3195fe1269ebcba917d1d047dde89a1f484ab547d24256c059d",
+    "pipeline": "7f08dcddd3fea57bfb3dfef43bce68815180f680f0fd55a0eab0a06d5d996a82",
     "exportStrings": "dab4283e518b82e79fd3adadec68ae1683f473e2b4562b480ac851388b7ce959"
    }
   },
@@ -123,7 +123,7 @@
     "exportStrings": "631a7b6265fd4fe65e4ece039247767d54607980d6c286d1bc477d0fd90f8eff"
    },
    "new": {
-    "pipeline": "5ed13a478977fb9256a27ac0da13c7fdfbac7f4d6cdfc39adce81007cffc0e9e",
+    "pipeline": "2cf8d55c0ffa956df5c1e8160d8b5522a6095885dd7ec6fb8ec02193df1ecdda",
     "exportStrings": "631a7b6265fd4fe65e4ece039247767d54607980d6c286d1bc477d0fd90f8eff"
    }
   },
@@ -156,8 +156,8 @@
     "exportStrings": "d67a83370ec6facde0aa64ef4b74427a6b0bd4c0a9733af676b5471312ac72ea"
    },
    "new": {
-    "pipeline": "dc02ef2b36ea26e220bfddc30cd12867d7ae5954de6be4fe502870ce58f54e9b",
-    "exportStrings": "d67a83370ec6facde0aa64ef4b74427a6b0bd4c0a9733af676b5471312ac72ea"
+    "pipeline": "c704c6740382ce779023de8a8eef967d9e0700979263b22b17a11bae6e9c2846",
+    "exportStrings": "0556c83b5443205ab0884830087a6109f2d4f88bc0037c09219e0ba7fc64e941"
    }
   },
   {
@@ -189,7 +189,7 @@
     "exportStrings": "1ccb1f85d1fe1f8d9dab0aebddc9f9d5754f7b78b168e627edaa9860ede0c129"
    },
    "new": {
-    "pipeline": "24c9ca7f844e23a788ea1fa9e52ef28a81c3932fe796cff0a370a558517f11fd",
+    "pipeline": "0843623b00493d1f7b816903e918e228df0c5775e8724b90ebccf8ccda3a21ef",
     "exportStrings": "1ccb1f85d1fe1f8d9dab0aebddc9f9d5754f7b78b168e627edaa9860ede0c129"
    }
   },
@@ -222,7 +222,7 @@
     "exportStrings": "869b17338b414a41a79cca1fe4c660113248ed03bb72b258950cc6753fe38b02"
    },
    "new": {
-    "pipeline": "a4dde44955daecbfd31ef92710ddeb99fe39aaff3898c2265ceab0e5ba07eb2b",
+    "pipeline": "c28481ecfa2f840b118efd850605c51df62e145b78cdebf2f63376913d3907ad",
     "exportStrings": "869b17338b414a41a79cca1fe4c660113248ed03bb72b258950cc6753fe38b02"
    }
   },
@@ -233,7 +233,7 @@
     "exportStrings": "b8980d74766c812afcda7b8f537c603e4bc59445300461344064f0eed853c9d1"
    },
    "new": {
-    "pipeline": "70b1970e0868cdf80b3406a36cc2878490dec07404b455ae51a7f163079db338",
+    "pipeline": "edc3e4636172d942849ddb961e529b7ca265f2999296ffb35c923a4c5c5d5092",
     "exportStrings": "b8980d74766c812afcda7b8f537c603e4bc59445300461344064f0eed853c9d1"
    }
   },
@@ -299,7 +299,7 @@
     "exportStrings": "6cefbc213f0264ea977a23ef0b3bd597b2800c543e6399f185d79ca9ac6329be"
    },
    "new": {
-    "pipeline": "e17a81a8a0cdbb204156d9b81fa59831fcac7f8d8d57763a051d02a186b7b1cb",
+    "pipeline": "b7ba127e2df929bcbc27d4cdc672d1e27a8c68c84d2303cfa54b50ffbe92c9bc",
     "exportStrings": "6cefbc213f0264ea977a23ef0b3bd597b2800c543e6399f185d79ca9ac6329be"
    }
   },
@@ -310,8 +310,19 @@
     "exportStrings": "3537699c10d18998310c09c4eb6045c53bc3affb3de973bf94b26aeb6a763806"
    },
    "new": {
-    "pipeline": "8a122f9a2c28d16c1346d5ea2b8009c3efbea3164a35d5f0030051afddbe7032",
-    "exportStrings": "22cbbab9dca58191c9dfd814f678c58b9f401a05f20cbdd7643d8f1461a2ef4b"
+    "pipeline": "4d12e046fc49cf0bd9e02491da06da1acde1f1ef5d8431f290d6a506bae2de0a",
+    "exportStrings": "b7db18a751e292199db9d4346fba283e50059d87d62dbf2ef393033a164fac54"
+   }
+  },
+  {
+   "id": "data/samples/employment.txt",
+   "old": {
+    "pipeline": "3498fff7e53e2f592ff17cd5a1276a7d951c32b018bb6ac916fcd8af88a9febb",
+    "exportStrings": "feef42429a24489ff33d2ccccdba936e671a63c185db0c9cf56b524afb831c67"
+   },
+   "new": {
+    "pipeline": "074c201156e93bda90c21b593907210d3c5f0c65a0c8dca59d13437a818401d7",
+    "exportStrings": "c144e8e02277d91521e28605f8647c1dee3a9173c7b83c56355cfec50e8fe555"
    }
   },
   {
@@ -321,8 +332,8 @@
     "exportStrings": "18750744a4306c051fef6da180b288ec783fb5aa91baf1084e835a4ee2c5bf1b"
    },
    "new": {
-    "pipeline": "b87bcf43f69dcbb2446d6870f9cae2d697acb50f0eb728ade49f4265c9901d14",
-    "exportStrings": "18750744a4306c051fef6da180b288ec783fb5aa91baf1084e835a4ee2c5bf1b"
+    "pipeline": "3c4da5b834210af08930e674a4e89e0052f76b6ac616a15977cb146adc2b9497",
+    "exportStrings": "9cd56d43bdc39a11cd2e23198f626163d3cda19d77a64dac2c3c229ddabd6bad"
    }
   },
   {
@@ -332,8 +343,52 @@
     "exportStrings": "de55e49a6bb84181fab8be0926335588912c2885520b6d14745abeb7806c2dc8"
    },
    "new": {
-    "pipeline": "a3c09b3c74c0897bcf377dd08e56cd004d958867ad015aff248bc7698b9d1e36",
-    "exportStrings": "77ebd9163e59a1c77f966e4ce8f6c7677de5818f35e0585d15d16ab8a05d69e9"
+    "pipeline": "33911fca3748cb6b3bc4277887042dc81412b8999b44b0115dcb88f97668da31",
+    "exportStrings": "f3d94ec75ee181d20628b15d24869eaea45bab1ee1a95c349b08a63dfd10191d"
+   }
+  },
+  {
+   "id": "data/samples/nda.txt",
+   "old": {
+    "pipeline": "11508d9d69b9de3706666bd018b9dbcb229f4769f4017e445a67ab84025f09b7",
+    "exportStrings": "3ad2ffdf78a72753c031bb57a0628eb14bf0a1c92489ec277e9926ee71d8981e"
+   },
+   "new": {
+    "pipeline": "2332c8f329a0e371ec7eef3dc7766be03cd7a54c9690cb283561f960fad8b95c",
+    "exportStrings": "68097b148974982b837145983eb69d2d8a4d19db28daf32770d05123c513fea3"
+   }
+  },
+  {
+   "id": "data/samples/rental.txt",
+   "old": {
+    "pipeline": "59093d342dceba7cadf49d82e9e250603d23b5fb94cc4b94e6fc50c5513469a4",
+    "exportStrings": "4af8caf8193d9a7adf752c51fc390d2a9d6377c0b6a2c50ae21ec64300a1138e"
+   },
+   "new": {
+    "pipeline": "9b54e48829c9b5bc24dca2dfe28fd06f6adabf5bf6fa66de0ba9ac039294c9cf",
+    "exportStrings": "0ba538cfb8000e40c71d0967178183e08d684099abdb16bd32b51fd3d3af00ee"
+   }
+  },
+  {
+   "id": "data/samples/tos.txt",
+   "old": {
+    "pipeline": "0d89816158dbd40882e2910a7aec9477847a1a1437a94e7303dad6fed24a505b",
+    "exportStrings": "ea52399f40427e24dec8f750e107037975eeb570ab3cfa6bf06d28a60256a1a9"
+   },
+   "new": {
+    "pipeline": "218ad2772dd2ccc876f565621445e0dba91a21a58766c93da2af770f9ad9f1fd",
+    "exportStrings": "4fbae3b796a89b0b2d55020459e5df8c80642dc66cdd5afa8270edcc7070bb6f"
+   }
+  },
+  {
+   "id": "data/samples/vendor.txt",
+   "old": {
+    "pipeline": "702cf1c2bbf1499b380d5c39bde18fbb903f7b4a5009b3c1045443adffccbb03",
+    "exportStrings": "6d2f6bc304fe0d35fedfd7d17b5533efaca69d1be2c09394a96ee09c56cbe7b6"
+   },
+   "new": {
+    "pipeline": "cfad18f356b9ade168b60e400711fd634f578b747bb82120056291fd59e53283",
+    "exportStrings": "25ac764a16c41a38c465876528320f57f57445bbe7ad4a5fe8347abf48b3f58a"
    }
   }
  ],
@@ -359,11 +414,11 @@
    "exportStrings": "828048d4c596a1ade7b7b753b1ec1b981a8aefe8b9d0a8950de8ddaa422cfea9"
   },
   "eval/corpus/dev/insurance-01.txt": {
-   "pipeline": "67952f1323fa0d461782b0f734a2f3f2a3b936483d362e971d5aa13759d1e85a",
-   "exportStrings": "dafa3844f26b9b33ac137eecc6f6858b700c2e92aaf113676b4d5dfce1a547a4"
+   "pipeline": "8c2ad2b740396d03dde206cf2e56fb33af63fdb0edaf44d31f196ee4bc49d0c0",
+   "exportStrings": "628bad6c12d7105eab9750fe5b541e5f3b8e3e916d3aa8d34921768286abc459"
   },
   "eval/corpus/dev/insurance-02.txt": {
-   "pipeline": "9158bc4e017e6d0022ba3f1f9bc963195991f862ba79d7a43dc70bfc367531cd",
+   "pipeline": "7372be0ec88af4ec8aaf5be87b5ac6c801a9d76aed26210deb90ce8913f240fc",
    "exportStrings": "552944b654de6ef0a1ada528172d1c1e21398efb476e6627e1e0e7597f77be3f"
   },
   "eval/corpus/dev/loan-01.txt": {
@@ -427,11 +482,11 @@
    "exportStrings": "676e1db55b6bd4ffac093ee2d82b016211e2ddb1716d0f075a12fbbae0557019"
   },
   "eval/corpus/heldout/insurance-03.txt": {
-   "pipeline": "6a747846dcb7d3195fe1269ebcba917d1d047dde89a1f484ab547d24256c059d",
+   "pipeline": "7f08dcddd3fea57bfb3dfef43bce68815180f680f0fd55a0eab0a06d5d996a82",
    "exportStrings": "dab4283e518b82e79fd3adadec68ae1683f473e2b4562b480ac851388b7ce959"
   },
   "eval/corpus/heldout/insurance-04.txt": {
-   "pipeline": "5ed13a478977fb9256a27ac0da13c7fdfbac7f4d6cdfc39adce81007cffc0e9e",
+   "pipeline": "2cf8d55c0ffa956df5c1e8160d8b5522a6095885dd7ec6fb8ec02193df1ecdda",
    "exportStrings": "631a7b6265fd4fe65e4ece039247767d54607980d6c286d1bc477d0fd90f8eff"
   },
   "eval/corpus/heldout/loan-03.txt": {
@@ -491,8 +546,8 @@
    "exportStrings": "bda64b54cb6aa524fc781c94f6adf7d9e2cb79f7a78e20d91881ab98a7883979"
   },
   "eval/corpus-heldout-v2/insurance-05.txt": {
-   "pipeline": "dc02ef2b36ea26e220bfddc30cd12867d7ae5954de6be4fe502870ce58f54e9b",
-   "exportStrings": "d67a83370ec6facde0aa64ef4b74427a6b0bd4c0a9733af676b5471312ac72ea"
+   "pipeline": "c704c6740382ce779023de8a8eef967d9e0700979263b22b17a11bae6e9c2846",
+   "exportStrings": "0556c83b5443205ab0884830087a6109f2d4f88bc0037c09219e0ba7fc64e941"
   },
   "eval/corpus-heldout-v2/insurance-06.txt": {
    "pipeline": "642654e6aa2990d8b763f3af8ca83daba4467107241c98f6b9311d64365c89e1",
@@ -567,7 +622,7 @@
    "exportStrings": "e8deff7b97731044222d738f6acb9eb825a9d4219b7a306466b1538f4b95b91a"
   },
   "eval/corpus-addendum/balance/balance-08.txt": {
-   "pipeline": "24c9ca7f844e23a788ea1fa9e52ef28a81c3932fe796cff0a370a558517f11fd",
+   "pipeline": "0843623b00493d1f7b816903e918e228df0c5775e8724b90ebccf8ccda3a21ef",
    "exportStrings": "1ccb1f85d1fe1f8d9dab0aebddc9f9d5754f7b78b168e627edaa9860ede0c129"
   },
   "eval/corpus-addendum/balance/balance-09.txt": {
@@ -591,7 +646,7 @@
    "exportStrings": "181931644ae6b5deac506db1ebed2dfb7c074f588eec342c8fd4808dabdcd0fa"
   },
   "eval/corpus-addendum/buried/buried-05.txt": {
-   "pipeline": "a4dde44955daecbfd31ef92710ddeb99fe39aaff3898c2265ceab0e5ba07eb2b",
+   "pipeline": "c28481ecfa2f840b118efd850605c51df62e145b78cdebf2f63376913d3907ad",
    "exportStrings": "869b17338b414a41a79cca1fe4c660113248ed03bb72b258950cc6753fe38b02"
   },
   "eval/corpus-addendum/buried/buried-06.txt": {
@@ -611,7 +666,7 @@
    "exportStrings": "d526fbdbc1311fceaafddaaddae27f35b6c43022c48ca49a3bc729eb6a769f82"
   },
   "eval/corpus-addendum/deadline/deadline-04.txt": {
-   "pipeline": "70b1970e0868cdf80b3406a36cc2878490dec07404b455ae51a7f163079db338",
+   "pipeline": "edc3e4636172d942849ddb961e529b7ca265f2999296ffb35c923a4c5c5d5092",
    "exportStrings": "b8980d74766c812afcda7b8f537c603e4bc59445300461344064f0eed853c9d1"
   },
   "eval/corpus-addendum/deadline/deadline-05.txt": {
@@ -727,7 +782,7 @@
    "exportStrings": "0f8813e9e07b13a10c527485211ee1957248339bb115a69461b9819c047ced04"
   },
   "eval/corpus-addendum/vague/vague-06.txt": {
-   "pipeline": "e17a81a8a0cdbb204156d9b81fa59831fcac7f8d8d57763a051d02a186b7b1cb",
+   "pipeline": "b7ba127e2df929bcbc27d4cdc672d1e27a8c68c84d2303cfa54b50ffbe92c9bc",
    "exportStrings": "6cefbc213f0264ea977a23ef0b3bd597b2800c543e6399f185d79ca9ac6329be"
   },
   "eval/corpus-addendum/vague/vague-07.txt": {
@@ -739,40 +794,235 @@
    "exportStrings": "9c1efdb2801293feadb00be76471cab94c51ead789df332c15632c72aa13b1b5"
   },
   "data/samples/card-emi.txt": {
-   "pipeline": "8a122f9a2c28d16c1346d5ea2b8009c3efbea3164a35d5f0030051afddbe7032",
-   "exportStrings": "22cbbab9dca58191c9dfd814f678c58b9f401a05f20cbdd7643d8f1461a2ef4b"
+   "pipeline": "4d12e046fc49cf0bd9e02491da06da1acde1f1ef5d8431f290d6a506bae2de0a",
+   "exportStrings": "b7db18a751e292199db9d4346fba283e50059d87d62dbf2ef393033a164fac54"
   },
   "data/samples/employment.txt": {
-   "pipeline": "3498fff7e53e2f592ff17cd5a1276a7d951c32b018bb6ac916fcd8af88a9febb",
-   "exportStrings": "feef42429a24489ff33d2ccccdba936e671a63c185db0c9cf56b524afb831c67"
+   "pipeline": "074c201156e93bda90c21b593907210d3c5f0c65a0c8dca59d13437a818401d7",
+   "exportStrings": "c144e8e02277d91521e28605f8647c1dee3a9173c7b83c56355cfec50e8fe555"
   },
   "data/samples/insurance.txt": {
-   "pipeline": "b87bcf43f69dcbb2446d6870f9cae2d697acb50f0eb728ade49f4265c9901d14",
-   "exportStrings": "18750744a4306c051fef6da180b288ec783fb5aa91baf1084e835a4ee2c5bf1b"
+   "pipeline": "3c4da5b834210af08930e674a4e89e0052f76b6ac616a15977cb146adc2b9497",
+   "exportStrings": "9cd56d43bdc39a11cd2e23198f626163d3cda19d77a64dac2c3c229ddabd6bad"
   },
   "data/samples/loan.txt": {
-   "pipeline": "a3c09b3c74c0897bcf377dd08e56cd004d958867ad015aff248bc7698b9d1e36",
-   "exportStrings": "77ebd9163e59a1c77f966e4ce8f6c7677de5818f35e0585d15d16ab8a05d69e9"
+   "pipeline": "33911fca3748cb6b3bc4277887042dc81412b8999b44b0115dcb88f97668da31",
+   "exportStrings": "f3d94ec75ee181d20628b15d24869eaea45bab1ee1a95c349b08a63dfd10191d"
   },
   "data/samples/nda.txt": {
-   "pipeline": "11508d9d69b9de3706666bd018b9dbcb229f4769f4017e445a67ab84025f09b7",
-   "exportStrings": "3ad2ffdf78a72753c031bb57a0628eb14bf0a1c92489ec277e9926ee71d8981e"
+   "pipeline": "2332c8f329a0e371ec7eef3dc7766be03cd7a54c9690cb283561f960fad8b95c",
+   "exportStrings": "68097b148974982b837145983eb69d2d8a4d19db28daf32770d05123c513fea3"
   },
   "data/samples/rental.txt": {
-   "pipeline": "59093d342dceba7cadf49d82e9e250603d23b5fb94cc4b94e6fc50c5513469a4",
-   "exportStrings": "4af8caf8193d9a7adf752c51fc390d2a9d6377c0b6a2c50ae21ec64300a1138e"
+   "pipeline": "9b54e48829c9b5bc24dca2dfe28fd06f6adabf5bf6fa66de0ba9ac039294c9cf",
+   "exportStrings": "0ba538cfb8000e40c71d0967178183e08d684099abdb16bd32b51fd3d3af00ee"
   },
   "data/samples/rental-renewal.txt": {
    "pipeline": "953ba7833e282320521dca5f3cdcee36663621d12229d06774543a4732a4fd29",
    "exportStrings": "2b20d46036dec98ee36e52ea61baba0ce9e1507d93b23485b0d85f9c3cd551a9"
   },
   "data/samples/tos.txt": {
-   "pipeline": "0d89816158dbd40882e2910a7aec9477847a1a1437a94e7303dad6fed24a505b",
-   "exportStrings": "ea52399f40427e24dec8f750e107037975eeb570ab3cfa6bf06d28a60256a1a9"
+   "pipeline": "218ad2772dd2ccc876f565621445e0dba91a21a58766c93da2af770f9ad9f1fd",
+   "exportStrings": "4fbae3b796a89b0b2d55020459e5df8c80642dc66cdd5afa8270edcc7070bb6f"
   },
   "data/samples/vendor.txt": {
-   "pipeline": "702cf1c2bbf1499b380d5c39bde18fbb903f7b4a5009b3c1045443adffccbb03",
-   "exportStrings": "6d2f6bc304fe0d35fedfd7d17b5533efaca69d1be2c09394a96ee09c56cbe7b6"
+   "pipeline": "cfad18f356b9ade168b60e400711fd634f578b747bb82120056291fd59e53283",
+   "exportStrings": "25ac764a16c41a38c465876528320f57f57445bbe7ad4a5fe8347abf48b3f58a"
   }
- }
+ },
+ "history": [
+  {
+   "changedAt": "2026-12-03",
+   "reason": "waiting-period wording: 'applies of' -> 'applies for'",
+   "changedDocs": [
+    {
+     "id": "eval/corpus/dev/insurance-01.txt",
+     "old": {
+      "pipeline": "67952f1323fa0d461782b0f734a2f3f2a3b936483d362e971d5aa13759d1e85a",
+      "exportStrings": "dafa3844f26b9b33ac137eecc6f6858b700c2e92aaf113676b4d5dfce1a547a4"
+     },
+     "new": {
+      "pipeline": "8c2ad2b740396d03dde206cf2e56fb33af63fdb0edaf44d31f196ee4bc49d0c0",
+      "exportStrings": "628bad6c12d7105eab9750fe5b541e5f3b8e3e916d3aa8d34921768286abc459"
+     }
+    },
+    {
+     "id": "eval/corpus/dev/insurance-02.txt",
+     "old": {
+      "pipeline": "9158bc4e017e6d0022ba3f1f9bc963195991f862ba79d7a43dc70bfc367531cd",
+      "exportStrings": "552944b654de6ef0a1ada528172d1c1e21398efb476e6627e1e0e7597f77be3f"
+     },
+     "new": {
+      "pipeline": "7372be0ec88af4ec8aaf5be87b5ac6c801a9d76aed26210deb90ce8913f240fc",
+      "exportStrings": "552944b654de6ef0a1ada528172d1c1e21398efb476e6627e1e0e7597f77be3f"
+     }
+    },
+    {
+     "id": "eval/corpus/heldout/insurance-03.txt",
+     "old": {
+      "pipeline": "6a747846dcb7d3195fe1269ebcba917d1d047dde89a1f484ab547d24256c059d",
+      "exportStrings": "dab4283e518b82e79fd3adadec68ae1683f473e2b4562b480ac851388b7ce959"
+     },
+     "new": {
+      "pipeline": "7f08dcddd3fea57bfb3dfef43bce68815180f680f0fd55a0eab0a06d5d996a82",
+      "exportStrings": "dab4283e518b82e79fd3adadec68ae1683f473e2b4562b480ac851388b7ce959"
+     }
+    },
+    {
+     "id": "eval/corpus/heldout/insurance-04.txt",
+     "old": {
+      "pipeline": "5ed13a478977fb9256a27ac0da13c7fdfbac7f4d6cdfc39adce81007cffc0e9e",
+      "exportStrings": "631a7b6265fd4fe65e4ece039247767d54607980d6c286d1bc477d0fd90f8eff"
+     },
+     "new": {
+      "pipeline": "2cf8d55c0ffa956df5c1e8160d8b5522a6095885dd7ec6fb8ec02193df1ecdda",
+      "exportStrings": "631a7b6265fd4fe65e4ece039247767d54607980d6c286d1bc477d0fd90f8eff"
+     }
+    },
+    {
+     "id": "eval/corpus-heldout-v2/insurance-05.txt",
+     "old": {
+      "pipeline": "dc02ef2b36ea26e220bfddc30cd12867d7ae5954de6be4fe502870ce58f54e9b",
+      "exportStrings": "d67a83370ec6facde0aa64ef4b74427a6b0bd4c0a9733af676b5471312ac72ea"
+     },
+     "new": {
+      "pipeline": "c704c6740382ce779023de8a8eef967d9e0700979263b22b17a11bae6e9c2846",
+      "exportStrings": "0556c83b5443205ab0884830087a6109f2d4f88bc0037c09219e0ba7fc64e941"
+     }
+    },
+    {
+     "id": "eval/corpus-addendum/balance/balance-08.txt",
+     "old": {
+      "pipeline": "24c9ca7f844e23a788ea1fa9e52ef28a81c3932fe796cff0a370a558517f11fd",
+      "exportStrings": "1ccb1f85d1fe1f8d9dab0aebddc9f9d5754f7b78b168e627edaa9860ede0c129"
+     },
+     "new": {
+      "pipeline": "0843623b00493d1f7b816903e918e228df0c5775e8724b90ebccf8ccda3a21ef",
+      "exportStrings": "1ccb1f85d1fe1f8d9dab0aebddc9f9d5754f7b78b168e627edaa9860ede0c129"
+     }
+    },
+    {
+     "id": "eval/corpus-addendum/buried/buried-05.txt",
+     "old": {
+      "pipeline": "a4dde44955daecbfd31ef92710ddeb99fe39aaff3898c2265ceab0e5ba07eb2b",
+      "exportStrings": "869b17338b414a41a79cca1fe4c660113248ed03bb72b258950cc6753fe38b02"
+     },
+     "new": {
+      "pipeline": "c28481ecfa2f840b118efd850605c51df62e145b78cdebf2f63376913d3907ad",
+      "exportStrings": "869b17338b414a41a79cca1fe4c660113248ed03bb72b258950cc6753fe38b02"
+     }
+    },
+    {
+     "id": "eval/corpus-addendum/deadline/deadline-04.txt",
+     "old": {
+      "pipeline": "70b1970e0868cdf80b3406a36cc2878490dec07404b455ae51a7f163079db338",
+      "exportStrings": "b8980d74766c812afcda7b8f537c603e4bc59445300461344064f0eed853c9d1"
+     },
+     "new": {
+      "pipeline": "edc3e4636172d942849ddb961e529b7ca265f2999296ffb35c923a4c5c5d5092",
+      "exportStrings": "b8980d74766c812afcda7b8f537c603e4bc59445300461344064f0eed853c9d1"
+     }
+    },
+    {
+     "id": "eval/corpus-addendum/vague/vague-06.txt",
+     "old": {
+      "pipeline": "e17a81a8a0cdbb204156d9b81fa59831fcac7f8d8d57763a051d02a186b7b1cb",
+      "exportStrings": "6cefbc213f0264ea977a23ef0b3bd597b2800c543e6399f185d79ca9ac6329be"
+     },
+     "new": {
+      "pipeline": "b7ba127e2df929bcbc27d4cdc672d1e27a8c68c84d2303cfa54b50ffbe92c9bc",
+      "exportStrings": "6cefbc213f0264ea977a23ef0b3bd597b2800c543e6399f185d79ca9ac6329be"
+     }
+    },
+    {
+     "id": "data/samples/card-emi.txt",
+     "old": {
+      "pipeline": "8a122f9a2c28d16c1346d5ea2b8009c3efbea3164a35d5f0030051afddbe7032",
+      "exportStrings": "22cbbab9dca58191c9dfd814f678c58b9f401a05f20cbdd7643d8f1461a2ef4b"
+     },
+     "new": {
+      "pipeline": "4d12e046fc49cf0bd9e02491da06da1acde1f1ef5d8431f290d6a506bae2de0a",
+      "exportStrings": "b7db18a751e292199db9d4346fba283e50059d87d62dbf2ef393033a164fac54"
+     }
+    },
+    {
+     "id": "data/samples/employment.txt",
+     "old": {
+      "pipeline": "3498fff7e53e2f592ff17cd5a1276a7d951c32b018bb6ac916fcd8af88a9febb",
+      "exportStrings": "feef42429a24489ff33d2ccccdba936e671a63c185db0c9cf56b524afb831c67"
+     },
+     "new": {
+      "pipeline": "074c201156e93bda90c21b593907210d3c5f0c65a0c8dca59d13437a818401d7",
+      "exportStrings": "c144e8e02277d91521e28605f8647c1dee3a9173c7b83c56355cfec50e8fe555"
+     }
+    },
+    {
+     "id": "data/samples/insurance.txt",
+     "old": {
+      "pipeline": "b87bcf43f69dcbb2446d6870f9cae2d697acb50f0eb728ade49f4265c9901d14",
+      "exportStrings": "18750744a4306c051fef6da180b288ec783fb5aa91baf1084e835a4ee2c5bf1b"
+     },
+     "new": {
+      "pipeline": "3c4da5b834210af08930e674a4e89e0052f76b6ac616a15977cb146adc2b9497",
+      "exportStrings": "9cd56d43bdc39a11cd2e23198f626163d3cda19d77a64dac2c3c229ddabd6bad"
+     }
+    },
+    {
+     "id": "data/samples/loan.txt",
+     "old": {
+      "pipeline": "a3c09b3c74c0897bcf377dd08e56cd004d958867ad015aff248bc7698b9d1e36",
+      "exportStrings": "77ebd9163e59a1c77f966e4ce8f6c7677de5818f35e0585d15d16ab8a05d69e9"
+     },
+     "new": {
+      "pipeline": "33911fca3748cb6b3bc4277887042dc81412b8999b44b0115dcb88f97668da31",
+      "exportStrings": "f3d94ec75ee181d20628b15d24869eaea45bab1ee1a95c349b08a63dfd10191d"
+     }
+    },
+    {
+     "id": "data/samples/nda.txt",
+     "old": {
+      "pipeline": "11508d9d69b9de3706666bd018b9dbcb229f4769f4017e445a67ab84025f09b7",
+      "exportStrings": "3ad2ffdf78a72753c031bb57a0628eb14bf0a1c92489ec277e9926ee71d8981e"
+     },
+     "new": {
+      "pipeline": "2332c8f329a0e371ec7eef3dc7766be03cd7a54c9690cb283561f960fad8b95c",
+      "exportStrings": "68097b148974982b837145983eb69d2d8a4d19db28daf32770d05123c513fea3"
+     }
+    },
+    {
+     "id": "data/samples/rental.txt",
+     "old": {
+      "pipeline": "59093d342dceba7cadf49d82e9e250603d23b5fb94cc4b94e6fc50c5513469a4",
+      "exportStrings": "4af8caf8193d9a7adf752c51fc390d2a9d6377c0b6a2c50ae21ec64300a1138e"
+     },
+     "new": {
+      "pipeline": "9b54e48829c9b5bc24dca2dfe28fd06f6adabf5bf6fa66de0ba9ac039294c9cf",
+      "exportStrings": "0ba538cfb8000e40c71d0967178183e08d684099abdb16bd32b51fd3d3af00ee"
+     }
+    },
+    {
+     "id": "data/samples/tos.txt",
+     "old": {
+      "pipeline": "0d89816158dbd40882e2910a7aec9477847a1a1437a94e7303dad6fed24a505b",
+      "exportStrings": "ea52399f40427e24dec8f750e107037975eeb570ab3cfa6bf06d28a60256a1a9"
+     },
+     "new": {
+      "pipeline": "218ad2772dd2ccc876f565621445e0dba91a21a58766c93da2af770f9ad9f1fd",
+      "exportStrings": "4fbae3b796a89b0b2d55020459e5df8c80642dc66cdd5afa8270edcc7070bb6f"
+     }
+    },
+    {
+     "id": "data/samples/vendor.txt",
+     "old": {
+      "pipeline": "702cf1c2bbf1499b380d5c39bde18fbb903f7b4a5009b3c1045443adffccbb03",
+      "exportStrings": "6d2f6bc304fe0d35fedfd7d17b5533efaca69d1be2c09394a96ee09c56cbe7b6"
+     },
+     "new": {
+      "pipeline": "cfad18f356b9ade168b60e400711fd634f578b747bb82120056291fd59e53283",
+      "exportStrings": "25ac764a16c41a38c465876528320f57f57445bbe7ad4a5fe8347abf48b3f58a"
+     }
+    }
+   ]
+  }
+ ]
 }

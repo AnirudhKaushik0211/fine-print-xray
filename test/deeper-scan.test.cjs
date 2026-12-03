@@ -106,7 +106,9 @@ test('(c) rules-only output on the dev corpus is byte-identical to before the ch
   // Updated 2026-12-03 for B5/B6/B7 (fix/b5-b7): the insurance checklist gained two waiting-period rules, so the checklist inside the result changes for the
   // 2 insurance dev documents. Findings on the dev corpus are unchanged (no document lost or gained a finding; checked by comparing findings before and after).
   // The previous digest was 4614b3ac03e4a4d6198955b0279b0c32bd742d35bd4a4af67f9879f80a8069be.
-  assert.equal(h.digest('hex'), 'f7f8d4dc3f032f998f6370390b0b8cd2aa35b50e34c9973b5e358475b7726dc4');
+  // Updated 2026-12-03 for the waiting-period wording fix: 'applies of' -> 'applies for' in the insurance found text, so the 2 insurance dev results change.
+  // Findings and not-found lists are unchanged. This digest is a test constant only; it is not quoted in docs/eval or eval/. The previous digest was f7f8d4dc3f032f998f6370390b0b8cd2aa35b50e34c9973b5e358475b7726dc4.
+  assert.equal(h.digest('hex'), '9c6436e8bc1d8d1f886400036997cfc29653a5211898d40721c20e25811ad808');
 });
 
 test('selfscan and the repo ignore file skip .worktrees', () => {

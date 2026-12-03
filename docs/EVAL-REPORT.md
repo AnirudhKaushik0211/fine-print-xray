@@ -146,3 +146,23 @@ First-visit download, measured: about 47.3 MB before, about 1.1 MB now (Deeper s
 Source: eval/clf/results/clf-heldout.json, eval/ask/results/ask-heldout.json, eval/simplify/results/d-result.json. Each runner ran once, in FEAT-005, after the gates were committed. The full tables, the per-category table, the Wilson and McNemar figures, the sizes added and the limits are in README.md, section "AI features: classifier, Ask your document, Highlight to simplify". Summary: A does not ship (A3b -0.0504 against a mark of -0.05; recall 0.744 to 0.876, precision 0.804 to 0.754); C1 fails at 0.491 against 0.5, C2 passes (+0.153, McNemar p 2.2e-25), Ask ships behind Deeper scan with the caveat sentence; D evaluation NOT RUN because the probe found no built-in AI, 49 safeguard and service unit tests pass. Limits: one author, one rater, small sets, units within a contract not independent.
 
 Ask display floor (added after the C evaluation, 2026-12-03). A live-site test showed Ask returning three matches for questions the document cannot answer. The Ask view now shows "No close match in this document" when the best score is under 0.35, and no longer labels results Strong, Possible or Weak (it says Close wording or Loose wording, and states that similarity does not mean the quote answers the question). The floor is the pre-registered Possible label threshold (0.35). It was chosen on the 25 dev (cDev) documents only (900 units: 285 with gold, 615 without), by a rule written before looking: the largest 0.05 step that hides at most 5 percent of the dev top-3 hits. At 0.35 it hides 6 of 142 dev hits (4.2 percent) and 161 of 615 gold-absent units (26 percent); at 0.40 it would hide 22 of 142 hits (15.5 percent). No held-out per-unit or per-question outcome was used. On dev the top-3 hit rate among units that are shown stays at 0.51 for every floor from 0.25 to 0.50, so the floor does not make the remaining results more reliable, and best scores for gold-present and gold-absent units overlap heavily (dev medians 0.52 and 0.42). Some unanswerable questions will therefore still return loose matches. Dev is tuned data, so these are descriptions, not evidence. It is a display rule only: retrieval, embeddings, ranking, ASK_FLOOR (0.25) and the measured results (C1 0.4914 fail, C2 pass, top-3 and top-1 tables above) are unchanged and were not re-measured. The display floor was not evaluated on the held-out set, so how often it hides a correct answer is not measured. Ask also widens each quote to the whole sentence and skips bare headings; this changes only what is shown, not the ranking.
+
+### 8a. Feature A, run 2 (AMENDMENT 8): not shipped
+Source: eval/clf/results/clf-cv2.json (raw, untouched), docs/eval/CLF-RUN2-VERDICT.md. Run 1 (section 8 above, eval/clf/results/clf-heldout.json) stays published unchanged; both tables are kept.
+
+| Gate | Mark | Run 1 | Run 2 |
+|---|---|---|---|
+| A1 | at least +0.10 | +0.1317 pass | +0.1559 pass |
+| A2 | at least 0.25 | 0.5149 pass | 0.5733 pass |
+| A3a | at least 0.60 | 0.7537 pass | 0.7521 pass |
+| A3b | at least -0.05 | -0.0504 FAIL | -0.0562 FAIL |
+| A3c | at most 0.50 | 0.3667 pass | 0.4393 pass |
+| A4 | at least 0.50 | 0.6645 pass | 0.6553 pass |
+| A5a | at least -0.02 | +0.0573 pass | +0.0833 pass |
+| A5b | at least -0.05 | -0.0335 pass | -0.0239 pass |
+
+What changed: only the per-head threshold and how it is chosen (dev rule: grid 0.05 to 0.95 plus off, feasible when development precision change is at least -0.03, pick the largest recall lift; ties by precision, then threshold sum). Models were retrained per fold; gates, marks and hyperparameters unchanged.
+
+Disjointness: run 2 is a pooled out-of-fold estimate by 5-fold nested cross-validation over the 305 training documents, not an independent held-out set, because no fresh CUAD documents exist (150 + 305 + 55 = 510). Each fold was scored by a model and thresholds that never saw it; folds share no company or duplicated text; the 150 run-1 held-out and 55 sample documents were not read. Known leakage: lambda and the enabled heads were chosen in run 1 using all 305 documents, so the estimate may be slightly optimistic.
+
+Verdict: A3b fails (-0.0562 against -0.05), so by the pre-registered rule the classifier does not ship and run 2 is final. Recall rose from 0.728 to 0.884 and precision fell from 0.808 to 0.752. No product code changed; the "rules suffice" conclusion in section 7 stands for the embedding model, and feature A is recorded as two failed attempts, the first by 0.0004 and the second by 0.0062.

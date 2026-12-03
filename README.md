@@ -211,7 +211,7 @@ One pre-registered run on public real contracts (CUAD, ContractNLI) and terms of
 
 Three features were added on top of the rules, each with gates written before any measurement (docs/eval/GATES.md AMENDMENTS 5, 6 and 7, committed before any run). Each held-out runner ran exactly once, on the CUAD-derived held-out carve (150 contracts, sha256 051e61a0...), with the shipping runtime (headless Edge, WASM, all-MiniLM-L6-v2). Results files: eval/clf/results/clf-heldout.json, eval/ask/results/ask-heldout.json, eval/simplify/results/d-result.json. The numbers below are copied from those files.
 
-### A. Trained clause classifier (does not ship)
+### A. Trained clause classifier (run 1; does not ship, see run 2 below)
 
 A small logistic head per clause type sits on the MiniLM sentence vectors and adds findings the rules missed. Four heads trained (vendor term and start, auto-renewal, liability cap, arbitration and jurisdiction); four were disabled at training time (vendor termination kill fee, vendor IP deliverables, employment non-compete, employment non-solicit). Held-out: 150 documents, 1,200 units, 524 where the gold label is present.
 
@@ -242,6 +242,27 @@ Per category (recall and precision, rules-only then rules + classifier; Wilson i
 | employment / non-solicit | 22 | 0.545, 0.682 | 0.923, 0.652 | weak spot, head disabled |
 
 No category is labelled INCONCLUSIVE by the runner (the smallest has 22 gold-present units), but the intervals for the four weak spots are wide (for example non-compete rules recall 0.333, interval 0.198 to 0.504). The recall gains concentrate in liability cap and arbitration; the precision cost is spread over all four active heads.
+
+
+#### A, run 2 (threshold follow-up, AMENDMENT 8): still does not ship
+Run 1 missed A3b by 0.0004, so one follow-up was pre-registered (docs/eval/GATES.md AMENDMENT 8, committed before any training or measurement) and run once. Run 1 above stays published unchanged.
+
+What changed: only the per-head decision threshold and the way it is chosen. Same model type, features, hyperparameters, enabled heads and gate definitions and limits. The models were retrained on each training split, so the weights are not the run-1 weights. Dev rule (written first): per head, thresholds are searched on development data only, on a grid of 0.05 to 0.95 plus "off"; a candidate is feasible when development precision drops by at most 0.03 against rules-only, and the feasible candidate with the largest recall lift is chosen. The development margin (-0.03) is stricter than the gate (-0.05) on purpose, and the rule was not tuned on the gate result.
+
+Disjointness, and what run 2 is not: no fresh CUAD documents exist (150 held-out + 305 training + 55 benchmark sample = 510). Run 2 is therefore **not an independent held-out set**. It is a pooled out-of-fold estimate from 5-fold nested cross-validation over the 305 training documents (2,440 units, 1,129 with the gold label present). Each outer fold was scored once with a model and thresholds that never saw that fold; the folds share no company or duplicated text (check-cv-folds: intersection 0). The 150 run-1 held-out documents and the benchmark sample were not read. Known leakage: the run-1 choices of lambda and of the four enabled heads used all 305 documents, so the estimate may be slightly optimistic. A single-run guard (lock file, exclusive result file, frozen-hash checks) enforced one run; there is no third attempt.
+
+| Gate | Mark | Run 1 (150 held-out docs) | Run 2 (305 docs, out-of-fold) |
+|---|---|---|---|
+| A1 recall lift over rules-only | at least +0.10 | +0.1317 PASS | +0.1559 PASS |
+| A2 share of rules-missed units found | at least 0.25 | 0.5149 PASS | 0.5733 PASS |
+| A3a precision, rules + classifier | at least 0.60 | 0.7537 PASS | 0.7521 PASS |
+| A3b precision change vs rules-only | at least -0.05 | -0.0504 FAIL (by 0.0004) | -0.0562 FAIL (by 0.0062) |
+| A3c model-added false detections per document | at most 0.50 | 0.3667 PASS | 0.4393 PASS |
+| A4 evidence span overlaps a gold span | at least 0.50 | 0.6645 PASS | 0.6553 PASS |
+| A5a recall vs rules + zero-shot | at least -0.02 | +0.0573 PASS | +0.0833 PASS |
+| A5b precision vs rules + zero-shot | at least -0.05 | -0.0335 PASS | -0.0239 PASS |
+
+Run 2 pooled recall: rules-only 0.728, rules + zero-shot 0.801, rules + classifier 0.884. Pooled precision: 0.808, 0.776, 0.752. Verdict: A3b failed again, now by more, so the pre-registered rule says the classifier does not ship and run 2 is final. Changing the threshold bought recall (+0.156 against +0.132) but not precision: the development limit of -0.03 did not carry over to the out-of-fold test, where precision fell by 0.0562. The app keeps its zero-shot behaviour. No product code changed: data/clf-weights.json is still the 112-byte zero-head file. Verdict table: docs/eval/CLF-RUN2-VERDICT.md; raw result: eval/clf/results/clf-cv2.json.
 
 ### C. Ask your document (ships behind Deeper scan, with a caveat)
 

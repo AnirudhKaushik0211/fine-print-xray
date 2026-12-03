@@ -27,7 +27,7 @@
         <label class="file-label" for="file-input">or choose a file (.txt, .pdf, .docx)</label>
         <input id="file-input" type="file" accept=".txt,.pdf,.docx">
       </div>
-      <div id="drop-zone" class="drop" tabindex="0">Drop a .txt, .pdf or .docx file here</div>
+      <div id="drop-zone" class="drop" tabindex="0" role="button" aria-label="Choose a file or drop one here (.txt, .pdf or .docx)">Drop a .txt, .pdf or .docx file here</div>
       <div class="row">
         <label for="sample-select">Or try a sample (fake details)</label>
         <select id="sample-select"><option value="">Choose a sample</option></select>
@@ -85,8 +85,9 @@
     <p id="deeper-note" class="muted">Deeper scan adds an in-browser language model that can catch some extra clauses, for example liability caps, but it may also add false flags. Rules-only is the tested default and needs no download. Turn it on to get an Ask tab in the results, where you can type a question and see the closest wording in your document.</p>
     <p id="rules-only-banner" class="warn" role="status" hidden></p>
     <p id="analysis-note" class="muted" role="status" hidden></p>
+    <p id="input-notice" class="warn" role="status" hidden></p>
     <div id="type-picker" class="warn" hidden>
-      <label for="type-select">Document type not identified. Pick one:</label>
+      <label id="type-picker-label" for="type-select">Document type not identified. Pick one:</label>
       <select id="type-select"></select>
     </div>
     <p id="suggestion" class="muted" hidden></p>

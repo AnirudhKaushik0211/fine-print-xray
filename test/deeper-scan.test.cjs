@@ -100,7 +100,10 @@ test('(c) rules-only output on the dev corpus is byte-identical to before the ch
   // Updated 2026-12 for the field-test fixes (fix/field-test-b1-b4): the rules-only result now also carries a "credit.printed_rate" cost card on two dev
   // documents (a printed monthly or annual rate) and a "daily" basis on per-day amounts. The dev findings and not-found lists are unchanged (see the commit message).
   // The previous digest was 55fbaac4be75881391fec5ab3300f4bbd22fa6ae9f9a7c73024026c8044130a2.
-  assert.equal(h.digest('hex'), '3f6165be1093b4cb702217f652024a4e108a354c91b89ff06cf9fb4268894dcf');
+  // Updated 2026-12-03 for full-test-3 (M2): the loan and card checklists gained a per-month stated-rate spec and the found text now says
+  // "a year" or "a month" after the rate, so the 4 dev card/loan results change. Figures, findings and not-found lists are unchanged.
+  // This digest is a test constant only; it is not quoted in docs/eval or eval/. The previous digest was 3f6165be1093b4cb702217f652024a4e108a354c91b89ff06cf9fb4268894dcf.
+  assert.equal(h.digest('hex'), '4614b3ac03e4a4d6198955b0279b0c32bd742d35bd4a4af67f9879f80a8069be');
 });
 
 test('selfscan and the repo ignore file skip .worktrees', () => {

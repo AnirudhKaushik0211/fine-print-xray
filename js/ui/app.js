@@ -16,6 +16,11 @@
     LOAD_TIMEOUT: 'loading the model took too long',
     INFERENCE_ERROR: 'the model failed while running'
   };
+  // Wording that depends on state, kept pure so it can be tested without a page.
+  var appText = {
+    typePickLabel: function (needsTypePick) { return needsTypePick ? 'Document type not identified. Pick one:' : 'Document type: pick a different one if this is wrong.'; },
+    groupButtonLabel: function (g) { return g.active ? 'Keep ' + g.ph + ' visible' : 'Hide ' + g.type + ' again'; }
+  };
   var $ = function (id) { return document.getElementById(id); };
   var data = { checklists: {}, doctypes: null, params: null, disabled: {} };
   var state = null;
@@ -174,8 +179,12 @@
     renderDoc();
     setPhase('redacted_view');
     var note = $('analysis-note');
-    note.textContent = ing.warnings && ing.warnings.length ? ing.warnings.join(' ') : 'Analysing...';
+    note.textContent = 'Analysing...';
     show(note, true);
+    // Input warnings (very short, not English, unread parts) stay on screen after the analysis note is hidden.
+    var notice = $('input-notice');
+    notice.textContent = ing.warnings && ing.warnings.length ? ing.warnings.join(' ') : '';
+    show(notice, !!notice.textContent);
     updateModelUi();
     setTimeout(analyse, 0);
   }
@@ -218,7 +227,8 @@
     FPX.simplifyUi.reset();
     FPX.viewDoc.clear($('doc-view'));
     $('doc-view').setAttribute('data-view', 'redacted');
-    ['aha', 'results', 'type-picker', 'suggestion', 'analysis-note'].forEach(function (id) { show($(id), false); });
+    ['aha', 'results', 'type-picker', 'suggestion', 'analysis-note', 'input-notice'].forEach(function (id) { show($(id), false); });
+    $('input-notice').textContent = '';
     FPX.viewResults.clear($('aha'));
     FPX.viewResults.clear($('findings-list'));
     FPX.viewResults.clear($('missing-list'));
@@ -269,6 +279,7 @@
       var b = document.createElement('button');
       b.type = 'button';
       b.textContent = g.active ? 'Keep visible' : 'Hide again';
+      b.setAttribute('aria-label', appText.groupButtonLabel(g));
       b.addEventListener('click', function () { changeSet(function () { if (g.active) FPX.redaction.restore(state.set, g.id, { all: true }); else FPX.redaction.undoRestore(state.set, g.id, { all: true }); }); });
       li.appendChild(b);
       list.appendChild(li);
@@ -390,6 +401,7 @@
     show($('scenario-claim'), !!insurance);
     var pick = res.needsTypePick || (res.docType && res.docType.confidence === 'low');
     show($('type-picker'), !!pick);
+    if (pick) $('type-picker-label').textContent = appText.typePickLabel(!!res.needsTypePick);
     if (pick && res.docType && res.docType.type && res.docType.type !== 'unsure') $('type-select').value = res.docType.type;
     var sg = $('suggestion');
     FPX.viewResults.clear(sg);
@@ -545,6 +557,7 @@
     updateModelUi();
   }
   // Read-only accessor for the browser smoke test: a number (heads loaded) or null. No document data.
+  root.FPX.appText = appText;
   root.FPX.app = { state: function () { return { classifierHeads: clf.weights ? FPX.classify.headCount(clf.weights) : null }; } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })(typeof self !== 'undefined' ? self : this);

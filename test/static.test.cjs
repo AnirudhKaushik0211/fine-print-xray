@@ -146,3 +146,21 @@ test('sample documents exist for all eight types and carry visible fake details'
     assert.ok(redaction.applyRedactions(redaction.buildRedactionSet(t)).counts.details >= 3, id + ' shows too little redaction');
   }
 });
+test('index.html: drop zone has a button role and name; input notice sits after the analysis note; type picker label has an id', () => {
+  const html = read('index.html');
+  assert.ok(/<div id="drop-zone"[^>]*role="button"[^>]*aria-label="Choose a file or drop one here \(\.txt, \.pdf or \.docx\)"/.test(html));
+  assert.ok(/<p id="analysis-note"[^>]*><\/p>\s*<p id="input-notice" class="warn" role="status" hidden><\/p>/.test(html));
+  assert.ok(html.includes('<label id="type-picker-label" for="type-select">Document type not identified. Pick one:</label>'));
+});
+test('app.js wording: type picker label and redaction group button names', () => {
+  const vm = require('node:vm');
+  const sb = { FPX: {}, document: { readyState: 'loading', addEventListener() {} }, setTimeout };
+  sb.self = sb;
+  vm.createContext(sb);
+  vm.runInContext(read('js/ui/app.js'), sb);
+  const t = sb.FPX.appText;
+  assert.equal(t.typePickLabel(true), 'Document type not identified. Pick one:');
+  assert.equal(t.typePickLabel(false), 'Document type: pick a different one if this is wrong.');
+  assert.equal(t.groupButtonLabel({ active: true, ph: '[NAME_1]', type: 'NAME' }), 'Keep [NAME_1] visible');
+  assert.equal(t.groupButtonLabel({ active: false, ph: '[NAME_1]', type: 'NAME' }), 'Hide NAME again');
+});

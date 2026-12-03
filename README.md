@@ -95,6 +95,8 @@ Redaction recall is not perfect. See Limitations.
 ## Evaluation
 Note, 2026-12-02: the rules changed after an informal field test on 21 real public documents (see [docs/FIELD-TEST-SUMMARY.md](docs/FIELD-TEST-SUMMARY.md)). The evaluation results below were measured on the earlier version (commit 9626068). They were not re-measured on the changed rules, and the held-out sets were not run again.
 
+Note, 2026-12-03: the rules-only behaviour changed again after the evaluation, in the commit that follows 0fbd170. The loan and card checklists now read a stated interest rate printed per month ("1% a month"), and their found text says "a year" or "a month" after the rate. When a name is detected before a "residing at" style marker inside a PIN-code address, the name and the address are now redacted separately. The evaluation results below were measured on the earlier version (commit 9626068, plus the field-test changes in the note above). No held-out set was run again, and no frozen region, gate, result or corpus was edited. The current rules-only hashes are in eval/clf/BASELINE-RULES-ONLY-CURRENT.json; the P0 baseline file is unchanged.
+
 The gates were written down and frozen before any measurement (docs/eval/GATES.md). The corpus is eight document types of invented documents, split into dev (tuned on, not evidence) and held-out (measured once). The same person wrote the rules and the documents, so independence is limited. Held-out sets are 16 documents with about 110 to 120 gold clauses, so every interval is wide.
 
 ### Run 1: core held-out split, 2026-12-01
@@ -314,6 +316,7 @@ One author wrote the rules, the question set, the highlight set and the label ma
 - Document type detection is weak on unseen wording (G10 and G10b above). When it is wrong or unsure the checklist, missing list and costs are empty or wrong. You can pick the type by hand.
 - Number extraction and cost maths fail on many unseen documents (G13, G14, G15). Costs show "cannot compute" rather than a guess, but one cannot-compute case in run 1 returned a value.
 - No OCR. Scanned PDFs and photos are not read.
+- English only. A notice appears when the text does not look like English: at least 40 letters and either more than 30% of the letters outside the Latin script, or at least 40 words with fewer than 8% of them common English words (the, and, of, to, shall and similar). It is a rough check; a Latin-script text in another language with many English loan words can pass it.
 - Word headers, footers and footnotes inside .docx files are not read.
 - Compare is rule-decided; a clause can be labelled "neutral" when "changed - review" would be right (G21c).
 - Indian-law notes cover five provisions only and are not a legal opinion.

@@ -303,4 +303,27 @@ test('empty and plain text produce no spans and one literal segment', () => {
   assert.equal(doc.text, 'The tenant pays rent monthly.');
   assert.equal(doc.segments.length, 1);
   assert.deepEqual(doc.counts, { details: 0, occurrences: 0 });
+});test('a name before "residing at" keeps its own token; the PIN-code address starts after the marker', () => {
+  const t = 'This licence is made between Mr. Asha Kumar Rao, residing at Flat 12, Lotus Heights, MG Road, Pune 411001 (the Licensor) and the Licensee.';
+  assert.deepEqual(textsOf(t, 'NAME'), ['Asha Kumar Rao']);
+  assert.deepEqual(textsOf(t, 'ADDRESS'), ['Flat 12, Lotus Heights, MG Road, Pune 411001']);
+  const pin = extra.detect(t).filter((s) => s.type === 'ADDRESS' && s.reason === 'pin-code');
+  assert.deepEqual(pin.map((s) => t.slice(s.start, s.end)), ['Flat 12, Lotus Heights, MG Road, Pune 411001']);
+  assert.equal(pin[0].key, extra.keyFor('ADDRESS', 'Flat 12, Lotus Heights, MG Road, Pune 411001'));
+  const d = R.applyRedactions(R.buildRedactionSet(t)).text;
+  assert.match(d, /\[NAME_1\]/);
+  assert.match(d, /\[ADDRESS_1\]/);
+  assert.ok(!/Asha|Kumar|Lotus|411001/.test(d), d);
+  const t2 = 'between Mr. Asha Kumar Rao, residing at Flat 12, Lotus Heights, MG Road, Pune 411001 (the Licensor)';
+  assert.deepEqual(textsOf(t2, 'NAME'), ['Asha Kumar Rao']);
+  assert.deepEqual(textsOf(t2, 'ADDRESS'), ['Flat 12, Lotus Heights, MG Road, Pune 411001']);
+});
+test('with no detected name before "residing at", the merged PIN-code address stays whole and hides the name', () => {
+  const t = 'This licence is made between Asha Kumar Rao, residing at Lotus Heights, MG Road, Pune 411001 (the Licensor) and the Licensee.';
+  assert.equal(textsOf(t, 'NAME').length, 0);
+  const a = textsOf(t, 'ADDRESS');
+  assert.equal(a.length, 1);
+  assert.ok(a[0].includes('Asha Kumar Rao') && a[0].endsWith('Pune 411001'), a[0]);
+  const d = R.applyRedactions(R.buildRedactionSet(t)).text;
+  assert.ok(!/Asha|Kumar|Rao/.test(d), d);
 });

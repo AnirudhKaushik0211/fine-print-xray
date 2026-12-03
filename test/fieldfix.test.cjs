@@ -218,3 +218,63 @@ test('B4: the Costs-tab true-rate card uses the printed rate instead of "No stat
 });
 
 
+// ---------------- M2: a stated rate printed per month is read into the checklist text ----------------
+const rateFinding = (r) => r.findings.find((f) => f.itemId === 'stated_interest_rate' || f.itemId === 'apr_effective_rate');
+const rateText = (r, type) => {
+  const f = rateFinding(r);
+  const item = readJson('checklists/' + type + '.json').items.find((i) => i.id === f.itemId);
+  // The summary line for this item alone, through the same found-text path the Aha summary uses.
+  return Summary.build({ checklist: { items: [item] }, findings: [f], missing: { items: [] }, costs: [] }).top[0].text;
+};
+test('M2: a monthly stated rate appears in the finding text with its annual equivalent on the Costs card', async () => {
+  for (const type of ['card_emi', 'loan']) {
+    const r = await run(['CREDIT TERMS', PAD, '3. The interest rate is 2% per month on the reducing balance of the amount financed.'].join('\n\n'), type);
+    const f = rateFinding(r);
+    assert.ok(f, type + ': rate item found');
+    const pr = r.costs.find((x) => x.id === 'credit.printed_rate');
+    assert.equal(pr.status, 'ok');
+    assert.equal(pr.details.monthly, 2);
+    assert.ok(pr.steps.some((x) => /24\.00%/.test(x)), pr.steps.join(' | '));
+    assert.ok(Math.abs(pr.value - (Math.pow(1.02, 12) - 1) * 100) < 1e-9);
+    const mon = f.numbers.find((n) => n.key === 'stated_rate_monthly_pct');
+    assert.equal(mon.value, 2);
+    assert.equal(f.numbers.find((n) => n.key === 'stated_rate_pct'), undefined);
+    assert.equal(rateText(r, type), 'The stated interest rate is 2% a month.');
+  }
+});
+test('M2: the rate written as "p.m." is read as a monthly rate; an annual-only rate still reads as a year', async () => {
+  const r = await run(['CREDIT TERMS', PAD, '3. The rate of interest is 1.5% p.m. on the outstanding balance.'].join('\n\n'), 'card_emi');
+  assert.equal(rateFinding(r).numbers.find((n) => n.key === 'stated_rate_monthly_pct').value, 1.5);
+  const a = await run(['LOAN TERMS', PAD, '3. The interest rate is 24% per annum on the amount financed.'].join('\n\n'), 'loan');
+  assert.deepEqual(rateFinding(a).numbers.map((n) => [n.key, n.value]), [['stated_rate_pct', 24]]);
+  assert.equal(rateText(a, 'loan'), 'The stated interest rate is 24% a year.');
+});
+test('M2: a rate without a period is not shown twice, and both printed figures read together', async () => {
+  const r = await run(['CREDIT TERMS', PAD, '3. The interest rate is 14% on the reducing balance.'].join('\n\n'), 'loan');
+  assert.deepEqual(rateFinding(r).numbers.map((n) => [n.key, n.value]), [['stated_rate_pct', 14]]);
+  const both = await run(['CREDIT TERMS', PAD, '3. The interest rate is 18% per annum (1.5% per month) on the reducing balance.'].join('\n\n'), 'card_emi');
+  assert.deepEqual(rateFinding(both).numbers.map((n) => [n.key, n.value]).sort(), [['stated_rate_monthly_pct', 1.5], ['stated_rate_pct', 18]]);
+  assert.equal(rateText(both, 'card_emi'), 'The stated interest rate is 1.5% a month and 18% a year.');
+});
+test('M2: a late fee charged per month is not taken as the stated rate', async () => {
+  const r = await run(['CREDIT TERMS', PAD, '3. The interest rate is 2% per month on the reducing balance.', '4. A late fee of 3.5% per month applies on any overdue sum.'].join('\n\n'), 'card_emi');
+  assert.equal(rateFinding(r).numbers.find((n) => n.key === 'stated_rate_monthly_pct').value, 2);
+  const pr = r.costs.find((x) => x.id === 'credit.printed_rate');
+  assert.equal(pr.details.monthly, 2);
+});
+test('M2: a document that names an interest rate with no figure still says no figure could be read', async () => {
+  const r = await run(['CREDIT TERMS', PAD, '3. The interest rate is set out in the schedule given to you separately.'].join('\n\n'), 'loan');
+  assert.deepEqual(rateFinding(r).numbers, []);
+  assert.match(rateText(r, 'loan'), /no figure could be read/);
+  assert.equal(r.costs.find((x) => x.id === 'credit.printed_rate'), undefined);
+});
+test('M2: the card EMI sample gives the monthly rate in the summary and keeps the printed-rate card', async () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const r = await P.run({ redactedDoc: fs.readFileSync(path.join(__dirname, '..', 'data', 'samples', 'card_emi.txt'), 'utf8'), checklists, doctypes, params, user: {} });
+  assert.ok(r.summary.top.some((t) => t.text === 'The stated interest rate is 1% a month.'), r.summary.top.map((t) => t.text).join(' | '));
+  const pr = r.costs.find((x) => x.id === 'credit.printed_rate');
+  assert.equal(pr.status, 'ok');
+  assert.ok(pr.steps.some((x) => /12\.00%/.test(x)));
+  assert.ok(Math.abs(pr.value - 12.68) < 0.01);
+});

@@ -9,6 +9,15 @@
   var NOTE = 'The plain-English rewrite uses your browser\'s built-in AI on your device and needs a recent Chrome or Edge with that feature turned on. Without it you still get the definitions of terms in the passage. Only the redacted text is used. It can be wrong; always read the original.';
   var SWITCH_TEXT = 'Switch to the redacted view to simplify';
   var UNSAFE = 'Couldn\'t simplify safely.';
+  // Why a rewrite was rejected. leak_check is left out on purpose: that message says nothing about the hit.
+  var REASON_TEXT = {
+    number: 'A number in the rewrite did not match the passage.',
+    new_term: 'The rewrite introduced a term that is not in the passage.',
+    obligation_negation: 'The rewrite changed who must or may do something.',
+    empty: 'The rewrite came back empty.',
+    too_long: 'The rewrite was much longer than the passage.',
+    markup: 'The rewrite contained markup.'
+  };
   var UNAVAILABLE = 'The plain-English rewrite needs a browser with built-in AI, and this one has none, so nothing was rewritten. The definitions found in your passage are listed below.';
   var NO_AI_STATUS = 'The plain-English rewrite needs a browser with built-in AI. This browser has none, so only definitions are shown.';
   var TIMEOUT = 'The built-in AI took too long and was stopped. Nothing was simplified.';
@@ -32,7 +41,7 @@
   // The text shown for a result that has no output. null when nothing should be shown (aborted).
   function messageFor(res) {
     if (!res) return null;
-    if (res.status === 'blocked') return UNSAFE;
+    if (res.status === 'blocked') return Object.prototype.hasOwnProperty.call(REASON_TEXT, res.reason) ? UNSAFE + ' ' + REASON_TEXT[res.reason] : UNSAFE;
     if (res.status === 'unavailable') return UNAVAILABLE;
     if (res.status === 'error') return res.reason === 'timeout' ? TIMEOUT : res.reason === 'engine_error' ? ENGINE_ERROR : (res.message || UNSAFE);
     return null;
@@ -190,5 +199,5 @@
     onToggle(false);
   }
   FPX.simplifyUi = { init: init, docChanged: docChanged, setShowOriginal: setShowOriginal, reset: reset, buildResult: buildResult, outputBlock: outputBlock, messageFor: messageFor,
-    LABEL: LABEL, NOTE: NOTE, SWITCH_TEXT: SWITCH_TEXT, UNSAFE: UNSAFE, UNAVAILABLE: UNAVAILABLE, NO_AI_STATUS: NO_AI_STATUS, GO_DEFS: GO_DEFS, state: function () { return { on: S.on, busy: S.busy, hasSelection: !!S.sel }; } };
+    LABEL: LABEL, NOTE: NOTE, SWITCH_TEXT: SWITCH_TEXT, UNSAFE: UNSAFE, REASON_TEXT: REASON_TEXT, UNAVAILABLE: UNAVAILABLE, NO_AI_STATUS: NO_AI_STATUS, GO_DEFS: GO_DEFS, state: function () { return { on: S.on, busy: S.busy, hasSelection: !!S.sel }; } };
 })(typeof self !== 'undefined' ? self : this);

@@ -161,4 +161,32 @@ test('pdf: password, scanned, corrupt, missing engine, bad magic', async () => {
 test('pdf: extracted text over 200,000 characters is TOO_LONG', async () => {
   const lib = A.fakePdfjs({ pages: [[{ str: 'y'.repeat(200001), x: 1, y: 1 }]] });
   assert.equal(await code(ingestFile(A.fakeFile('a.pdf', A.PDF_BYTES), { pdfjsLib: lib })), 'TOO_LONG');
+});// Every string below is invented for this test.
+const NOT_ENGLISH = /does not look like English/;
+const langWarned = (s) => ingestText(s).warnings.some((w) => NOT_ENGLISH.test(w));
+test('language notice: Hindi-script and Spanish text warn; English prose and a number-heavy English table do not', () => {
+  const hindi = '\u0915\u093F\u0930\u093E\u090F\u0926\u093E\u0930 \u0939\u0930 \u092E\u0939\u0940\u0928\u0947 \u0915\u0940 \u092A\u093E\u0901\u091A \u0924\u093E\u0930\u0940\u0916 \u0924\u0915 \u0915\u093F\u0930\u093E\u092F\u093E \u0926\u0947\u0917\u093E\u0964 '.repeat(8);
+  assert.ok(langWarned(hindi));
+  const spanish = 'El arrendatario pagara la renta mensual antes del dia cinco de cada mes, y el propietario podra revisar el importe una vez al ano segun lo pactado entre ambas partes en este contrato. '.repeat(3);
+  assert.ok(langWarned(spanish));
+  assert.ok(!langWarned(LONG));
+  const table = ['Item | Amount | Due', 'Rent | Rs 25,000 | 5th', 'Deposit | Rs 75,000 | at signing', 'Maintenance | Rs 2,500 | 5th', 'Late fee | Rs 500 per day | after 10th',
+    'Lock-in | 11 months | from start', 'Notice | 2 months | either party', 'Escalation | 5% | each year', 'Parking | Rs 1,000 | monthly', 'Water | Rs 300 | monthly',
+    'The rent and the charges in this table are payable by the tenant to the owner on or before the due date shown.'].join('\n');
+  assert.ok(!langWarned(table));
+  assert.ok(!langWarned('Rent is Rs 5,000.'));
+});
+test('short notice asks for more text and keeps the "very short" wording', () => {
+  const w = ingestText('Rent is Rs 5,000.').warnings;
+  assert.equal(w.length, 1);
+  assert.match(w[0], /very short/);
+  assert.match(w[0], /Paste more of the text/);
+});
+test('no language notice on the bundled samples or the dev corpus', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const dirs = [path.join(__dirname, '..', 'data', 'samples'), path.join(__dirname, '..', 'eval', 'corpus', 'dev')];
+  let n = 0;
+  for (const d of dirs) for (const f of fs.readdirSync(d).filter((x) => x.endsWith('.txt'))) { n++; assert.ok(!langWarned(fs.readFileSync(path.join(d, f), 'utf8')), f); }
+  assert.ok(n >= 9);
 });

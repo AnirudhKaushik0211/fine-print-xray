@@ -52,10 +52,24 @@ test('view: output block always carries the fixed label, highlight first, then o
 });
 test('view: no output element for blocked, error and unavailable results; entries still listed', () => {
   const { ui } = load();
-  ['number', 'new_term', 'obligation_negation', 'empty', 'too_long', 'markup', 'leak_check'].forEach((r) => {
+  const why = {
+    number: 'A number in the rewrite did not match the passage.',
+    new_term: 'The rewrite introduced a term that is not in the passage.',
+    obligation_negation: 'The rewrite changed who must or may do something.',
+    empty: 'The rewrite came back empty.',
+    too_long: 'The rewrite was much longer than the passage.',
+    markup: 'The rewrite contained markup.'
+  };
+  Object.keys(why).forEach((r) => {
     const b = ui.buildResult({ status: 'blocked', reason: r, highlight: 'H', entries: [] });
     assert.equal(b.querySelectorAll('.simplify-answer').length, 0, r);
-    assert.equal(textOf(b.querySelector('.simplify-msg')), "Couldn't simplify safely.");
+    assert.equal(textOf(b.querySelector('.simplify-msg')), "Couldn't simplify safely. " + why[r], r);
+  });
+  // A leak hit and an unknown reason say nothing beyond the generic message.
+  ['leak_check', 'something_else', undefined, 'toString'].forEach((r) => {
+    const b = ui.buildResult({ status: 'blocked', reason: r, highlight: 'H', entries: [] });
+    assert.equal(b.querySelectorAll('.simplify-answer').length, 0, String(r));
+    assert.equal(textOf(b.querySelector('.simplify-msg')), "Couldn't simplify safely.", String(r));
   });
   assert.equal(textOf(ui.buildResult({ status: 'unavailable', highlight: 'H', entries: [{ term: 'a', meaning: 'b', source: 'Jargon glossary' }] }).querySelector('.simplify-msg')), ui.UNAVAILABLE);
   assert.match(textOf(ui.buildResult({ status: 'error', reason: 'timeout', highlight: 'H' }).querySelector('.simplify-msg')), /too long/);

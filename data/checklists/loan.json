@@ -129,6 +129,14 @@
           "required": false,
           "basis": "annual",
           "near": "rate|interest|apr"
+        },
+        {
+          "key": "stated_rate_monthly_pct",
+          "kind": "percent",
+          "pick": "first",
+          "required": false,
+          "basis": "monthly",
+          "near": "p\\.\\s?m\\.?|per\\s+month|monthly"
         }
       ],
       "flags": [
@@ -139,7 +147,7 @@
         }
       ],
       "text": {
-        "found": "The stated interest rate is{stated_rate_pct? {stated_rate_pct}}.",
+        "found": "The stated interest rate is{stated_rate_monthly_pct? {stated_rate_monthly_pct} a month{stated_rate_pct? and}}{stated_rate_pct? {stated_rate_pct} a year}.",
         "missing": "The document does not state an interest rate. Ask for the effective annual rate.",
         "whyMatters": "The rate is the main driver of what the credit costs."
       },

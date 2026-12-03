@@ -249,7 +249,27 @@
     detectAddress(text, out, prot);
     detectDob(text, out);
     detectIds(text, out);
+    splitNameFromAddress(text, out);
     return out;
+  }
+  // A PIN-code address that runs back to the sentence start can swallow "Mr. Name, residing at ...". When a name found in the same run lies
+  // wholly before the last "residing at" style marker, the address starts after the marker so the name keeps its own token.
+  var ADDR_MARK = /(?:,\s*|\s)(?:residing|resident|living|domiciled|situated|located)\b[^,\n]{0,20}\bat\s+|\bR\/o\s+|\bresident of\s+/gi;
+  function splitNameFromAddress(text, out) {
+    out.forEach(function (a) {
+      if (a.type !== 'ADDRESS' || a.reason !== 'pin-code') return;
+      var seg = text.slice(a.start, a.end);
+      var cut = -1;
+      var m;
+      ADDR_MARK.lastIndex = 0;
+      while ((m = ADDR_MARK.exec(seg))) cut = m.index + m[0].length;
+      if (cut < 0) return;
+      var at = a.start + cut;
+      var named = out.some(function (n) { return n.type === 'NAME' && n.start >= a.start && n.end <= at; });
+      if (!named || a.end - at < 3) return;
+      a.start = at;
+      a.key = keyFor('ADDRESS', text.slice(a.start, a.end));
+    });
   }
 
   // Other occurrences of accepted names (same key). spans: all current spans (any type) for overlap checks.

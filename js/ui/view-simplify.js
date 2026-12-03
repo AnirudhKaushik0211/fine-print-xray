@@ -6,14 +6,16 @@
   'use strict';
   var FPX = root.FPX = root.FPX || {};
   var LABEL = 'AI simplification - check against the original. Not legal advice.';
-  var NOTE = 'Uses your browser\'s built-in AI on your device. Needs a recent Chrome or Edge with that feature turned on. Only the redacted text is used. It can be wrong; always read the original.';
+  var NOTE = 'The plain-English rewrite uses your browser\'s built-in AI on your device and needs a recent Chrome or Edge with that feature turned on. Without it you still get the definitions of terms in the passage. Only the redacted text is used. It can be wrong; always read the original.';
   var SWITCH_TEXT = 'Switch to the redacted view to simplify';
   var UNSAFE = 'Couldn\'t simplify safely.';
-  var UNAVAILABLE = 'The built-in AI is not available in this browser, so nothing was simplified. Everything else works as before.';
+  var UNAVAILABLE = 'The plain-English rewrite needs a browser with built-in AI, and this one has none, so nothing was rewritten. The definitions found in your passage are listed below.';
+  var NO_AI_STATUS = 'The plain-English rewrite needs a browser with built-in AI. This browser has none, so only definitions are shown.';
   var TIMEOUT = 'The built-in AI took too long and was stopped. Nothing was simplified.';
   var ENGINE_ERROR = 'The built-in AI stopped with an error. Nothing was simplified.';
   var NO_SELECTION = 'Select a passage in the redacted document first.';
   var GO = 'Simplify selected text';
+  var GO_DEFS = 'Show definitions';
   var GO_DOWNLOAD = 'Download the on-device model and simplify';
   var S = { on: false, showOriginal: false, avail: null, busy: false, sel: null, result: null, status: '', progress: null };
   var cfg = null;
@@ -92,7 +94,7 @@
     var status = S.status;
     if (S.showOriginal) { label = SWITCH_TEXT; disabled = true; status = ''; }
     else if (S.avail === null) { disabled = true; status = status || 'Checking the built-in AI...'; }
-    else if (st === 'unavailable') { disabled = true; status = UNAVAILABLE; }
+    else if (st === 'unavailable') { label = GO_DEFS; status = S.busy ? status : NO_AI_STATUS + (S.sel ? '' : ' ' + NO_SELECTION); }
     else if (st === 'downloadable' || st === 'downloading') label = GO_DOWNLOAD;
     if (S.busy) disabled = true;
     if (!S.showOriginal && !disabled && !S.sel) status = status || NO_SELECTION;
@@ -188,5 +190,5 @@
     onToggle(false);
   }
   FPX.simplifyUi = { init: init, docChanged: docChanged, setShowOriginal: setShowOriginal, reset: reset, buildResult: buildResult, outputBlock: outputBlock, messageFor: messageFor,
-    LABEL: LABEL, NOTE: NOTE, SWITCH_TEXT: SWITCH_TEXT, UNSAFE: UNSAFE, UNAVAILABLE: UNAVAILABLE, state: function () { return { on: S.on, busy: S.busy, hasSelection: !!S.sel }; } };
+    LABEL: LABEL, NOTE: NOTE, SWITCH_TEXT: SWITCH_TEXT, UNSAFE: UNSAFE, UNAVAILABLE: UNAVAILABLE, NO_AI_STATUS: NO_AI_STATUS, GO_DEFS: GO_DEFS, state: function () { return { on: S.on, busy: S.busy, hasSelection: !!S.sel }; } };
 })(typeof self !== 'undefined' ? self : this);

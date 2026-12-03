@@ -9,7 +9,10 @@
   var MAX_Q = 300;
   var NOTE = 'Ask finds the clauses that look most like your question and quotes them. It does not write an answer, and it can miss the right clause, so read the original.';
   var CONTROL_RE = /[\u0000-\u001F\u007F-\u009F]/g;
-  var S = { key: null, q: '', msg: '', rows: null, closest: false, busy: false };
+  var NO_MATCH = 'No close match in this document. Nothing in it is worded like that question, so it may not say anything about it. Try other words, or read the original.';
+  var SIM_NOTE = 'Similarity shows how close the wording is to your question. It does not mean the quote answers it.';
+  var ORIGINAL_NOTE = 'Show original is on, so these quotes are from the original text, with personal details visible. Untick Show original to see the redacted text.';
+  var S = { key: null, q: '', msg: '', rows: null, none: false, busy: false };
   var token = 0;
   var extra = null; // { note, caveat } from data/ask-note.json, read at run time
   var extraP = null;
@@ -19,7 +22,7 @@
     if (text !== undefined && text !== null) n.textContent = text;
     return n;
   }
-  function reset() { token++; S = { key: null, q: '', msg: '', rows: null, closest: false, busy: false }; }
+  function reset() { token++; S = { key: null, q: '', msg: '', rows: null, none: false, busy: false }; }
   // { ok, text, truncated, msg }. Control characters become spaces, runs of spaces collapse, then the length rules apply.
   function validate(raw) {
     if (typeof raw !== 'string') return { ok: false, text: '', truncated: false, msg: 'Type a question first.' };
@@ -51,7 +54,7 @@
     var v = validate(raw);
     S.q = typeof raw === 'string' ? raw : '';
     S.rows = null;
-    S.closest = false;
+    S.none = false;
     if (!v.ok) { S.msg = v.msg; paint(ctx); return; }
     var A = FPX.ask;
     var text = ctx.result.text;
@@ -66,15 +69,14 @@
       return ctx.ask.clauseEmbedder.embed(usable.map(function (c) { return text.slice(c.start, c.end); })).then(function (cv) { return { q: qv[0], c: cv }; });
     }).then(function (out) {
       if (mine !== token || key !== S.key) return;
-      var top = A.rank(out.q, usable.map(function (c, i) { return { clauseId: c.id, vec: out.c[i] }; }), 3);
+      var ranked = A.rank(out.q, usable.map(function (c, i) { return { clauseId: c.id, vec: out.c[i] }; }), usable.length);
       var byId = {};
       usable.forEach(function (c) { byId[c.id] = c; });
-      var below = top.length && top[0].score < A.ASK_FLOOR;
-      var rows = (below ? top.slice(0, 1) : top).map(function (t) { return { clause: byId[t.clauseId], score: t.score, label: A.label(t.score) }; });
+      var sel = A.select(text, ranked, byId, 3);
       S.busy = false;
-      S.rows = rows;
-      S.closest = !!below;
-      S.msg = (below ? 'No clause in this document is a close match for that question. The closest one is shown below, but it is probably not what you need.' : '') + (v.truncated ? (below ? ' ' : '') + v.msg : '');
+      S.rows = sel.rows;
+      S.none = sel.none;
+      S.msg = (sel.none ? NO_MATCH : '') + (v.truncated ? (sel.none ? ' ' : '') + v.msg : '');
       paint(ctx);
     }, function () {
       if (mine !== token) return;
@@ -118,19 +120,21 @@
     status.setAttribute('aria-live', 'polite');
     el0.appendChild(status);
     if (S.rows && S.rows.length) {
+      el0.appendChild(el('p', 'muted ask-sim-note', SIM_NOTE));
+      if (ctx.showOriginal) el0.appendChild(el('p', 'warn ask-original-note', ORIGINAL_NOTE));
       var ol = el('ol', 'ask-results');
       S.rows.forEach(function (r) {
         var li = el('li', 'ask-result');
         var head = el('p', 'ask-match');
-        head.appendChild(el('strong', null, r.label + ' match'));
+        head.appendChild(el('strong', null, r.displayLabel));
         head.appendChild(document.createTextNode(' (similarity ' + r.score.toFixed(2) + ')'));
         li.appendChild(head);
-        li.appendChild(el('blockquote', 'ask-quote', ctx.quoteOf({ start: r.clause.start, end: r.clause.end })));
-        var where = ctx.locate ? ctx.locate({ start: r.clause.start, end: r.clause.end }) : null;
+        li.appendChild(el('blockquote', 'ask-quote', ctx.quoteOf({ start: r.span.start, end: r.span.end })));
+        var where = ctx.locate ? ctx.locate({ start: r.span.start, end: r.span.end }) : null;
         if (where) li.appendChild(el('p', 'muted location', 'Where it is: ' + where));
         var show = el('button', 'link', 'Show in document');
         show.type = 'button';
-        show.addEventListener('click', function () { if (ctx.scrollTo) ctx.scrollTo(r.clause.start); });
+        show.addEventListener('click', function () { if (ctx.scrollTo) ctx.scrollTo(r.span.start); });
         li.appendChild(show);
         ol.appendChild(li);
       });
@@ -146,7 +150,7 @@
     paint(ctx);
     if (!extra) loadExtra().then(function () { if (mount === el1 && S.key === k) paint(ctx); });
   }
-  FPX.askUi = { render: render, validate: validate, reset: reset, NOTE: NOTE, MIN_Q: MIN_Q, MAX_Q: MAX_Q };
+  FPX.askUi = { render: render, validate: validate, reset: reset, NOTE: NOTE, NO_MATCH: NO_MATCH, SIM_NOTE: SIM_NOTE, ORIGINAL_NOTE: ORIGINAL_NOTE, MIN_Q: MIN_Q, MAX_Q: MAX_Q };
   if (FPX.tabs && FPX.tabs.registerExtension) {
     FPX.tabs.registerExtension('ask', { label: 'Ask', render: render });
     setTabVisible(false);

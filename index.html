@@ -6,6 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'sha256-5B+AbarPKvo1co1cVEWAcmLD1WgHv5DleWOXBkDU9NE='; img-src 'self' data:; connect-src 'self'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'self'">
 <meta name="referrer" content="no-referrer">
 <title>Fine Print X-ray</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23234'/%3E%3Ccircle cx='7' cy='7' r='3.5' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3Cpath d='M9.8 9.8L13.5 13.5' stroke='%23fff' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
@@ -67,7 +68,7 @@
     <section id="doc-view" data-view="redacted" aria-label="Document view" tabindex="0" hidden></section>
     <section id="simplify-box" aria-label="Simplify a passage" hidden>
       <label for="simplify-on"><input id="simplify-on" type="checkbox"> Simplify a highlighted passage (experimental)</label>
-      <p id="simplify-note" class="muted">Uses your browser's built-in AI on your device. Needs a recent Chrome or Edge with that feature turned on. Only the redacted text is used. It can be wrong; always read the original.</p>
+      <p id="simplify-note" class="muted">The plain-English rewrite uses your browser's built-in AI on your device and needs a recent Chrome or Edge with that feature turned on. Without it you still get the definitions of terms in the passage. Only the redacted text is used. It can be wrong; always read the original.</p>
       <div id="simplify-panel" hidden></div>
     </section>
   </section>
@@ -81,7 +82,7 @@
     <div id="deeper-box" class="row">
       <label for="deeper-scan"><input id="deeper-scan" type="checkbox"> Deeper scan (experimental, downloads ~46 MB once)</label>
     </div>
-    <p id="deeper-note" class="muted">Deeper scan adds an in-browser language model that can catch some extra clauses, for example liability caps, but it may also add false flags. Rules-only is the tested default and needs no download. It also turns on a small trained classifier for some vendor and employment clauses, when one is available, and the Ask tab.</p>
+    <p id="deeper-note" class="muted">Deeper scan adds an in-browser language model that can catch some extra clauses, for example liability caps, but it may also add false flags. Rules-only is the tested default and needs no download. Turn it on to get an Ask tab in the results, where you can type a question and see the closest wording in your document.</p>
     <p id="rules-only-banner" class="warn" role="status" hidden></p>
     <p id="analysis-note" class="muted" role="status" hidden></p>
     <div id="type-picker" class="warn" hidden>

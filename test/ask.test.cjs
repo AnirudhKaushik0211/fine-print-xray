@@ -91,7 +91,7 @@ function ctxOf(sb, over) {
     scrollTo: (n) => { base.scrolledTo = n; },
     ask: {
       queryEmbedder: { embed: (t) => { sentVecs.push(t.slice()); return Promise.resolve([[1, 0]]); } },
-      clauseEmbedder: { embed: (t) => Promise.resolve(t.map((x) => (/governing/.test(x) ? [0.8, 0.6] : /thirty days/.test(x) ? [0.6, 0.8] : [0.2, 0.98]))) }
+      clauseEmbedder: { embed: (t) => Promise.resolve(t.map((x) => (/governing/.test(x) ? [0.8, 0.6] : /thirty days/.test(x) ? [0.6, 0.8] : [0.4, 0.9165]))) }
     },
     sentVecs
   };
@@ -136,14 +136,15 @@ test('view-ask: shows verbatim quotes, label, location and a Show in document li
   quotes.forEach((q) => assert.ok(TEXT.indexOf(q) >= 0));
   assert.ok(/governing law/.test(quotes[0]));
   const li = p.mount.querySelectorAll('.ask-result');
-  assert.ok(/Strong match/.test(li[0].textContent));
+  assert.ok(/Close wording/.test(li[0].textContent));
+  assert.ok(!/Strong|Possible|Weak/.test(p.mount.textContent), 'no label overclaims');
   assert.ok(/Where it is: main text/.test(li[0].textContent));
   const link = li[0].querySelector('.link');
   assert.equal(link.textContent, 'Show in document');
   link.click();
   assert.equal(ctx.scrolledTo, 143);
 });
-test('view-ask: below the floor only the closest clause is shown, labelled Weak, with a message', async () => {
+test('view-ask: below the display floor no clause is shown and the panel says there is no close match (L2)', async () => {
   const p = page();
   const ctx = ctxOf(p.sb);
   ctx.ask.queryEmbedder.embed = () => Promise.resolve([[0, 1]]);
@@ -152,9 +153,9 @@ test('view-ask: below the floor only the closest clause is shown, labelled Weak,
   FP(p.mount, '#ask-input').value = 'something unrelated entirely';
   FP(p.mount, '#ask-go').click();
   await tick(); await tick();
-  assert.equal(p.mount.querySelectorAll('.ask-result').length, 1);
-  assert.ok(/Weak match/.test(p.mount.textContent));
-  assert.ok(/No clause in this document is a close match/.test(FP(p.mount, '#ask-status').textContent));
+  assert.equal(p.mount.querySelectorAll('.ask-result').length, 0);
+  assert.equal(FP(p.mount, '#ask-status').textContent, p.sb.FPX.askUi.NO_MATCH);
+  assert.ok(/^No close match in this document/.test(FP(p.mount, '#ask-status').textContent));
 });
 test('view-ask: short question gives an inline message and no embedding', async () => {
   const p = page();
@@ -283,4 +284,98 @@ test('scoreDoc and summarise: hits by overlap, floor shares, gates and the cavea
 test('exactly one eval/ask results file exists (the single held-out run is done)', () => {
   assert.equal(fs.existsSync(run.OUT_FILE), true);
   assert.deepEqual(fs.readdirSync(path.join(ROOT, 'eval', 'ask', 'results')), ['ask-heldout.json']);
+});
+
+test('L2: display floor equals the pre-registered Possible threshold; ASK_FLOOR, labels and rank are unchanged', () => {
+  assert.equal(ask.DISPLAY_FLOOR, ask.POSSIBLE);
+  assert.equal(ask.ASK_FLOOR, 0.25);
+  assert.equal(ask.displayLabel(0.5), 'Close wording');
+  assert.equal(ask.displayLabel(0.35), 'Loose wording');
+  [0.1, 0.35, 0.5, 0.9].forEach((s) => assert.ok(!/Strong|Possible|Weak/.test(ask.displayLabel(s))));
+  const q = [1, 0];
+  const cv = [{ clauseId: 'a', vec: [0.2, 0.98] }, { clauseId: 'b', vec: [0.3, 0.95] }, { clauseId: 'c', vec: [0.1, 0.99] }];
+  assert.deepEqual(ask.rank(q, cv).map((x) => x.clauseId), ['b', 'a', 'c']);
+});
+test('L2: select shows nothing when the best score is under the floor, and cuts the list at the floor', () => {
+  const text = 'Alpha clause is here and it is long enough. Beta clause is here and it is long enough. Gamma clause here and it is long enough.';
+  const cl = [{ id: 0, start: 0, end: 43 }, { id: 1, start: 44, end: 87 }, { id: 2, start: 88, end: text.length }];
+  const byId = {}; cl.forEach((c) => { byId[c.id] = c; });
+  assert.deepEqual(ask.select(text, [{ clauseId: 0, score: 0.34 }, { clauseId: 1, score: 0.2 }], byId), { none: true, rows: [] });
+  assert.equal(ask.select(text, [], byId).none, true);
+  const r = ask.select(text, [{ clauseId: 1, score: 0.6 }, { clauseId: 0, score: 0.36 }, { clauseId: 2, score: 0.3 }], byId);
+  assert.equal(r.none, false);
+  assert.deepEqual(r.rows.map((x) => x.clause.id), [1, 0]);
+  assert.deepEqual(r.rows.map((x) => x.displayLabel), ['Close wording', 'Loose wording']);
+});
+test('L3: a fragment is widened to the whole sentence, a clause that is already a sentence stays, lists and Rs. do not end a sentence', () => {
+  const t = 'Intro text. A one-time Processing Fee is charged at signing. The late fee is Rs. 500 per month, payable in the preceding term.\n\n7. Maintenance and Society Charges\n\nPay it.';
+  const cut = (s, e) => { const x = ask.expandSpan(t, { start: s, end: e }); return t.slice(x.start, x.end); };
+  const i = t.indexOf('Processing');
+  assert.equal(cut(i + 9, i + 30), 'A one-time Processing Fee is charged at signing.');
+  const j = t.indexOf('payable');
+  assert.equal(cut(j, j + 30), 'The late fee is Rs. 500 per month, payable in the preceding term.');
+  const k = t.indexOf('The late');
+  assert.equal(cut(k, t.indexOf('term.') + 5), 'The late fee is Rs. 500 per month, payable in the preceding term.');
+  const long = 'x'.repeat(800);
+  const x = ask.expandSpan(long, { start: 300, end: 320 });
+  assert.deepEqual(x, { start: 300, end: 320 }, 'over-long sentences keep the clause span');
+});
+test('L3: bare headings are recognised and skipped; a short real sentence is not a heading', () => {
+  assert.equal(ask.isHeading('7. Maintenance and Society Charges'), true);
+  assert.equal(ask.isHeading('LATE FEE AND PENAL INTEREST'), true);
+  assert.equal(ask.isHeading('Late fee: Rs 500 per month'), false);
+  assert.equal(ask.isHeading('The late fee is Rs 500 per month.'), false);
+  assert.equal(ask.isHeading('payable in the preceding term'), false);
+  const text = '7. Maintenance and Society Charges\n\nThe maintenance charge is Rs 2,000 per month and is due on the first of the month.';
+  const cl = [{ id: 0, start: 0, end: 34 }, { id: 1, start: 36, end: text.length }];
+  const byId = { 0: cl[0], 1: cl[1] };
+  const r = ask.select(text, [{ clauseId: 0, score: 0.6 }, { clauseId: 1, score: 0.5 }], byId);
+  assert.deepEqual(r.rows.map((x) => x.clause.id), [1]);
+  const only = ask.select(text, [{ clauseId: 0, score: 0.6 }], byId);
+  assert.equal(only.none, true);
+});
+test('L3: two clauses in one sentence give one result', () => {
+  const text = 'The fee is due on the first day, and it cannot be refunded under any condition.';
+  const cl = [{ id: 0, start: 0, end: 31 }, { id: 1, start: 33, end: text.length }];
+  const r = ask.select(text, [{ clauseId: 0, score: 0.6 }, { clauseId: 1, score: 0.55 }], { 0: cl[0], 1: cl[1] });
+  assert.equal(r.rows.length, 1);
+  assert.deepEqual(r.rows[0].span, { start: 0, end: text.length });
+});
+test('view-ask: a quote is the whole sentence around the matched fragment (L3)', async () => {
+  const text = 'Preamble sentence here. The fee is due on the first day of each month and cannot be refunded under any condition.';
+  const start = text.indexOf('and cannot');
+  const p = page();
+  const ctx = ctxOf(p.sb, { result: { text, clauses: [{ id: 0, start, end: text.length }] }, quoteOf: (s) => text.slice(s.start, s.end),
+    ask: { queryEmbedder: { embed: () => Promise.resolve([[1, 0]]) }, clauseEmbedder: { embed: (t) => Promise.resolve(t.map(() => [0.9, 0.4])) } } });
+  p.sb.FPX.tabs.renderExtensions(ctx);
+  FP(p.mount, '#ask-input').value = 'when can the fee be refunded';
+  FP(p.mount, '#ask-go').click();
+  await tick(); await tick();
+  assert.equal(p.mount.querySelectorAll('.ask-quote')[0].textContent, 'The fee is due on the first day of each month and cannot be refunded under any condition.');
+  FP(p.mount, '.link').click();
+  assert.equal(ctx.scrolledTo, text.indexOf('The fee'));
+});
+test('L4: with Show original on, the Ask panel says its quotes are from the original text; off, no such note', async () => {
+  const p = page();
+  const ctx = ctxOf(p.sb);
+  p.sb.FPX.tabs.renderExtensions(ctx);
+  FP(p.mount, '#ask-input').value = 'Which law governs this contract?';
+  FP(p.mount, '#ask-go').click();
+  await tick(); await tick();
+  assert.equal(p.mount.querySelector('.ask-original-note'), null);
+  assert.ok(/does not mean the quote answers it/.test(p.mount.querySelector('.ask-sim-note').textContent));
+  p.sb.FPX.tabs.renderExtensions(ctxOf(p.sb, { showOriginal: true, ask: ctx.ask, sentVecs: ctx.sentVecs }));
+  const note = p.mount.querySelector('.ask-original-note');
+  assert.ok(note && note.textContent === p.sb.FPX.askUi.ORIGINAL_NOTE && /original text/.test(note.textContent));
+  p.sb.FPX.tabs.renderExtensions(ctxOf(p.sb, { showOriginal: false, ask: ctx.ask, sentVecs: ctx.sentVecs }));
+  assert.equal(p.mount.querySelector('.ask-original-note'), null);
+});
+test('L5/L6: the Deeper note no longer mentions the classifier and points to the Ask tab; a data-URI favicon is declared and the CSP is intact', () => {
+  const h = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const note = /<p id="deeper-note"[^>]*>([^<]*)<\/p>/.exec(h)[1];
+  assert.ok(!/classifier/i.test(note));
+  assert.ok(/Ask tab/.test(note) && /Turn it on/.test(note));
+  assert.equal((h.match(/<link rel="icon" href="data:image\/svg\+xml,[^"]+">/g) || []).length, 1);
+  assert.ok(/img-src 'self' data:;/.test(h) && /default-src 'none'/.test(h));
+  assert.ok(!/<link rel="icon" href="https?:/.test(h));
 });

@@ -1,4 +1,4 @@
-/* Ask your document (design 7.1): retrieval only. Ranks the clauses of one document against a question vector by cosine similarity.
+﻿/* Ask your document (design 7.1): retrieval only. Ranks the clauses of one document against a question vector by cosine similarity.
  * Vectors are normalised by the embedder, so cosine is the dot product. It quotes the document; it never writes an answer. Pure. */
 (function (root, factory) {
   'use strict';
@@ -11,6 +11,11 @@
   var ASK_FLOOR = 0.25;
   var STRONG = 0.5;
   var POSSIBLE = 0.35;
+  // Display floor (added after the C evaluation; it does not touch retrieval, ranking or the measured top-3 numbers). Below it Ask says there is no close match.
+  // It equals the pre-registered POSSIBLE label threshold, so no new number was fitted, and it was not chosen from per-unit held-out scores.
+  var DISPLAY_FLOOR = 0.35;
+  var MAX_SHOWN = 3;
+  var MAX_QUOTE = 700;
   // Same clause set as stage 2 (match.js): the first 1500 clauses with at least 25 letters, so vectors come from the embedding cache.
   var MAX_CLAUSES = 1500;
   var MIN_LETTERS = 25;
@@ -32,5 +37,78 @@
     return scored.slice(0, n).map(function (s) { return { clauseId: s.clauseId, score: s.score }; });
   }
   function label(score) { return score >= STRONG ? 'Strong' : score >= POSSIBLE ? 'Possible' : 'Weak'; }
-  return { rank: rank, label: label, usableClauses: usableClauses, ASK_FLOOR: ASK_FLOOR, STRONG: STRONG, POSSIBLE: POSSIBLE, MAX_CLAUSES: MAX_CLAUSES, MIN_LETTERS: MIN_LETTERS };
+  // Wording shown to the user. Similarity of wording is not an answer, so no label says Strong or Possible. label() stays as pre-registered.
+  function displayLabel(score) { return score >= STRONG ? 'Close wording' : 'Loose wording'; }
+  var ABBREV = /(?:^|[^A-Za-z])(?:Rs|No|Nos|Mr|Mrs|Ms|Dr|St|vs|etc|Inc|Ltd|Pvt|Co|Cl|Sec|Art|Para|e\.g|i\.e)$/i;
+  // Is the sentence terminator at index i a real sentence end? Not for list numbers (7. Fees), abbreviations (Rs. 500) or a decimal point.
+  function isBoundary(t, i) {
+    var c = t.charAt(i);
+    if (c !== '.' && c !== '!' && c !== '?') return false;
+    var next = t.charAt(i + 1);
+    if (next !== '' && !/\s/.test(next) && !/[\"')\]]/.test(next)) return false;
+    if (c === '.') {
+      var before = t.slice(Math.max(0, i - 12), i);
+      if (/(?:^|[\s(])\d{1,3}$/.test(before) || /(?:^|[\s(])[A-Za-z]$/.test(before) || ABBREV.test(before)) return false;
+    }
+    return true;
+  }
+  function sentenceStart(t, pos) {
+    var i = pos;
+    while (i > 0) {
+      var c = t.charAt(i - 1);
+      if (c === '\n' && t.charAt(i - 2) === '\n') break;
+      if (isBoundary(t, i - 1)) break;
+      i--;
+    }
+    while (i < pos && /\s/.test(t.charAt(i))) i++;
+    return i;
+  }
+  function sentenceEnd(t, pos) {
+    var j = pos;
+    while (j > 0 && /\s/.test(t.charAt(j - 1))) j--;
+    if (j > 0 && isBoundary(t, j - 1)) return j; // the clause already ends a sentence
+    var i = pos;
+    while (i < t.length) {
+      if (t.charAt(i) === '\n' && t.charAt(i + 1) === '\n') return i;
+      if (isBoundary(t, i)) return i + 1;
+      i++;
+    }
+    return t.length;
+  }
+  // The whole sentence around a clause span; the span itself when the sentence is too long (over MAX_QUOTE characters).
+  function expandSpan(text, span) {
+    var a = sentenceStart(text, span.start);
+    var b = sentenceEnd(text, span.end);
+    if (b - a > MAX_QUOTE || b <= a) return { start: span.start, end: span.end };
+    return { start: Math.min(a, span.start), end: Math.max(b, span.end) };
+  }
+  var SMALL = /^(?:and|or|of|the|a|an|for|to|in|on|by|with|at|from|&|-)$/i;
+  // A bare heading: short, no sentence punctuation at the end, and every word capitalised, a number or a small joining word (7. Maintenance and Society Charges).
+  function isHeading(s) {
+    var t = String(s).replace(/\s+/g, ' ').trim();
+    if (!t || t.length > 100 || /[.!?;,:]$/.test(t)) return false;
+    var words = t.split(' ');
+    if (words.length > 12) return false;
+    return words.every(function (w) { return /^[\d(\[]/.test(w) || /^[A-Z]/.test(w) || SMALL.test(w); });
+  }
+  // ranked: rank(...) output over all usable clauses, best first. Returns { none, rows: [{ clause, span, score, label, displayLabel }] }.
+  // Rows below DISPLAY_FLOOR are not shown; bare headings are skipped; the quote is widened to the whole sentence; repeats of the same sentence are merged.
+  function select(text, ranked, byId, k) {
+    var max = k === undefined ? MAX_SHOWN : k;
+    var rows = [];
+    var seen = {};
+    for (var n = 0; n < ranked.length && rows.length < max; n++) {
+      var r = ranked[n];
+      if (r.score < DISPLAY_FLOOR) break;
+      var c = byId[r.clauseId];
+      if (!c) continue;
+      var span = expandSpan(text, { start: c.start, end: c.end });
+      if (isHeading(text.slice(span.start, span.end))) continue;
+      if (seen[span.start]) continue;
+      seen[span.start] = true;
+      rows.push({ clause: c, span: span, score: r.score, label: label(r.score), displayLabel: displayLabel(r.score) });
+    }
+    return { none: rows.length === 0, rows: rows };
+  }
+  return { select: select, expandSpan: expandSpan, isHeading: isHeading, displayLabel: displayLabel, DISPLAY_FLOOR: DISPLAY_FLOOR, rank: rank, label: label, usableClauses: usableClauses, ASK_FLOOR: ASK_FLOOR, STRONG: STRONG, POSSIBLE: POSSIBLE, MAX_CLAUSES: MAX_CLAUSES, MIN_LETTERS: MIN_LETTERS };
 });

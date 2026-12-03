@@ -127,7 +127,7 @@ async function mainRun(srv) {
       const askRes = JSON.parse(await b.evaluate('JSON.stringify({ quotes: Array.from(document.querySelectorAll("#panel-ask .ask-quote")).map((q) => q.textContent), doc: document.getElementById("doc-view").textContent, labels: Array.from(document.querySelectorAll("#panel-ask .ask-match strong")).map((x) => x.textContent), vio: (window.__fpxViolations || []).length })'));
       check('AI-C: Ask returns 1 to 3 quoted clauses', askRes.quotes.length >= 1 && askRes.quotes.length <= 3, String(askRes.quotes.length));
       check('AI-C: every quote is verbatim text of the redacted document', askRes.quotes.every((q) => q.length > 0 && askRes.doc.indexOf(q) >= 0), askRes.quotes.map((q) => q.slice(0, 40)).join(' | '));
-      check('AI-C: each result has a Strong, Possible or Weak label', askRes.labels.length === askRes.quotes.length && askRes.labels.every((l) => /^(Strong|Possible|Weak) match$/.test(l)), askRes.labels.join(','));
+      check('AI-C: each result has a Close wording or Loose wording label', askRes.labels.length === askRes.quotes.length && askRes.labels.every((l) => /^(Close|Loose) wording/.test(l)), askRes.labels.join(','));
       await b.evaluate('document.querySelector("#panel-ask .ask-result button.link").click()');
       check('AI-C: Show in document highlights a place in the document view', await b.evaluate('document.getElementById("doc-view").querySelector(".ask-hit") !== null || (window.CSS && CSS.highlights && CSS.highlights.has("ask-hit"))'));
       check('AI-C: no securitypolicyviolation from Ask', askRes.vio === 0, String(askRes.vio));

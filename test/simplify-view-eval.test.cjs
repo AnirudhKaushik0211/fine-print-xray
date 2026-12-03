@@ -131,12 +131,15 @@ test('view: with Show original on the button is disabled with the switch text; n
   assert.equal(go.disabled, false);
   assert.equal(textOf(go), 'Simplify selected text');
 });
-test('view: unavailable browser disables the button and says so; downloadable asks for the download first', async () => {
+test('view: with no built-in AI the button is enabled as Show definitions and the status says the rewrite needs the AI (L1); downloadable asks for the download first', async () => {
   const un = setup({ state: 'unavailable' });
   un.toggle(true);
   await tick();
-  assert.equal(un.panel.querySelector('#simplify-go').disabled, true);
-  assert.equal(textOf(un.panel.querySelector('#simplify-status')), un.ui.UNAVAILABLE);
+  const ugo = un.panel.querySelector('#simplify-go');
+  assert.equal(ugo.disabled, false);
+  assert.equal(textOf(ugo), 'Show definitions');
+  assert.match(textOf(un.panel.querySelector('#simplify-status')), /^The plain-English rewrite needs a browser with built-in AI/);
+  assert.match(textOf(un.panel.querySelector('#simplify-status')), /Select a passage/);
   const dl = setup({ state: 'downloadable' });
   dl.toggle(true);
   await tick();
@@ -267,4 +270,35 @@ test('D runner: refusals, NOT RUN record from the probe, metrics and the single-
   const worse = run.summarise(units, gates.D, { 1: { faithfulness: 'changes_meaning', invented: true } });
   assert.equal(worse.gates.D5.pass, false);
   assert.equal(worse.gates.D2.value, 1);
+});
+
+test('L1: with no AI a click still calls the service and shows the entries and the no-rewrite message, never an output or the AI label', async () => {
+  const entries = [{ term: 'forfeiture', meaning: 'losing a right or money', source: 'Jargon glossary' }, { term: 'Deposit', meaning: 'the sum held', source: 'Defined in this document' }];
+  const t = setup({ state: 'unavailable', result: { status: 'unavailable', highlight: 'H', entries } });
+  t.toggle(true);
+  await tick();
+  t.setSel({ start: 0, end: 30, text: 'x'.repeat(30) });
+  t.handlers.selectionchange();
+  t.panel.querySelector('#simplify-go').click();
+  await tick(); await tick();
+  assert.equal(t.calls.simplify.length, 1);
+  assert.equal(t.calls.prepare, 0);
+  assert.equal(t.panel.querySelector('.simplify-output'), null);
+  assert.equal(t.panel.querySelector('.simplify-label'), null);
+  assert.equal(textOf(t.panel.querySelector('.simplify-msg')), t.ui.UNAVAILABLE);
+  assert.match(textOf(t.panel.querySelector('.simplify-msg')), /needs a browser with built-in AI/);
+  assert.deepEqual(t.panel.querySelectorAll('li').map(textOf), ['forfeiture (Jargon glossary): losing a right or money', 'Deposit (Defined in this document): the sum held']);
+  assert.equal(t.panel.querySelector('#simplify-go').disabled, false);
+});
+test('L1: the real service with no engine returns the retrieved defined terms and still leak-checks the input', async () => {
+  const svc = require('../js/simplify/service.js').create({ registry: { pick: () => Promise.resolve(null), best: () => Promise.resolve({ state: 'unavailable', detail: '', engine: null }) } });
+  const R = 'The "Deposit" means the sum of Rs 5000 held by the owner. The Deposit is refundable after you leave the flat.';
+  const start = R.indexOf('The Deposit is');
+  const res = await svc.simplify({ text: R }, { start: start, end: R.length }, { gloss: null, originals: [], keptValues: [], city: '' });
+  assert.equal(res.status, 'unavailable');
+  assert.equal(res.output, undefined);
+  assert.deepEqual(res.entries.map((e) => e.term), ['Deposit']);
+  const leak = await svc.simplify({ text: R }, { start: start, end: R.length }, { gloss: null, originals: [{ value: 'Deposit', type: 'NAME', placeholder: '[NAME]' }], keptValues: [], city: '' });
+  assert.equal(leak.status, 'blocked');
+  assert.equal(leak.entries, undefined);
 });

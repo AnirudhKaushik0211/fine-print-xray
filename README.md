@@ -2,7 +2,7 @@
 
 Paste or upload a long agreement (rental, job offer, loan, card EMI, insurance, NDA, terms of service, vendor contract). The page first hides personal details, then shows what matters before you sign: clauses that deserve a second look, clauses that are missing, and what the wording costs you in rupees. Everything runs in your browser. There is no cloud model, no API key and no server that receives your document.
 
-Live demo: https://anirudhkaushik0211.github.io/fine-print-xray/ (GitHub Pages, a static copy of this repository; the link works once Pages is switched on).
+Live demo: https://anirudhkaushik0211.github.io/fine-print-xray/ (GitHub Pages, a static copy of this repository).
 
 There are no users and no adoption. This is a portfolio project.
 
@@ -287,7 +287,7 @@ The pre-registered evaluation (D1 to D5 in AMENDMENT 7) is **NOT RUN**. The avai
 
 ### Size added
 
-First visit with Deeper scan off: 1,175,561 bytes (measured with scripts/measure-firstload.cjs; it was 1,082,248 before these features, so the three features add 93,313 bytes of code, styles and the two small data files). Deeper scan still adds the roughly 46 MB model download; the classifier file is 112 bytes because no head shipped. Default (Deeper off) analysis output is byte-identical to the earlier rules-only output (checked by test/rules-only-identical.test.cjs).
+First visit with Deeper scan off: 1,189,824 bytes (measured with scripts/measure-firstload.cjs; it was 1,082,248 before these features, so the three features add 107,576 bytes of code, styles and the two small data files). Deeper scan still adds the roughly 46 MB model download; the classifier file is 112 bytes because no head shipped. Default (Deeper off) analysis output is byte-identical to the earlier rules-only output (checked by test/rules-only-identical.test.cjs).
 
 ### Limits of this evidence
 
@@ -303,7 +303,7 @@ One author wrote the rules, the question set, the highlight set and the label ma
 ## Privacy
 
 - Your document is never sent anywhere. The page has no upload endpoint and no server component.
-- Only static files are downloaded, from the same site as the page. The first visit downloads about 1.1 MB (measured with scripts/measure-firstload.cjs: 1,175,561 bytes of pages, scripts, rules data and the PDF reader, with the Deeper scan off; it was 1,082,248 bytes before the AI features and about 47.3 MB before the model became opt-in). Ticking Deeper scan downloads about 46 MB more (model, tokenizer and WebAssembly runtime; 46,216,937 bytes measured). vendor/MANIFEST.json totals 47,757,917 bytes for everything vendored. Later visits ask the server whether the files changed and reuse your browser's copy when they did not (revalidated, not re-downloaded). The smoke test does not prove skipped requests, so "downloaded once" is not claimed.
+- Only static files are downloaded, from the same site as the page. The first visit downloads about 1.1 MB (measured with scripts/measure-firstload.cjs: 1,189,824 bytes of pages, scripts, rules data and the PDF reader, with the Deeper scan off; it was 1,082,248 bytes before the AI features and about 47.3 MB before the model became opt-in). Ticking Deeper scan downloads about 46 MB more (model, tokenizer and WebAssembly runtime; 46,216,937 bytes measured). vendor/MANIFEST.json totals 47,757,917 bytes for everything vendored. Later visits ask the server whether the files changed and reuse your browser's copy when they did not (revalidated, not re-downloaded). The smoke test does not prove skipped requests, so "downloaded once" is not claimed.
 - A Content-Security-Policy in index.html allows scripts, workers, connections and frames from the page's own origin only (`connect-src 'self'`, `worker-src 'self'`, `default-src 'none'`). The worker also wraps fetch and XMLHttpRequest and refuses any other origin.
 - No localStorage, sessionStorage, IndexedDB, cookies or Cache API entries hold document text (smoke test G17). The browser's normal HTTP cache holds only public static files (and the model files if you used Deeper scan).
 - Model weights are vendored in vendor/ with a SHA-256 manifest that a test verifies. No CDN and no API key.

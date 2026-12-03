@@ -97,3 +97,15 @@ ol.questions li { margin: 4px 0; }
 .simplify-label { margin: 0 0 4px; font-weight: bold; font-size: 13px; }
 .simplify-output { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .simplify-entries li { margin: 2px 0; }
+/* Touch targets (full-test item 1): Ask is 44 px everywhere, the rest only on phones so desktop is unchanged */
+.ask-input, #ask-go { min-height: 44px; }
+@media (max-width: 860px) {
+  button, [role="tab"], select, input[type="number"], input[type="text"], input[type="file"], summary { min-height: 44px; }
+  summary { padding: 10px 0; box-sizing: border-box; }
+  button.link { display: inline-block; padding: 10px 8px; }
+  button.term { display: inline-block; min-width: 44px; padding: 10px 0; vertical-align: middle; }
+  label.inline, label[for="simplify-on"], label[for="deeper-scan"], label:has(> input[type="checkbox"]) { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+  input[type="checkbox"] { width: 24px; height: 24px; flex: none; }
+  #drop-zone { min-height: 44px; }
+  .ask-input { min-width: 0; max-width: 100%; }
+}

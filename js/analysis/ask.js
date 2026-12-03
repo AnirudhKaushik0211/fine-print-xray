@@ -12,7 +12,8 @@
   var STRONG = 0.5;
   var POSSIBLE = 0.35;
   // Display floor (added after the C evaluation; it does not touch retrieval, ranking or the measured top-3 numbers). Below it Ask says there is no close match.
-  // It equals the pre-registered POSSIBLE label threshold, so no new number was fitted, and it was not chosen from per-unit held-out scores.
+  // It equals the pre-registered POSSIBLE label threshold. Choice rule, applied to the 25 dev (cDev) documents only: the largest 0.05 step that hides at most 5% of
+  // the dev top-3 hits (0.35 hides 4.2%, 0.40 hides 15.5%). No held-out per-unit or per-question outcome was used.
   var DISPLAY_FLOOR = 0.35;
   var MAX_SHOWN = 3;
   var MAX_QUOTE = 700;
@@ -52,11 +53,17 @@
     }
     return true;
   }
+  // PDF text wraps lines with blank lines inside a sentence, so a blank line ends a sentence only when the chunk before it ends in . ! ? : ; or is a bare heading.
+  function gapBreaks(t, g) {
+    var ps = t.lastIndexOf('\n\n', g - 1);
+    var chunk = t.slice(ps < 0 ? 0 : ps + 2, g).trim();
+    return chunk === '' || /[.!?:;]["')\]]?$/.test(chunk) || isHeading(chunk);
+  }
   function sentenceStart(t, pos) {
     var i = pos;
     while (i > 0) {
       var c = t.charAt(i - 1);
-      if (c === '\n' && t.charAt(i - 2) === '\n') break;
+      if (c === '\n' && t.charAt(i - 2) === '\n') { var g = i - 1; while (g > 0 && t.charAt(g - 1) === '\n') g--; if (gapBreaks(t, g)) break; }
       if (isBoundary(t, i - 1)) break;
       i--;
     }
@@ -69,7 +76,7 @@
     if (j > 0 && isBoundary(t, j - 1)) return j; // the clause already ends a sentence
     var i = pos;
     while (i < t.length) {
-      if (t.charAt(i) === '\n' && t.charAt(i + 1) === '\n') return i;
+      if (t.charAt(i) === '\n' && t.charAt(i + 1) === '\n' && gapBreaks(t, i)) return i;
       if (isBoundary(t, i)) return i + 1;
       i++;
     }

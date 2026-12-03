@@ -379,3 +379,12 @@ test('L5/L6: the Deeper note no longer mentions the classifier and points to the
   assert.ok(/img-src 'self' data:;/.test(h) && /default-src 'none'/.test(h));
   assert.ok(!/<link rel="icon" href="https?:/.test(h));
 });
+test('L3: PDF line wraps (blank lines inside a sentence) do not end a sentence, but a blank line after a full stop or a heading does', () => {
+  const t = 'Fees\n\nA one-time fee is charged at the\n\ntime Processing Fee is charged on\n\nsigning of the agreement.\n\nNext sentence follows here.';
+  const i = t.indexOf('time Processing');
+  const x = ask.expandSpan(t, { start: i, end: i + 'time Processing Fee is charged on'.length });
+  assert.equal(t.slice(x.start, x.end), 'A one-time fee is charged at the\n\ntime Processing Fee is charged on\n\nsigning of the agreement.');
+  const j = t.indexOf('Next');
+  const y = ask.expandSpan(t, { start: j, end: j + 10 });
+  assert.equal(t.slice(y.start, y.end), 'Next sentence follows here.');
+});

@@ -289,7 +289,9 @@ test('exactly one eval/ask results file exists (the single held-out run is done)
 test('L2: display floor equals the pre-registered Possible threshold; ASK_FLOOR, labels and rank are unchanged', () => {
   assert.equal(ask.DISPLAY_FLOOR, ask.POSSIBLE);
   assert.equal(ask.ASK_FLOOR, 0.25);
-  assert.equal(ask.displayLabel(0.5), 'Close wording');
+  assert.equal(ask.CLOSE_FLOOR, 0.5);
+  assert.equal(ask.displayLabel(ask.CLOSE_FLOOR), 'Close wording');
+  assert.equal(ask.displayLabel(ask.CLOSE_FLOOR - 0.01), 'Loose wording');
   assert.equal(ask.displayLabel(0.35), 'Loose wording');
   [0.1, 0.35, 0.5, 0.9].forEach((s) => assert.ok(!/Strong|Possible|Weak/.test(ask.displayLabel(s))));
   const q = [1, 0];
@@ -355,20 +357,62 @@ test('view-ask: a quote is the whole sentence around the matched fragment (L3)',
   FP(p.mount, '.link').click();
   assert.equal(ctx.scrolledTo, text.indexOf('The fee'));
 });
-test('L4: with Show original on, the Ask panel says its quotes are from the original text; off, no such note', async () => {
+test('L5 (Ask redaction): with Show original on, Ask quotes still show the redacted text and a note says so; off, no note', async () => {
+  const p = page();
+  const base = ctxOf(p.sb);
+  const redacted = { quoteOf: () => 'ORIGINAL Jane Roe', quoteRedacted: () => '[NAME_1]', ask: base.ask, sentVecs: base.sentVecs };
+  p.sb.FPX.tabs.renderExtensions(ctxOf(p.sb, Object.assign({ showOriginal: false }, redacted)));
+  FP(p.mount, '#ask-input').value = 'Which law governs this contract?';
+  FP(p.mount, '#ask-go').click();
+  await tick(); await tick();
+  assert.equal(p.mount.querySelector('.ask-original-note'), null);
+  assert.ok(/does not mean the quote answers it/.test(p.mount.querySelector('.ask-sim-note').textContent));
+  p.sb.FPX.tabs.renderExtensions(ctxOf(p.sb, Object.assign({ showOriginal: true }, redacted)));
+  const note = p.mount.querySelector('.ask-original-note');
+  assert.ok(note && note.textContent === p.sb.FPX.askUi.ORIGINAL_NOTE && /redacted text/.test(note.textContent));
+  const quotes = p.mount.querySelectorAll('.ask-quote');
+  assert.ok(quotes.length > 0);
+  quotes.forEach((q) => { assert.equal(q.textContent, '[NAME_1]'); assert.ok(!/ORIGINAL|Jane/.test(q.textContent)); });
+  p.sb.FPX.tabs.renderExtensions(ctxOf(p.sb, Object.assign({ showOriginal: false }, redacted)));
+  assert.equal(p.mount.querySelector('.ask-original-note'), null);
+});
+test('view-ask: every rendered result row says it may not answer the question', async () => {
   const p = page();
   const ctx = ctxOf(p.sb);
   p.sb.FPX.tabs.renderExtensions(ctx);
   FP(p.mount, '#ask-input').value = 'Which law governs this contract?';
   FP(p.mount, '#ask-go').click();
   await tick(); await tick();
-  assert.equal(p.mount.querySelector('.ask-original-note'), null);
-  assert.ok(/does not mean the quote answers it/.test(p.mount.querySelector('.ask-sim-note').textContent));
-  p.sb.FPX.tabs.renderExtensions(ctxOf(p.sb, { showOriginal: true, ask: ctx.ask, sentVecs: ctx.sentVecs }));
-  const note = p.mount.querySelector('.ask-original-note');
-  assert.ok(note && note.textContent === p.sb.FPX.askUi.ORIGINAL_NOTE && /original text/.test(note.textContent));
-  p.sb.FPX.tabs.renderExtensions(ctxOf(p.sb, { showOriginal: false, ask: ctx.ask, sentVecs: ctx.sentVecs }));
-  assert.equal(p.mount.querySelector('.ask-original-note'), null);
+  const rows = p.mount.querySelectorAll('.ask-match');
+  assert.ok(rows.length > 0);
+  assert.equal(p.sb.FPX.askUi.MAY_NOT_ANSWER, 'may not answer your question');
+  rows.forEach((r) => { assert.ok(r.textContent.indexOf('may not answer your question') >= 0); assert.ok(r.querySelector('.ask-caveat-row')); });
+  assert.ok(/similarity 0\.\d\d\)/.test(rows[0].textContent));
+});
+test('isBoilerplate: pipe headers, link-only lines, page numbers and banners are page furniture; real clauses are not', () => {
+  assert.equal(ask.isBoilerplate('Example Corp | Services Agreement | Draft 4'), true);
+  assert.equal(ask.isBoilerplate('www.example.test/templates/agreement'), true);
+  assert.equal(ask.isBoilerplate('See https://example.test/terms for more'), true);
+  assert.equal(ask.isBoilerplate('Page 3 of 9'), true);
+  assert.equal(ask.isBoilerplate('Page 3'), true);
+  assert.equal(ask.isBoilerplate('Free template provided by Example Docs'), true);
+  assert.equal(ask.isBoilerplate('Downloaded from example.test'), true);
+  assert.equal(ask.isBoilerplate('Disclaimer: not legal advice'), true);
+  assert.equal(ask.isBoilerplate('All rights reserved'), true);
+  assert.equal(ask.isBoilerplate('\u00A9 2026 Example Docs'), true);
+  assert.equal(ask.isBoilerplate('Either party may end this agreement with thirty days notice in writing.'), false);
+  assert.equal(ask.isBoilerplate('The fee is due on page 3 of the schedule and is a flat amount charged each month.'), false);
+  assert.equal(ask.isBoilerplate('Read the full terms at https://example.test/terms before you sign this agreement, as they bind both of the parties named above.'), false);
+  assert.equal(ask.isBoilerplate(''), false);
+});
+test('select skips boilerplate lines and keeps a real clause', () => {
+  const text = 'Example Corp | Services Agreement | Draft 4\n\nPage 3 of 9\n\nEither party may end this agreement with thirty days notice in writing.';
+  const a = text.indexOf('Either');
+  const cl = [{ id: 0, start: 0, end: 42 }, { id: 1, start: 44, end: 55 }, { id: 2, start: a, end: text.length }];
+  const byId = {}; cl.forEach((c) => { byId[c.id] = c; });
+  const r = ask.select(text, [{ clauseId: 0, score: 0.9 }, { clauseId: 1, score: 0.8 }, { clauseId: 2, score: 0.6 }], byId);
+  assert.deepEqual(r.rows.map((x) => x.clause.id), [2]);
+  assert.equal(r.none, false);
 });
 test('L5/L6: the Deeper note no longer mentions the classifier and points to the Ask tab; a data-URI favicon is declared and the CSP is intact', () => {
   const h = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');

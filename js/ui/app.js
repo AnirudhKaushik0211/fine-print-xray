@@ -238,6 +238,10 @@
     }
     return state.result && state.result.analysis ? FPX.grounding.quoteOf(state.result.analysis, span) : state.doc.text.slice(span.start, span.end);
   }
+  // Always the redacted quote, whatever Show original says (Ask uses it so originals stay in the document pane only).
+  function quoteRedacted(span) {
+    return state.result && state.result.analysis ? FPX.grounding.quoteOf(state.result.analysis, span) : state.doc.text.slice(span.start, span.end);
+  }
   function renderRedaction() {
     var d = state.doc;
     var banner = $('redaction-banner');
@@ -361,7 +365,7 @@
   }
   function ctxFor() {
     var r = state.view || state.result;
-    return { redactedDoc: state.doc, result: r, docType: r && r.docType, showOriginal: state.showOriginal, quoteOf: quoteOf, checkText: checkText,
+    return { redactedDoc: state.doc, result: r, docType: r && r.docType, showOriginal: state.showOriginal, quoteOf: quoteOf, quoteRedacted: quoteRedacted, checkText: checkText,
       hasModel: !!(r && r.model && r.model.used),
       locate: locateSpan, scrollTo: scrollToStart,
       ask: deeper.enabled && deeper.raw() ? { clauseEmbedder: deeper.embedder(), queryEmbedder: deeper.raw() } : null,

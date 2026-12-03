@@ -1,4 +1,4 @@
-﻿/* Ask your document (design 7.1): retrieval only. Ranks the clauses of one document against a question vector by cosine similarity.
+/* Ask your document (design 7.1): retrieval only. Ranks the clauses of one document against a question vector by cosine similarity.
  * Vectors are normalised by the embedder, so cosine is the dot product. It quotes the document; it never writes an answer. Pure. */
 (function (root, factory) {
   'use strict';
@@ -15,6 +15,9 @@
   // It equals the pre-registered POSSIBLE label threshold. Choice rule, applied to the 25 dev (cDev) documents only: the largest 0.05 step that hides at most 5% of
   // the dev top-3 hits (0.35 hides 4.2%, 0.40 hides 15.5%). No held-out per-unit or per-question outcome was used.
   var DISPLAY_FLOOR = 0.35;
+  // Label floor (added after the C evaluation, display only). Rule written before running, on the 25 dev (cDev) documents only: the smallest 0.05 step, not below 0.50,
+  // at which at most 25% of the dev gold-absent units have a best score at or above it (0.50: 152 of 615, 24.7%). See docs/EVAL-REPORT.md and scripts/ask-dev-label-floor.cjs.
+  var CLOSE_FLOOR = 0.5;
   var MAX_SHOWN = 3;
   var MAX_QUOTE = 700;
   // Same clause set as stage 2 (match.js): the first 1500 clauses with at least 25 letters, so vectors come from the embedding cache.
@@ -39,7 +42,7 @@
   }
   function label(score) { return score >= STRONG ? 'Strong' : score >= POSSIBLE ? 'Possible' : 'Weak'; }
   // Wording shown to the user. Similarity of wording is not an answer, so no label says Strong or Possible. label() stays as pre-registered.
-  function displayLabel(score) { return score >= STRONG ? 'Close wording' : 'Loose wording'; }
+  function displayLabel(score) { return score >= CLOSE_FLOOR ? 'Close wording' : 'Loose wording'; }
   var ABBREV = /(?:^|[^A-Za-z])(?:Rs|No|Nos|Mr|Mrs|Ms|Dr|St|vs|etc|Inc|Ltd|Pvt|Co|Cl|Sec|Art|Para|e\.g|i\.e)$/i;
   // Is the sentence terminator at index i a real sentence end? Not for list numbers (7. Fees), abbreviations (Rs. 500) or a decimal point.
   function isBoundary(t, i) {
@@ -98,8 +101,20 @@
     if (words.length > 12) return false;
     return words.every(function (w) { return /^[\d(\[]/.test(w) || /^[A-Z]/.test(w) || SMALL.test(w); });
   }
+  // Page furniture that is not a clause: a header or footer with pipes, a bare link line, a page number, a template or download banner, a copyright line. Display filtering only.
+  function isBoilerplate(s) {
+    var t = String(s).replace(/\s+/g, ' ').trim();
+    if (!t) return false;
+    if ((t.match(/\|/g) || []).length >= 2) return true;
+    var words = t.split(' ').length;
+    if ((/https?:\/\/|\bwww\./i.test(t)) && words < 12) return true;
+    if (/^page\s+\d+(\s+of\s+\d+)?$/i.test(t)) return true;
+    if (/^(?:free template|downloaded from|disclaimer|all rights reserved)/i.test(t)) return true;
+    if (/\u00A9/.test(t)) return true;
+    return false;
+  }
   // ranked: rank(...) output over all usable clauses, best first. Returns { none, rows: [{ clause, span, score, label, displayLabel }] }.
-  // Rows below DISPLAY_FLOOR are not shown; bare headings are skipped; the quote is widened to the whole sentence; repeats of the same sentence are merged.
+  // Rows below DISPLAY_FLOOR are not shown; bare headings and page furniture are skipped; the quote is widened to the whole sentence; repeats of the same sentence are merged.
   function select(text, ranked, byId, k) {
     var max = k === undefined ? MAX_SHOWN : k;
     var rows = [];
@@ -110,12 +125,12 @@
       var c = byId[r.clauseId];
       if (!c) continue;
       var span = expandSpan(text, { start: c.start, end: c.end });
-      if (isHeading(text.slice(span.start, span.end))) continue;
+      if (isHeading(text.slice(span.start, span.end)) || isBoilerplate(text.slice(span.start, span.end))) continue;
       if (seen[span.start]) continue;
       seen[span.start] = true;
       rows.push({ clause: c, span: span, score: r.score, label: label(r.score), displayLabel: displayLabel(r.score) });
     }
     return { none: rows.length === 0, rows: rows };
   }
-  return { select: select, expandSpan: expandSpan, isHeading: isHeading, displayLabel: displayLabel, DISPLAY_FLOOR: DISPLAY_FLOOR, rank: rank, label: label, usableClauses: usableClauses, ASK_FLOOR: ASK_FLOOR, STRONG: STRONG, POSSIBLE: POSSIBLE, MAX_CLAUSES: MAX_CLAUSES, MIN_LETTERS: MIN_LETTERS };
+  return { select: select, expandSpan: expandSpan, isHeading: isHeading, isBoilerplate: isBoilerplate, CLOSE_FLOOR: CLOSE_FLOOR, displayLabel: displayLabel, DISPLAY_FLOOR: DISPLAY_FLOOR, rank: rank, label: label, usableClauses: usableClauses, ASK_FLOOR: ASK_FLOOR, STRONG: STRONG, POSSIBLE: POSSIBLE, MAX_CLAUSES: MAX_CLAUSES, MIN_LETTERS: MIN_LETTERS };
 });

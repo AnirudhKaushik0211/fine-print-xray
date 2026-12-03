@@ -1,7 +1,7 @@
 /* Ask tab (design 7.2, 9): type a question, get the three clauses of this document that look most like it, quoted word for word.
  * Retrieval only, no generated answer. The question is embedded by the inner embedder (not the per-document cache), is never logged,
  * stored or exported, and is cleared on a new document or when Deeper scan is switched off. Text goes in through textContent only.
- * ctx fields used: result { text, clauses }, hasModel, quoteOf(span), locate(span) -> string, scrollTo(start), ask { clauseEmbedder, queryEmbedder }. */
+ * ctx fields used: result { text, clauses }, hasModel, quoteRedacted(span) (falls back to quoteOf), showOriginal, locate(span) -> string, scrollTo(start), ask { clauseEmbedder, queryEmbedder }. */
 (function (root) {
   'use strict';
   var FPX = root.FPX = root.FPX || {};
@@ -11,7 +11,8 @@
   var CONTROL_RE = /[\u0000-\u001F\u007F-\u009F]/g;
   var NO_MATCH = 'No close match in this document. Nothing in it is worded like that question, so it may not say anything about it. Try other words, or read the original.';
   var SIM_NOTE = 'Similarity shows how close the wording is to your question. It does not mean the quote answers it.';
-  var ORIGINAL_NOTE = 'Show original is on, so these quotes are from the original text, with personal details visible. Untick Show original to see the redacted text.';
+  var ORIGINAL_NOTE = 'Ask always shows the redacted text, even while Show original is on.';
+  var MAY_NOT_ANSWER = 'may not answer your question';
   var S = { key: null, q: '', msg: '', rows: null, none: false, busy: false };
   var token = 0;
   var extra = null; // { note, caveat } from data/ask-note.json, read at run time
@@ -127,9 +128,10 @@
         var li = el('li', 'ask-result');
         var head = el('p', 'ask-match');
         head.appendChild(el('strong', null, r.displayLabel));
-        head.appendChild(document.createTextNode(' (similarity ' + r.score.toFixed(2) + ')'));
+        head.appendChild(document.createTextNode(' (similarity ' + r.score.toFixed(2) + ') '));
+        head.appendChild(el('span', 'ask-caveat-row', MAY_NOT_ANSWER));
         li.appendChild(head);
-        li.appendChild(el('blockquote', 'ask-quote', ctx.quoteOf({ start: r.span.start, end: r.span.end })));
+        li.appendChild(el('blockquote', 'ask-quote', (ctx.quoteRedacted || ctx.quoteOf)({ start: r.span.start, end: r.span.end })));
         var where = ctx.locate ? ctx.locate({ start: r.span.start, end: r.span.end }) : null;
         if (where) li.appendChild(el('p', 'muted location', 'Where it is: ' + where));
         var show = el('button', 'link', 'Show in document');
@@ -150,7 +152,7 @@
     paint(ctx);
     if (!extra) loadExtra().then(function () { if (mount === el1 && S.key === k) paint(ctx); });
   }
-  FPX.askUi = { render: render, validate: validate, reset: reset, NOTE: NOTE, NO_MATCH: NO_MATCH, SIM_NOTE: SIM_NOTE, ORIGINAL_NOTE: ORIGINAL_NOTE, MIN_Q: MIN_Q, MAX_Q: MAX_Q };
+  FPX.askUi = { render: render, validate: validate, reset: reset, NOTE: NOTE, NO_MATCH: NO_MATCH, SIM_NOTE: SIM_NOTE, ORIGINAL_NOTE: ORIGINAL_NOTE, MAY_NOT_ANSWER: MAY_NOT_ANSWER, MIN_Q: MIN_Q, MAX_Q: MAX_Q };
   if (FPX.tabs && FPX.tabs.registerExtension) {
     FPX.tabs.registerExtension('ask', { label: 'Ask', render: render });
     setTabVisible(false);
